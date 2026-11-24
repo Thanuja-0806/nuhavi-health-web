@@ -1,37 +1,44 @@
 ---
 /**
  * src/pages/en/treatments/index.astro
- * Treatments Landing Page (Module 12)
- * Route: /en/treatments/
- * Reference: Page 11 of Nuhavi Health Look and Feel PDF (30 October 2026).
+ * Treatments Landing Page — Nuhavi Health
  *
- * Implements:
- * 1. Semantic page structure wrapped in BaseLayout.
- * 2. Page Header:
- *    - Eyebrow: TREATMENTS
- *    - Heading: "Treatments" (h1)
- *    - Supporting text: "Start with the area of care you need. Each page explains what is usually involved, which records to prepare and what to ask the treating team."
- * 3. 10 Treatment specialties:
- *    - 2 Accepting enquiries: Cancer care (oncology), Orthopaedics and joint replacement (deep navy cards).
- *    - 8 On request: Neurology and neurosurgery, IVF and fertility, General and laparoscopic surgery, Heart care, Gastroenterology, Urology and kidney care, Women's health, Children's care (white cards).
- * 4. 3 Functional filter buttons: All (10), Accepting enquiries (2), On request (8).
- * 5. White/paper page surface, consistent Manrope typography, 1200px max-width container, 3-col desktop / 2-col tablet / 1-col mobile grid.
- * 6. Accessibility & safeguards: keyboard focus, aria-pressed states, SSR fallback (all 10 visible without JS), no invented outcomes/prices/broken links.
+ * Integrated from Nuhavi Site Preview (treatments.html).
+ * Source of truth: Nuhavi Site Preview.zip
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import SpecialtyExplorer from '../../../components/home/SpecialtyExplorer.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "Treatments | Nuhavi Health";
+const pageDescription = "We accept enquiries for all specialities. A Nuhavi doctor reviews your records and finds a suitable accredited hospital and specialist for your case.";
 ---
 
-<BaseLayout
-  title="Treatments | Nuhavi Health"
-  description="Start with the area of care you need. Each page explains what is usually involved, which records to prepare and what to ask the treating team."
->
-  <SpecialtyExplorer
-    eyebrow="TREATMENTS"
-    heading="Treatments"
-    headingLevel="h1"
-    supportingText="Start with the area of care you need. Each page explains what is usually involved, which records to prepare and what to ask the treating team."
-    variant="page"
-  />
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Treatments</span></nav><p class="nh-eyebrow">Treatments</p><h1 class="nh-h1">Every speciality, one doctor-led team.</h1><p class="nh-lede">We accept enquiries for all specialities. A Nuhavi doctor reviews your records and finds a suitable accredited hospital and specialist for your case. These are some of the areas families ask us about most.</p><div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Request a medical opinion</a></div></div></div></header>
+<section class="nh-section"><div class="nh-wrap">
+<div class="nh-grid nh-g4">
+<a class="nh-card" href="/en/knowledge-centre/oncology/"><h3 class="nh-h3">Cancer care</h3><p class="nh-muted nh-small">Second opinions, cancer surgery, chemotherapy, radiotherapy and immunotherapy.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/cardiology/"><h3 class="nh-h3">Heart care</h3><p class="nh-muted nh-small">Cardiology and cardiac surgery, including angioplasty, bypass and valve surgery.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/neurology/"><h3 class="nh-h3">Brain and nerves</h3><p class="nh-muted nh-small">Neurology and neurosurgery, including stroke, epilepsy and brain tumours.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/spine-surgery/"><h3 class="nh-h3">Spine surgery</h3><p class="nh-muted nh-small">Disc, deformity and spinal cord conditions, including minimally invasive surgery.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/orthopedics/"><h3 class="nh-h3">Orthopaedics and joint replacement</h3><p class="nh-muted nh-small">Knee, hip and shoulder replacement, sports injuries and trauma care.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/kidney-transplant/"><h3 class="nh-h3">Kidney care and transplant</h3><p class="nh-muted nh-small">Kidney disease, dialysis planning and kidney transplant evaluation.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/liver-transplant/"><h3 class="nh-h3">Liver care and transplant</h3><p class="nh-muted nh-small">Liver disease, digestive surgery and liver transplant evaluation.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/bone-marrow-transplant/"><h3 class="nh-h3">Bone marrow transplant</h3><p class="nh-muted nh-small">Transplant for blood cancers and blood disorders, adults and children.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/ivf/"><h3 class="nh-h3">Fertility and IVF</h3><p class="nh-muted nh-small">Fertility assessment, IVF and assisted reproduction.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/general-surgery/"><h3 class="nh-h3">General and laparoscopic surgery</h3><p class="nh-muted nh-small">Planned general surgery, including keyhole procedures.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/weight-loss-surgery/"><h3 class="nh-h3">Weight-loss surgery</h3><p class="nh-muted nh-small">Bariatric surgery, with assessment and long-term follow-up.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/nephrology-urology/"><h3 class="nh-h3">Urology</h3><p class="nh-muted nh-small">Prostate, kidney stone and urinary tract conditions.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/dental-care/"><h3 class="nh-h3">Maxillofacial surgery</h3><p class="nh-muted nh-small">Surgery of the face, jaw and mouth.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/hair-transplantation/"><h3 class="nh-h3">Hair transplantation</h3><p class="nh-muted nh-small">Hair restoration with FUE and FUT techniques.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/cosmetic-surgery/"><h3 class="nh-h3">Cosmetic and plastic surgery</h3><p class="nh-muted nh-small">Reconstructive and cosmetic procedures.</p><span class="nh-more">Explore</span></a>
+<a class="nh-card" href="/en/knowledge-centre/dental-care/"><h3 class="nh-h3">Dental care</h3><p class="nh-muted nh-small">Implants, restorations and specialist dental treatment.</p><span class="nh-more">Explore</span></a>
+</div>
+<div class="nh-note" style="margin-top:32px"><strong>Any other speciality.</strong> If your condition is not listed, <a class="nh-link" href="/en/contact/">send an enquiry</a>. Our doctors will review it and tell you honestly how we can help. To understand a condition first, visit the <a class="nh-link" href="/en/knowledge-centre/">Knowledge Centre</a>.</div>
+</div></section>
+<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Not sure which speciality you need?</h2><p class="nh-lede">Send your reports. A Nuhavi doctor will review them and point you in the right direction.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Request a medical opinion</a></div></div></section>
+</div>
 </BaseLayout>
-

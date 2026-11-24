@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nuhavi Website Videos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Bengali:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<style>
+/* Layout: one centred column; each video is a single player with a language picker, as it will appear on the site. Brand navy committed in both themes. */
+:root{--bg:#0A1830;--panel:#0F2347;--fg:#F5F7FA;--muted:#A9B6CC;--brass:#B08D57;--line:rgba(245,247,250,.12);--sans:'Manrope','Noto Sans Arabic','Noto Sans Bengali','Noto Sans Devanagari',system-ui,sans-serif;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:48px}
+header{display:grid;gap:8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:0}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(20px,2.6vw,26px);font-weight:800;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:64ch}
+section{display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.meta{color:var(--muted);font-size:14px;margin:0}
+label{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
+select{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--panel);border:1px solid rgba(176,141,87,.7);border-radius:999px;padding:6px 14px;cursor:pointer}
+select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+video{width:100%;max-width:100%;aspect-ratio:16/9;display:block;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--muted);margin:0;max-width:70ch}
+.note strong{color:var(--fg)}
+</style>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Nuhavi Health · website videos</p>
+    <h1>One player per video, in the visitor's language</h1>
+    <p class="lede">Each video is shown as a single player, as it will appear on the website. Pick a language to switch the voice, on-screen text and captions. All 11 languages are included.</p>
+  </header>
+
+  <section>
+    <div class="bar">
+      <div><h2>Your journey with Nuhavi</h2><p class="meta">How It Works page · animated, with voiceover</p></div>
+      <label for="lang-hiw">Language <select id="lang-hiw" data-v="hiw"></select></label>
+    </div>
+    <video id="v-hiw" controls playsinline preload="metadata" poster="poster-hiw.jpg"></video>
+  </section>
+
+  <section>
+    <div class="bar">
+      <div><h2>Coming to India for treatment</h2><p class="meta">Travel, Visa and Stay page · animated, with voiceover</p></div>
+      <label for="lang-travel">Language <select id="lang-travel" data-v="travel"></select></label>
+    </div>
+    <video id="v-travel" controls playsinline preload="metadata" poster="poster-travel.jpg"></video>
+  </section>
+
+  <p class="note"><strong>Voices:</strong> English, Hindi, French, Spanish, Portuguese and Russian are voiced. Arabic, Bangla, Swahili, Uzbek and Somali have translated on-screen text and captions, with the English voice, because no voice for those languages was available here. <strong>All translations are machine translations</strong> and need a native medical reviewer before publishing.</p>
+</div>
+<script>
+const NAMES={en:"English",hi:"हिन्दी (Hindi)",fr:"Français",es:"Español",pt:"Português",ru:"Русский",ar:"العربية (Arabic)",bn:"বাংলা (Bangla)",sw:"Kiswahili",uz:"Oʻzbekcha",so:"Soomaali (Somali)"};
+const ALL=["en","hi","ar","bn","fr","es","pt","ru","sw","uz","so"];const AVAIL={hiw:ALL,travel:ALL};
+function setup(v){
+  const sel=document.getElementById("lang-"+v), vid=document.getElementById("v-"+v);
+  AVAIL[v].forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=NAMES[l];sel.appendChild(o)});
+  let pref="en";try{const n=(navigator.language||"en").slice(0,2);if(AVAIL[v].includes(n))pref=n}catch(e){}
+  sel.value=pref;
+  function load(l){
+    const wasPlaying=!vid.paused;vid.querySelectorAll("track").forEach(t=>{URL.revokeObjectURL(t.src);t.remove()});
+    vid.src=v+"-"+l+".mp4";
+    fetch("cap-"+v+"-"+l+".txt").then(r=>r.text()).then(t=>{const tr=document.createElement("track");tr.kind="captions";tr.srclang=l;tr.label=NAMES[l];tr.src=URL.createObjectURL(new Blob([t],{type:"text/vtt"}));vid.appendChild(tr);tr.track.mode="showing"}).catch(()=>{});
+    if(wasPlaying)vid.play().catch(()=>{});
+  }
+  sel.addEventListener("change",()=>load(sel.value));load(pref);
+}
+setup("hiw");setup("travel");
+</script>
+
+</body></html>

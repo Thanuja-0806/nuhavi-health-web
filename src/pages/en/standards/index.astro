@@ -1,0 +1,53 @@
+---
+/**
+ * src/pages/en/standards/index.astro
+ * Clinical Standards & Governance | Nuhavi Health
+ *
+ * Integrated from Nuhavi Site Preview (standards.html).
+ * Source of truth: Nuhavi Site Preview.zip
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "Clinical Standards & Governance | Nuhavi Health";
+const pageDescription = "The rules we work by. How we select partner hospitals, ensure transparent pricing, and protect patient safety.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/about/">About</a> <span aria-hidden="true">/</span> <span aria-current="page">Our standards</span></nav><p class="nh-eyebrow">Our standards</p><h1 class="nh-h1">The rules we work by.</h1><p class="nh-lede">Where our role ends and the hospital's begins, how we check the doctors and hospitals we work with, and how we handle your information.</p></div></div></header>
+<section class="nh-section" id="roles"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Our role</p><h2 class="nh-h2">Nuhavi guides. The hospital treats.</h2><p class="nh-lede">Our doctors guide each case. The treating hospital and its specialists provide the care.</p></div>
+<div class="nh-compare">
+<div><h3 class="nh-h3">Nuhavi</h3><ul class="nh-ticks"><li>Reviews your records and prepares a clinical summary</li><li>Identifies suitable specialists and hospitals</li><li>Explains options, estimates and logistics</li><li>Coordinates your journey and supports your family</li><li>Returns your records to your doctor at home</li></ul></div>
+<div><h3 class="nh-h3">The hospital and its specialists</h3><ul class="nh-dashes"><li>Examine and diagnose</li><li>Decide and carry out treatment</li><li>Prescribe medicines</li><li>Are clinically responsible for your care</li><li>Issue your medical records and discharge summary</li></ul></div>
+</div></div></section>
+<section class="nh-section nh-white" id="doctors"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Specialists</p><h2 class="nh-h2">How we check specialists.</h2><p class="nh-muted">We do not publish paid rankings or "top doctor" lists.</p></div>
+<dl class="nh-defs"><div><dt>Qualification</dt><dd>A recognised super-specialty qualification such as MCh, DM or DNB, or an equivalent qualification from abroad.</dd></div><div><dt>Registration</dt><dd>Current registration with the National Medical Commission or a State Medical Council.</dd></div><div><dt>Experience</dt><dd>Experience in the specific procedure your case needs, of at least <span class="nh-fill">[minimum years]</span>.</dd></div><div><dt>Setting</dt><dd>Practice in an accredited hospital, with access to a multidisciplinary team.</dd></div></dl>
+</div></section>
+<section class="nh-section" id="recommendations"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Recommendations</p><h2 class="nh-h2">How we recommend.</h2></div>
+<div class="nh-stack"><ul class="nh-ticks"><li>Clinical fit decides which hospital and specialist we suggest</li><li>Every cost, including any charge from Nuhavi, is shared in writing before you commit</li><li>If treatment at home is the better option, we tell you</li><li>We never promise outcomes, cure rates or success percentages</li></ul><p class="nh-muted">How we choose hospitals is set out on <a class="nh-link" href="/en/hospitals/#how-we-choose">Partner hospitals</a>.</p></div>
+</div></section>
+<section class="nh-section nh-white" id="information"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Your information</p><h2 class="nh-h2">Your medical information.</h2></div>
+<div class="nh-stack"><ul class="nh-ticks"><li>Shared only with your consent, and only with the hospitals and doctors involved in your case</li><li>Received through a secure upload link, never by chat or email</li><li>Kept only as long as needed, then deleted as set out in our privacy notice</li></ul><p class="nh-muted">Read our <a class="nh-link" href="/en/privacy/">privacy notice</a> for full details and your rights.</p></div>
+</div></section>
+<section class="nh-section" id="stories"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Patient stories</p><h2 class="nh-h2">When we share a patient's story.</h2><p class="nh-muted">No patient stories are published yet. When they are, each will follow these rules.</p></div>
+<ul class="nh-ticks"><li>Written consent before anything is published</li><li>The patient approves every word and image</li><li>The patient can withdraw their story at any time</li><li>Identity protected unless the patient chooses otherwise</li><li>No paid testimonials and no actors</li><li>No claims about outcomes</li></ul>
+</div></section>
+<section class="nh-section nh-white" id="content"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">What we publish</p><h2 class="nh-h2">Editorial standards.</h2></div>
+<div class="nh-stack nh-prose"><p>Every article in our <a href="#" data-live="1" title="Existing page on the live site">Knowledge Centre</a> is written in plain language and reviewed by a doctor before publication. Each article shows its reviewer and the date it was last reviewed. We correct errors as soon as we find them, and we do not accept payment for content.</p></div>
+</div></section>
+<section class="nh-section" id="concerns"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Concerns</p><h2 class="nh-h2">If something is not right.</h2></div>
+<div class="nh-stack nh-prose"><p>Tell your coordinator first. If you are not satisfied, contact our Grievance Officer, who will acknowledge your concern and respond within the timelines set out in our <a href="/en/grievance/">grievance policy</a>.</p></div>
+</div></section>
+<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Questions about how we work?</h2><p class="nh-lede">Our team will answer them before you share anything.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Contact us</a><a class="nh-btn nh-btn-ghost" href="/en/about/">About Nuhavi</a></div></div></section>
+</div>
+</BaseLayout>

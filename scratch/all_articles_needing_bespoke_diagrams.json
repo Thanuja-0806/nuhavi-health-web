@@ -1,0 +1,1224 @@
+[
+  {
+    "slug": "symptoms-of-heart-valve-disease",
+    "title": "Symptoms of Heart Valve Disease",
+    "specialtySlug": "cardiology",
+    "overview": "Heart valve disease often develops slowly, and many people get used to symptoms without realising their heart is involved. Knowing the signs helps you get checked early, before the heart muscle is damaged.",
+    "sectionHeadings": [
+      "What is it?",
+      "Common symptoms",
+      "The heart murmur",
+      "Causes and risk factors",
+      "How is it diagnosed?",
+      "Who should be checked?"
+    ]
+  },
+  {
+    "slug": "early-warning-signs-of-cancer",
+    "title": "Early Warning Signs of Cancer",
+    "specialtySlug": "oncology",
+    "overview": "Cancer is most treatable when it is found early. Many early symptoms are caused by less serious conditions, but symptoms that are new, unexplained and lasting should always be checked.",
+    "sectionHeadings": [
+      "General warning signs",
+      "Signs linked to specific areas",
+      "The three-week rule",
+      "Screening: finding cancer before symptoms",
+      "Who is at higher risk?"
+    ]
+  },
+  {
+    "slug": "understanding-brain-tumours-and-their-treatment",
+    "title": "Understanding Brain Tumours and Their Treatment",
+    "specialtySlug": "oncology",
+    "overview": "A brain tumour is a growth of abnormal cells in or around the brain. Some are benign and slow growing; others are cancerous. Treatment depends on the tumour type, its grade, its location and your overall health. This article focuses on types and how cancer treatments are combined.",
+    "sectionHeadings": [
+      "Primary and secondary tumours",
+      "Common types",
+      "Tumour grade",
+      "How treatment is planned",
+      "Treatment options",
+      "Life during and after treatment"
+    ]
+  },
+  {
+    "slug": "leukaemia-symptoms-diagnosis-and-treatment",
+    "title": "Leukaemia: Symptoms, Diagnosis and Treatment",
+    "specialtySlug": "oncology",
+    "overview": "Leukaemia is a cancer of the blood-forming cells in the bone marrow. Instead of making healthy blood cells, the marrow produces large numbers of abnormal white blood cells that crowd out normal ones.",
+    "sectionHeadings": [
+      "What is it?",
+      "Main types",
+      "Symptoms",
+      "Diagnosis",
+      "Treatment options"
+    ]
+  },
+  {
+    "slug": "car-t-cell-therapy-a-new-approach-to-treating-certain-blood-cancers",
+    "title": "CAR-T Cell Therapy: A New Approach to Treating Certain Blood Cancers",
+    "specialtySlug": "oncology",
+    "overview": "CAR-T cell therapy is a personalised treatment that uses a patient's own immune cells, modified in a laboratory, to find and destroy certain blood cancers. It has given new options to some patients whose cancer returned or did not respond to standard treatment.",
+    "sectionHeadings": [
+      "What is it?",
+      "Which cancers is it approved for?",
+      "What CAR-T is not",
+      "Why is it a specialised treatment?"
+    ]
+  },
+  {
+    "slug": "who-may-be-eligible-for-car-t-therapy",
+    "title": "Who May Be Eligible for CAR-T Therapy?",
+    "specialtySlug": "oncology",
+    "overview": "CAR-T therapy can be powerful, but it is suitable only for carefully selected patients. A specialist team reviews each person in detail before recommending it. This article explains the main factors they consider.",
+    "sectionHeadings": [
+      "1. The type of cancer",
+      "2. Previous treatment",
+      "3. Age",
+      "4. General fitness",
+      "5. Infections and other conditions",
+      "6. Disease control and timing",
+      "7. Practical requirements",
+      "What does the assessment involve?"
+    ]
+  },
+  {
+    "slug": "possible-side-effects-and-monitoring-after-car-t-therapy",
+    "title": "Possible Side Effects and Monitoring After CAR-T Therapy",
+    "specialtySlug": "oncology",
+    "overview": "CAR-T therapy can cause side effects that are different from chemotherapy. Most are manageable when caught early, which is why patients are monitored closely and caregivers are trained to spot warning signs.",
+    "sectionHeadings": [
+      "1. Cytokine release syndrome (CRS)",
+      "2. Neurological effects (ICANS)",
+      "3. Low blood counts",
+      "4. Infections",
+      "5. Longer-term effects",
+      "Caregiver warning signs: call the team immediately",
+      "Practical precautions"
+    ]
+  },
+  {
+    "slug": "bone-marrow-transplantation-versus-car-t-therapy",
+    "title": "Bone Marrow Transplantation Versus CAR-T Therapy",
+    "specialtySlug": "oncology",
+    "overview": "Patients with blood cancers sometimes hear about both bone marrow transplant (BMT) and CAR-T therapy. They are different treatments that work in different ways, and some patients may receive both at different stages.",
+    "sectionHeadings": [
+      "The basic difference",
+      "Side-by-side comparison",
+      "How do doctors choose?",
+      "Can patients have both?",
+      "Recovery"
+    ]
+  },
+  {
+    "slug": "understanding-parkinsons-disease",
+    "title": "Understanding Parkinson's Disease",
+    "specialtySlug": "neurology",
+    "overview": "Parkinson's disease is a long-term condition of the brain that mainly affects movement. It develops slowly, often over years. While there is no cure yet, treatment can control symptoms well and help people stay active and independent.",
+    "sectionHeadings": [
+      "What is it?",
+      "Main symptoms",
+      "Who gets it?",
+      "Diagnosis",
+      "Treatment options",
+      "Living well with Parkinson's"
+    ]
+  },
+  {
+    "slug": "brain-haemorrhage-warning-signs-and-emergency-treatment",
+    "title": "Brain Haemorrhage: Warning Signs and Emergency Treatment",
+    "specialtySlug": "neurology",
+    "overview": "A brain haemorrhage is bleeding in or around the brain. It is a medical emergency. Fast treatment can save life and reduce long-term disability.",
+    "sectionHeadings": [
+      "Types of brain bleed",
+      "Warning signs",
+      "Causes and risk factors",
+      "What to do",
+      "Emergency diagnosis",
+      "Emergency treatment",
+      "Recovery",
+      "Prevention"
+    ]
+  },
+  {
+    "slug": "brain-tumours-symptoms-and-treatment-options",
+    "title": "Brain Tumours: Symptoms and Treatment Options",
+    "specialtySlug": "neurology",
+    "overview": "Brain tumours can cause a wide range of symptoms, depending on their size and where they are in the brain. Many symptoms are also caused by common, less serious conditions, so recognising the pattern matters. For tumour types and grades, see our oncology guide.",
+    "sectionHeadings": [
+      "Common symptoms",
+      "Why location matters",
+      "Diagnosis",
+      "Neurosurgical treatment options"
+    ]
+  },
+  {
+    "slug": "alzheimers-disease-and-dementia-explained",
+    "title": "Alzheimer's Disease and Dementia Explained",
+    "specialtySlug": "neurology",
+    "overview": "Dementia is not a normal part of ageing. It is a group of conditions that affect memory, thinking and the ability to manage daily life. Alzheimer's disease is the most common cause of dementia.",
+    "sectionHeadings": [
+      "Dementia vs Alzheimer's",
+      "Normal forgetfulness or dementia?",
+      "Early warning signs",
+      "Diagnosis",
+      "Treatment",
+      "Support for caregivers"
+    ]
+  },
+  {
+    "slug": "understanding-migraine-and-chronic-headaches",
+    "title": "Understanding Migraine and Chronic Headaches",
+    "specialtySlug": "neurology",
+    "overview": "Headaches are one of the most common health complaints. Most are not dangerous, but frequent or severe headaches can seriously affect work, study and family life. Migraine is a common cause and can be treated effectively.",
+    "sectionHeadings": [
+      "Common types of headache",
+      "What is migraine?",
+      "Common triggers",
+      "Chronic headache",
+      "Diagnosis",
+      "Treatment options",
+      "Warning signs that need urgent care"
+    ]
+  },
+  {
+    "slug": "minimally-invasive-hip-replacement",
+    "title": "Minimally Invasive Hip Replacement",
+    "specialtySlug": "orthopedics",
+    "overview": "Minimally invasive hip replacement uses smaller incisions and techniques that disturb less muscle than traditional surgery. The joint replacement itself is the same; what changes is how the surgeon reaches the hip.",
+    "sectionHeadings": [
+      "What is it?",
+      "Possible benefits",
+      "Who is suitable?",
+      "Limitations and risks",
+      "Choosing the right approach",
+      "Recovery"
+    ]
+  },
+  {
+    "slug": "shoulder-replacement-who-needs-it",
+    "title": "Shoulder Replacement: Who Needs It?",
+    "specialtySlug": "orthopedics",
+    "overview": "The shoulder is the most mobile joint in the body. When it is badly damaged by arthritis or injury, simple tasks like combing hair or reaching a shelf can become painful. Shoulder replacement can relieve pain and improve movement when other treatments no longer work.",
+    "sectionHeadings": [
+      "What is it?",
+      "Types of shoulder replacement",
+      "Who may need it?",
+      "Symptoms",
+      "Diagnosis",
+      "What to expect from surgery",
+      "Recovery"
+    ]
+  },
+  {
+    "slug": "sports-injuries-and-their-treatment",
+    "title": "Sports Injuries and Their Treatment",
+    "specialtySlug": "orthopedics",
+    "overview": "Sports injuries can happen to anyone, from professional athletes to weekend players and gym-goers. Most heal well with prompt care, but some need specialist treatment to prevent long-term problems.",
+    "sectionHeadings": [
+      "Common sports injuries",
+      "Acute vs overuse injuries",
+      "First aid",
+      "Diagnosis",
+      "Treatment options",
+      "Returning to sport",
+      "Prevention"
+    ]
+  },
+  {
+    "slug": "when-is-spine-surgery-necessary",
+    "title": "When Is Spine Surgery Necessary?",
+    "specialtySlug": "spine-surgery",
+    "overview": "Back and neck pain are extremely common, and the vast majority of cases improve without surgery. Spine surgery is recommended only in specific situations, when the potential benefit clearly outweighs the risks.",
+    "sectionHeadings": [
+      "Most back pain does not need surgery",
+      "When surgery may be recommended",
+      "When surgery is less likely to help",
+      "Questions to ask your surgeon",
+      "Types of spine surgery"
+    ]
+  },
+  {
+    "slug": "total-disc-replacement-how-does-it-work",
+    "title": "Total Disc Replacement: How Does It Work?",
+    "specialtySlug": "spine-surgery",
+    "overview": "Total disc replacement removes a damaged spinal disc and replaces it with an artificial one. Unlike spinal fusion, which joins two vertebrae permanently, a disc replacement is designed to keep movement in that part of the spine.",
+    "sectionHeadings": [
+      "What is it?",
+      "Who may benefit?",
+      "Who is not suitable?",
+      "Disc replacement vs fusion",
+      "What happens during surgery?",
+      "Recovery"
+    ]
+  },
+  {
+    "slug": "understanding-scoliosis",
+    "title": "Understanding Scoliosis",
+    "specialtySlug": "spine-surgery",
+    "overview": "Scoliosis is a sideways curve of the spine. Seen from behind, a normal spine looks straight, while a spine with scoliosis looks like a \\",
+    "sectionHeadings": [
+      "Types of scoliosis",
+      "Signs to look for",
+      "Diagnosis",
+      "Treatment options",
+      "Surgery",
+      "Living with scoliosis"
+    ]
+  },
+  {
+    "slug": "sciatica-causes-symptoms-and-treatment",
+    "title": "Sciatica: Causes, Symptoms and Treatment",
+    "specialtySlug": "spine-surgery",
+    "overview": "Sciatica is pain that travels along the path of the sciatic nerve, from the lower back through the buttock and down the leg. It is a symptom rather than a disease, and it usually improves within weeks.",
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Common causes",
+      "Risk factors",
+      "Diagnosis",
+      "Treatment options",
+      "Red flags: seek urgent care"
+    ]
+  },
+  {
+    "slug": "cervical-spondylosis-and-neck-pain",
+    "title": "Cervical Spondylosis and Neck Pain",
+    "specialtySlug": "spine-surgery",
+    "overview": "Cervical spondylosis is the general term for age-related wear and tear of the discs and joints in the neck. It is very common, especially after 40, and in most people causes only occasional neck stiffness or pain.",
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Risk factors",
+      "Diagnosis",
+      "Treatment options",
+      "Everyday tips"
+    ]
+  },
+  {
+    "slug": "spinal-stenosis-symptoms-and-treatment",
+    "title": "Spinal Stenosis: Symptoms and Treatment",
+    "specialtySlug": "spine-surgery",
+    "overview": "Spinal stenosis is a narrowing of the spaces inside the spine that puts pressure on the nerves. It most commonly affects the lower back in people over 50, and it typically causes leg pain or heaviness when walking.",
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms of lumbar stenosis",
+      "Stenosis or circulation problem?",
+      "Causes",
+      "Diagnosis",
+      "Treatment options"
+    ]
+  },
+  {
+    "slug": "what-causes-hair-loss",
+    "title": "What Causes Hair Loss?",
+    "specialtySlug": "hair-transplantation",
+    "overview": "Losing 50 to 100 hairs a day is normal. Hair loss becomes a concern when you notice thinning, a receding hairline, bald patches or much more shedding than usual. Finding the cause is the first step to the right treatment.",
+    "sectionHeadings": [
+      "How hair grows",
+      "Common causes",
+      "Diagnosis",
+      "Treatment depends on the cause"
+    ]
+  },
+  {
+    "slug": "who-is-a-suitable-candidate-for-hair-transplant",
+    "title": "Who Is a Suitable Candidate for Hair Transplant?",
+    "specialtySlug": "hair-transplantation",
+    "overview": "Hair transplantation can give natural, permanent results, but it is not suitable for everyone. A careful assessment of your hair loss and donor hair decides whether a transplant will help.",
+    "sectionHeadings": [
+      "The key requirement: good donor hair",
+      "Who may be a good candidate?",
+      "Factors the surgeon considers",
+      "Who may not be suitable?",
+      "Medicines alongside transplant",
+      "The consultation"
+    ]
+  },
+  {
+    "slug": "understanding-hair-transplant-grafts",
+    "title": "Understanding Hair Transplant Grafts",
+    "specialtySlug": "hair-transplantation",
+    "overview": "\\",
+    "sectionHeadings": [
+      "What is a graft?",
+      "How grafts are placed",
+      "How many grafts do you need?",
+      "The donor area is limited",
+      "Why more grafts is not always better",
+      "What affects graft survival?",
+      "Body and beard hair"
+    ]
+  },
+  {
+    "slug": "common-myths-about-hair-transplantation",
+    "title": "Common Myths About Hair Transplantation",
+    "specialtySlug": "hair-transplantation",
+    "overview": "Hair transplantation attracts a lot of advertising and misinformation. Separating myth from fact helps you make a well-informed decision.",
+    "sectionHeadings": [
+      "Myth 1: \\",
+      "Myth 2: \\",
+      "Myth 3: \\",
+      "Myth 4: \\",
+      "Myth 5: \\",
+      "Myth 6: \\",
+      "Myth 7: \\",
+      "Myth 8: \\",
+      "Myth 9: \\",
+      "Myth 10: \\",
+      "Choosing safely"
+    ]
+  },
+  {
+    "slug": "hair-loss-in-men-and-women",
+    "title": "Hair Loss in Men and Women",
+    "specialtySlug": "hair-transplantation",
+    "overview": "Hair loss affects both men and women, but it usually looks different and can have different causes. Understanding these differences helps guide the right treatment.",
+    "sectionHeadings": [
+      "Hair loss in men",
+      "Hair loss in women",
+      "Comparison",
+      "Diagnosis",
+      "Treatment options",
+      "Emotional impact"
+    ]
+  },
+  {
+    "slug": "hair-transplant-aftercare",
+    "title": "Hair Transplant Aftercare",
+    "specialtySlug": "hair-transplantation",
+    "overview": "Good aftercare protects your new grafts and helps them grow well. Always follow your own clinic's instructions; this checklist covers the general principles.",
+    "sectionHeadings": [
+      "Washing your hair",
+      "Sleeping",
+      "Protecting the grafts",
+      "Managing itching and discomfort",
+      "Sun, heat and water",
+      "Exercise",
+      "Hair styling and grooming",
+      "Lifestyle",
+      "When to contact your clinic"
+    ]
+  },
+  {
+    "slug": "understanding-obesity-and-its-health-risks",
+    "title": "Understanding Obesity and Its Health Risks",
+    "specialtySlug": "weight-loss-surgery",
+    "overview": "Obesity is a long-term medical condition, not simply a matter of willpower. It is influenced by genetics, hormones, environment, sleep, stress and lifestyle. Recognising it as a disease helps people get proper medical support.",
+    "sectionHeadings": [
+      "How is obesity measured?",
+      "Why does obesity happen?",
+      "Health risks of obesity",
+      "The good news",
+      "Treatment options"
+    ]
+  },
+  {
+    "slug": "who-may-benefit-from-bariatric-surgery",
+    "title": "Who May Benefit from Bariatric Surgery?",
+    "specialtySlug": "weight-loss-surgery",
+    "overview": "Bariatric surgery, also called weight loss or metabolic surgery, can lead to substantial, long-lasting weight loss and improve many obesity-related conditions. It is suitable for people who meet certain medical criteria after careful evaluation.",
+    "sectionHeadings": [
+      "General eligibility criteria",
+      "Conditions that may improve after surgery",
+      "Who is a good candidate?",
+      "The evaluation process",
+      "When surgery may not be advised",
+      "Teenagers and older adults"
+    ]
+  },
+  {
+    "slug": "bariatric-surgery-versus-lifestyle-management",
+    "title": "Bariatric Surgery Versus Lifestyle Management",
+    "specialtySlug": "weight-loss-surgery",
+    "overview": "Choosing how to treat obesity is a personal and medical decision. Lifestyle changes, medicines and surgery all have a place. Understanding what each offers helps you have an informed conversation with your doctor.",
+    "sectionHeadings": [
+      "Lifestyle management",
+      "Weight-loss medicines",
+      "Bariatric surgery",
+      "Comparison",
+      "It is not either-or",
+      "How doctors decide"
+    ]
+  },
+  {
+    "slug": "possible-complications-and-precautions-after-bariatric-surgery",
+    "title": "Possible Complications and Precautions After Bariatric Surgery",
+    "specialtySlug": "weight-loss-surgery",
+    "overview": "Bariatric surgery is considered safe when performed at experienced centres, with a risk profile similar to other common abdominal operations. Like all surgery, it has possible complications. Knowing them helps you recognise problems early and reduce your risk.",
+    "sectionHeadings": [
+      "Early complications (first few weeks)",
+      "Longer-term complications",
+      "How to reduce your risk",
+      "Pregnancy after surgery",
+      "Warning signs: seek urgent care",
+      "Mental health"
+    ]
+  },
+  {
+    "slug": "long-term-lifestyle-changes-after-bariatric-surgery",
+    "title": "Long-Term Lifestyle Changes After Bariatric Surgery",
+    "specialtySlug": "weight-loss-surgery",
+    "overview": "Bariatric surgery is a powerful tool, but long-term success depends on the habits you build. The first 12 to 18 months bring the most weight loss. What you do in the years after decides whether that weight stays off.",
+    "sectionHeadings": [
+      "Eating habits for life",
+      "Physical activity",
+      "Supplements and check-ups",
+      "Watching for weight regain",
+      "Emotional health",
+      "Social life",
+      "Health improvements to track",
+      "Pregnancy and family planning"
+    ]
+  },
+  {
+    "slug": "understanding-infertility",
+    "title": "Understanding Infertility",
+    "specialtySlug": "ivf",
+    "overview": "Infertility is more common than many people realise, affecting about 1 in 6 people worldwide at some point. It is a medical condition, not anyone's fault, and in many cases it can be treated.",
+    "sectionHeadings": [
+      "What is infertility?",
+      "How common are the causes?",
+      "Common causes in women",
+      "Common causes in men",
+      "Tests for women",
+      "Tests for men",
+      "Treatment options"
+    ]
+  },
+  {
+    "slug": "understanding-embryo-freezing",
+    "title": "Understanding Embryo Freezing",
+    "specialtySlug": "ivf",
+    "overview": "Embryo freezing, also called cryopreservation, allows good-quality embryos from an IVF cycle to be stored for future use. It has become a routine and important part of modern IVF.",
+    "sectionHeadings": [
+      "How does it work?",
+      "Why are embryos frozen?",
+      "How well do embryos survive thawing?",
+      "Is it safe for babies?",
+      "How long can embryos be stored?",
+      "Decisions to make",
+      "Frozen embryo transfer"
+    ]
+  },
+  {
+    "slug": "common-reasons-for-ivf-treatment",
+    "title": "Common Reasons for IVF Treatment",
+    "specialtySlug": "ivf",
+    "overview": "IVF is recommended for a range of fertility problems. Sometimes it is the first choice; other times it is used after simpler treatments have not worked. Here are the most common reasons.",
+    "sectionHeadings": [
+      "1. Blocked or damaged fallopian tubes",
+      "2. Male factor infertility",
+      "3. Endometriosis",
+      "4. Ovulation disorders and PCOS",
+      "5. Reduced egg reserve and age",
+      "6. Unexplained infertility",
+      "7. Failed IUI cycles",
+      "8. Genetic conditions",
+      "9. Fertility preservation",
+      "10. Recurrent pregnancy loss",
+      "Treating the cause first"
+    ]
+  },
+  {
+    "slug": "what-to-expect-during-ivf-treatment",
+    "title": "What to Expect During IVF Treatment",
+    "specialtySlug": "ivf",
+    "overview": "Knowing what IVF actually feels like day to day can make treatment much less daunting. While every person's experience is different, here is what many people go through.",
+    "sectionHeadings": [
+      "Injections",
+      "Common side effects during stimulation",
+      "Clinic visits",
+      "Work and daily life",
+      "Travelling for treatment",
+      "The emotional side",
+      "Possible outcomes at each stage",
+      "Warning signs: contact your clinic urgently"
+    ]
+  },
+  {
+    "slug": "emotional-and-physical-preparation-for-ivf",
+    "title": "Emotional and Physical Preparation for IVF",
+    "specialtySlug": "ivf",
+    "overview": "Preparing for IVF is about giving yourself the best possible chance of success and feeling ready for the journey ahead. Preparation ideally begins about three months before treatment, as eggs and sperm take that long to mature.",
+    "sectionHeadings": [
+      "Physical preparation for women",
+      "Physical preparation for men",
+      "A balanced diet",
+      "Emotional preparation",
+      "Practical preparation",
+      "Questions to ask your specialist"
+    ]
+  },
+  {
+    "slug": "who-may-need-a-bone-marrow-transplant",
+    "title": "Who May Need a Bone Marrow Transplant?",
+    "specialtySlug": "bone-marrow-transplant",
+    "overview": "Bone marrow transplant is recommended for a range of blood cancers and non-cancerous blood disorders. The decision depends on the condition, how it responds to treatment, the patient's fitness and donor availability.",
+    "sectionHeadings": [
+      "Blood cancers",
+      "Non-cancerous conditions",
+      "Who is a suitable candidate?",
+      "Timing matters",
+      "The evaluation"
+    ]
+  },
+  {
+    "slug": "possible-complications-and-infections-after-bone-marrow-transplant",
+    "title": "Possible Complications and Infections After Bone Marrow Transplant",
+    "specialtySlug": "bone-marrow-transplant",
+    "overview": "Bone marrow transplant is a powerful treatment, but it carries significant risks because the body's blood and immune systems are temporarily weakened. Transplant teams work hard to prevent, detect and treat complications early.",
+    "sectionHeadings": [
+      "Infections",
+      "Mucositis",
+      "Bleeding and anaemia",
+      "Graft failure",
+      "Graft-versus-host disease (GVHD)",
+      "Organ effects",
+      "Long-term effects",
+      "Reducing your risk",
+      "Warning signs: contact your team immediately"
+    ]
+  },
+  {
+    "slug": "life-after-bone-marrow-transplantation",
+    "title": "Life After Bone Marrow Transplantation",
+    "specialtySlug": "bone-marrow-transplant",
+    "overview": "Many people go on to live full, active lives after a bone marrow transplant. Life after transplant involves gradually returning to normal routines while continuing long-term health care.",
+    "sectionHeadings": [
+      "Long-term follow-up",
+      "Re-vaccination",
+      "Returning to work and school",
+      "Fertility and family planning",
+      "Emotional health",
+      "Healthy habits",
+      "Travel"
+    ]
+  },
+  {
+    "slug": "understanding-chronic-kidney-disease",
+    "title": "Understanding Chronic Kidney Disease",
+    "specialtySlug": "kidney-transplant",
+    "overview": "Chronic kidney disease (CKD) means the kidneys are gradually losing their ability to filter waste and excess fluid from the blood. It often develops silently over years. Early detection can slow its progress.",
+    "sectionHeadings": [
+      "What do the kidneys do?",
+      "The five stages of CKD",
+      "Symptoms",
+      "Main causes",
+      "Diagnosis",
+      "Treatment options",
+      "When kidneys fail"
+    ]
+  },
+  {
+    "slug": "when-does-a-patient-need-a-kidney-transplant",
+    "title": "When Does a Patient Need a Kidney Transplant?",
+    "specialtySlug": "kidney-transplant",
+    "overview": "A kidney transplant is considered when the kidneys have failed or are close to failing. For many patients, transplantation offers longer life and better quality of life than long-term dialysis.",
+    "sectionHeadings": [
+      "When is it recommended?",
+      "Pre-emptive transplant",
+      "Transplant vs dialysis",
+      "Who is eligible?",
+      "Who may not be suitable?",
+      "The evaluation process"
+    ]
+  },
+  {
+    "slug": "living-donor-versus-deceased-donor-transplantation",
+    "title": "Living Donor Versus Deceased Donor Transplantation",
+    "specialtySlug": "kidney-transplant",
+    "overview": "A donated kidney can come from a living person or from someone who has died. Both can be life- changing. Understanding the differences helps patients and families plan.",
+    "sectionHeadings": [
+      "Living donor transplant",
+      "Deceased donor transplant",
+      "Comparison",
+      "Who can be a living donor in India?",
+      "International patients",
+      "Is living donation safe for the donor?",
+      "Organ donation pledges"
+    ]
+  },
+  {
+    "slug": "understanding-immunosuppressant-medicines",
+    "title": "Understanding Immunosuppressant Medicines",
+    "specialtySlug": "kidney-transplant",
+    "overview": "After a transplant, the body's immune system sees the new organ as foreign and tries to attack it. Immunosuppressant, or anti-rejection, medicines lower the immune response to protect the new organ. They must be taken for as long as the transplant works.",
+    "sectionHeadings": [
+      "How do they work?",
+      "Common types",
+      "Blood level monitoring",
+      "Possible side effects",
+      "Drug and food interactions",
+      "Tips for taking medicines safely",
+      "What if I miss a dose?",
+      "When should you contact your team?"
+    ]
+  },
+  {
+    "slug": "life-after-kidney-transplantation",
+    "title": "Life After Kidney Transplantation",
+    "specialtySlug": "kidney-transplant",
+    "overview": "A successful kidney transplant can give people the freedom to work, travel, exercise and enjoy family life without dialysis. Protecting the new kidney for the long term depends on daily habits and regular care.",
+    "sectionHeadings": [
+      "Long-term follow-up",
+      "Protecting your kidney",
+      "Healthy lifestyle",
+      "Preventing infections",
+      "Work and daily life",
+      "Travel",
+      "Pregnancy and family planning",
+      "Emotional wellbeing",
+      "When should you contact your team?"
+    ]
+  },
+  {
+    "slug": "living-donor-versus-deceased-donor-liver-transplantation",
+    "title": "Living Donor Versus Deceased Donor Liver Transplantation",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on living donor versus deceased donor liver transplantation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "who-needs-a-liver-transplant",
+    "title": "Who Needs a Liver Transplant? Understanding End-Stage Liver Disease",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on who needs a liver transplant? understanding end-stage liver disease, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "liver-donor-evaluation",
+    "title": "The Liver Donor Evaluation: Testing, Safety and Recovery",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on the liver donor evaluation: testing, safety and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "what-happens-during-liver-transplant-surgery",
+    "title": "What Happens During Liver Transplant Surgery?",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on what happens during liver transplant surgery?, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "pediatric-liver-transplantation",
+    "title": "Pediatric Liver Transplantation: Care and Outcomes",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on pediatric liver transplantation: care and outcomes, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "life-after-liver-transplantation",
+    "title": "Life After Liver Transplantation: Recovery and Long-Term Care",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on life after liver transplantation: recovery and long-term care, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "immunosuppressive-therapy-after-liver-transplant",
+    "title": "Understanding Immunosuppressive Therapy After Liver Transplant",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on understanding immunosuppressive therapy after liver transplant, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "managing-liver-cirrhosis",
+    "title": "Managing Liver Cirrhosis: Medical Therapy to Transplant Evaluation",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on managing liver cirrhosis: medical therapy to transplant evaluation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "nutrition-diet-liver-surgery",
+    "title": "Nutrition and Diet Before and After Liver Surgery",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on nutrition and diet before and after liver surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "returning-home-after-liver-transplantation",
+    "title": "Returning Home After Liver Transplantation: Precautions and Follow-Up",
+    "specialtySlug": "liver-transplant",
+    "overview": "This patient education guide provides clear, evidence-based medical information on returning home after liver transplantation: precautions and follow-up, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "all-on-4-and-all-on-6-dental-implants-explained",
+    "title": "All-on-4 and All-on-6 Dental Implants Explained",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on all-on-4 and all-on-6 dental implants explained, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "full-mouth-dental-rehabilitation",
+    "title": "Full Mouth Dental Rehabilitation: Procedure and Timeline",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on full mouth dental rehabilitation: procedure and timeline, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "zygomatic-implants-explained",
+    "title": "Zygomatic Implants for Severe Upper Jaw Bone Loss",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on zygomatic implants for severe upper jaw bone loss, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "single-vs-multiple-tooth-implants",
+    "title": "Single vs Multiple Tooth Implants: What Are Your Options?",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on single vs multiple tooth implants: what are your options?, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "bone-grafting-sinus-lifts",
+    "title": "Bone Grafting and Sinus Lifts for Dental Implants",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on bone grafting and sinus lifts for dental implants, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "caring-for-your-teeth-and-dental-work",
+    "title": "Caring for Your Teeth and Dental Work",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on caring for your teeth and dental work, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "dental-implants-india-treatment-journey",
+    "title": "Dental Implants in India: Treatment Journey and Travel Timeline",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on dental implants in india: treatment journey and travel timeline, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "orthognathic-jaw-surgery",
+    "title": "Orthognathic Jaw Surgery: Preparation, Surgery and Recovery",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on orthognathic jaw surgery: preparation, surgery and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "cosmetic-dentistry-veneers-crowns",
+    "title": "Cosmetic Dentistry: Veneers, Crowns and Smile Designing",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on cosmetic dentistry: veneers, crowns and smile designing, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "post-operative-care-after-dental-surgery",
+    "title": "Post-Operative Care After Advanced Dental Surgery",
+    "specialtySlug": "dental-care",
+    "overview": "This patient education guide provides clear, evidence-based medical information on post-operative care after advanced dental surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "travelling-to-india-for-ayush-treatment-the-ayush-visa",
+    "title": "Travelling to India for AYUSH Treatment: The AYUSH Visa",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on travelling to india for ayush treatment: the ayush visa, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "understanding-panchakarma",
+    "title": "Understanding Panchakarma: The Five Classical Cleansing Therapies",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on understanding panchakarma: the five classical cleansing therapies, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "authentic-ayurveda-rejuvenation",
+    "title": "Authentic Ayurveda Rejuvenation (Rasayana): Principles and Benefits",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on authentic ayurveda rejuvenation (rasayana): principles and benefits, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "integrative-post-operative-recovery",
+    "title": "Integrative Post-Operative Recovery and Healing with AYUSH",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on integrative post-operative recovery and healing with ayush, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "ayurvedic-management-chronic-conditions",
+    "title": "Ayurvedic Management of Chronic Inflammatory Conditions",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on ayurvedic management of chronic inflammatory conditions, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "choosing-ayush-hospital-india",
+    "title": "Choosing an Accredited AYUSH Hospital or Wellness Centre in India",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on choosing an accredited ayush hospital or wellness centre in india, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "diet-dinacharya-ayurveda",
+    "title": "Diet and Daily Regimen (Dinacharya) in Ayurvedic Health",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on diet and daily regimen (dinacharya) in ayurvedic health, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "yoga-therapy-rehabilitation",
+    "title": "Yoga Therapy for Cardiac and Neurological Rehabilitation",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on yoga therapy for cardiac and neurological rehabilitation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "herbal-formulations-safety",
+    "title": "Herbal Formulations and Traditional Medicine Safety in India",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on herbal formulations and traditional medicine safety in india, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "inpatient-ayurveda-treatment-expectations",
+    "title": "What to Expect During an Inpatient Ayurveda Treatment Program",
+    "specialtySlug": "ayush-wellness",
+    "overview": "This patient education guide provides clear, evidence-based medical information on what to expect during an inpatient ayurveda treatment program, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "laparoscopic-gallbladder-removal",
+    "title": "Laparoscopic Gallbladder Removal (Cholecystectomy) Explained",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on laparoscopic gallbladder removal (cholecystectomy) explained, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "minimally-invasive-hernia-repair",
+    "title": "Minimally Invasive Inguinal and Ventral Hernia Repair",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on minimally invasive inguinal and ventral hernia repair, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "appendicitis-laparoscopic-appendectomy",
+    "title": "Appendicitis Warning Signs and Laparoscopic Appendectomy",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on appendicitis warning signs and laparoscopic appendectomy, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "advanced-laparoscopic-gi-surgery",
+    "title": "Advanced Laparoscopic GI Surgery: Benefits and Recovery",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on advanced laparoscopic gi surgery: benefits and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "minimally-invasive-colorectal-surgery",
+    "title": "Minimally Invasive Colorectal Surgery Protocols",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on minimally invasive colorectal surgery protocols, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "preparing-abdominal-laparoscopic-surgery",
+    "title": "Preparing for Abdominal Laparoscopic Surgery: Pre-Op Checklist",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on preparing for abdominal laparoscopic surgery: pre-op checklist, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "post-operative-wound-care",
+    "title": "Post-Operative Wound Care and Infection Prevention",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on post-operative wound care and infection prevention, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "safe-travel-after-general-surgery",
+    "title": "Safe Travel After General and Laparoscopic Surgery",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on safe travel after general and laparoscopic surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "understanding-general-anaesthesia",
+    "title": "Understanding General Anaesthesia: What Patients Should Know",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on understanding general anaesthesia: what patients should know, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "returning-normal-activities-after-surgery",
+    "title": "Returning to Normal Activities After Day-Care Surgery",
+    "specialtySlug": "general-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on returning to normal activities after day-care surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "rhinoplasty-aesthetic-functional-correction",
+    "title": "Rhinoplasty (Nose Surgery): Aesthetic and Functional Correction",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on rhinoplasty (nose surgery): aesthetic and functional correction, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "facelift-and-neck-lift-techniques",
+    "title": "Facelift and Neck Lift: Modern SMAS and Deep-Plane Techniques",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on facelift and neck lift: modern smas and deep-plane techniques, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "post-bariatric-body-contouring",
+    "title": "Post-Bariatric Body Contouring After Major Weight Loss",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on post-bariatric body contouring after major weight loss, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "breast-reconstruction-and-aesthetics",
+    "title": "Breast Reconstruction and Aesthetic Procedures",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on breast reconstruction and aesthetic procedures, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "liposuction-high-definition-sculpting",
+    "title": "Liposuction and High-Definition Body Sculpting",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on liposuction and high-definition body sculpting, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "blepharoplasty-eyelid-surgery",
+    "title": "Blepharoplasty (Eyelid Surgery): Indications and Recovery",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on blepharoplasty (eyelid surgery): indications and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "scar-revision-reconstructive-care",
+    "title": "Scar Revision and Reconstructive Aesthetic Care",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on scar revision and reconstructive aesthetic care, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "planning-cosmetic-surgery-india",
+    "title": "Planning Cosmetic Surgery in India: Recovery Timelines and Flying",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on planning cosmetic surgery in india: recovery timelines and flying, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "non-surgical-facial-aesthetics",
+    "title": "Non-Surgical Facial Aesthetics: Dermal Fillers and Skin Rejuvenation",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on non-surgical facial aesthetics: dermal fillers and skin rejuvenation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  },
+  {
+    "slug": "long-term-results-aesthetic-surgery",
+    "title": "Long-Term Results and Maintenance After Aesthetic Plastic Surgery",
+    "specialtySlug": "cosmetic-surgery",
+    "overview": "This patient education guide provides clear, evidence-based medical information on long-term results and maintenance after aesthetic plastic surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "sectionHeadings": [
+      "What is it?",
+      "How does treatment work?",
+      "Recovery and aftercare"
+    ]
+  }
+]

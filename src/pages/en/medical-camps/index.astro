@@ -1,64 +1,43 @@
 ---
 /**
  * src/pages/en/medical-camps/index.astro
- * Dedicated page for International Medical Outreach & Africa Camps
- * SOURCE OF TRUTH: Nuhavi Knowledge Centre website - Claude.pdf (Pages 3–6)
+ * Medical Camps and Outreach — Nuhavi Health
+ *
+ * Integrated from Nuhavi Site Preview (medical-camps.html).
+ * Source of truth: Nuhavi Site Preview.zip
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import AfricaMedicalCamps from '../../../components/home/AfricaMedicalCamps.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "Medical Camps and Outreach | Nuhavi Health";
+const pageDescription = "Specialist care, closer to home. We plan medical camps with local partners, around the needs of each community. Many patients can be helped locally. Those who need more receive a clear plan.";
 ---
 
-<BaseLayout
-  title="Upcoming Medical Camps in Africa | Nuhavi Health"
-  description="Connect with experienced specialists from India through Nuhavi's international medical outreach programmes in Kenya, Uganda, and Tanzania."
-  lang="en"
->
-  <!-- Breadcrumb -->
-  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container breadcrumb-container">
-      <a href="/en/" class="bc-link">Home</a>
-      <span class="bc-sep" aria-hidden="true">›</span>
-      <span class="bc-current" aria-current="page">Medical Camps in Africa</span>
-    </div>
-  </nav>
-
-  <AfricaMedicalCamps lang="en" />
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Medical camps</span></nav><p class="nh-eyebrow">Medical camps and outreach</p><h1 class="nh-h1">Specialist care, closer to home.</h1><p class="nh-lede">We plan medical camps with local partners, around the needs of each community. Many patients can be helped locally. Those who need more receive a clear plan.</p></div></div></header>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">How we plan a camp</p><h2 class="nh-h2">Designed with local partners.</h2></div>
+<ol class="nh-steps"><li><div><h3>Understand local need</h3><p>We work with a local hospital, clinic or organisation to agree which specialities matter most.</p></div></li><li><div><h3>Visiting specialists</h3><p>Specialists from Indian hospitals hold consultations and review reports alongside local doctors.</p></div></li><li><div><h3>Care closer to home first</h3><p>Where treatment can continue locally, we support the local doctor. Travel is suggested only when it is clearly needed.</p></div></li><li><div><h3>Follow-up and report</h3><p>Every patient seen leaves with a written plan, and our local partner receives a summary of the camp.</p></div></li></ol>
+</div></section>
+<section class="nh-section nh-white"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Planned camps</p><h2 class="nh-h2">Where we are planning to go.</h2><p class="nh-lede">Dates, visiting specialists and local partners will be published here once confirmed. Register your interest and we will contact you first.</p></div>
+<div class="nh-grid nh-g3">
+<article class="nh-card"><span class="nh-pill nh-pill-wait">Planned · dates to be announced</span>
+<p class="nh-card-kicker">Kenya</p><h3 class="nh-h3">Nairobi</h3><p class="nh-muted">Consultations and report reviews for cancer and general surgical conditions.</p>
+<p class="nh-small"><strong style="color:var(--heading)">Specialities (indicative):</strong> Oncology, General surgery</p>
+<a class="nh-more" href="/en/contact/">Register your interest</a></article>
+<article class="nh-card"><span class="nh-pill nh-pill-wait">Planned · dates to be announced</span>
+<p class="nh-card-kicker">Uganda</p><h3 class="nh-h3">Kampala</h3><p class="nh-muted">Consultations for joint pain, back and neck problems and neurological conditions.</p>
+<p class="nh-small"><strong style="color:var(--heading)">Specialities (indicative):</strong> Orthopaedics, Spine surgery, Neurology</p>
+<a class="nh-more" href="/en/contact/">Register your interest</a></article>
+<article class="nh-card"><span class="nh-pill nh-pill-wait">Planned · dates to be announced</span>
+<p class="nh-card-kicker">Tanzania</p><h3 class="nh-h3">Dar es Salaam</h3><p class="nh-muted">Consultations for heart conditions, infertility and advanced kidney disease.</p>
+<p class="nh-small"><strong style="color:var(--heading)">Specialities (indicative):</strong> Cardiology, Fertility, Kidney care</p>
+<a class="nh-more" href="/en/contact/">Register your interest</a></article>
+</div></div></section>
+<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Partner with us</p><h2 class="nh-h2">Host a camp with us.</h2><p class="nh-lede">Hospitals, clinics, health authorities and NGOs can partner with us to bring specialist consultations to their community.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Talk to us about a camp</a><a class="nh-btn nh-btn-ghost" href="/en/partnerships/">Partnerships</a></div></div></section>
+</div>
 </BaseLayout>
-
-<style>
-  .breadcrumb-nav {
-    background-color: #FAF8F5;
-    padding: 14px 0;
-    border-bottom: 1px solid #DCE3EC;
-  }
-
-  .breadcrumb-container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 clamp(16px, 3vw, 32px);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.8125rem;
-  }
-
-  .bc-link {
-    color: #5A6E85;
-    text-decoration: none;
-  }
-
-  .bc-link:hover {
-    color: #0F2340;
-    text-decoration: underline;
-  }
-
-  .bc-sep {
-    color: #94A3B8;
-  }
-
-  .bc-current {
-    color: #0F2340;
-    font-weight: 600;
-  }
-</style>
-

@@ -1,0 +1,1772 @@
+[
+  {
+    "slug": "what-is-coronary-artery-disease",
+    "title": "What Is Coronary Artery Disease?",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "How a coronary artery narrows",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Healthy artery",
+          "description": "Smooth inner wall, free blood flow"
+        },
+        {
+          "number": "2",
+          "title": "Plaque builds up",
+          "description": "Cholesterol and fat collect in the wall"
+        },
+        {
+          "number": "3",
+          "title": "Artery narrows",
+          "description": "Less blood reaches the heart muscle"
+        },
+        {
+          "number": "4",
+          "title": "Plaque ruptures",
+          "description": "A clot can block the artery completely"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "heart-attack-early-warning-signs-you-should-never-ignore",
+    "title": "Heart Attack: Early Warning Signs You Should Never Ignore",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "What to do in a suspected heart attack",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Stop and rest",
+          "description": "Sit down, do not exert yourself"
+        },
+        {
+          "number": "2",
+          "title": "Call for help",
+          "description": "Dial 108 or 112, or your local emergency number"
+        },
+        {
+          "number": "3",
+          "title": "Do not drive yourself",
+          "description": "Wait for an ambulance or be driven"
+        },
+        {
+          "number": "4",
+          "title": "Reach a cath-lab hospital",
+          "description": "Fast treatment saves heart muscle"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "heart-bypass-surgery-cabg-how-does-it-work",
+    "title": "Heart Bypass Surgery (CABG): How Does It Work?",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "How a bypass graft works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Blocked artery",
+          "description": "Plaque stops blood reaching part of the heart"
+        },
+        {
+          "number": "2",
+          "title": "Graft harvested",
+          "description": "A vessel is taken from the chest, leg or arm"
+        },
+        {
+          "number": "3",
+          "title": "Graft attached",
+          "description": "One end above the blockage, one end below"
+        },
+        {
+          "number": "4",
+          "title": "Blood rerouted",
+          "description": "Heart muscle receives blood again"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "angioplasty-and-stenting-explained",
+    "title": "Angioplasty and Stenting Explained",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "Angioplasty in four steps",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Access",
+          "description": "A thin tube enters through the wrist or groin"
+        },
+        {
+          "number": "2",
+          "title": "Guide wire",
+          "description": "A fine wire crosses the blockage"
+        },
+        {
+          "number": "3",
+          "title": "Balloon",
+          "description": "A balloon is inflated to push plaque aside"
+        },
+        {
+          "number": "4",
+          "title": "Stent",
+          "description": "A mesh tube stays to keep the artery open"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "when-does-a-patient-need-heart-valve-replacement",
+    "title": "When Does a Patient Need Heart Valve Replacement?",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "Choosing a valve treatment",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Assess severity",
+          "description": "Echo shows how badly the valve is affected"
+        },
+        {
+          "number": "2",
+          "title": "Monitor",
+          "description": "Mild disease is watched with regular scans"
+        },
+        {
+          "number": "3",
+          "title": "Repair if possible",
+          "description": "Often preferred for the mitral valve"
+        },
+        {
+          "number": "4",
+          "title": "Replace",
+          "description": "Surgery or TAVI when damage is severe"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-is-a-pacemaker-and-who-needs-one",
+    "title": "What Is a Pacemaker and Who Needs One?",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "How a pacemaker works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Senses",
+          "description": "Leads monitor every heartbeat"
+        },
+        {
+          "number": "2",
+          "title": "Detects a pause",
+          "description": "Heart rate falls too low"
+        },
+        {
+          "number": "3",
+          "title": "Sends a pulse",
+          "description": "A tiny electrical signal triggers a beat"
+        },
+        {
+          "number": "4",
+          "title": "Records data",
+          "description": "Checked at follow-up visits"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-aicd-implantation",
+    "title": "Understanding AICD Implantation",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "How an AICD responds",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Monitors",
+          "description": "Watches the heart rhythm continuously"
+        },
+        {
+          "number": "2",
+          "title": "Detects danger",
+          "description": "Spots a life-threatening fast rhythm"
+        },
+        {
+          "number": "3",
+          "title": "Pacing first",
+          "description": "Rapid pacing may stop it painlessly"
+        },
+        {
+          "number": "4",
+          "title": "Shock if needed",
+          "description": "Delivers a shock to restore normal rhythm"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "heart-failure-symptoms-diagnosis-and-treatment",
+    "title": "Heart Failure: Symptoms, Diagnosis and Treatment",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "Daily heart failure self-care",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Weigh yourself",
+          "description": "Same time every morning"
+        },
+        {
+          "number": "2",
+          "title": "Check swelling",
+          "description": "Feet, ankles and abdomen"
+        },
+        {
+          "number": "3",
+          "title": "Take medicines",
+          "description": "Exactly as prescribed"
+        },
+        {
+          "number": "4",
+          "title": "Limit salt and fluid",
+          "description": "As advised by your doctor"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "life-after-heart-surgery-recovery-and-precautions",
+    "title": "Life After Heart Surgery: Recovery and Precautions",
+    "specialty": "cardiology",
+    "diagram": {
+      "title": "Typical recovery timeline",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Days 1 to 7",
+          "description": "ICU, then ward; walking starts"
+        },
+        {
+          "number": "2",
+          "title": "Weeks 1 to 6",
+          "description": "Home recovery; short daily walks"
+        },
+        {
+          "number": "3",
+          "title": "Weeks 6 to 12",
+          "description": "Breastbone heals; cardiac rehab"
+        },
+        {
+          "number": "4",
+          "title": "After 3 months",
+          "description": "Most people resume full routine"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-cancer-how-does-it-develop",
+    "title": "Understanding Cancer: How Does It Develop?",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "From normal cell to cancer",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Normal cell",
+          "description": "Grows and divides in a controlled way"
+        },
+        {
+          "number": "2",
+          "title": "DNA damage",
+          "description": "Changes in genes that control growth"
+        },
+        {
+          "number": "3",
+          "title": "Uncontrolled growth",
+          "description": "Damaged cells keep dividing"
+        },
+        {
+          "number": "4",
+          "title": "Tumour and spread",
+          "description": "Cells may invade nearby tissue and travel elsewhere"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-the-different-stages-of-cancer",
+    "title": "Understanding the Different Stages of Cancer",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "How cancer is staged",
+      "steps": [
+        {
+          "number": "1",
+          "title": "T: Tumour",
+          "description": "Size and how far it has grown locally"
+        },
+        {
+          "number": "2",
+          "title": "N: Nodes",
+          "description": "Whether lymph nodes are involved"
+        },
+        {
+          "number": "3",
+          "title": "M: Metastasis",
+          "description": "Whether it has spread to distant organs"
+        },
+        {
+          "number": "4",
+          "title": "Overall stage",
+          "description": "Combined into stage 0 to IV"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "chemotherapy-what-should-patients-expect",
+    "title": "Chemotherapy: What Should Patients Expect?",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "A typical chemotherapy cycle",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Check-up",
+          "description": "Blood tests and doctor review"
+        },
+        {
+          "number": "2",
+          "title": "Treatment day",
+          "description": "Drugs given by drip or tablets"
+        },
+        {
+          "number": "3",
+          "title": "Rest period",
+          "description": "Body recovers for 1 to 3 weeks"
+        },
+        {
+          "number": "4",
+          "title": "Next cycle",
+          "description": "Repeated as planned"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "radiation-therapy-explained",
+    "title": "Radiation Therapy Explained",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "Your radiation therapy journey",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Consultation",
+          "description": "Radiation oncologist plans the approach"
+        },
+        {
+          "number": "2",
+          "title": "Simulation",
+          "description": "CT scan in treatment position; marks made"
+        },
+        {
+          "number": "3",
+          "title": "Planning",
+          "description": "Team designs precise beams"
+        },
+        {
+          "number": "4",
+          "title": "Treatment",
+          "description": "Daily sessions of a few minutes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "immunotherapy-how-does-it-help-fight-cancer",
+    "title": "Immunotherapy: How Does It Help Fight Cancer?",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "How checkpoint inhibitors work",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Cancer hides",
+          "description": "Cancer cells use \"brakes\" to switch off immune cells"
+        },
+        {
+          "number": "2",
+          "title": "Drug given",
+          "description": "Checkpoint inhibitor blocks those brakes"
+        },
+        {
+          "number": "3",
+          "title": "Immune cells wake up",
+          "description": "T-cells recognise the cancer again"
+        },
+        {
+          "number": "4",
+          "title": "Attack",
+          "description": "Immune system destroys cancer cells"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cyberknife-understanding-precision-radiation-treatment",
+    "title": "CyberKnife: Understanding Precision Radiation Treatment",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "CyberKnife treatment steps",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Imaging",
+          "description": "CT and MRI map the tumour"
+        },
+        {
+          "number": "2",
+          "title": "Planning",
+          "description": "Hundreds of beam angles calculated"
+        },
+        {
+          "number": "3",
+          "title": "Treatment",
+          "description": "Robot delivers beams; tracks movement"
+        },
+        {
+          "number": "4",
+          "title": "Follow-up",
+          "description": "Scans check response over months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "car-t-cell-therapy-how-does-the-treatment-work",
+    "title": "CAR-T Cell Therapy: How Does the Treatment Work?",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "How CAR-T cells are made and work",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Collect",
+          "description": "T-cells removed from blood (apheresis)"
+        },
+        {
+          "number": "2",
+          "title": "Engineer",
+          "description": "New CAR receptor added in a lab"
+        },
+        {
+          "number": "3",
+          "title": "Multiply",
+          "description": "Millions of CAR-T cells grown"
+        },
+        {
+          "number": "4",
+          "title": "Infuse",
+          "description": "Cells return and attack cancer"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-happens-during-car-t-cell-treatment",
+    "title": "What Happens During CAR-T Cell Treatment?",
+    "specialty": "oncology",
+    "diagram": {
+      "title": "The CAR-T journey",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Evaluation",
+          "description": "Tests confirm suitability Apheresis T-cells collected over a few hours"
+        },
+        {
+          "number": "2",
+          "title": "Manufacturing",
+          "description": "Cells engineered in about 2 to 4 weeks"
+        },
+        {
+          "number": "3",
+          "title": "Conditioning",
+          "description": "Short chemotherapy prepares the body 5 Infusion Cells returned through a drip"
+        },
+        {
+          "number": "4",
+          "title": "6",
+          "description": "Monitoring Close watch for about 4 weeks"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "epilepsy-causes-symptoms-and-treatment",
+    "title": "Epilepsy: Causes, Symptoms and Treatment",
+    "specialty": "neurology",
+    "diagram": {
+      "title": "Seizure first aid",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Stay calm",
+          "description": "Note the time"
+        },
+        {
+          "number": "2",
+          "title": "Protect",
+          "description": "Move hard objects away; cushion the head"
+        },
+        {
+          "number": "3",
+          "title": "Turn on side",
+          "description": "Once jerking stops, place in recovery position"
+        },
+        {
+          "number": "4",
+          "title": "Call for help",
+          "description": "If it lasts over 5 minutes or repeats"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-is-deep-brain-stimulation-dbs",
+    "title": "What Is Deep Brain Stimulation (DBS)?",
+    "specialty": "neurology",
+    "diagram": {
+      "title": "How DBS works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Electrodes",
+          "description": "Thin wires placed in a precise brain target"
+        },
+        {
+          "number": "2",
+          "title": "Extension wire",
+          "description": "Runs under the skin of the neck"
+        },
+        {
+          "number": "3",
+          "title": "Stimulator",
+          "description": "Battery device under the collarbone"
+        },
+        {
+          "number": "4",
+          "title": "Programming",
+          "description": "Settings adjusted to control symptoms"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "craniotomy-why-is-brain-surgery-performed",
+    "title": "Craniotomy: Why Is Brain Surgery Performed?",
+    "specialty": "neurology",
+    "diagram": {
+      "title": "Craniotomy step by step",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Planning",
+          "description": "MRI/CT and navigation set-up"
+        },
+        {
+          "number": "2",
+          "title": "Opening",
+          "description": "A small window of skull bone removed"
+        },
+        {
+          "number": "3",
+          "title": "Surgery",
+          "description": "Tumour, clot or aneurysm treated"
+        },
+        {
+          "number": "4",
+          "title": "Closure",
+          "description": "Bone replaced and fixed with small plates"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-stroke-and-its-early-warning-signs",
+    "title": "Understanding Stroke and Its Early Warning Signs",
+    "specialty": "neurology",
+    "diagram": {
+      "title": "Spot a stroke: BE FAST",
+      "steps": [
+        {
+          "number": "1",
+          "title": "B: Balance",
+          "description": "Sudden loss of balance E: Eyes Sudden vision loss or blurring"
+        },
+        {
+          "number": "2",
+          "title": "F: Face",
+          "description": "One side of the face droops"
+        },
+        {
+          "number": "3",
+          "title": "A: Arm",
+          "description": "One arm weak or numb 5 S: Speech Slurred or strange speech"
+        },
+        {
+          "number": "4",
+          "title": "6",
+          "description": "T: Time Call 108 or 112 now"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recovery-and-rehabilitation-after-a-neurological-condition",
+    "title": "Recovery and Rehabilitation After a Neurological Condition",
+    "specialty": "neurology",
+    "diagram": {
+      "title": "The rehabilitation pathway",
+      "steps": [
+        {
+          "number": "1",
+          "title": "In hospital",
+          "description": "Early, gentle therapy within days"
+        },
+        {
+          "number": "2",
+          "title": "Inpatient rehab",
+          "description": "Intensive daily therapy"
+        },
+        {
+          "number": "3",
+          "title": "Outpatient",
+          "description": "Regular sessions after discharge"
+        },
+        {
+          "number": "4",
+          "title": "Home programme",
+          "description": "Ongoing exercises and community activity"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "when-do-you-need-a-knee-replacement",
+    "title": "When Do You Need a Knee Replacement?",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "Steps before deciding on surgery",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Diagnosis",
+          "description": "X-ray confirms arthritis severity"
+        },
+        {
+          "number": "2",
+          "title": "Conservative care",
+          "description": "Weight control, exercise, medicines"
+        },
+        {
+          "number": "3",
+          "title": "Injections",
+          "description": "May give temporary relief"
+        },
+        {
+          "number": "4",
+          "title": "Surgery",
+          "description": "Considered when pain limits daily life"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "total-hip-replacement-explained",
+    "title": "Total Hip Replacement Explained",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "Parts of a hip replacement",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Socket (cup)",
+          "description": "Metal shell fitted into the pelvis"
+        },
+        {
+          "number": "2",
+          "title": "Liner",
+          "description": "Smooth plastic or ceramic surface"
+        },
+        {
+          "number": "3",
+          "title": "Ball (head)",
+          "description": "Metal or ceramic ball"
+        },
+        {
+          "number": "4",
+          "title": "Stem",
+          "description": "Fits inside the thigh bone"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "acl-injury-symptoms-diagnosis-and-treatment",
+    "title": "ACL Injury: Symptoms, Diagnosis and Treatment",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "Immediate care for a knee injury",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Protect",
+          "description": "Stop playing; avoid weight if painful"
+        },
+        {
+          "number": "2",
+          "title": "Rest and ice",
+          "description": "15 to 20 minutes every few hours"
+        },
+        {
+          "number": "3",
+          "title": "Compress and elevate",
+          "description": "Reduce swelling"
+        },
+        {
+          "number": "4",
+          "title": "See a specialist",
+          "description": "Especially if you heard a pop or the knee gives way"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "acl-reconstruction-what-happens-during-surgery",
+    "title": "ACL Reconstruction: What Happens During Surgery?",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "ACL rehabilitation timeline",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Weeks 0 to 2",
+          "description": "Control swelling; regain straightening"
+        },
+        {
+          "number": "2",
+          "title": "Weeks 2 to 6",
+          "description": "Walk normally; bend the knee"
+        },
+        {
+          "number": "3",
+          "title": "Months 2 to 4",
+          "description": "Strength and balance training Months 4 to 6 Running and agility drills"
+        },
+        {
+          "number": "4",
+          "title": "5",
+          "description": "Months 9 to 12 Gradual return to sport"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-osteoarthritis",
+    "title": "Understanding Osteoarthritis",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "Stages of osteoarthritis care",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Early",
+          "description": "Exercise, weight control, education"
+        },
+        {
+          "number": "2",
+          "title": "Moderate",
+          "description": "Physiotherapy, medicines, supports"
+        },
+        {
+          "number": "3",
+          "title": "Advanced",
+          "description": "Injections for symptom relief"
+        },
+        {
+          "number": "4",
+          "title": "Severe",
+          "description": "Joint replacement considered"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "joint-replacement-what-happens-before-and-after-surgery",
+    "title": "Joint Replacement: What Happens Before and After Surgery?",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "Your joint replacement journey",
+      "steps": [
+        {
+          "number": "1",
+          "title": "2 to 4 weeks before",
+          "description": "Tests, medicine review, home preparation"
+        },
+        {
+          "number": "2",
+          "title": "Surgery day",
+          "description": "Anaesthesia, 1 to 2 hour operation"
+        },
+        {
+          "number": "3",
+          "title": "Days 1 to 4",
+          "description": "Walking with physio; discharge"
+        },
+        {
+          "number": "4",
+          "title": "Weeks 2 to 12",
+          "description": "Home exercises and follow-up visits"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "physiotherapy-after-joint-replacement-why-is-it-important",
+    "title": "Physiotherapy After Joint Replacement: Why Is It Important?",
+    "specialty": "orthopedics",
+    "diagram": {
+      "title": "Physiotherapy stages",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Stage 1: Hospital",
+          "description": "Walking, ankle pumps, safe transfers"
+        },
+        {
+          "number": "2",
+          "title": "Stage 2: Weeks 1 to 6",
+          "description": "Range of motion, gentle strengthening"
+        },
+        {
+          "number": "3",
+          "title": "Stage 3: Weeks 6 to 12",
+          "description": "Strength, balance, walking without aids"
+        },
+        {
+          "number": "4",
+          "title": "Stage 4: 3 months+",
+          "description": "Return to activities and fitness"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-slip-disc-and-its-symptoms",
+    "title": "Understanding Slip Disc and Its Symptoms",
+    "specialty": "spine-surgery",
+    "diagram": {
+      "title": "What happens in a slip disc",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Healthy disc",
+          "description": "Soft centre held by a tough outer ring"
+        },
+        {
+          "number": "2",
+          "title": "Wear or strain",
+          "description": "Outer ring weakens or tears"
+        },
+        {
+          "number": "3",
+          "title": "Bulge or herniation",
+          "description": "Soft centre pushes out"
+        },
+        {
+          "number": "4",
+          "title": "Nerve pressure",
+          "description": "Pain, numbness or weakness in the limb"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "minimally-invasive-spine-surgery-explained",
+    "title": "Minimally Invasive Spine Surgery Explained",
+    "specialty": "spine-surgery",
+    "diagram": {
+      "title": "How keyhole spine surgery works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Small incision",
+          "description": "Often under 2.5 cm"
+        },
+        {
+          "number": "2",
+          "title": "Tubular retractor",
+          "description": "Gently separates muscles"
+        },
+        {
+          "number": "3",
+          "title": "Camera or microscope",
+          "description": "Magnified view of nerves"
+        },
+        {
+          "number": "4",
+          "title": "Targeted repair",
+          "description": "Disc or bone removed; nerves freed"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "spine-decompression-surgery-explained",
+    "title": "Spine Decompression Surgery Explained",
+    "specialty": "spine-surgery",
+    "diagram": {
+      "title": "Decompression in four steps",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Identify",
+          "description": "MRI pinpoints the compressed nerve"
+        },
+        {
+          "number": "2",
+          "title": "Access",
+          "description": "Open or keyhole approach"
+        },
+        {
+          "number": "3",
+          "title": "Remove pressure",
+          "description": "Bone, ligament or disc trimmed"
+        },
+        {
+          "number": "4",
+          "title": "Protect stability",
+          "description": "Fusion added only if needed"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recovery-after-spine-surgery-what-should-patients-expect",
+    "title": "Recovery After Spine Surgery: What Should Patients Expect?",
+    "specialty": "spine-surgery",
+    "diagram": {
+      "title": "Typical recovery after spine surgery",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Day 0 to 2",
+          "description": "Walking begins; pain control"
+        },
+        {
+          "number": "2",
+          "title": "Weeks 1 to 2",
+          "description": "Short walks; wound heals"
+        },
+        {
+          "number": "3",
+          "title": "Weeks 2 to 6",
+          "description": "Gradual activity; desk work for many"
+        },
+        {
+          "number": "4",
+          "title": "Months 3 to 6",
+          "description": "Full activity; fusion matures"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fue-versus-fut-hair-transplantation",
+    "title": "FUE Versus FUT Hair Transplantation",
+    "specialty": "hair-transplantation",
+    "diagram": {
+      "title": "Two ways to harvest grafts",
+      "steps": [
+        {
+          "number": "1",
+          "title": "FUE",
+          "description": "Individual follicles punched out one by one"
+        },
+        {
+          "number": "2",
+          "title": "FUT",
+          "description": "A thin strip of scalp removed and divided"
+        },
+        {
+          "number": "3",
+          "title": "Both",
+          "description": "Grafts placed in tiny slits in thinning areas"
+        },
+        {
+          "number": "4",
+          "title": "Result",
+          "description": "Natural growth over 9 to 12 months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hair-transplant-procedure-explained",
+    "title": "Hair Transplant Procedure Explained",
+    "specialty": "hair-transplantation",
+    "diagram": {
+      "title": "Hair transplant day",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Planning",
+          "description": "Hairline designed and marked"
+        },
+        {
+          "number": "2",
+          "title": "Anaesthesia",
+          "description": "Local anaesthesia numbs the scalp"
+        },
+        {
+          "number": "3",
+          "title": "Harvesting",
+          "description": "Grafts removed from the donor area"
+        },
+        {
+          "number": "4",
+          "title": "Implantation",
+          "description": "Grafts placed into tiny slits"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recovery-after-hair-transplantation",
+    "title": "Recovery After Hair Transplantation",
+    "specialty": "hair-transplantation",
+    "diagram": {
+      "title": "Healing in the first two weeks",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Days 1 to 3",
+          "description": "Mild discomfort; possible forehead swelling"
+        },
+        {
+          "number": "2",
+          "title": "Days 4 to 7",
+          "description": "Small scabs; itching begins"
+        },
+        {
+          "number": "3",
+          "title": "Days 7 to 10",
+          "description": "Scabs fall off with gentle washing"
+        },
+        {
+          "number": "4",
+          "title": "Days 10 to 14",
+          "description": "Redness fades; donor area healed"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-to-expect-after-a-hair-transplant",
+    "title": "What to Expect After a Hair Transplant",
+    "specialty": "hair-transplantation",
+    "diagram": {
+      "title": "Month-by-month growth",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Weeks 2 to 6",
+          "description": "Transplanted hairs shed (normal)"
+        },
+        {
+          "number": "2",
+          "title": "Months 1 to 3",
+          "description": "Quiet \"resting\" phase"
+        },
+        {
+          "number": "3",
+          "title": "Months 3 to 6",
+          "description": "Fine new hairs appear Months 6 to 9 Hair thickens and lengthens"
+        },
+        {
+          "number": "4",
+          "title": "5",
+          "description": "Months 12 to 18 Final results visible"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gastric-sleeve-surgery-explained",
+    "title": "Gastric Sleeve Surgery Explained",
+    "specialty": "weight-loss-surgery",
+    "diagram": {
+      "title": "How sleeve gastrectomy works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Keyhole access",
+          "description": "4 to 6 small cuts in the abdomen"
+        },
+        {
+          "number": "2",
+          "title": "Stomach reshaped",
+          "description": "About 75 to 80 percent removed"
+        },
+        {
+          "number": "3",
+          "title": "Tube-shaped stomach",
+          "description": "Holds much less food"
+        },
+        {
+          "number": "4",
+          "title": "Hormone change",
+          "description": "Less of the hunger hormone ghrelin"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gastric-bypass-surgery-explained",
+    "title": "Gastric Bypass Surgery Explained",
+    "specialty": "weight-loss-surgery",
+    "diagram": {
+      "title": "How Roux-en-Y gastric bypass works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Small pouch",
+          "description": "Egg-sized stomach pouch created"
+        },
+        {
+          "number": "2",
+          "title": "Intestine rerouted",
+          "description": "Small bowel connected to the pouch"
+        },
+        {
+          "number": "3",
+          "title": "Bypass",
+          "description": "Food skips most of the stomach and first part of intestine"
+        },
+        {
+          "number": "4",
+          "title": "Effects",
+          "description": "Less food, fewer calories absorbed, hormone changes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "preparing-for-weight-loss-surgery",
+    "title": "Preparing for Weight Loss Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagram": {
+      "title": "Getting ready for surgery",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Evaluation",
+          "description": "Tests and team assessments"
+        },
+        {
+          "number": "2",
+          "title": "Habit change",
+          "description": "Practise eating slowly; stop smoking"
+        },
+        {
+          "number": "3",
+          "title": "Pre-op diet",
+          "description": "Low-calorie, often liquid diet"
+        },
+        {
+          "number": "4",
+          "title": "Surgery day",
+          "description": "Fasting; admission; operation"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recovery-after-bariatric-surgery",
+    "title": "Recovery After Bariatric Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagram": {
+      "title": "Recovery milestones",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Day 0 to 1",
+          "description": "Walking begins; sips of fluid"
+        },
+        {
+          "number": "2",
+          "title": "Days 2 to 4",
+          "description": "Discharge home"
+        },
+        {
+          "number": "3",
+          "title": "Weeks 1 to 3",
+          "description": "Return to light activity and desk work"
+        },
+        {
+          "number": "4",
+          "title": "Weeks 4 to 6",
+          "description": "Most normal activities; exercise builds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "diet-after-bariatric-surgery",
+    "title": "Diet After Bariatric Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagram": {
+      "title": "Diet stages after surgery",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Stage 1: Clear liquids",
+          "description": "First few days"
+        },
+        {
+          "number": "2",
+          "title": "Stage 2: Full liquids",
+          "description": "About weeks 1 to 2"
+        },
+        {
+          "number": "3",
+          "title": "Stage 3: Purée",
+          "description": "About weeks 3 to 4 Stage 4: Soft foods About weeks 5 to 6"
+        },
+        {
+          "number": "4",
+          "title": "5",
+          "description": "Stage 5: Regular healthy diet From about week 6 to 8"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-is-ivf-and-how-does-it-work",
+    "title": "What Is IVF and How Does It Work?",
+    "specialty": "ivf",
+    "diagram": {
+      "title": "IVF in brief",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Eggs grow",
+          "description": "Medicines help several eggs mature"
+        },
+        {
+          "number": "2",
+          "title": "Eggs collected",
+          "description": "Retrieved from the ovaries"
+        },
+        {
+          "number": "3",
+          "title": "Fertilised in lab",
+          "description": "Combined with sperm"
+        },
+        {
+          "number": "4",
+          "title": "Embryo transferred",
+          "description": "Placed in the uterus"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "step-by-step-ivf-treatment-process",
+    "title": "Step-by-Step IVF Treatment Process",
+    "specialty": "ivf",
+    "diagram": {
+      "title": "A typical IVF cycle",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Day 1 to 2",
+          "description": "Baseline scan and blood tests Days 2 to 12 Daily hormone injections; monitoring scans 7 About 2 weeks later Pregnancy blood test"
+        },
+        {
+          "number": "2",
+          "title": "Trigger",
+          "description": "Final injection about 34 to 36 hours before retrieval"
+        },
+        {
+          "number": "3",
+          "title": "Retrieval",
+          "description": "Eggs collected under sedation 5 Days 1 to 5 Embryos grow in the lab"
+        },
+        {
+          "number": "4",
+          "title": "6",
+          "description": "Transfer Embryo placed in the uterus"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ivf-versus-iui",
+    "title": "IVF Versus IUI",
+    "specialty": "ivf",
+    "diagram": {
+      "title": "How IUI works",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Monitoring",
+          "description": "Follicle growth tracked with scans"
+        },
+        {
+          "number": "2",
+          "title": "Trigger",
+          "description": "Ovulation timed with an injection or test"
+        },
+        {
+          "number": "3",
+          "title": "Sperm washed",
+          "description": "Best sperm concentrated in the lab"
+        },
+        {
+          "number": "4",
+          "title": "Insemination",
+          "description": "Sperm placed in the uterus with a thin catheter"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-egg-retrieval",
+    "title": "Understanding Egg Retrieval",
+    "specialty": "ivf",
+    "diagram": {
+      "title": "Egg retrieval day",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Arrive fasting",
+          "description": "About 34 to 36 hours after trigger"
+        },
+        {
+          "number": "2",
+          "title": "Sedation",
+          "description": "Light anaesthesia for comfort"
+        },
+        {
+          "number": "3",
+          "title": "Retrieval",
+          "description": "Needle guided by ultrasound"
+        },
+        {
+          "number": "4",
+          "title": "Recovery",
+          "description": "Rest for 1 to 2 hours; go home"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "embryo-transfer-explained",
+    "title": "Embryo Transfer Explained",
+    "specialty": "ivf",
+    "diagram": {
+      "title": "Embryo transfer",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Embryo chosen",
+          "description": "Best embryo selected by the embryologist"
+        },
+        {
+          "number": "2",
+          "title": "Ultrasound guidance",
+          "description": "Abdominal scan shows the uterus"
+        },
+        {
+          "number": "3",
+          "title": "Gentle placement",
+          "description": "Thin catheter places the embryo"
+        },
+        {
+          "number": "4",
+          "title": "Rest briefly",
+          "description": "Then resume normal light activity"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-is-a-bone-marrow-transplant",
+    "title": "What Is a Bone Marrow Transplant?",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "The idea behind a transplant",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Diseased marrow",
+          "description": "Not making healthy blood cells"
+        },
+        {
+          "number": "2",
+          "title": "Conditioning",
+          "description": "Chemotherapy clears the old marrow"
+        },
+        {
+          "number": "3",
+          "title": "New stem cells",
+          "description": "Healthy cells given through a drip"
+        },
+        {
+          "number": "4",
+          "title": "Engraftment",
+          "description": "New marrow starts making blood"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "autologous-versus-allogeneic-transplant",
+    "title": "Autologous Versus Allogeneic Transplant",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "Autologous transplant",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Collect",
+          "description": "Patient's own stem cells collected"
+        },
+        {
+          "number": "2",
+          "title": "Store",
+          "description": "Frozen in the lab"
+        },
+        {
+          "number": "3",
+          "title": "High-dose therapy",
+          "description": "Chemotherapy given"
+        },
+        {
+          "number": "4",
+          "title": "Return",
+          "description": "Patient's cells infused to rebuild marrow"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-stem-cell-transplantation",
+    "title": "Understanding Stem Cell Transplantation",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "Peripheral blood stem cell collection",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Mobilisation",
+          "description": "Injections move stem cells into the blood"
+        },
+        {
+          "number": "2",
+          "title": "Apheresis",
+          "description": "Blood passes through a collection machine"
+        },
+        {
+          "number": "3",
+          "title": "Collection",
+          "description": "Stem cells separated; rest returned"
+        },
+        {
+          "number": "4",
+          "title": "Processing",
+          "description": "Cells counted, stored or infused"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "finding-a-suitable-bone-marrow-donor",
+    "title": "Finding a Suitable Bone Marrow Donor",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "The donor search",
+      "steps": [
+        {
+          "number": "1",
+          "title": "HLA typing",
+          "description": "Patient's tissue type tested"
+        },
+        {
+          "number": "2",
+          "title": "Siblings tested",
+          "description": "About 1 in 4 chance of a full match"
+        },
+        {
+          "number": "3",
+          "title": "Family half-match",
+          "description": "Parents, children or siblings considered"
+        },
+        {
+          "number": "4",
+          "title": "Registry search",
+          "description": "Unrelated volunteers worldwide"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-happens-during-transplantation",
+    "title": "What Happens During Transplantation?",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "The transplant timeline",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Pre-transplant",
+          "description": "Tests, central line, donor collection Day -7 to -1 Conditioning chemotherapy"
+        },
+        {
+          "number": "2",
+          "title": "Day 0",
+          "description": "Stem cell infusion"
+        },
+        {
+          "number": "3",
+          "title": "Days 1 to 21",
+          "description": "Low counts; protective care 5 Engraftment Counts recover"
+        },
+        {
+          "number": "4",
+          "title": "6",
+          "description": "Day +100 Key recovery milestone"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recovery-after-bone-marrow-transplantation",
+    "title": "Recovery After Bone Marrow Transplantation",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "Recovery milestones",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Weeks 1 to 4 after discharge",
+          "description": "Frequent clinic visits"
+        },
+        {
+          "number": "2",
+          "title": "Day +100",
+          "description": "Key milestone; many restrictions eased"
+        },
+        {
+          "number": "3",
+          "title": "Months 3 to 12",
+          "description": "Immune system rebuilds"
+        },
+        {
+          "number": "4",
+          "title": "After 1 year",
+          "description": "Re-vaccination; return to routine"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "understanding-graft-versus-host-disease",
+    "title": "Understanding Graft-Versus-Host Disease",
+    "specialty": "bone-marrow-transplant",
+    "diagram": {
+      "title": "How GVHD happens",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Donor immune cells",
+          "description": "Arrive with the transplant"
+        },
+        {
+          "number": "2",
+          "title": "Recognise \"foreign\" tissue",
+          "description": "Patient's cells look different"
+        },
+        {
+          "number": "3",
+          "title": "Attack",
+          "description": "Skin, gut, liver and other organs affected"
+        },
+        {
+          "number": "4",
+          "title": "Treatment",
+          "description": "Immune-suppressing medicines calm the reaction"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kidney-transplant-procedure-explained",
+    "title": "Kidney Transplant Procedure Explained",
+    "specialty": "kidney-transplant",
+    "diagram": {
+      "title": "How the new kidney connects",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Placement",
+          "description": "Lower abdomen, right or left side"
+        },
+        {
+          "number": "2",
+          "title": "Artery",
+          "description": "Joined to an artery supplying the leg"
+        },
+        {
+          "number": "3",
+          "title": "Vein",
+          "description": "Joined to a nearby vein"
+        },
+        {
+          "number": "4",
+          "title": "Ureter",
+          "description": "Connected to the bladder; urine flows"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-is-kidney-donor-compatibility-assessed",
+    "title": "How Is Kidney Donor Compatibility Assessed?",
+    "specialty": "kidney-transplant",
+    "diagram": {
+      "title": "Compatibility testing",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Blood group",
+          "description": "Checks ABO compatibility"
+        },
+        {
+          "number": "2",
+          "title": "HLA typing",
+          "description": "Compares tissue markers"
+        },
+        {
+          "number": "3",
+          "title": "Antibody screen",
+          "description": "Checks recipient antibodies against donors"
+        },
+        {
+          "number": "4",
+          "title": "Crossmatch",
+          "description": "Final test mixing donor cells with recipient blood"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "preparing-for-kidney-transplantation",
+    "title": "Preparing for Kidney Transplantation",
+    "specialty": "kidney-transplant",
+    "diagram": {
+      "title": "Preparation pathway",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Medical work-up",
+          "description": "Recipient and donor tests"
+        },
+        {
+          "number": "2",
+          "title": "Fitness and vaccines",
+          "description": "Infections treated; vaccines updated"
+        },
+        {
+          "number": "3",
+          "title": "Legal approval",
+          "description": "Documents and committee clearance"
+        },
+        {
+          "number": "4",
+          "title": "Surgery scheduled",
+          "description": "Admission planned"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-happens-during-kidney-transplant-surgery",
+    "title": "What Happens During Kidney Transplant Surgery?",
+    "specialty": "kidney-transplant",
+    "diagram": {
+      "title": "Surgery day",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Admission",
+          "description": "Final checks and crossmatch"
+        },
+        {
+          "number": "2",
+          "title": "Donor surgery",
+          "description": "Keyhole removal of one kidney"
+        },
+        {
+          "number": "3",
+          "title": "Recipient surgery",
+          "description": "New kidney connected"
+        },
+        {
+          "number": "4",
+          "title": "Recovery",
+          "description": "Close monitoring in the transplant unit"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recovery-after-kidney-transplantation",
+    "title": "Recovery After Kidney Transplantation",
+    "specialty": "kidney-transplant",
+    "diagram": {
+      "title": "Recovery timeline",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Week 1",
+          "description": "Hospital monitoring; walking starts"
+        },
+        {
+          "number": "2",
+          "title": "Weeks 2 to 6",
+          "description": "Frequent blood tests; stent removal"
+        },
+        {
+          "number": "3",
+          "title": "Months 2 to 3",
+          "description": "Medicines adjusted; visits reduce"
+        },
+        {
+          "number": "4",
+          "title": "After 3 months",
+          "description": "Return to most normal activities"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,232 @@
+{
+  "symptoms-of-heart-valve-disease": {
+    "id": "art-008",
+    "specialty": "cardiology",
+    "title": "Symptoms of Heart Valve Disease"
+  },
+  "early-warning-signs-of-cancer": {
+    "id": "art-012",
+    "specialty": "oncology",
+    "title": "Early Warning Signs of Cancer"
+  },
+  "understanding-brain-tumours-and-their-treatment": {
+    "id": "art-018",
+    "specialty": "oncology",
+    "title": "Understanding Brain Tumours and Their Treatment"
+  },
+  "leukaemia-symptoms-diagnosis-and-treatment": {
+    "id": "art-019",
+    "specialty": "oncology",
+    "title": "Leukaemia: Symptoms, Diagnosis and Treatment"
+  },
+  "car-t-cell-therapy-a-new-approach-to-treating-certain-blood-cancers": {
+    "id": "art-020",
+    "specialty": "oncology",
+    "title": "CAR-T Cell Therapy: A New Approach to Treating Certain Blood Cancers"
+  },
+  "who-may-be-eligible-for-car-t-therapy": {
+    "id": "art-022",
+    "specialty": "oncology",
+    "title": "Who May Be Eligible for CAR-T Therapy?"
+  },
+  "possible-side-effects-and-monitoring-after-car-t-therapy": {
+    "id": "art-024",
+    "specialty": "oncology",
+    "title": "Possible Side Effects and Monitoring After CAR-T Therapy"
+  },
+  "bone-marrow-transplantation-versus-car-t-therapy": {
+    "id": "art-025",
+    "specialty": "oncology",
+    "title": "Bone Marrow Transplantation Versus CAR-T Therapy"
+  },
+  "understanding-parkinsons-disease": {
+    "id": "art-026",
+    "specialty": "neurology",
+    "title": "Understanding Parkinson's Disease"
+  },
+  "brain-haemorrhage-warning-signs-and-emergency-treatment": {
+    "id": "art-028",
+    "specialty": "neurology",
+    "title": "Brain Haemorrhage: Warning Signs and Emergency Treatment"
+  },
+  "brain-tumours-symptoms-and-treatment-options": {
+    "id": "art-029",
+    "specialty": "neurology",
+    "title": "Brain Tumours: Symptoms and Treatment Options"
+  },
+  "alzheimers-disease-and-dementia-explained": {
+    "id": "art-033",
+    "specialty": "neurology",
+    "title": "Alzheimer's Disease and Dementia Explained"
+  },
+  "understanding-migraine-and-chronic-headaches": {
+    "id": "art-034",
+    "specialty": "neurology",
+    "title": "Understanding Migraine and Chronic Headaches"
+  },
+  "minimally-invasive-hip-replacement": {
+    "id": "art-038",
+    "specialty": "orthopedics",
+    "title": "Minimally Invasive Hip Replacement"
+  },
+  "shoulder-replacement-who-needs-it": {
+    "id": "art-041",
+    "specialty": "orthopedics",
+    "title": "Shoulder Replacement: Who Needs It?"
+  },
+  "sports-injuries-and-their-treatment": {
+    "id": "art-043",
+    "specialty": "orthopedics",
+    "title": "Sports Injuries and Their Treatment"
+  },
+  "when-is-spine-surgery-necessary": {
+    "id": "art-047",
+    "specialty": "spine-surgery",
+    "title": "When Is Spine Surgery Necessary?"
+  },
+  "total-disc-replacement-how-does-it-work": {
+    "id": "art-049",
+    "specialty": "spine-surgery",
+    "title": "Total Disc Replacement: How Does It Work?"
+  },
+  "understanding-scoliosis": {
+    "id": "art-051",
+    "specialty": "spine-surgery",
+    "title": "Understanding Scoliosis"
+  },
+  "sciatica-causes-symptoms-and-treatment": {
+    "id": "art-052",
+    "specialty": "spine-surgery",
+    "title": "Sciatica: Causes, Symptoms and Treatment"
+  },
+  "cervical-spondylosis-and-neck-pain": {
+    "id": "art-053",
+    "specialty": "spine-surgery",
+    "title": "Cervical Spondylosis and Neck Pain"
+  },
+  "spinal-stenosis-symptoms-and-treatment": {
+    "id": "art-054",
+    "specialty": "spine-surgery",
+    "title": "Spinal Stenosis: Symptoms and Treatment"
+  },
+  "what-causes-hair-loss": {
+    "id": "art-056",
+    "specialty": "hair-transplantation",
+    "title": "What Causes Hair Loss?"
+  },
+  "who-is-a-suitable-candidate-for-hair-transplant": {
+    "id": "art-058",
+    "specialty": "hair-transplantation",
+    "title": "Who Is a Suitable Candidate for Hair Transplant?"
+  },
+  "understanding-hair-transplant-grafts": {
+    "id": "art-061",
+    "specialty": "hair-transplantation",
+    "title": "Understanding Hair Transplant Grafts"
+  },
+  "common-myths-about-hair-transplantation": {
+    "id": "art-062",
+    "specialty": "hair-transplantation",
+    "title": "Common Myths About Hair Transplantation"
+  },
+  "hair-loss-in-men-and-women": {
+    "id": "art-063",
+    "specialty": "hair-transplantation",
+    "title": "Hair Loss in Men and Women"
+  },
+  "hair-transplant-aftercare": {
+    "id": "art-065",
+    "specialty": "hair-transplantation",
+    "title": "Hair Transplant Aftercare"
+  },
+  "understanding-obesity-and-its-health-risks": {
+    "id": "art-066",
+    "specialty": "weight-loss-surgery",
+    "title": "Understanding Obesity and Its Health Risks"
+  },
+  "who-may-benefit-from-bariatric-surgery": {
+    "id": "art-067",
+    "specialty": "weight-loss-surgery",
+    "title": "Who May Benefit from Bariatric Surgery?"
+  },
+  "bariatric-surgery-versus-lifestyle-management": {
+    "id": "art-070",
+    "specialty": "weight-loss-surgery",
+    "title": "Bariatric Surgery Versus Lifestyle Management"
+  },
+  "possible-complications-and-precautions-after-bariatric-surgery": {
+    "id": "art-074",
+    "specialty": "weight-loss-surgery",
+    "title": "Possible Complications and Precautions After Bariatric Surgery"
+  },
+  "long-term-lifestyle-changes-after-bariatric-surgery": {
+    "id": "art-075",
+    "specialty": "weight-loss-surgery",
+    "title": "Long-Term Lifestyle Changes After Bariatric Surgery"
+  },
+  "understanding-infertility": {
+    "id": "art-076",
+    "specialty": "ivf",
+    "title": "Understanding Infertility"
+  },
+  "understanding-embryo-freezing": {
+    "id": "art-082",
+    "specialty": "ivf",
+    "title": "Understanding Embryo Freezing"
+  },
+  "common-reasons-for-ivf-treatment": {
+    "id": "art-083",
+    "specialty": "ivf",
+    "title": "Common Reasons for IVF Treatment"
+  },
+  "what-to-expect-during-ivf-treatment": {
+    "id": "art-084",
+    "specialty": "ivf",
+    "title": "What to Expect During IVF Treatment"
+  },
+  "emotional-and-physical-preparation-for-ivf": {
+    "id": "art-085",
+    "specialty": "ivf",
+    "title": "Emotional and Physical Preparation for IVF"
+  },
+  "who-may-need-a-bone-marrow-transplant": {
+    "id": "art-087",
+    "specialty": "bone-marrow-transplant",
+    "title": "Who May Need a Bone Marrow Transplant?"
+  },
+  "possible-complications-and-infections-after-bone-marrow-transplant": {
+    "id": "art-093",
+    "specialty": "bone-marrow-transplant",
+    "title": "Possible Complications and Infections After Bone Marrow Transplant"
+  },
+  "life-after-bone-marrow-transplantation": {
+    "id": "art-095",
+    "specialty": "bone-marrow-transplant",
+    "title": "Life After Bone Marrow Transplantation"
+  },
+  "understanding-chronic-kidney-disease": {
+    "id": "art-096",
+    "specialty": "kidney-transplant",
+    "title": "Understanding Chronic Kidney Disease"
+  },
+  "when-does-a-patient-need-a-kidney-transplant": {
+    "id": "art-097",
+    "specialty": "kidney-transplant",
+    "title": "When Does a Patient Need a Kidney Transplant?"
+  },
+  "living-donor-versus-deceased-donor-transplantation": {
+    "id": "art-099",
+    "specialty": "kidney-transplant",
+    "title": "Living Donor Versus Deceased Donor Transplantation"
+  },
+  "understanding-immunosuppressant-medicines": {
+    "id": "art-104",
+    "specialty": "kidney-transplant",
+    "title": "Understanding Immunosuppressant Medicines"
+  },
+  "life-after-kidney-transplantation": {
+    "id": "art-105",
+    "specialty": "kidney-transplant",
+    "title": "Life After Kidney Transplantation"
+  }
+}

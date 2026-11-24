@@ -12,7 +12,7 @@
  * - Brand name "Nuhavi Health" and certified abbreviations (NABH, JCI) preserved.
  */
 
-export type SupportedLang = 'en' | 'ru' | 'ar' | 'fr';
+export type SupportedLang = 'en' | 'ru' | 'ar' | 'fr' | 'bn';
 
 export interface SiteTranslations {
   nav: {
@@ -266,6 +266,57 @@ export const translations: Record<SupportedLang, SiteTranslations> = {
       buttonAriaLabel: 'Parler à un coordinateur de soins',
     },
   },
+
+  bn: {
+    nav: {
+      treatments: 'চিকিৎসা',
+      specialties: 'বিশেষজ্ঞ বিভাগ',
+      hospitals: 'হাসপাতাল',
+      doctors: 'চিকিৎসকবৃন্দ',
+      cost: 'খরচ',
+      howItWorks: 'কীভাবে কাজ করে',
+      countries: 'দেশসমূহ',
+      stories: 'রোগীর অভিজ্ঞতা',
+      resources: 'নলেজ সেন্টার',
+      videos: 'ভিডিও',
+      about: 'আমাদের সম্পর্কে',
+      contact: 'যোগাযোগ',
+      requestOpinion: 'মেডিকেল মতামত নিন',
+      menu: 'মেনু',
+      close: 'বন্ধ করুন',
+      language: 'ভাষা',
+      treatmentsMenuAria: 'চিকিৎসা ও বিশেষজ্ঞ মেনু',
+      specialtiesMenuAria: 'বিশেষজ্ঞ মেনু',
+      acceptingGroupLabel: 'আবেদন গ্রহণ চলছে (২)',
+      onRequestGroupLabel: 'অনুরোধে উপলব্ধ (৮)',
+      viewAllTreatments: 'সকল চিকিৎসার বিবরণ দেখুন',
+    },
+    footer: {
+      roleDescription:
+        'নুহাভি হেলথ একটি স্বাধীন মেডিকেল ট্রাভেল সমন্বয় পরিষেবা। আমরা আন্তর্জাতিক রোগীদের আবেদন, ভ্রমণ লজিস্টিকস এবং স্বাধীন স্বাস্থ্যসেবা প্রদানকারীদের সাথে যোগাযোগের সমন্বয় করে সহায়তা করি।',
+      disclaimerCallout:
+        'বিজ্ঞপ্তি: নুহাভি হেলথ রোগী এবং স্বাস্থ্যসেবা প্রদানকারীদের মধ্যে সমন্বয় ও যোগাযোগ সহজ করে। আমরা কোনো হাসপাতাল বা ক্লিনিক নই এবং কোনো চিকিৎসা নির্ণয় বা প্রেসক্রিপশন প্রদান করি না।',
+      coordinationHeading: 'সমন্বয় সেবা',
+      aboutHeading: 'নুহাভি হেলথ সম্পর্কে',
+      legalHeading: 'আইনি তথ্য',
+      privacyPolicy: 'গোপনীয়তা নীতি',
+      termsConditions: 'শর্তাবলী',
+      disclaimer: 'দায়মুক্তি',
+      copyright: (year: number) => `© ${year} নুহাভি হেলথ। সর্বস্বত্ব সংরক্ষিত।`,
+    },
+    chatWidget: {
+      title: 'কেয়ার কোঅর্ডিনেটরের সাথে কথা বলুন',
+      subtitle: 'একজন কোঅর্ডিনেটর কার্যদিবসে উত্তর দেবেন — সোমবার থেকে শনিবার।',
+      telegramStatus: 'নম্বর শীঘ্রই আসছে — যোগাযোগ পাতা ব্যবহার করুন',
+      whatsappStatus: 'নম্বর শীঘ্রই আসছে — যোগাযোগ পাতা ব্যবহার করুন',
+      emailTitle: 'ইমেইল',
+      emailStatus: 'সাধারণ অনুসন্ধান — যোগাযোগ পাতা ব্যবহার করুন',
+      warningNote:
+        'অনুগ্রহ করে চ্যাট বা ইমেলের মাধ্যমে মেডিকেল রিপোর্ট পাঠাবেন না। আপনার অনুসন্ধানের পরে আমরা আপনাকে একটি নিরাপদ আপলোড লিঙ্ক পাঠাব।',
+      buttonLabel: 'আমাদের সাথে চ্যাট করুন',
+      buttonAriaLabel: 'কেয়ার কোঅর্ডিনেটরের সাথে কথা বলুন',
+    },
+  },
 };
 
 export function getLangFromUrl(url: URL): SupportedLang {
@@ -273,6 +324,7 @@ export function getLangFromUrl(url: URL): SupportedLang {
   if (pathname.startsWith('/ar')) return 'ar';
   if (pathname.startsWith('/ru')) return 'ru';
   if (pathname.startsWith('/fr')) return 'fr';
+  if (pathname.startsWith('/bn')) return 'bn';
   return 'en';
 }
 

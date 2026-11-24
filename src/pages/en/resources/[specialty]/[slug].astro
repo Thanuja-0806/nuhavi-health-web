@@ -14,6 +14,8 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { knowledgeArticles, specialtyCategories, type KnowledgeArticle } from '../../../../data/knowledgeData';
 import { getSpecialtyMeta } from '../../../../data/unifiedSpecialties';
+import ClinicalDiagram from '../../../../components/knowledge-centre/ClinicalDiagram.astro';
+import MedicalVideoExplainer from '../../../../components/knowledge-centre/MedicalVideoExplainer.astro';
 
 export function getStaticPaths() {
   const paths: { params: { specialty: string; slug: string }; props: { article: KnowledgeArticle } }[] = [];
@@ -163,6 +165,9 @@ const relatedArticles = knowledgeArticles
             {article.overview && (
               <li><a href="#overview" class="toc-link">Overview</a></li>
             )}
+            {article.videoExplainer && (
+              <li><a href="#video-explainer" class="toc-link">Video Guide</a></li>
+            )}
             {article.diagram && (
               <li><a href="#clinical-diagram" class="toc-link">Clinical Process</a></li>
             )}
@@ -186,23 +191,23 @@ const relatedArticles = knowledgeArticles
           </section>
         )}
 
+        <!-- Medical Video Explainer (if present) -->
+        {article.videoExplainer && (
+          <section class="article-video-explainer-section" id="video-explainer" aria-label="Video Explainer">
+            <MedicalVideoExplainer
+              title={article.videoExplainer.title}
+              duration={article.videoExplainer.duration}
+              videoSrc={article.videoExplainer.videoSrc}
+              posterSrc={article.videoExplainer.posterSrc}
+              captionsSrc={article.videoExplainer.captionsSrc}
+              description={article.videoExplainer.description}
+            />
+          </section>
+        )}
+
         <!-- Clinical Process Diagram (if present) -->
         {article.diagram && (
-          <section class="process-diagram-card" id="clinical-diagram" aria-label="Clinical Diagram">
-            <div class="diagram-header">
-              <span class="diagram-eyebrow">DIAGRAM</span>
-              <h2 class="diagram-title">{article.diagram.title}</h2>
-            </div>
-            <div class="diagram-steps-grid">
-              {article.diagram.steps.map((step) => (
-                <div class="step-card">
-                  <div class="step-num-pill">{step.number}</div>
-                  <h3 class="step-title">{step.title}</h3>
-                  <p class="step-desc">{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <ClinicalDiagram diagram={article.diagram} specialtySlug={article.specialtySlug} />
         )}
 
         <!-- Main Structured Content Sections -->

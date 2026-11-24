@@ -1,0 +1,3293 @@
+[
+  {
+    "index": 1,
+    "id": "art-001",
+    "specialty": "cardiology",
+    "slug": "what-is-coronary-artery-disease",
+    "title": "What Is Coronary Artery Disease?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How a coronary artery narrows",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Healthy artery",
+        "description": "Smooth inner wall, free blood flow"
+      },
+      {
+        "number": "2",
+        "title": "Plaque builds up",
+        "description": "Cholesterol and fat collect in the wall"
+      },
+      {
+        "number": "3",
+        "title": "Artery narrows",
+        "description": "Less blood reaches the heart muscle"
+      },
+      {
+        "number": "4",
+        "title": "Plaque ruptures",
+        "description": "A clot can block the artery completely"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Risk factors",
+      "Diagnosis",
+      "Treatment options"
+    ],
+    "overview": "Your heart is a muscle that needs a constant supply of oxygen-rich blood. That blood reaches it through small vessels called coronary arteries . Coron..."
+  },
+  {
+    "index": 2,
+    "id": "art-002",
+    "specialty": "cardiology",
+    "slug": "heart-attack-early-warning-signs-you-should-never-ignore",
+    "title": "Heart Attack: Early Warning Signs You Should Never Ignore",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "What to do in a suspected heart attack",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Stop and rest",
+        "description": "Sit down, do not exert yourself"
+      },
+      {
+        "number": "2",
+        "title": "Call for help",
+        "description": "Dial 108 or 112, or your local emergency number"
+      },
+      {
+        "number": "3",
+        "title": "Do not drive yourself",
+        "description": "Wait for an ambulance or be driven"
+      },
+      {
+        "number": "4",
+        "title": "Reach a cath-lab hospital",
+        "description": "Fast treatment saves heart muscle"
+      }
+    ],
+    "sectionHeadings": [
+      "Classic warning signs",
+      "Signs that are easy to miss",
+      "Early warnings in the days before",
+      "What to do immediately",
+      "How hospitals treat a heart attack"
+    ],
+    "overview": "A heart attack happens when blood flow to part of the heart muscle is suddenly blocked, usually by a clot. The longer the blockage lasts, the more hea..."
+  },
+  {
+    "index": 3,
+    "id": "art-003",
+    "specialty": "cardiology",
+    "slug": "heart-bypass-surgery-cabg-how-does-it-work",
+    "title": "Heart Bypass Surgery (CABG): How Does It Work?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How a bypass graft works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Blocked artery",
+        "description": "Plaque stops blood reaching part of the heart"
+      },
+      {
+        "number": "2",
+        "title": "Graft harvested",
+        "description": "A vessel is taken from the chest, leg or arm"
+      },
+      {
+        "number": "3",
+        "title": "Graft attached",
+        "description": "One end above the blockage, one end below"
+      },
+      {
+        "number": "4",
+        "title": "Blood rerouted",
+        "description": "Heart muscle receives blood again"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Who needs it?",
+      "What happens during surgery?",
+      "What should you expect afterwards?"
+    ],
+    "overview": "Coronary artery bypass grafting, or CABG (pronounced \"cabbage\"), is an operation that creates a new path for blood to reach the heart muscle when the ..."
+  },
+  {
+    "index": 4,
+    "id": "art-004",
+    "specialty": "cardiology",
+    "slug": "angioplasty-and-stenting-explained",
+    "title": "Angioplasty and Stenting Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Angioplasty in four steps",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Access",
+        "description": "A thin tube enters through the wrist or groin"
+      },
+      {
+        "number": "2",
+        "title": "Guide wire",
+        "description": "A fine wire crosses the blockage"
+      },
+      {
+        "number": "3",
+        "title": "Balloon",
+        "description": "A balloon is inflated to push plaque aside"
+      },
+      {
+        "number": "4",
+        "title": "Stent",
+        "description": "A mesh tube stays to keep the artery open"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "When is it recommended?",
+      "What happens during the procedure?",
+      "Recovery",
+      "Medicines after a stent"
+    ],
+    "overview": "Angioplasty is a minimally invasive procedure that opens a narrowed or blocked coronary artery without open surgery. In most cases a small mesh tube c..."
+  },
+  {
+    "index": 5,
+    "id": "art-005",
+    "specialty": "cardiology",
+    "slug": "when-does-a-patient-need-heart-valve-replacement",
+    "title": "When Does a Patient Need Heart Valve Replacement?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Choosing a valve treatment",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Assess severity",
+        "description": "Echo shows how badly the valve is affected"
+      },
+      {
+        "number": "2",
+        "title": "Monitor",
+        "description": "Mild disease is watched with regular scans"
+      },
+      {
+        "number": "3",
+        "title": "Repair if possible",
+        "description": "Often preferred for the mitral valve"
+      },
+      {
+        "number": "4",
+        "title": "Replace",
+        "description": "Surgery or TAVI when damage is severe"
+      }
+    ],
+    "sectionHeadings": [
+      "Why do valves fail?",
+      "When is replacement recommended?",
+      "Repair or replace?",
+      "Types of replacement valve",
+      "Surgical and catheter options"
+    ],
+    "overview": "Your heart has four valves that open and close with every heartbeat to keep blood flowing in one direction. When a valve becomes too narrow or too lea..."
+  },
+  {
+    "index": 6,
+    "id": "art-006",
+    "specialty": "cardiology",
+    "slug": "what-is-a-pacemaker-and-who-needs-one",
+    "title": "What Is a Pacemaker and Who Needs One?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How a pacemaker works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Senses",
+        "description": "Leads monitor every heartbeat"
+      },
+      {
+        "number": "2",
+        "title": "Detects a pause",
+        "description": "Heart rate falls too low"
+      },
+      {
+        "number": "3",
+        "title": "Sends a pulse",
+        "description": "A tiny electrical signal triggers a beat"
+      },
+      {
+        "number": "4",
+        "title": "Records data",
+        "description": "Checked at follow-up visits"
+      }
+    ],
+    "sectionHeadings": [
+      "How does the heartbeat work?",
+      "Who needs a pacemaker?",
+      "Symptoms that may point to a slow heart",
+      "The procedure",
+      "Life with a pacemaker"
+    ],
+    "overview": "A pacemaker is a small battery-powered device that helps your heart beat at a steady rate when its natural electrical system becomes too slow or unrel..."
+  },
+  {
+    "index": 7,
+    "id": "art-007",
+    "specialty": "cardiology",
+    "slug": "understanding-aicd-implantation",
+    "title": "Understanding AICD Implantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How an AICD responds",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Monitors",
+        "description": "Watches the heart rhythm continuously"
+      },
+      {
+        "number": "2",
+        "title": "Detects danger",
+        "description": "Spots a life-threatening fast rhythm"
+      },
+      {
+        "number": "3",
+        "title": "Pacing first",
+        "description": "Rapid pacing may stop it painlessly"
+      },
+      {
+        "number": "4",
+        "title": "Shock if needed",
+        "description": "Delivers a shock to restore normal rhythm"
+      }
+    ],
+    "sectionHeadings": [
+      "How is it different from a pacemaker?",
+      "Who may need an AICD?",
+      "The procedure",
+      "What does a shock feel like?",
+      "Living with an AICD"
+    ],
+    "overview": "An AICD (automatic implantable cardioverter defibrillator), often called an ICD, is a small device placed under the skin that watches your heart rhyth..."
+  },
+  {
+    "index": 8,
+    "id": "art-008",
+    "specialty": "cardiology",
+    "slug": "symptoms-of-heart-valve-disease",
+    "title": "Symptoms of Heart Valve Disease",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Common symptoms",
+      "The heart murmur",
+      "Causes and risk factors",
+      "How is it diagnosed?",
+      "Who should be checked?"
+    ],
+    "overview": "Heart valve disease often develops slowly, and many people get used to symptoms without realising their heart is involved. Knowing the signs helps you..."
+  },
+  {
+    "index": 9,
+    "id": "art-009",
+    "specialty": "cardiology",
+    "slug": "heart-failure-symptoms-diagnosis-and-treatment",
+    "title": "Heart Failure: Symptoms, Diagnosis and Treatment",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Daily heart failure self-care",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Weigh yourself",
+        "description": "Same time every morning"
+      },
+      {
+        "number": "2",
+        "title": "Check swelling",
+        "description": "Feet, ankles and abdomen"
+      },
+      {
+        "number": "3",
+        "title": "Take medicines",
+        "description": "Exactly as prescribed"
+      },
+      {
+        "number": "4",
+        "title": "Limit salt and fluid",
+        "description": "As advised by your doctor"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Common causes",
+      "Diagnosis",
+      "Treatment options",
+      "Living with heart failure"
+    ],
+    "overview": "Heart failure means the heart is not pumping blood as well as the body needs. It does not mean the heart has stopped. With the right treatment, many p..."
+  },
+  {
+    "index": 10,
+    "id": "art-010",
+    "specialty": "cardiology",
+    "slug": "life-after-heart-surgery-recovery-and-precautions",
+    "title": "Life After Heart Surgery: Recovery and Precautions",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Typical recovery timeline",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Days 1 to 7",
+        "description": "ICU, then ward; walking starts"
+      },
+      {
+        "number": "2",
+        "title": "Weeks 1 to 6",
+        "description": "Home recovery; short daily walks"
+      },
+      {
+        "number": "3",
+        "title": "Weeks 6 to 12",
+        "description": "Breastbone heals; cardiac rehab"
+      },
+      {
+        "number": "4",
+        "title": "After 3 months",
+        "description": "Most people resume full routine"
+      }
+    ],
+    "sectionHeadings": [
+      "The first weeks at home",
+      "Protecting your breastbone",
+      "Wound care",
+      "Activity",
+      "Food and medicines",
+      "Returning to normal life",
+      "Warning signs: contact your team urgently"
+    ],
+    "overview": "Recovering from heart surgery is a gradual process. Most people feel stronger week by week, but the first two to three months need care and patience. ..."
+  },
+  {
+    "index": 11,
+    "id": "art-011",
+    "specialty": "oncology",
+    "slug": "understanding-cancer-how-does-it-develop",
+    "title": "Understanding Cancer: How Does It Develop?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "From normal cell to cancer",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Normal cell",
+        "description": "Grows and divides in a controlled way"
+      },
+      {
+        "number": "2",
+        "title": "DNA damage",
+        "description": "Changes in genes that control growth"
+      },
+      {
+        "number": "3",
+        "title": "Uncontrolled growth",
+        "description": "Damaged cells keep dividing"
+      },
+      {
+        "number": "4",
+        "title": "Tumour and spread",
+        "description": "Cells may invade nearby tissue and travel elsewhere"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Benign vs malignant",
+      "Why do gene changes happen?",
+      "Can cancer be prevented?"
+    ],
+    "overview": "Cancer is not one disease but a group of more than 100 diseases. What they share is that some of the body's cells start growing out of control. Unders..."
+  },
+  {
+    "index": 12,
+    "id": "art-012",
+    "specialty": "oncology",
+    "slug": "early-warning-signs-of-cancer",
+    "title": "Early Warning Signs of Cancer",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "General warning signs",
+      "Signs linked to specific areas",
+      "The three-week rule",
+      "Screening: finding cancer before symptoms",
+      "Who is at higher risk?"
+    ],
+    "overview": "Cancer is most treatable when it is found early. Many early symptoms are caused by less serious conditions, but symptoms that are new, unexplained and..."
+  },
+  {
+    "index": 13,
+    "id": "art-013",
+    "specialty": "oncology",
+    "slug": "understanding-the-different-stages-of-cancer",
+    "title": "Understanding the Different Stages of Cancer",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How cancer is staged",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "T: Tumour",
+        "description": "Size and how far it has grown locally"
+      },
+      {
+        "number": "2",
+        "title": "N: Nodes",
+        "description": "Whether lymph nodes are involved"
+      },
+      {
+        "number": "3",
+        "title": "M: Metastasis",
+        "description": "Whether it has spread to distant organs"
+      },
+      {
+        "number": "4",
+        "title": "Overall stage",
+        "description": "Combined into stage 0 to IV"
+      }
+    ],
+    "sectionHeadings": [
+      "Why staging matters",
+      "The TNM system",
+      "Stages 0 to IV",
+      "Stage is not the same as grade",
+      "How is staging done?",
+      "Does stage IV mean nothing can be done?"
+    ],
+    "overview": "After a cancer diagnosis, one of the first things your doctor works out is the stage . Staging describes how large the cancer is and whether it has sp..."
+  },
+  {
+    "index": 14,
+    "id": "art-014",
+    "specialty": "oncology",
+    "slug": "chemotherapy-what-should-patients-expect",
+    "title": "Chemotherapy: What Should Patients Expect?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "A typical chemotherapy cycle",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Check-up",
+        "description": "Blood tests and doctor review"
+      },
+      {
+        "number": "2",
+        "title": "Treatment day",
+        "description": "Drugs given by drip or tablets"
+      },
+      {
+        "number": "3",
+        "title": "Rest period",
+        "description": "Body recovers for 1 to 3 weeks"
+      },
+      {
+        "number": "4",
+        "title": "Next cycle",
+        "description": "Repeated as planned"
+      }
+    ],
+    "sectionHeadings": [
+      "How does it work?",
+      "Why is chemo given?",
+      "How is it given?",
+      "Common side effects",
+      "Tips for treatment days",
+      "Looking after yourself"
+    ],
+    "overview": "Chemotherapy, often called chemo, uses medicines to destroy cancer cells or stop them from growing. For many patients it is a key part of treatment. K..."
+  },
+  {
+    "index": 15,
+    "id": "art-015",
+    "specialty": "oncology",
+    "slug": "radiation-therapy-explained",
+    "title": "Radiation Therapy Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Your radiation therapy journey",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Consultation",
+        "description": "Radiation oncologist plans the approach"
+      },
+      {
+        "number": "2",
+        "title": "Simulation",
+        "description": "CT scan in treatment position; marks made"
+      },
+      {
+        "number": "3",
+        "title": "Planning",
+        "description": "Team designs precise beams"
+      },
+      {
+        "number": "4",
+        "title": "Treatment",
+        "description": "Daily sessions of a few minutes"
+      }
+    ],
+    "sectionHeadings": [
+      "How does it work?",
+      "Why is it used?",
+      "Main types",
+      "What happens during treatment?",
+      "Side effects",
+      "Caring for your skin"
+    ],
+    "overview": "Radiation therapy, or radiotherapy, uses carefully targeted high-energy rays to destroy cancer cells. About half of all cancer patients receive radiat..."
+  },
+  {
+    "index": 16,
+    "id": "art-016",
+    "specialty": "oncology",
+    "slug": "immunotherapy-how-does-it-help-fight-cancer",
+    "title": "Immunotherapy: How Does It Help Fight Cancer?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How checkpoint inhibitors work",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Cancer hides",
+        "description": "Cancer cells use \"brakes\" to switch off immune cells"
+      },
+      {
+        "number": "2",
+        "title": "Drug given",
+        "description": "Checkpoint inhibitor blocks those brakes"
+      },
+      {
+        "number": "3",
+        "title": "Immune cells wake up",
+        "description": "T-cells recognise the cancer again"
+      },
+      {
+        "number": "4",
+        "title": "Attack",
+        "description": "Immune system destroys cancer cells"
+      }
+    ],
+    "sectionHeadings": [
+      "How does it work?",
+      "Types of immunotherapy",
+      "Which cancers is it used for?",
+      "How is it different from chemotherapy?",
+      "Side effects",
+      "When should you call your team?"
+    ],
+    "overview": "Your immune system protects you by finding and destroying harmful cells. Cancer cells, however, often find ways to hide from it. Immunotherapy is a gr..."
+  },
+  {
+    "index": 17,
+    "id": "art-017",
+    "specialty": "oncology",
+    "slug": "cyberknife-understanding-precision-radiation-treatment",
+    "title": "CyberKnife: Understanding Precision Radiation Treatment",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "CyberKnife treatment steps",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Imaging",
+        "description": "CT and MRI map the tumour"
+      },
+      {
+        "number": "2",
+        "title": "Planning",
+        "description": "Hundreds of beam angles calculated"
+      },
+      {
+        "number": "3",
+        "title": "Treatment",
+        "description": "Robot delivers beams; tracks movement"
+      },
+      {
+        "number": "4",
+        "title": "Follow-up",
+        "description": "Scans check response over months"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "What makes it different?",
+      "What can it treat?",
+      "What should you expect?",
+      "Side effects"
+    ],
+    "overview": "Despite its name, CyberKnife does not use a knife and involves no cuts. It is a robotic radiation system that delivers highly focused, high-dose radia..."
+  },
+  {
+    "index": 18,
+    "id": "art-018",
+    "specialty": "oncology",
+    "slug": "understanding-brain-tumours-and-their-treatment",
+    "title": "Understanding Brain Tumours and Their Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Primary and secondary tumours",
+      "Common types",
+      "Tumour grade",
+      "How treatment is planned",
+      "Treatment options",
+      "Life during and after treatment"
+    ],
+    "overview": "A brain tumour is a growth of abnormal cells in or around the brain. Some are benign and slow growing; others are cancerous. Treatment depends on the ..."
+  },
+  {
+    "index": 19,
+    "id": "art-019",
+    "specialty": "oncology",
+    "slug": "leukaemia-symptoms-diagnosis-and-treatment",
+    "title": "Leukaemia: Symptoms, Diagnosis and Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Main types",
+      "Symptoms",
+      "Diagnosis",
+      "Treatment options"
+    ],
+    "overview": "Leukaemia is a cancer of the blood-forming cells in the bone marrow. Instead of making healthy blood cells, the marrow produces large numbers of abnor..."
+  },
+  {
+    "index": 20,
+    "id": "art-020",
+    "specialty": "oncology",
+    "slug": "car-t-cell-therapy-a-new-approach-to-treating-certain-blood-cancers",
+    "title": "CAR-T Cell Therapy: A New Approach to Treating Certain Blood Cancers",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Which cancers is it approved for?",
+      "What CAR-T is not",
+      "Why is it a specialised treatment?"
+    ],
+    "overview": "CAR-T cell therapy is a personalised treatment that uses a patient's own immune cells, modified in a laboratory, to find and destroy certain blood can..."
+  },
+  {
+    "index": 21,
+    "id": "art-021",
+    "specialty": "oncology",
+    "slug": "car-t-cell-therapy-how-does-the-treatment-work",
+    "title": "CAR-T Cell Therapy: How Does the Treatment Work?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How CAR-T cells are made and work",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Collect",
+        "description": "T-cells removed from blood (apheresis)"
+      },
+      {
+        "number": "2",
+        "title": "Engineer",
+        "description": "New CAR receptor added in a lab"
+      },
+      {
+        "number": "3",
+        "title": "Multiply",
+        "description": "Millions of CAR-T cells grown"
+      },
+      {
+        "number": "4",
+        "title": "Infuse",
+        "description": "Cells return and attack cancer"
+      }
+    ],
+    "sectionHeadings": [
+      "The problem: cancer hides",
+      "The solution: a new receptor",
+      "How CAR-T cells attack",
+      "Why does it affect healthy cells too?",
+      "Why can it cause strong reactions?",
+      "How is it different from other treatments?"
+    ],
+    "overview": "CAR-T therapy works by teaching a patient's own immune cells to recognise cancer they previously could not see. This article explains the science in s..."
+  },
+  {
+    "index": 22,
+    "id": "art-022",
+    "specialty": "oncology",
+    "slug": "who-may-be-eligible-for-car-t-therapy",
+    "title": "Who May Be Eligible for CAR-T Therapy?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "1. The type of cancer",
+      "2. Previous treatment",
+      "3. Age",
+      "4. General fitness",
+      "5. Infections and other conditions",
+      "6. Disease control and timing",
+      "7. Practical requirements",
+      "What does the assessment involve?"
+    ],
+    "overview": "CAR-T therapy can be powerful, but it is suitable only for carefully selected patients. A specialist team reviews each person in detail before recomme..."
+  },
+  {
+    "index": 23,
+    "id": "art-023",
+    "specialty": "oncology",
+    "slug": "what-happens-during-car-t-cell-treatment",
+    "title": "What Happens During CAR-T Cell Treatment?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "The CAR-T journey",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Evaluation",
+        "description": "Tests confirm suitability Apheresis T-cells collected over a few hours"
+      },
+      {
+        "number": "2",
+        "title": "Manufacturing",
+        "description": "Cells engineered in about 2 to 4 weeks"
+      },
+      {
+        "number": "3",
+        "title": "Conditioning",
+        "description": "Short chemotherapy prepares the body 5 Infusion Cells returned through a drip"
+      },
+      {
+        "number": "4",
+        "title": "6",
+        "description": "Monitoring Close watch for about 4 weeks"
+      }
+    ],
+    "sectionHeadings": [
+      "Step 1: Evaluation",
+      "Step 2: Collecting your T-cells (apheresis)",
+      "Step 3: Manufacturing the cells",
+      "Step 4: Bridging therapy (if needed)",
+      "Step 5: Lymphodepletion",
+      "Step 6: CAR-T infusion (Day 0)",
+      "Step 7: Close monitoring",
+      "Step 8: Staying near the centre",
+      "Step 9: Checking the response"
+    ],
+    "overview": "CAR-T treatment is a journey of several weeks rather than a single day. Knowing each step helps patients and families plan travel, time off work and c..."
+  },
+  {
+    "index": 24,
+    "id": "art-024",
+    "specialty": "oncology",
+    "slug": "possible-side-effects-and-monitoring-after-car-t-therapy",
+    "title": "Possible Side Effects and Monitoring After CAR-T Therapy",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "1. Cytokine release syndrome (CRS)",
+      "2. Neurological effects (ICANS)",
+      "3. Low blood counts",
+      "4. Infections",
+      "5. Longer-term effects",
+      "Caregiver warning signs: call the team immediately",
+      "Practical precautions"
+    ],
+    "overview": "CAR-T therapy can cause side effects that are different from chemotherapy. Most are manageable when caught early, which is why patients are monitored ..."
+  },
+  {
+    "index": 25,
+    "id": "art-025",
+    "specialty": "oncology",
+    "slug": "bone-marrow-transplantation-versus-car-t-therapy",
+    "title": "Bone Marrow Transplantation Versus CAR-T Therapy",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "The basic difference",
+      "Side-by-side comparison",
+      "How do doctors choose?",
+      "Can patients have both?",
+      "Recovery"
+    ],
+    "overview": "Patients with blood cancers sometimes hear about both bone marrow transplant (BMT) and CAR-T therapy. They are different treatments that work in diffe..."
+  },
+  {
+    "index": 26,
+    "id": "art-026",
+    "specialty": "neurology",
+    "slug": "understanding-parkinsons-disease",
+    "title": "Understanding Parkinson's Disease",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Main symptoms",
+      "Who gets it?",
+      "Diagnosis",
+      "Treatment options",
+      "Living well with Parkinson's"
+    ],
+    "overview": "Parkinson's disease is a long-term condition of the brain that mainly affects movement. It develops slowly, often over years. While there is no cure y..."
+  },
+  {
+    "index": 27,
+    "id": "art-027",
+    "specialty": "neurology",
+    "slug": "epilepsy-causes-symptoms-and-treatment",
+    "title": "Epilepsy: Causes, Symptoms and Treatment",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Seizure first aid",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Stay calm",
+        "description": "Note the time"
+      },
+      {
+        "number": "2",
+        "title": "Protect",
+        "description": "Move hard objects away; cushion the head"
+      },
+      {
+        "number": "3",
+        "title": "Turn on side",
+        "description": "Once jerking stops, place in recovery position"
+      },
+      {
+        "number": "4",
+        "title": "Call for help",
+        "description": "If it lasts over 5 minutes or repeats"
+      }
+    ],
+    "sectionHeadings": [
+      "What is a seizure?",
+      "Causes",
+      "Common triggers",
+      "Diagnosis",
+      "Treatment options",
+      "Living with epilepsy"
+    ],
+    "overview": "Epilepsy is a condition in which a person has repeated seizures. A seizure is a sudden burst of abnormal electrical activity in the brain. About 70 pe..."
+  },
+  {
+    "index": 28,
+    "id": "art-028",
+    "specialty": "neurology",
+    "slug": "brain-haemorrhage-warning-signs-and-emergency-treatment",
+    "title": "Brain Haemorrhage: Warning Signs and Emergency Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Types of brain bleed",
+      "Warning signs",
+      "Causes and risk factors",
+      "What to do",
+      "Emergency diagnosis",
+      "Emergency treatment",
+      "Recovery",
+      "Prevention"
+    ],
+    "overview": "A brain haemorrhage is bleeding in or around the brain. It is a medical emergency. Fast treatment can save life and reduce long-term disability...."
+  },
+  {
+    "index": 29,
+    "id": "art-029",
+    "specialty": "neurology",
+    "slug": "brain-tumours-symptoms-and-treatment-options",
+    "title": "Brain Tumours: Symptoms and Treatment Options",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Common symptoms",
+      "Why location matters",
+      "Diagnosis",
+      "Neurosurgical treatment options"
+    ],
+    "overview": "Brain tumours can cause a wide range of symptoms, depending on their size and where they are in the brain. Many symptoms are also caused by common, le..."
+  },
+  {
+    "index": 30,
+    "id": "art-030",
+    "specialty": "neurology",
+    "slug": "what-is-deep-brain-stimulation-dbs",
+    "title": "What Is Deep Brain Stimulation (DBS)?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How DBS works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Electrodes",
+        "description": "Thin wires placed in a precise brain target"
+      },
+      {
+        "number": "2",
+        "title": "Extension wire",
+        "description": "Runs under the skin of the neck"
+      },
+      {
+        "number": "3",
+        "title": "Stimulator",
+        "description": "Battery device under the collarbone"
+      },
+      {
+        "number": "4",
+        "title": "Programming",
+        "description": "Settings adjusted to control symptoms"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Who may benefit?",
+      "Who is a good candidate?",
+      "What happens during surgery?",
+      "After surgery",
+      "What results can you expect?"
+    ],
+    "overview": "Deep Brain Stimulation (DBS) is a surgical treatment that uses mild electrical signals to calm abnormal brain activity that causes certain movement di..."
+  },
+  {
+    "index": 31,
+    "id": "art-031",
+    "specialty": "neurology",
+    "slug": "craniotomy-why-is-brain-surgery-performed",
+    "title": "Craniotomy: Why Is Brain Surgery Performed?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Craniotomy step by step",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Planning",
+        "description": "MRI/CT and navigation set-up"
+      },
+      {
+        "number": "2",
+        "title": "Opening",
+        "description": "A small window of skull bone removed"
+      },
+      {
+        "number": "3",
+        "title": "Surgery",
+        "description": "Tumour, clot or aneurysm treated"
+      },
+      {
+        "number": "4",
+        "title": "Closure",
+        "description": "Bone replaced and fixed with small plates"
+      }
+    ],
+    "sectionHeadings": [
+      "Why is it performed?",
+      "Types of craniotomy",
+      "Before surgery",
+      "During surgery",
+      "Recovery",
+      "Possible risks",
+      "Warning signs after discharge"
+    ],
+    "overview": "A craniotomy is an operation in which a surgeon temporarily removes a small section of the skull to reach the brain. After the procedure, the bone is ..."
+  },
+  {
+    "index": 32,
+    "id": "art-032",
+    "specialty": "neurology",
+    "slug": "understanding-stroke-and-its-early-warning-signs",
+    "title": "Understanding Stroke and Its Early Warning Signs",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Spot a stroke: BE FAST",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "B: Balance",
+        "description": "Sudden loss of balance E: Eyes Sudden vision loss or blurring"
+      },
+      {
+        "number": "2",
+        "title": "F: Face",
+        "description": "One side of the face droops"
+      },
+      {
+        "number": "3",
+        "title": "A: Arm",
+        "description": "One arm weak or numb 5 S: Speech Slurred or strange speech"
+      },
+      {
+        "number": "4",
+        "title": "6",
+        "description": "T: Time Call 108 or 112 now"
+      }
+    ],
+    "sectionHeadings": [
+      "Types of stroke",
+      "Warning signs: BE FAST",
+      "Why time matters",
+      "What to do",
+      "Risk factors",
+      "Recovery"
+    ],
+    "overview": "A stroke happens when blood supply to part of the brain is suddenly cut off. Brain cells begin to die within minutes. Stroke is a medical emergency, a..."
+  },
+  {
+    "index": 33,
+    "id": "art-033",
+    "specialty": "neurology",
+    "slug": "alzheimers-disease-and-dementia-explained",
+    "title": "Alzheimer's Disease and Dementia Explained",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Dementia vs Alzheimer's",
+      "Normal forgetfulness or dementia?",
+      "Early warning signs",
+      "Diagnosis",
+      "Treatment",
+      "Support for caregivers"
+    ],
+    "overview": "Dementia is not a normal part of ageing. It is a group of conditions that affect memory, thinking and the ability to manage daily life. Alzheimer's di..."
+  },
+  {
+    "index": 34,
+    "id": "art-034",
+    "specialty": "neurology",
+    "slug": "understanding-migraine-and-chronic-headaches",
+    "title": "Understanding Migraine and Chronic Headaches",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Common types of headache",
+      "What is migraine?",
+      "Common triggers",
+      "Chronic headache",
+      "Diagnosis",
+      "Treatment options",
+      "Warning signs that need urgent care"
+    ],
+    "overview": "Headaches are one of the most common health complaints. Most are not dangerous, but frequent or severe headaches can seriously affect work, study and ..."
+  },
+  {
+    "index": 35,
+    "id": "art-035",
+    "specialty": "neurology",
+    "slug": "recovery-and-rehabilitation-after-a-neurological-condition",
+    "title": "Recovery and Rehabilitation After a Neurological Condition",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "The rehabilitation pathway",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "In hospital",
+        "description": "Early, gentle therapy within days"
+      },
+      {
+        "number": "2",
+        "title": "Inpatient rehab",
+        "description": "Intensive daily therapy"
+      },
+      {
+        "number": "3",
+        "title": "Outpatient",
+        "description": "Regular sessions after discharge"
+      },
+      {
+        "number": "4",
+        "title": "Home programme",
+        "description": "Ongoing exercises and community activity"
+      }
+    ],
+    "sectionHeadings": [
+      "How does recovery happen?",
+      "Who is in the rehab team?",
+      "Common therapies",
+      "When does rehabilitation start?",
+      "How families can help",
+      "Setting realistic goals"
+    ],
+    "overview": "After a stroke, brain surgery, brain injury or a progressive neurological condition, many people need help regaining abilities they have lost. Neuro-r..."
+  },
+  {
+    "index": 36,
+    "id": "art-036",
+    "specialty": "orthopedics",
+    "slug": "when-do-you-need-a-knee-replacement",
+    "title": "When Do You Need a Knee Replacement?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Steps before deciding on surgery",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Diagnosis",
+        "description": "X-ray confirms arthritis severity"
+      },
+      {
+        "number": "2",
+        "title": "Conservative care",
+        "description": "Weight control, exercise, medicines"
+      },
+      {
+        "number": "3",
+        "title": "Injections",
+        "description": "May give temporary relief"
+      },
+      {
+        "number": "4",
+        "title": "Surgery",
+        "description": "Considered when pain limits daily life"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Signs it may be time",
+      "Common causes",
+      "Try these first",
+      "How surgeons decide"
+    ],
+    "overview": "Knee replacement is one of the most successful operations in modern medicine. But surgery is not the first step for knee pain. The right time depends ..."
+  },
+  {
+    "index": 37,
+    "id": "art-037",
+    "specialty": "orthopedics",
+    "slug": "total-hip-replacement-explained",
+    "title": "Total Hip Replacement Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Parts of a hip replacement",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Socket (cup)",
+        "description": "Metal shell fitted into the pelvis"
+      },
+      {
+        "number": "2",
+        "title": "Liner",
+        "description": "Smooth plastic or ceramic surface"
+      },
+      {
+        "number": "3",
+        "title": "Ball (head)",
+        "description": "Metal or ceramic ball"
+      },
+      {
+        "number": "4",
+        "title": "Stem",
+        "description": "Fits inside the thigh bone"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Who may need it?",
+      "Symptoms that suggest hip damage",
+      "Diagnosis",
+      "What happens during surgery?",
+      "Recovery milestones",
+      "Precautions"
+    ],
+    "overview": "The hip is a ball-and-socket joint that carries your body weight with every step. When it is badly damaged, walking and even sleeping can become painf..."
+  },
+  {
+    "index": 38,
+    "id": "art-038",
+    "specialty": "orthopedics",
+    "slug": "minimally-invasive-hip-replacement",
+    "title": "Minimally Invasive Hip Replacement",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Possible benefits",
+      "Who is suitable?",
+      "Limitations and risks",
+      "Choosing the right approach",
+      "Recovery"
+    ],
+    "overview": "Minimally invasive hip replacement uses smaller incisions and techniques that disturb less muscle than traditional surgery. The joint replacement itse..."
+  },
+  {
+    "index": 39,
+    "id": "art-039",
+    "specialty": "orthopedics",
+    "slug": "acl-injury-symptoms-diagnosis-and-treatment",
+    "title": "ACL Injury: Symptoms, Diagnosis and Treatment",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Immediate care for a knee injury",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Protect",
+        "description": "Stop playing; avoid weight if painful"
+      },
+      {
+        "number": "2",
+        "title": "Rest and ice",
+        "description": "15 to 20 minutes every few hours"
+      },
+      {
+        "number": "3",
+        "title": "Compress and elevate",
+        "description": "Reduce swelling"
+      },
+      {
+        "number": "4",
+        "title": "See a specialist",
+        "description": "Especially if you heard a pop or the knee gives way"
+      }
+    ],
+    "sectionHeadings": [
+      "What is the ACL?",
+      "How does it get injured?",
+      "Symptoms",
+      "Diagnosis",
+      "Treatment options",
+      "Why treatment matters"
+    ],
+    "overview": "The anterior cruciate ligament (ACL) is one of the main ligaments that keeps your knee stable. ACL tears are among the most common sports injuries, es..."
+  },
+  {
+    "index": 40,
+    "id": "art-040",
+    "specialty": "orthopedics",
+    "slug": "acl-reconstruction-what-happens-during-surgery",
+    "title": "ACL Reconstruction: What Happens During Surgery?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "ACL rehabilitation timeline",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Weeks 0 to 2",
+        "description": "Control swelling; regain straightening"
+      },
+      {
+        "number": "2",
+        "title": "Weeks 2 to 6",
+        "description": "Walk normally; bend the knee"
+      },
+      {
+        "number": "3",
+        "title": "Months 2 to 4",
+        "description": "Strength and balance training Months 4 to 6 Running and agility drills"
+      },
+      {
+        "number": "4",
+        "title": "5",
+        "description": "Months 9 to 12 Gradual return to sport"
+      }
+    ],
+    "sectionHeadings": [
+      "Why reconstruction rather than repair?",
+      "Graft options",
+      "What happens during surgery?",
+      "Recovery and rehabilitation",
+      "Possible risks"
+    ],
+    "overview": "ACL reconstruction is a keyhole operation that replaces a torn anterior cruciate ligament with a new ligament, called a graft. It restores stability t..."
+  },
+  {
+    "index": 41,
+    "id": "art-041",
+    "specialty": "orthopedics",
+    "slug": "shoulder-replacement-who-needs-it",
+    "title": "Shoulder Replacement: Who Needs It?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Types of shoulder replacement",
+      "Who may need it?",
+      "Symptoms",
+      "Diagnosis",
+      "What to expect from surgery",
+      "Recovery"
+    ],
+    "overview": "The shoulder is the most mobile joint in the body. When it is badly damaged by arthritis or injury, simple tasks like combing hair or reaching a shelf..."
+  },
+  {
+    "index": 42,
+    "id": "art-042",
+    "specialty": "orthopedics",
+    "slug": "understanding-osteoarthritis",
+    "title": "Understanding Osteoarthritis",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Stages of osteoarthritis care",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Early",
+        "description": "Exercise, weight control, education"
+      },
+      {
+        "number": "2",
+        "title": "Moderate",
+        "description": "Physiotherapy, medicines, supports"
+      },
+      {
+        "number": "3",
+        "title": "Advanced",
+        "description": "Injections for symptom relief"
+      },
+      {
+        "number": "4",
+        "title": "Severe",
+        "description": "Joint replacement considered"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Joints commonly affected",
+      "Symptoms",
+      "Risk factors",
+      "Diagnosis",
+      "Treatment options",
+      "Myths"
+    ],
+    "overview": "Osteoarthritis is the most common type of arthritis. It affects millions of people, especially after the age of 50. Although it cannot be reversed, th..."
+  },
+  {
+    "index": 43,
+    "id": "art-043",
+    "specialty": "orthopedics",
+    "slug": "sports-injuries-and-their-treatment",
+    "title": "Sports Injuries and Their Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Common sports injuries",
+      "Acute vs overuse injuries",
+      "First aid",
+      "Diagnosis",
+      "Treatment options",
+      "Returning to sport",
+      "Prevention"
+    ],
+    "overview": "Sports injuries can happen to anyone, from professional athletes to weekend players and gym-goers. Most heal well with prompt care, but some need spec..."
+  },
+  {
+    "index": 44,
+    "id": "art-044",
+    "specialty": "orthopedics",
+    "slug": "joint-replacement-what-happens-before-and-after-surgery",
+    "title": "Joint Replacement: What Happens Before and After Surgery?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Your joint replacement journey",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "2 to 4 weeks before",
+        "description": "Tests, medicine review, home preparation"
+      },
+      {
+        "number": "2",
+        "title": "Surgery day",
+        "description": "Anaesthesia, 1 to 2 hour operation"
+      },
+      {
+        "number": "3",
+        "title": "Days 1 to 4",
+        "description": "Walking with physio; discharge"
+      },
+      {
+        "number": "4",
+        "title": "Weeks 2 to 12",
+        "description": "Home exercises and follow-up visits"
+      }
+    ],
+    "sectionHeadings": [
+      "Before surgery",
+      "The day of surgery",
+      "In hospital",
+      "The first weeks at home",
+      "Warning signs: contact your surgeon",
+      "Follow-up"
+    ],
+    "overview": "Good preparation and a clear plan for recovery make a real difference to how quickly you get back on your feet after knee or hip replacement. This gui..."
+  },
+  {
+    "index": 45,
+    "id": "art-045",
+    "specialty": "orthopedics",
+    "slug": "physiotherapy-after-joint-replacement-why-is-it-important",
+    "title": "Physiotherapy After Joint Replacement: Why Is It Important?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Physiotherapy stages",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Stage 1: Hospital",
+        "description": "Walking, ankle pumps, safe transfers"
+      },
+      {
+        "number": "2",
+        "title": "Stage 2: Weeks 1 to 6",
+        "description": "Range of motion, gentle strengthening"
+      },
+      {
+        "number": "3",
+        "title": "Stage 3: Weeks 6 to 12",
+        "description": "Strength, balance, walking without aids"
+      },
+      {
+        "number": "4",
+        "title": "Stage 4: 3 months+",
+        "description": "Return to activities and fitness"
+      }
+    ],
+    "sectionHeadings": [
+      "Why is physiotherapy so important?",
+      "Common early exercises",
+      "Typical goals after knee replacement",
+      "Managing pain during exercise",
+      "Home vs clinic physiotherapy",
+      "Tips to stay on track",
+      "Returning to activities"
+    ],
+    "overview": "A new joint is only part of the solution. Physiotherapy is what turns a successful operation into a successful recovery. The effort you put into exerc..."
+  },
+  {
+    "index": 46,
+    "id": "art-046",
+    "specialty": "spine-surgery",
+    "slug": "understanding-slip-disc-and-its-symptoms",
+    "title": "Understanding Slip Disc and Its Symptoms",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "What happens in a slip disc",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Healthy disc",
+        "description": "Soft centre held by a tough outer ring"
+      },
+      {
+        "number": "2",
+        "title": "Wear or strain",
+        "description": "Outer ring weakens or tears"
+      },
+      {
+        "number": "3",
+        "title": "Bulge or herniation",
+        "description": "Soft centre pushes out"
+      },
+      {
+        "number": "4",
+        "title": "Nerve pressure",
+        "description": "Pain, numbness or weakness in the limb"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Causes and risk factors",
+      "Diagnosis",
+      "Treatment options",
+      "Red flag symptoms: seek emergency care"
+    ],
+    "overview": "\"Slip disc\" is a common term, but the disc does not actually slip out of place. The term describes a disc that has bulged or burst, pressing on nearby..."
+  },
+  {
+    "index": 47,
+    "id": "art-047",
+    "specialty": "spine-surgery",
+    "slug": "when-is-spine-surgery-necessary",
+    "title": "When Is Spine Surgery Necessary?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Most back pain does not need surgery",
+      "When surgery may be recommended",
+      "When surgery is less likely to help",
+      "Questions to ask your surgeon",
+      "Types of spine surgery"
+    ],
+    "overview": "Back and neck pain are extremely common, and the vast majority of cases improve without surgery. Spine surgery is recommended only in specific situati..."
+  },
+  {
+    "index": 48,
+    "id": "art-048",
+    "specialty": "spine-surgery",
+    "slug": "minimally-invasive-spine-surgery-explained",
+    "title": "Minimally Invasive Spine Surgery Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How keyhole spine surgery works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Small incision",
+        "description": "Often under 2.5 cm"
+      },
+      {
+        "number": "2",
+        "title": "Tubular retractor",
+        "description": "Gently separates muscles"
+      },
+      {
+        "number": "3",
+        "title": "Camera or microscope",
+        "description": "Magnified view of nerves"
+      },
+      {
+        "number": "4",
+        "title": "Targeted repair",
+        "description": "Disc or bone removed; nerves freed"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "Common minimally invasive procedures",
+      "Possible benefits",
+      "Limitations",
+      "Who is suitable?",
+      "Recovery"
+    ],
+    "overview": "Minimally invasive spine surgery (MISS) treats spinal problems through small incisions, using special instruments and high-magnification cameras. The ..."
+  },
+  {
+    "index": 49,
+    "id": "art-049",
+    "specialty": "spine-surgery",
+    "slug": "total-disc-replacement-how-does-it-work",
+    "title": "Total Disc Replacement: How Does It Work?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Who may benefit?",
+      "Who is not suitable?",
+      "Disc replacement vs fusion",
+      "What happens during surgery?",
+      "Recovery"
+    ],
+    "overview": "Total disc replacement removes a damaged spinal disc and replaces it with an artificial one. Unlike spinal fusion, which joins two vertebrae permanent..."
+  },
+  {
+    "index": 50,
+    "id": "art-050",
+    "specialty": "spine-surgery",
+    "slug": "spine-decompression-surgery-explained",
+    "title": "Spine Decompression Surgery Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Decompression in four steps",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Identify",
+        "description": "MRI pinpoints the compressed nerve"
+      },
+      {
+        "number": "2",
+        "title": "Access",
+        "description": "Open or keyhole approach"
+      },
+      {
+        "number": "3",
+        "title": "Remove pressure",
+        "description": "Bone, ligament or disc trimmed"
+      },
+      {
+        "number": "4",
+        "title": "Protect stability",
+        "description": "Fusion added only if needed"
+      }
+    ],
+    "sectionHeadings": [
+      "What causes nerve compression?",
+      "Types of decompression surgery",
+      "When is fusion added?",
+      "Who may benefit?",
+      "What happens during surgery?",
+      "Results",
+      "Risks"
+    ],
+    "overview": "Spine decompression surgery relieves pressure on the spinal cord or nerves. When nerves are squeezed, they cause pain, numbness or weakness in the arm..."
+  },
+  {
+    "index": 51,
+    "id": "art-051",
+    "specialty": "spine-surgery",
+    "slug": "understanding-scoliosis",
+    "title": "Understanding Scoliosis",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Types of scoliosis",
+      "Signs to look for",
+      "Diagnosis",
+      "Treatment options",
+      "Surgery",
+      "Living with scoliosis"
+    ],
+    "overview": "Scoliosis is a sideways curve of the spine. Seen from behind, a normal spine looks straight, while a spine with scoliosis looks like a \"C\" or \"S\". Mos..."
+  },
+  {
+    "index": 52,
+    "id": "art-052",
+    "specialty": "spine-surgery",
+    "slug": "sciatica-causes-symptoms-and-treatment",
+    "title": "Sciatica: Causes, Symptoms and Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Common causes",
+      "Risk factors",
+      "Diagnosis",
+      "Treatment options",
+      "Red flags: seek urgent care"
+    ],
+    "overview": "Sciatica is pain that travels along the path of the sciatic nerve, from the lower back through the buttock and down the leg. It is a symptom rather th..."
+  },
+  {
+    "index": 53,
+    "id": "art-053",
+    "specialty": "spine-surgery",
+    "slug": "cervical-spondylosis-and-neck-pain",
+    "title": "Cervical Spondylosis and Neck Pain",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms",
+      "Risk factors",
+      "Diagnosis",
+      "Treatment options",
+      "Everyday tips"
+    ],
+    "overview": "Cervical spondylosis is the general term for age-related wear and tear of the discs and joints in the neck. It is very common, especially after 40, an..."
+  },
+  {
+    "index": 54,
+    "id": "art-054",
+    "specialty": "spine-surgery",
+    "slug": "spinal-stenosis-symptoms-and-treatment",
+    "title": "Spinal Stenosis: Symptoms and Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is it?",
+      "Symptoms of lumbar stenosis",
+      "Stenosis or circulation problem?",
+      "Causes",
+      "Diagnosis",
+      "Treatment options"
+    ],
+    "overview": "Spinal stenosis is a narrowing of the spaces inside the spine that puts pressure on the nerves. It most commonly affects the lower back in people over..."
+  },
+  {
+    "index": 55,
+    "id": "art-055",
+    "specialty": "spine-surgery",
+    "slug": "recovery-after-spine-surgery-what-should-patients-expect",
+    "title": "Recovery After Spine Surgery: What Should Patients Expect?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Typical recovery after spine surgery",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Day 0 to 2",
+        "description": "Walking begins; pain control"
+      },
+      {
+        "number": "2",
+        "title": "Weeks 1 to 2",
+        "description": "Short walks; wound heals"
+      },
+      {
+        "number": "3",
+        "title": "Weeks 2 to 6",
+        "description": "Gradual activity; desk work for many"
+      },
+      {
+        "number": "4",
+        "title": "Months 3 to 6",
+        "description": "Full activity; fusion matures"
+      }
+    ],
+    "sectionHeadings": [
+      "In hospital",
+      "Typical recovery by procedure",
+      "Do's",
+      "Don'ts (for the period your surgeon advises)",
+      "What is normal?",
+      "Returning to work",
+      "Warning signs: contact your surgeon urgently",
+      "Long-term spine health"
+    ],
+    "overview": "Recovery after spine surgery depends on the procedure. A simple discectomy may have you back at a desk job in a couple of weeks, while a spinal fusion..."
+  },
+  {
+    "index": 56,
+    "id": "art-056",
+    "specialty": "hair-transplantation",
+    "slug": "what-causes-hair-loss",
+    "title": "What Causes Hair Loss?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "How hair grows",
+      "Common causes",
+      "Diagnosis",
+      "Treatment depends on the cause"
+    ],
+    "overview": "Losing 50 to 100 hairs a day is normal. Hair loss becomes a concern when you notice thinning, a receding hairline, bald patches or much more shedding ..."
+  },
+  {
+    "index": 57,
+    "id": "art-057",
+    "specialty": "hair-transplantation",
+    "slug": "fue-versus-fut-hair-transplantation",
+    "title": "FUE Versus FUT Hair Transplantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Two ways to harvest grafts",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "FUE",
+        "description": "Individual follicles punched out one by one"
+      },
+      {
+        "number": "2",
+        "title": "FUT",
+        "description": "A thin strip of scalp removed and divided"
+      },
+      {
+        "number": "3",
+        "title": "Both",
+        "description": "Grafts placed in tiny slits in thinning areas"
+      },
+      {
+        "number": "4",
+        "title": "Result",
+        "description": "Natural growth over 9 to 12 months"
+      }
+    ],
+    "sectionHeadings": [
+      "What is FUE?",
+      "What is FUT?",
+      "Side-by-side comparison",
+      "Which technique is right for you?",
+      "What matters most"
+    ],
+    "overview": "FUE and FUT are the two main techniques used in modern hair transplantation. Both move hair follicles from the back and sides of the scalp, where hair..."
+  },
+  {
+    "index": 58,
+    "id": "art-058",
+    "specialty": "hair-transplantation",
+    "slug": "who-is-a-suitable-candidate-for-hair-transplant",
+    "title": "Who Is a Suitable Candidate for Hair Transplant?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "The key requirement: good donor hair",
+      "Who may be a good candidate?",
+      "Factors the surgeon considers",
+      "Who may not be suitable?",
+      "Medicines alongside transplant",
+      "The consultation"
+    ],
+    "overview": "Hair transplantation can give natural, permanent results, but it is not suitable for everyone. A careful assessment of your hair loss and donor hair d..."
+  },
+  {
+    "index": 59,
+    "id": "art-059",
+    "specialty": "hair-transplantation",
+    "slug": "hair-transplant-procedure-explained",
+    "title": "Hair Transplant Procedure Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Hair transplant day",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Planning",
+        "description": "Hairline designed and marked"
+      },
+      {
+        "number": "2",
+        "title": "Anaesthesia",
+        "description": "Local anaesthesia numbs the scalp"
+      },
+      {
+        "number": "3",
+        "title": "Harvesting",
+        "description": "Grafts removed from the donor area"
+      },
+      {
+        "number": "4",
+        "title": "Implantation",
+        "description": "Grafts placed into tiny slits"
+      }
+    ],
+    "sectionHeadings": [
+      "Before the procedure",
+      "Step 1: Hairline design",
+      "Step 2: Preparing the donor area",
+      "Step 3: Local anaesthesia",
+      "Step 4: Harvesting grafts",
+      "Step 5: Preparing grafts",
+      "Step 6: Creating recipient sites",
+      "Step 7: Implantation",
+      "How long does it take?",
+      "After the procedure",
+      "Choosing a clinic"
+    ],
+    "overview": "A hair transplant is a day-care procedure performed under local anaesthesia. You stay awake and can usually go home the same evening. Here is what typ..."
+  },
+  {
+    "index": 60,
+    "id": "art-060",
+    "specialty": "hair-transplantation",
+    "slug": "recovery-after-hair-transplantation",
+    "title": "Recovery After Hair Transplantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Healing in the first two weeks",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Days 1 to 3",
+        "description": "Mild discomfort; possible forehead swelling"
+      },
+      {
+        "number": "2",
+        "title": "Days 4 to 7",
+        "description": "Small scabs; itching begins"
+      },
+      {
+        "number": "3",
+        "title": "Days 7 to 10",
+        "description": "Scabs fall off with gentle washing"
+      },
+      {
+        "number": "4",
+        "title": "Days 10 to 14",
+        "description": "Redness fades; donor area healed"
+      }
+    ],
+    "sectionHeadings": [
+      "Day 1 to 3",
+      "Day 4 to 7",
+      "Day 7 to 10",
+      "Day 10 to 14",
+      "Returning to work and activities",
+      "Air travel",
+      "What is normal and what is not"
+    ],
+    "overview": "The first two weeks after a hair transplant are about healing the skin and protecting the new grafts. Most people find recovery straightforward with g..."
+  },
+  {
+    "index": 61,
+    "id": "art-061",
+    "specialty": "hair-transplantation",
+    "slug": "understanding-hair-transplant-grafts",
+    "title": "Understanding Hair Transplant Grafts",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is a graft?",
+      "How grafts are placed",
+      "How many grafts do you need?",
+      "The donor area is limited",
+      "Why more grafts is not always better",
+      "What affects graft survival?",
+      "Body and beard hair"
+    ],
+    "overview": "\"Grafts\" are the units used to plan and perform a hair transplant. Understanding what a graft is helps you make sense of your treatment plan and set r..."
+  },
+  {
+    "index": 62,
+    "id": "art-062",
+    "specialty": "hair-transplantation",
+    "slug": "common-myths-about-hair-transplantation",
+    "title": "Common Myths About Hair Transplantation",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Myth 1: \"Hair transplants look fake.\"",
+      "Myth 2: \"The procedure is very painful.\"",
+      "Myth 3: \"Results are immediate.\"",
+      "Myth 4: \"Transplanted hair will fall out again.\"",
+      "Myth 5: \"You can use hair from another person.\"",
+      "Myth 6: \"Anyone can get a full head of hair.\"",
+      "Myth 7: \"Hair transplants are only for men.\"",
+      "Myth 8: \"Younger is always better.\"",
+      "Myth 9: \"More grafts in one day is always better.\"",
+      "Myth 10: \"Results are guaranteed.\"",
+      "Choosing safely"
+    ],
+    "overview": "Hair transplantation attracts a lot of advertising and misinformation. Separating myth from fact helps you make a well-informed decision...."
+  },
+  {
+    "index": 63,
+    "id": "art-063",
+    "specialty": "hair-transplantation",
+    "slug": "hair-loss-in-men-and-women",
+    "title": "Hair Loss in Men and Women",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Hair loss in men",
+      "Hair loss in women",
+      "Comparison",
+      "Diagnosis",
+      "Treatment options",
+      "Emotional impact"
+    ],
+    "overview": "Hair loss affects both men and women, but it usually looks different and can have different causes. Understanding these differences helps guide the ri..."
+  },
+  {
+    "index": 64,
+    "id": "art-064",
+    "specialty": "hair-transplantation",
+    "slug": "what-to-expect-after-a-hair-transplant",
+    "title": "What to Expect After a Hair Transplant",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Month-by-month growth",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Weeks 2 to 6",
+        "description": "Transplanted hairs shed (normal)"
+      },
+      {
+        "number": "2",
+        "title": "Months 1 to 3",
+        "description": "Quiet \"resting\" phase"
+      },
+      {
+        "number": "3",
+        "title": "Months 3 to 6",
+        "description": "Fine new hairs appear Months 6 to 9 Hair thickens and lengthens"
+      },
+      {
+        "number": "4",
+        "title": "5",
+        "description": "Months 12 to 18 Final results visible"
+      }
+    ],
+    "sectionHeadings": [
+      "Weeks 2 to 6: shedding phase",
+      "Months 1 to 3: the \"ugly duckling\" phase",
+      "Months 3 to 4: early growth",
+      "Months 5 to 8: visible improvement",
+      "Months 9 to 12: maturing results",
+      "Months 12 to 18: final results",
+      "Factors that affect results",
+      "Tracking your progress",
+      "Will I need a second procedure?",
+      "When should you contact your surgeon?"
+    ],
+    "overview": "Hair transplant results take patience. Understanding the normal growth timeline helps you avoid unnecessary worry. This article covers the long-term g..."
+  },
+  {
+    "index": 65,
+    "id": "art-065",
+    "specialty": "hair-transplantation",
+    "slug": "hair-transplant-aftercare",
+    "title": "Hair Transplant Aftercare",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Washing your hair",
+      "Sleeping",
+      "Protecting the grafts",
+      "Managing itching and discomfort",
+      "Sun, heat and water",
+      "Exercise",
+      "Hair styling and grooming",
+      "Lifestyle",
+      "When to contact your clinic"
+    ],
+    "overview": "Good aftercare protects your new grafts and helps them grow well. Always follow your own clinic's instructions; this checklist covers the general prin..."
+  },
+  {
+    "index": 66,
+    "id": "art-066",
+    "specialty": "weight-loss-surgery",
+    "slug": "understanding-obesity-and-its-health-risks",
+    "title": "Understanding Obesity and Its Health Risks",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "How is obesity measured?",
+      "Why does obesity happen?",
+      "Health risks of obesity",
+      "The good news",
+      "Treatment options"
+    ],
+    "overview": "Obesity is a long-term medical condition, not simply a matter of willpower. It is influenced by genetics, hormones, environment, sleep, stress and lif..."
+  },
+  {
+    "index": 67,
+    "id": "art-067",
+    "specialty": "weight-loss-surgery",
+    "slug": "who-may-benefit-from-bariatric-surgery",
+    "title": "Who May Benefit from Bariatric Surgery?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "General eligibility criteria",
+      "Conditions that may improve after surgery",
+      "Who is a good candidate?",
+      "The evaluation process",
+      "When surgery may not be advised",
+      "Teenagers and older adults"
+    ],
+    "overview": "Bariatric surgery, also called weight loss or metabolic surgery, can lead to substantial, long-lasting weight loss and improve many obesity-related co..."
+  },
+  {
+    "index": 68,
+    "id": "art-068",
+    "specialty": "weight-loss-surgery",
+    "slug": "gastric-sleeve-surgery-explained",
+    "title": "Gastric Sleeve Surgery Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How sleeve gastrectomy works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Keyhole access",
+        "description": "4 to 6 small cuts in the abdomen"
+      },
+      {
+        "number": "2",
+        "title": "Stomach reshaped",
+        "description": "About 75 to 80 percent removed"
+      },
+      {
+        "number": "3",
+        "title": "Tube-shaped stomach",
+        "description": "Holds much less food"
+      },
+      {
+        "number": "4",
+        "title": "Hormone change",
+        "description": "Less of the hunger hormone ghrelin"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "How does it help weight loss?",
+      "What happens during surgery?",
+      "Expected results",
+      "Advantages",
+      "Possible risks",
+      "Who may it suit?"
+    ],
+    "overview": "Gastric sleeve surgery, or sleeve gastrectomy, is the most commonly performed weight loss operation worldwide. It reduces the size of the stomach and ..."
+  },
+  {
+    "index": 69,
+    "id": "art-069",
+    "specialty": "weight-loss-surgery",
+    "slug": "gastric-bypass-surgery-explained",
+    "title": "Gastric Bypass Surgery Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How Roux-en-Y gastric bypass works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Small pouch",
+        "description": "Egg-sized stomach pouch created"
+      },
+      {
+        "number": "2",
+        "title": "Intestine rerouted",
+        "description": "Small bowel connected to the pouch"
+      },
+      {
+        "number": "3",
+        "title": "Bypass",
+        "description": "Food skips most of the stomach and first part of intestine"
+      },
+      {
+        "number": "4",
+        "title": "Effects",
+        "description": "Less food, fewer calories absorbed, hormone changes"
+      }
+    ],
+    "sectionHeadings": [
+      "What is it?",
+      "How does it help?",
+      "Benefits",
+      "The surgery",
+      "Possible risks",
+      "Sleeve vs bypass"
+    ],
+    "overview": "Gastric bypass is a well-established weight loss operation that both reduces stomach size and changes how food passes through the digestive system. It..."
+  },
+  {
+    "index": 70,
+    "id": "art-070",
+    "specialty": "weight-loss-surgery",
+    "slug": "bariatric-surgery-versus-lifestyle-management",
+    "title": "Bariatric Surgery Versus Lifestyle Management",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Lifestyle management",
+      "Weight-loss medicines",
+      "Bariatric surgery",
+      "Comparison",
+      "It is not either-or",
+      "How doctors decide"
+    ],
+    "overview": "Choosing how to treat obesity is a personal and medical decision. Lifestyle changes, medicines and surgery all have a place. Understanding what each o..."
+  },
+  {
+    "index": 71,
+    "id": "art-071",
+    "specialty": "weight-loss-surgery",
+    "slug": "preparing-for-weight-loss-surgery",
+    "title": "Preparing for Weight Loss Surgery",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Getting ready for surgery",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Evaluation",
+        "description": "Tests and team assessments"
+      },
+      {
+        "number": "2",
+        "title": "Habit change",
+        "description": "Practise eating slowly; stop smoking"
+      },
+      {
+        "number": "3",
+        "title": "Pre-op diet",
+        "description": "Low-calorie, often liquid diet"
+      },
+      {
+        "number": "4",
+        "title": "Surgery day",
+        "description": "Fasting; admission; operation"
+      }
+    ],
+    "sectionHeadings": [
+      "Medical preparation",
+      "Stop smoking",
+      "The pre-operative diet",
+      "Practise new habits early",
+      "Mental and emotional preparation",
+      "Practical preparation",
+      "What to pack for hospital",
+      "The day before and the day of surgery"
+    ],
+    "overview": "Good preparation makes bariatric surgery safer and helps you adapt more easily afterwards. Preparation usually begins several weeks before your operat..."
+  },
+  {
+    "index": 72,
+    "id": "art-072",
+    "specialty": "weight-loss-surgery",
+    "slug": "recovery-after-bariatric-surgery",
+    "title": "Recovery After Bariatric Surgery",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Recovery milestones",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Day 0 to 1",
+        "description": "Walking begins; sips of fluid"
+      },
+      {
+        "number": "2",
+        "title": "Days 2 to 4",
+        "description": "Discharge home"
+      },
+      {
+        "number": "3",
+        "title": "Weeks 1 to 3",
+        "description": "Return to light activity and desk work"
+      },
+      {
+        "number": "4",
+        "title": "Weeks 4 to 6",
+        "description": "Most normal activities; exercise builds"
+      }
+    ],
+    "sectionHeadings": [
+      "In hospital",
+      "The first weeks at home",
+      "What is normal?",
+      "Returning to normal life",
+      "Follow-up visits",
+      "Warning signs: seek urgent care"
+    ],
+    "overview": "Most people recover quickly after keyhole bariatric surgery. The first few weeks focus on healing, hydration and gradually adjusting to your new way o..."
+  },
+  {
+    "index": 73,
+    "id": "art-073",
+    "specialty": "weight-loss-surgery",
+    "slug": "diet-after-bariatric-surgery",
+    "title": "Diet After Bariatric Surgery",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Diet stages after surgery",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Stage 1: Clear liquids",
+        "description": "First few days"
+      },
+      {
+        "number": "2",
+        "title": "Stage 2: Full liquids",
+        "description": "About weeks 1 to 2"
+      },
+      {
+        "number": "3",
+        "title": "Stage 3: Purée",
+        "description": "About weeks 3 to 4 Stage 4: Soft foods About weeks 5 to 6"
+      },
+      {
+        "number": "4",
+        "title": "5",
+        "description": "Stage 5: Regular healthy diet From about week 6 to 8"
+      }
+    ],
+    "sectionHeadings": [
+      "The diet stages",
+      "Protein comes first",
+      "Golden eating rules",
+      "Foods to avoid or limit",
+      "Lifelong supplements",
+      "Common problems"
+    ],
+    "overview": "Your diet after bariatric surgery changes in stages to protect your stomach while it heals. Over time, you move towards a balanced, protein-rich diet ..."
+  },
+  {
+    "index": 74,
+    "id": "art-074",
+    "specialty": "weight-loss-surgery",
+    "slug": "possible-complications-and-precautions-after-bariatric-surgery",
+    "title": "Possible Complications and Precautions After Bariatric Surgery",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Early complications (first few weeks)",
+      "Longer-term complications",
+      "How to reduce your risk",
+      "Pregnancy after surgery",
+      "Warning signs: seek urgent care",
+      "Mental health"
+    ],
+    "overview": "Bariatric surgery is considered safe when performed at experienced centres, with a risk profile similar to other common abdominal operations. Like all..."
+  },
+  {
+    "index": 75,
+    "id": "art-075",
+    "specialty": "weight-loss-surgery",
+    "slug": "long-term-lifestyle-changes-after-bariatric-surgery",
+    "title": "Long-Term Lifestyle Changes After Bariatric Surgery",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Eating habits for life",
+      "Physical activity",
+      "Supplements and check-ups",
+      "Watching for weight regain",
+      "Emotional health",
+      "Social life",
+      "Health improvements to track",
+      "Pregnancy and family planning"
+    ],
+    "overview": "Bariatric surgery is a powerful tool, but long-term success depends on the habits you build. The first 12 to 18 months bring the most weight loss. Wha..."
+  },
+  {
+    "index": 76,
+    "id": "art-076",
+    "specialty": "ivf",
+    "slug": "understanding-infertility",
+    "title": "Understanding Infertility",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What is infertility?",
+      "How common are the causes?",
+      "Common causes in women",
+      "Common causes in men",
+      "Tests for women",
+      "Tests for men",
+      "Treatment options"
+    ],
+    "overview": "Infertility is more common than many people realise, affecting about 1 in 6 people worldwide at some point. It is a medical condition, not anyone's fa..."
+  },
+  {
+    "index": 77,
+    "id": "art-077",
+    "specialty": "ivf",
+    "slug": "what-is-ivf-and-how-does-it-work",
+    "title": "What Is IVF and How Does It Work?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "IVF in brief",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Eggs grow",
+        "description": "Medicines help several eggs mature"
+      },
+      {
+        "number": "2",
+        "title": "Eggs collected",
+        "description": "Retrieved from the ovaries"
+      },
+      {
+        "number": "3",
+        "title": "Fertilised in lab",
+        "description": "Combined with sperm"
+      },
+      {
+        "number": "4",
+        "title": "Embryo transferred",
+        "description": "Placed in the uterus"
+      }
+    ],
+    "sectionHeadings": [
+      "How does it work?",
+      "What is ICSI?",
+      "Who may need IVF?",
+      "What affects success?",
+      "Legal eligibility in India"
+    ],
+    "overview": "IVF, or in vitro fertilisation, is a fertility treatment in which eggs and sperm are joined in a laboratory to create embryos. An embryo is then place..."
+  },
+  {
+    "index": 78,
+    "id": "art-078",
+    "specialty": "ivf",
+    "slug": "step-by-step-ivf-treatment-process",
+    "title": "Step-by-Step IVF Treatment Process",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "A typical IVF cycle",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Day 1 to 2",
+        "description": "Baseline scan and blood tests Days 2 to 12 Daily hormone injections; monitoring scans 7 About 2 weeks later Pregnancy blood test"
+      },
+      {
+        "number": "2",
+        "title": "Trigger",
+        "description": "Final injection about 34 to 36 hours before retrieval"
+      },
+      {
+        "number": "3",
+        "title": "Retrieval",
+        "description": "Eggs collected under sedation 5 Days 1 to 5 Embryos grow in the lab"
+      },
+      {
+        "number": "4",
+        "title": "6",
+        "description": "Transfer Embryo placed in the uterus"
+      }
+    ],
+    "sectionHeadings": [
+      "Step 1: Assessment and planning",
+      "Step 2: Ovarian stimulation",
+      "Step 3: Monitoring",
+      "Step 4: Trigger injection",
+      "Step 5: Egg retrieval",
+      "Step 6: Sperm preparation",
+      "Step 7: Fertilisation",
+      "Step 8: Embryo culture",
+      "Step 9: Embryo transfer",
+      "Step 10: Waiting and the pregnancy test",
+      "Frozen embryo transfer"
+    ],
+    "overview": "An IVF cycle follows a sequence of carefully timed steps. Knowing what happens at each stage helps you plan and feel more in control. A typical fresh ..."
+  },
+  {
+    "index": 79,
+    "id": "art-079",
+    "specialty": "ivf",
+    "slug": "ivf-versus-iui",
+    "title": "IVF Versus IUI",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How IUI works",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Monitoring",
+        "description": "Follicle growth tracked with scans"
+      },
+      {
+        "number": "2",
+        "title": "Trigger",
+        "description": "Ovulation timed with an injection or test"
+      },
+      {
+        "number": "3",
+        "title": "Sperm washed",
+        "description": "Best sperm concentrated in the lab"
+      },
+      {
+        "number": "4",
+        "title": "Insemination",
+        "description": "Sperm placed in the uterus with a thin catheter"
+      }
+    ],
+    "sectionHeadings": [
+      "What is IUI?",
+      "What is IVF?",
+      "Comparison",
+      "Who may IUI suit?",
+      "Who may IVF suit?",
+      "How specialists decide",
+      "How many IUI cycles should you try?"
+    ],
+    "overview": "IUI and IVF are two of the most common fertility treatments. They work very differently and suit different situations. Many couples start with simpler..."
+  },
+  {
+    "index": 80,
+    "id": "art-080",
+    "specialty": "ivf",
+    "slug": "understanding-egg-retrieval",
+    "title": "Understanding Egg Retrieval",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Egg retrieval day",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Arrive fasting",
+        "description": "About 34 to 36 hours after trigger"
+      },
+      {
+        "number": "2",
+        "title": "Sedation",
+        "description": "Light anaesthesia for comfort"
+      },
+      {
+        "number": "3",
+        "title": "Retrieval",
+        "description": "Needle guided by ultrasound"
+      },
+      {
+        "number": "4",
+        "title": "Recovery",
+        "description": "Rest for 1 to 2 hours; go home"
+      }
+    ],
+    "sectionHeadings": [
+      "Before the procedure",
+      "What happens during retrieval?",
+      "How many eggs will be collected?",
+      "Recovery",
+      "OHSS: what to watch for",
+      "Other risks",
+      "What happens next?"
+    ],
+    "overview": "Egg retrieval, also called oocyte pick-up, is the step in IVF when mature eggs are collected from the ovaries. It is a short, minor procedure, usually..."
+  },
+  {
+    "index": 81,
+    "id": "art-081",
+    "specialty": "ivf",
+    "slug": "embryo-transfer-explained",
+    "title": "Embryo Transfer Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Embryo transfer",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Embryo chosen",
+        "description": "Best embryo selected by the embryologist"
+      },
+      {
+        "number": "2",
+        "title": "Ultrasound guidance",
+        "description": "Abdominal scan shows the uterus"
+      },
+      {
+        "number": "3",
+        "title": "Gentle placement",
+        "description": "Thin catheter places the embryo"
+      },
+      {
+        "number": "4",
+        "title": "Rest briefly",
+        "description": "Then resume normal light activity"
+      }
+    ],
+    "sectionHeadings": [
+      "Fresh or frozen transfer?",
+      "How many embryos are transferred?",
+      "What happens during the procedure?",
+      "After the transfer",
+      "The two-week wait",
+      "If the test is negative"
+    ],
+    "overview": "Embryo transfer is the step in IVF where an embryo is placed into the uterus. It is usually quick, simple and painless, much like a smear test...."
+  },
+  {
+    "index": 82,
+    "id": "art-082",
+    "specialty": "ivf",
+    "slug": "understanding-embryo-freezing",
+    "title": "Understanding Embryo Freezing",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "How does it work?",
+      "Why are embryos frozen?",
+      "How well do embryos survive thawing?",
+      "Is it safe for babies?",
+      "How long can embryos be stored?",
+      "Decisions to make",
+      "Frozen embryo transfer"
+    ],
+    "overview": "Embryo freezing, also called cryopreservation, allows good-quality embryos from an IVF cycle to be stored for future use. It has become a routine and ..."
+  },
+  {
+    "index": 83,
+    "id": "art-083",
+    "specialty": "ivf",
+    "slug": "common-reasons-for-ivf-treatment",
+    "title": "Common Reasons for IVF Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "1. Blocked or damaged fallopian tubes",
+      "2. Male factor infertility",
+      "3. Endometriosis",
+      "4. Ovulation disorders and PCOS",
+      "5. Reduced egg reserve and age",
+      "6. Unexplained infertility",
+      "7. Failed IUI cycles",
+      "8. Genetic conditions",
+      "9. Fertility preservation",
+      "10. Recurrent pregnancy loss",
+      "Treating the cause first"
+    ],
+    "overview": "IVF is recommended for a range of fertility problems. Sometimes it is the first choice; other times it is used after simpler treatments have not worke..."
+  },
+  {
+    "index": 84,
+    "id": "art-084",
+    "specialty": "ivf",
+    "slug": "what-to-expect-during-ivf-treatment",
+    "title": "What to Expect During IVF Treatment",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Injections",
+      "Common side effects during stimulation",
+      "Clinic visits",
+      "Work and daily life",
+      "Travelling for treatment",
+      "The emotional side",
+      "Possible outcomes at each stage",
+      "Warning signs: contact your clinic urgently"
+    ],
+    "overview": "Knowing what IVF actually feels like day to day can make treatment much less daunting. While every person's experience is different, here is what many..."
+  },
+  {
+    "index": 85,
+    "id": "art-085",
+    "specialty": "ivf",
+    "slug": "emotional-and-physical-preparation-for-ivf",
+    "title": "Emotional and Physical Preparation for IVF",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Physical preparation for women",
+      "Physical preparation for men",
+      "A balanced diet",
+      "Emotional preparation",
+      "Practical preparation",
+      "Questions to ask your specialist"
+    ],
+    "overview": "Preparing for IVF is about giving yourself the best possible chance of success and feeling ready for the journey ahead. Preparation ideally begins abo..."
+  },
+  {
+    "index": 86,
+    "id": "art-086",
+    "specialty": "bone-marrow-transplant",
+    "slug": "what-is-a-bone-marrow-transplant",
+    "title": "What Is a Bone Marrow Transplant?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "The idea behind a transplant",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Diseased marrow",
+        "description": "Not making healthy blood cells"
+      },
+      {
+        "number": "2",
+        "title": "Conditioning",
+        "description": "Chemotherapy clears the old marrow"
+      },
+      {
+        "number": "3",
+        "title": "New stem cells",
+        "description": "Healthy cells given through a drip"
+      },
+      {
+        "number": "4",
+        "title": "Engraftment",
+        "description": "New marrow starts making blood"
+      }
+    ],
+    "sectionHeadings": [
+      "What does bone marrow do?",
+      "How does a transplant work?",
+      "BMT or stem cell transplant?",
+      "The main types",
+      "Why is it done?",
+      "Is it a cure?"
+    ],
+    "overview": "A bone marrow transplant (BMT) replaces damaged or diseased bone marrow with healthy blood- forming stem cells. Despite its name, it is not surgery. T..."
+  },
+  {
+    "index": 87,
+    "id": "art-087",
+    "specialty": "bone-marrow-transplant",
+    "slug": "who-may-need-a-bone-marrow-transplant",
+    "title": "Who May Need a Bone Marrow Transplant?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Blood cancers",
+      "Non-cancerous conditions",
+      "Who is a suitable candidate?",
+      "Timing matters",
+      "The evaluation"
+    ],
+    "overview": "Bone marrow transplant is recommended for a range of blood cancers and non-cancerous blood disorders. The decision depends on the condition, how it re..."
+  },
+  {
+    "index": 88,
+    "id": "art-088",
+    "specialty": "bone-marrow-transplant",
+    "slug": "autologous-versus-allogeneic-transplant",
+    "title": "Autologous Versus Allogeneic Transplant",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Autologous transplant",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Collect",
+        "description": "Patient's own stem cells collected"
+      },
+      {
+        "number": "2",
+        "title": "Store",
+        "description": "Frozen in the lab"
+      },
+      {
+        "number": "3",
+        "title": "High-dose therapy",
+        "description": "Chemotherapy given"
+      },
+      {
+        "number": "4",
+        "title": "Return",
+        "description": "Patient's cells infused to rebuild marrow"
+      }
+    ],
+    "sectionHeadings": [
+      "Autologous transplant (\"auto\")",
+      "Allogeneic transplant (\"allo\")",
+      "Comparison",
+      "How is the type chosen?"
+    ],
+    "overview": "There are two main types of bone marrow transplant. The key difference is where the stem cells come from: your own body or a donor. Each has its own u..."
+  },
+  {
+    "index": 89,
+    "id": "art-089",
+    "specialty": "bone-marrow-transplant",
+    "slug": "understanding-stem-cell-transplantation",
+    "title": "Understanding Stem Cell Transplantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Peripheral blood stem cell collection",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Mobilisation",
+        "description": "Injections move stem cells into the blood"
+      },
+      {
+        "number": "2",
+        "title": "Apheresis",
+        "description": "Blood passes through a collection machine"
+      },
+      {
+        "number": "3",
+        "title": "Collection",
+        "description": "Stem cells separated; rest returned"
+      },
+      {
+        "number": "4",
+        "title": "Processing",
+        "description": "Cells counted, stored or infused"
+      }
+    ],
+    "sectionHeadings": [
+      "What are blood-forming stem cells?",
+      "The three sources of stem cells",
+      "Comparison",
+      "Is donating stem cells safe?",
+      "Processing the cells"
+    ],
+    "overview": "Blood-forming stem cells are the \"seed\" cells from which all blood cells grow. In a transplant, these stem cells are collected, sometimes stored, and ..."
+  },
+  {
+    "index": 90,
+    "id": "art-090",
+    "specialty": "bone-marrow-transplant",
+    "slug": "finding-a-suitable-bone-marrow-donor",
+    "title": "Finding a Suitable Bone Marrow Donor",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "The donor search",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "HLA typing",
+        "description": "Patient's tissue type tested"
+      },
+      {
+        "number": "2",
+        "title": "Siblings tested",
+        "description": "About 1 in 4 chance of a full match"
+      },
+      {
+        "number": "3",
+        "title": "Family half-match",
+        "description": "Parents, children or siblings considered"
+      },
+      {
+        "number": "4",
+        "title": "Registry search",
+        "description": "Unrelated volunteers worldwide"
+      }
+    ],
+    "sectionHeadings": [
+      "What is HLA matching?",
+      "Unlike blood groups",
+      "Who can be a donor?",
+      "How long does the search take?",
+      "Choosing between donors",
+      "What is involved for the donor?",
+      "Legal and ethical points"
+    ],
+    "overview": "For an allogeneic transplant, finding the right donor is a crucial step. The donor's tissue type needs to match the patient's as closely as possible t..."
+  },
+  {
+    "index": 91,
+    "id": "art-091",
+    "specialty": "bone-marrow-transplant",
+    "slug": "what-happens-during-transplantation",
+    "title": "What Happens During Transplantation?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "The transplant timeline",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Pre-transplant",
+        "description": "Tests, central line, donor collection Day -7 to -1 Conditioning chemotherapy"
+      },
+      {
+        "number": "2",
+        "title": "Day 0",
+        "description": "Stem cell infusion"
+      },
+      {
+        "number": "3",
+        "title": "Days 1 to 21",
+        "description": "Low counts; protective care 5 Engraftment Counts recover"
+      },
+      {
+        "number": "4",
+        "title": "6",
+        "description": "Day +100 Key recovery milestone"
+      }
+    ],
+    "sectionHeadings": [
+      "Before admission",
+      "Conditioning (around Day -7 to Day -1)",
+      "Day 0: stem cell infusion",
+      "Waiting for engraftment (Day +1 to about Day +21)",
+      "Engraftment",
+      "Discharge",
+      "The first 100 days"
+    ],
+    "overview": "A bone marrow transplant is a carefully planned journey that takes several weeks in hospital and several months of recovery. Transplant teams count da..."
+  },
+  {
+    "index": 92,
+    "id": "art-092",
+    "specialty": "bone-marrow-transplant",
+    "slug": "recovery-after-bone-marrow-transplantation",
+    "title": "Recovery After Bone Marrow Transplantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Recovery milestones",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Weeks 1 to 4 after discharge",
+        "description": "Frequent clinic visits"
+      },
+      {
+        "number": "2",
+        "title": "Day +100",
+        "description": "Key milestone; many restrictions eased"
+      },
+      {
+        "number": "3",
+        "title": "Months 3 to 12",
+        "description": "Immune system rebuilds"
+      },
+      {
+        "number": "4",
+        "title": "After 1 year",
+        "description": "Re-vaccination; return to routine"
+      }
+    ],
+    "sectionHeadings": [
+      "The first 100 days",
+      "Preventing infection",
+      "Food safety",
+      "Energy and activity",
+      "Medicines",
+      "Emotional recovery",
+      "Returning to normal life",
+      "Warning signs: contact your team immediately"
+    ],
+    "overview": "Recovery after a bone marrow transplant is gradual. While blood counts may recover within weeks, the immune system takes months to a year or more to r..."
+  },
+  {
+    "index": 93,
+    "id": "art-093",
+    "specialty": "bone-marrow-transplant",
+    "slug": "possible-complications-and-infections-after-bone-marrow-transplant",
+    "title": "Possible Complications and Infections After Bone Marrow Transplant",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Infections",
+      "Mucositis",
+      "Bleeding and anaemia",
+      "Graft failure",
+      "Graft-versus-host disease (GVHD)",
+      "Organ effects",
+      "Long-term effects",
+      "Reducing your risk",
+      "Warning signs: contact your team immediately"
+    ],
+    "overview": "Bone marrow transplant is a powerful treatment, but it carries significant risks because the body's blood and immune systems are temporarily weakened...."
+  },
+  {
+    "index": 94,
+    "id": "art-094",
+    "specialty": "bone-marrow-transplant",
+    "slug": "understanding-graft-versus-host-disease",
+    "title": "Understanding Graft-Versus-Host Disease",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How GVHD happens",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Donor immune cells",
+        "description": "Arrive with the transplant"
+      },
+      {
+        "number": "2",
+        "title": "Recognise \"foreign\" tissue",
+        "description": "Patient's cells look different"
+      },
+      {
+        "number": "3",
+        "title": "Attack",
+        "description": "Skin, gut, liver and other organs affected"
+      },
+      {
+        "number": "4",
+        "title": "Treatment",
+        "description": "Immune-suppressing medicines calm the reaction"
+      }
+    ],
+    "sectionHeadings": [
+      "Why does it happen?",
+      "Types of GVHD",
+      "Symptoms of acute GVHD",
+      "Symptoms of chronic GVHD",
+      "Risk factors",
+      "Prevention",
+      "Diagnosis",
+      "Treatment",
+      "Living with GVHD",
+      "When should you contact your team?"
+    ],
+    "overview": "Graft-versus-host disease (GVHD) is a complication that can occur after an allogeneic (donor) bone marrow transplant. It happens when immune cells fro..."
+  },
+  {
+    "index": 95,
+    "id": "art-095",
+    "specialty": "bone-marrow-transplant",
+    "slug": "life-after-bone-marrow-transplantation",
+    "title": "Life After Bone Marrow Transplantation",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Long-term follow-up",
+      "Re-vaccination",
+      "Returning to work and school",
+      "Fertility and family planning",
+      "Emotional health",
+      "Healthy habits",
+      "Travel"
+    ],
+    "overview": "Many people go on to live full, active lives after a bone marrow transplant. Life after transplant involves gradually returning to normal routines whi..."
+  },
+  {
+    "index": 96,
+    "id": "art-096",
+    "specialty": "kidney-transplant",
+    "slug": "understanding-chronic-kidney-disease",
+    "title": "Understanding Chronic Kidney Disease",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "What do the kidneys do?",
+      "The five stages of CKD",
+      "Symptoms",
+      "Main causes",
+      "Diagnosis",
+      "Treatment options",
+      "When kidneys fail"
+    ],
+    "overview": "Chronic kidney disease (CKD) means the kidneys are gradually losing their ability to filter waste and excess fluid from the blood. It often develops s..."
+  },
+  {
+    "index": 97,
+    "id": "art-097",
+    "specialty": "kidney-transplant",
+    "slug": "when-does-a-patient-need-a-kidney-transplant",
+    "title": "When Does a Patient Need a Kidney Transplant?",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "When is it recommended?",
+      "Pre-emptive transplant",
+      "Transplant vs dialysis",
+      "Who is eligible?",
+      "Who may not be suitable?",
+      "The evaluation process"
+    ],
+    "overview": "A kidney transplant is considered when the kidneys have failed or are close to failing. For many patients, transplantation offers longer life and bett..."
+  },
+  {
+    "index": 98,
+    "id": "art-098",
+    "specialty": "kidney-transplant",
+    "slug": "kidney-transplant-procedure-explained",
+    "title": "Kidney Transplant Procedure Explained",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "How the new kidney connects",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Placement",
+        "description": "Lower abdomen, right or left side"
+      },
+      {
+        "number": "2",
+        "title": "Artery",
+        "description": "Joined to an artery supplying the leg"
+      },
+      {
+        "number": "3",
+        "title": "Vein",
+        "description": "Joined to a nearby vein"
+      },
+      {
+        "number": "4",
+        "title": "Ureter",
+        "description": "Connected to the bladder; urine flows"
+      }
+    ],
+    "sectionHeadings": [
+      "Where is the new kidney placed?",
+      "What happens to the old kidneys?",
+      "How is the kidney connected?",
+      "When does the new kidney start working?",
+      "Preventing rejection",
+      "Special types of transplant",
+      "How long does a transplanted kidney last?"
+    ],
+    "overview": "A kidney transplant places a healthy kidney from a donor into a person whose kidneys have failed. One healthy kidney can do the work of two. This arti..."
+  },
+  {
+    "index": 99,
+    "id": "art-099",
+    "specialty": "kidney-transplant",
+    "slug": "living-donor-versus-deceased-donor-transplantation",
+    "title": "Living Donor Versus Deceased Donor Transplantation",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Living donor transplant",
+      "Deceased donor transplant",
+      "Comparison",
+      "Who can be a living donor in India?",
+      "International patients",
+      "Is living donation safe for the donor?",
+      "Organ donation pledges"
+    ],
+    "overview": "A donated kidney can come from a living person or from someone who has died. Both can be life- changing. Understanding the differences helps patients ..."
+  },
+  {
+    "index": 100,
+    "id": "art-100",
+    "specialty": "kidney-transplant",
+    "slug": "how-is-kidney-donor-compatibility-assessed",
+    "title": "How Is Kidney Donor Compatibility Assessed?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Compatibility testing",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Blood group",
+        "description": "Checks ABO compatibility"
+      },
+      {
+        "number": "2",
+        "title": "HLA typing",
+        "description": "Compares tissue markers"
+      },
+      {
+        "number": "3",
+        "title": "Antibody screen",
+        "description": "Checks recipient antibodies against donors"
+      },
+      {
+        "number": "4",
+        "title": "Crossmatch",
+        "description": "Final test mixing donor cells with recipient blood"
+      }
+    ],
+    "sectionHeadings": [
+      "1. Blood group (ABO) compatibility",
+      "2. HLA tissue typing",
+      "3. Antibody screening",
+      "4. Crossmatch test",
+      "5. Donor health assessment",
+      "What if the donor is not compatible?",
+      "How long does testing take?"
+    ],
+    "overview": "Before a kidney transplant, doctors carry out several tests to check whether a donor's kidney is likely to be accepted by the recipient's immune syste..."
+  },
+  {
+    "index": 101,
+    "id": "art-101",
+    "specialty": "kidney-transplant",
+    "slug": "preparing-for-kidney-transplantation",
+    "title": "Preparing for Kidney Transplantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Preparation pathway",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Medical work-up",
+        "description": "Recipient and donor tests"
+      },
+      {
+        "number": "2",
+        "title": "Fitness and vaccines",
+        "description": "Infections treated; vaccines updated"
+      },
+      {
+        "number": "3",
+        "title": "Legal approval",
+        "description": "Documents and committee clearance"
+      },
+      {
+        "number": "4",
+        "title": "Surgery scheduled",
+        "description": "Admission planned"
+      }
+    ],
+    "sectionHeadings": [
+      "Medical preparation for the recipient",
+      "Medical preparation for the living donor",
+      "Getting healthy",
+      "Emotional preparation",
+      "Legal documentation in India",
+      "Practical preparation",
+      "Before admission",
+      "When should you contact your team?"
+    ],
+    "overview": "Preparing well for a kidney transplant helps surgery go smoothly and supports long-term success. Preparation involves medical tests, lifestyle changes..."
+  },
+  {
+    "index": 102,
+    "id": "art-102",
+    "specialty": "kidney-transplant",
+    "slug": "what-happens-during-kidney-transplant-surgery",
+    "title": "What Happens During Kidney Transplant Surgery?",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Surgery day",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Admission",
+        "description": "Final checks and crossmatch"
+      },
+      {
+        "number": "2",
+        "title": "Donor surgery",
+        "description": "Keyhole removal of one kidney"
+      },
+      {
+        "number": "3",
+        "title": "Recipient surgery",
+        "description": "New kidney connected"
+      },
+      {
+        "number": "4",
+        "title": "Recovery",
+        "description": "Close monitoring in the transplant unit"
+      }
+    ],
+    "sectionHeadings": [
+      "Admission",
+      "The donor's surgery",
+      "The recipient's surgery",
+      "Waking up",
+      "The first few days",
+      "Possible risks of surgery",
+      "Family support"
+    ],
+    "overview": "For living donor transplants, the donor and recipient usually have surgery on the same day, often in adjoining operating theatres. Here is what typica..."
+  },
+  {
+    "index": 103,
+    "id": "art-103",
+    "specialty": "kidney-transplant",
+    "slug": "recovery-after-kidney-transplantation",
+    "title": "Recovery After Kidney Transplantation",
+    "hasOriginalDiagram": true,
+    "originalDiagramTitle": "Recovery timeline",
+    "originalSteps": [
+      {
+        "number": "1",
+        "title": "Week 1",
+        "description": "Hospital monitoring; walking starts"
+      },
+      {
+        "number": "2",
+        "title": "Weeks 2 to 6",
+        "description": "Frequent blood tests; stent removal"
+      },
+      {
+        "number": "3",
+        "title": "Months 2 to 3",
+        "description": "Medicines adjusted; visits reduce"
+      },
+      {
+        "number": "4",
+        "title": "After 3 months",
+        "description": "Return to most normal activities"
+      }
+    ],
+    "sectionHeadings": [
+      "After discharge",
+      "Medicines",
+      "Self-monitoring at home",
+      "Wound care and activity",
+      "Diet and fluids",
+      "Signs of rejection",
+      "Signs of infection",
+      "Returning to normal life",
+      "When should you contact your team?"
+    ],
+    "overview": "The first three months after a kidney transplant are the most important for recovery. This is when the risk of rejection and infection is highest and ..."
+  },
+  {
+    "index": 104,
+    "id": "art-104",
+    "specialty": "kidney-transplant",
+    "slug": "understanding-immunosuppressant-medicines",
+    "title": "Understanding Immunosuppressant Medicines",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "How do they work?",
+      "Common types",
+      "Blood level monitoring",
+      "Possible side effects",
+      "Drug and food interactions",
+      "Tips for taking medicines safely",
+      "What if I miss a dose?",
+      "When should you contact your team?"
+    ],
+    "overview": "After a transplant, the body's immune system sees the new organ as foreign and tries to attack it. Immunosuppressant, or anti-rejection, medicines low..."
+  },
+  {
+    "index": 105,
+    "id": "art-105",
+    "specialty": "kidney-transplant",
+    "slug": "life-after-kidney-transplantation",
+    "title": "Life After Kidney Transplantation",
+    "hasOriginalDiagram": false,
+    "originalDiagramTitle": null,
+    "originalSteps": null,
+    "sectionHeadings": [
+      "Long-term follow-up",
+      "Protecting your kidney",
+      "Healthy lifestyle",
+      "Preventing infections",
+      "Work and daily life",
+      "Travel",
+      "Pregnancy and family planning",
+      "Emotional wellbeing",
+      "When should you contact your team?"
+    ],
+    "overview": "A successful kidney transplant can give people the freedom to work, travel, exercise and enjoy family life without dialysis. Protecting the new kidney..."
+  }
+]

@@ -1,4 +1,50 @@
 ---
-return Astro.redirect('/en/cost/oncology/');
+/**
+ * src/pages/en/cost/index.astro
+ * Nuhavi Health — Costs Overview
+ *
+ * Integrated from Nuhavi Site Preview (cost.html).
+ * Source of truth: Nuhavi Site Preview.zip
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "Costs | Nuhavi Health";
+const pageDescription = "Know the full cost before you travel. How hospital estimates are prepared, what usually changes the final bill, and how our own charges are shared with you.";
 ---
 
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Costs</span></nav><p class="nh-eyebrow">Costs</p><h1 class="nh-h1">Know the full cost before you travel.</h1><p class="nh-lede">How hospital estimates are prepared, what usually changes the final bill, and how our own charges are shared with you.</p></div></div></header>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Hospital estimates</p><h2 class="nh-h2">Written, itemised and compared side by side.</h2></div>
+<div class="nh-stack"><ul class="nh-ticks"><li>Written estimates from two or three accredited hospitals for your case</li><li>Each one itemised: surgery or procedure, room and nursing, medicines, tests and implants</li><li>Currency, validity date and expected time in India stated on every estimate</li><li>Your coordinator explains the differences, line by line</li></ul><p class="nh-muted">An estimate is based on the records you send. The hospital confirms the final plan after examining you.</p></div>
+</div></section>
+<section class="nh-section nh-white"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">What is in an estimate</p><h2 class="nh-h2">Usually included, and usually not.</h2></div>
+<div class="nh-compare">
+<div><h3 class="nh-h3">Usually included</h3><ul class="nh-ticks"><li>Surgeon and anaesthesia fees</li><li>Room and nursing for the planned stay</li><li>Routine medicines and consumables</li><li>Standard tests during the stay</li></ul></div>
+<div><h3 class="nh-h3">Usually not included</h3><ul class="nh-dashes"><li>Tests needed before you travel</li><li>Special drugs or implants beyond the plan</li><li>Intensive care beyond the planned stay</li><li>Flights, visa fees and accommodation outside hospital</li></ul></div>
+</div></div></section>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">What changes the cost</p><h2 class="nh-h2">Why two estimates for the same treatment can differ.</h2></div>
+<dl class="nh-defs"><div><dt>Stage and severity</dt><dd>More advanced disease can need more extensive treatment or a longer stay.</dd></div><div><dt>Technique</dt><dd>Robotic, minimally invasive or open surgery carry different costs.</dd></div><div><dt>Implants and medicines</dt><dd>The brand and type of implant or drug can change the total significantly.</dd></div><div><dt>Room category</dt><dd>Shared, single and suite rooms are priced differently.</dd></div><div><dt>Length of stay</dt><dd>Each extra day in hospital adds room, nursing and medicine charges.</dd></div><div><dt>Complications</dt><dd>Unplanned care is billed separately. We explain how each hospital handles this before you travel.</dd></div></dl>
+</div></section>
+<section class="nh-section nh-band" id="our-charges"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Our charges</p><h2 class="nh-h2">No surprises from us.</h2><p class="nh-lede">Before you commit to anything, you receive in writing every cost involved, including any charge from Nuhavi and what it covers.</p></div>
+<div class="nh-stack"><ul class="nh-ticks"><li>Hospital charges are set out in the hospital's own written estimate</li><li>Any Nuhavi charge, and what it covers, is stated separately in writing</li><li>Travel and accommodation costs are shown separately from treatment</li><li>Nothing is payable to send an enquiry or to receive our first response</li></ul></div></div></section>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Refunds</p><h2 class="nh-h2">Cancellations and refunds.</h2></div>
+<div class="nh-stack nh-prose"><p><span class="nh-fill">[Refund and cancellation terms for any Nuhavi charge, once confirmed]</span></p><p>Hospital deposits and refunds follow each hospital's own policy, which we share with you in writing before you pay anything. Full terms are in our <a href="/en/terms/">Terms of use</a>.</p></div>
+</div></section>
+<section class="nh-section nh-white nh-tight"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Cost guides</p><h2 class="nh-h2">Typical ranges by treatment.</h2><p class="nh-lede">Guides are being added for more treatments. For any other treatment, ask for a written estimate for your case.</p></div>
+<div class="nh-grid nh-g2">
+<a class="nh-card" href="/en/cost/oncology/"><h3 class="nh-h3">Cancer treatment cost</h3><p class="nh-muted">Ranges for surgery, chemotherapy, radiotherapy and PET-CT, from partner hospitals' written estimates.</p><span class="nh-more">See ranges</span></a>
+<a class="nh-card" href="/en/knowledge-centre/orthopedics/"><h3 class="nh-h3">Joint replacement cost</h3><p class="nh-muted">Ranges for knee and hip replacement, from partner hospitals' written estimates.</p><span class="nh-more">See ranges</span></a>
+</div></div></section>
+<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Get an estimate for your case.</h2><p class="nh-lede">Send your reports and receive itemised written estimates from two or three hospitals.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a></div></div></section>
+</div>
+</BaseLayout>

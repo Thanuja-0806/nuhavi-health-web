@@ -1,142 +1,23 @@
 ---
 /**
  * src/pages/en/terms/index.astro
- * Terms & Conditions
+ * Terms of Service | Nuhavi Health
+ *
+ * Integrated from Nuhavi Site Preview (terms.html).
+ * Source of truth: Nuhavi Site Preview.zip
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "Terms of Service | Nuhavi Health";
+const pageDescription = "The terms governing your use of Nuhavi Health services.";
 ---
 
-<BaseLayout
-  title="Terms & Conditions | Nuhavi Health"
-  description="Terms and conditions governing the coordination services provided by Nuhavi Health."
->
-  <div class="page-container">
-    <header class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/en/">Home</a></li>
-            <li aria-current="page">Terms and Conditions</li>
-          </ol>
-        </nav>
-        <span class="eyebrow">LEGAL AGREEMENT</span>
-        <h1 class="page-title">Terms & Conditions</h1>
-        <p class="page-deck">
-          Please review the terms governing our coordination role, communication protocols, and scope of service.
-        </p>
-      </div>
-    </header>
-
-    <section class="legal-section">
-      <div class="container">
-        <div class="legal-content">
-          <h2>1. Coordination Service Only</h2>
-          <p>
-            Nuhavi Health operates strictly as an independent healthcare facilitator and medical travel coordinator. We do not provide clinical diagnosis, medical care, surgery, nursing, or prescriptions. All medical evaluations, treatments, and care plans are formulated and executed by independent, licensed hospital staff and doctors in India.
-          </p>
-
-          <h2>2. Non-Binding Nature of Estimates</h2>
-          <p>
-            All cost estimates, duration forecasts, and treatment suggestions relayed by Nuhavi Health are preliminary and issued by partner hospitals based solely on the reports submitted. In-person clinical examinations and repeat scans upon hospital arrival may require modifications to the final treatment protocol or cost.
-          </p>
-
-          <h2>3. Travel & Visa Responsibility</h2>
-          <p>
-            While Nuhavi Health assists with medical visa invitation letters and logistics guidance, final visa issuance and entry permissions remain under the sole discretion of the Government of India immigration authorities.
-          </p>
-        </div>
-      </div>
-    </section>
-  </div>
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Legal</span> <span aria-hidden="true">/</span> <span aria-current="page">Terms of use</span></nav><p class="nh-eyebrow">Legal</p><h1 class="nh-h1">Terms of use</h1><p class="nh-lede">The terms that apply when you use this website or our coordination services.</p></div></div></header>
+<section class="nh-section"><div class="nh-wrap nh-legal">
+<nav aria-label="On this page" class="nh-toc"><strong class="nh-small" style="color:var(--heading)">On this page</strong><a href="#about">About these terms</a><a href="#service">Our service</a><a href="#estimates">Estimates</a><a href="#charges">Our charges and refunds</a><a href="#travel">Travel and visas</a><a href="#your-part">Your part</a><a href="#liability">Limits of our liability</a><a href="#website">Use of this website</a><a href="#law">Governing law</a></nav>
+<div class="nh-legal-body"><p class="nh-meta">Last updated: <span class="nh-fill">[date of publication]</span></p><section id="about"><h2>About these terms</h2><p>These terms apply between you and Nuhavi Health Private Limited. By using this website or our services, you agree to them. Additional terms for a specific service will be shared with you in writing.</p></section><section id="service"><h2>Our service</h2><p>Nuhavi is a doctor-led healthcare coordination organisation. We review records, identify suitable hospitals and specialists, and coordinate your journey. Diagnosis and treatment are provided by the hospital and its specialists, who are responsible for your clinical care.</p></section><section id="estimates"><h2>Estimates</h2><p>Hospital estimates are prepared by the hospitals, based on the records available. They are not final bills. The final cost depends on the hospital's examination and the treatment you receive. We explain what is and is not included, but we cannot guarantee a hospital's final charges.</p></section><section id="charges"><h2>Our charges and refunds</h2><p>Any charge from Nuhavi, what it covers and when it is payable will be agreed with you in writing before you commit. <span class="nh-fill">[Refund and cancellation terms, once confirmed]</span></p></section><section id="travel"><h2>Travel and visas</h2><p>You are responsible for your visa application, travel documents and travel insurance. We help with hospital invitation letters, but visa decisions are made by the Government of India.</p></section><section id="your-part"><h2>Your part</h2><ul><li>Give accurate and complete information about the patient's health.</li><li>Follow the advice of the treating hospital.</li><li>Pay hospitals and other providers as agreed with them.</li></ul></section><section id="liability"><h2>Limits of our liability</h2><p>We take care in choosing hospitals and specialists, but we are not liable for clinical decisions or treatment outcomes, which are the responsibility of the treating hospital. Nothing in these terms limits liability that cannot be limited by law.</p></section><section id="website"><h2>Use of this website</h2><p>Content on this website is general information, not medical advice. See our <a href="/en/disclaimer/">medical disclaimer</a>. You may not copy or reuse our content for commercial purposes without permission.</p></section><section id="law"><h2>Governing law</h2><p>These terms are governed by the laws of India. Courts in Hyderabad, Telangana, have jurisdiction, without affecting any mandatory consumer rights you have in your country.</p></section></div></div></section>
+</div>
 </BaseLayout>
-
-<style>
-  .page-container {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-  }
-
-  .page-header {
-    background: linear-gradient(180deg, var(--color-mist) 0%, var(--color-paper) 100%);
-    padding: var(--space-8) 0 var(--space-6);
-    border-bottom: 1px solid rgba(20, 41, 75, 0.08);
-  }
-
-  .breadcrumb ol {
-    display: flex;
-    gap: var(--space-1);
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-3);
-    font-size: 0.875rem;
-    color: var(--color-slate);
-  }
-
-  .breadcrumb li + li::before {
-    content: "/";
-    margin-right: var(--space-1);
-    color: var(--color-slate);
-  }
-
-  .breadcrumb a {
-    color: var(--color-navy);
-    text-decoration: none;
-  }
-
-  .breadcrumb a:hover {
-    text-decoration: underline;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    font-size: 0.8125rem;
-    font-weight: var(--font-weight-subheading);
-    letter-spacing: 0.08em;
-    color: var(--color-gold-text);
-    text-transform: uppercase;
-    margin-bottom: var(--space-2);
-  }
-
-  .page-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: var(--font-weight-heading);
-    color: var(--color-navy);
-    line-height: var(--line-height-heading);
-    margin: 0 0 var(--space-3);
-  }
-
-  .page-deck {
-    font-size: 1.125rem;
-    font-weight: var(--font-weight-deck);
-    line-height: var(--line-height-body);
-    color: var(--color-slate);
-    max-width: 720px;
-    margin: 0;
-  }
-
-  .legal-section {
-    padding: var(--space-8) 0 var(--space-12);
-  }
-
-  .legal-content {
-    max-width: 760px;
-  }
-
-  .legal-content h2 {
-    color: var(--color-navy);
-    font-size: 1.375rem;
-    margin: var(--space-6) 0 var(--space-2);
-  }
-
-  .legal-content h2:first-of-type {
-    margin-top: 0;
-  }
-
-  .legal-content p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--color-ink);
-    margin-bottom: var(--space-4);
-  }
-</style>
-

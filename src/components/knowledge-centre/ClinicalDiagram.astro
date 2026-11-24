@@ -1,0 +1,423 @@
+---
+/**
+ * src/components/knowledge-centre/ClinicalDiagram.astro
+ * Illustrated Medical Flowchart for Nuhavi Health Knowledge Centre articles.
+ *
+ * Strict Visual Fidelity:
+ * Matches Reference Image 1 (Coronary Artery Infographic style):
+ * - Dark navy rounded title banner capsule at the top.
+ * - Light-blue tinted header boxes for each stage with dark numbered circular badge, bold title, and explanation.
+ * - Large, medically accurate, topic-specific anatomical illustrations for every single step.
+ * - Bold royal blue directional arrows connecting sequential steps.
+ * - Topic-specific status indicator pills (Healthy, Warning, Reduced, Occlusion/Critical, Procedural).
+ * - High-contrast dark navy clinical takeaway bar flanked by horizontal divider lines.
+ */
+import MedicalSvgIllustration from './MedicalSvgIllustration.astro';
+import type { ArticleDiagram } from '../../data/knowledgeData';
+
+interface Props {
+  diagram: ArticleDiagram;
+  specialtySlug?: string;
+}
+
+const { diagram, specialtySlug = 'cardiology' } = Astro.props;
+const steps = diagram?.steps || [];
+---
+
+{steps.length > 0 && (
+  <section class="clinical-flowchart-card" id="clinical-diagram" aria-label="Clinical Process Flowchart">
+    <!-- Reference Image 1 Style: Prominent Dark Navy Header Banner Capsule -->
+    <div class="flowchart-header-wrap">
+      <div class="flowchart-title-banner">
+        <h2 class="flowchart-title-text">{diagram.title}</h2>
+      </div>
+    </div>
+
+    <!-- Steps Grid with Directional Connectors -->
+    <div class="flowchart-steps-container">
+      <div class="flowchart-steps-row" style={`--total-steps: ${steps.length};`}>
+        {steps.map((step, idx) => (
+          <div class="flowchart-step-col">
+            <!-- Step Card -->
+            <div class="step-card">
+              <!-- Top Light-Blue Header Box (Matches Reference Image 1) -->
+              <div class="step-header-box">
+                <div class="step-num-circle">{step.number}</div>
+                <h3 class="step-card-title">{step.title}</h3>
+                <p class="step-card-desc">{step.description}</p>
+              </div>
+
+              <!-- Medical Illustration Viewport -->
+              <div class="step-illustration-box">
+                {step.imageUrl ? (
+                  <img src={step.imageUrl} alt={step.title} class="step-real-image" loading="lazy" />
+                ) : (
+                  <MedicalSvgIllustration
+                    illustrationKey={step.illustrationKey || `${specialtySlug}-step-${idx + 1}`}
+                    title={step.title}
+                    stepNumber={step.number}
+                    statusType={step.statusType}
+                    specialty={specialtySlug}
+                  />
+                )}
+              </div>
+
+              <!-- Status Indicator Badge (Matches Reference Image 1) -->
+              {step.status && (
+                <div class={`step-status-pill status-${step.statusType || 'info'}`}>
+                  {step.statusType === 'success' && (
+                    <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                  )}
+                  {step.statusType === 'warning' && (
+                    <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                  )}
+                  {step.statusType === 'alert' && (
+                    <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                    </svg>
+                  )}
+                  {step.statusType === 'danger' && (
+                    <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM6 9a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd" />
+                    </svg>
+                  )}
+                  {(!step.statusType || step.statusType === 'info') && (
+                    <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                    </svg>
+                  )}
+                  <span class="status-text">{step.status}</span>
+                </div>
+              )}
+            </div>
+
+            <!-- Directional Connecting Arrow (Matches Reference Image 1) -->
+            {idx < steps.length - 1 && (
+              <div class="flowchart-arrow-connector" aria-hidden="true">
+                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12h14M12 6l6 6-6 6" stroke="#0A58CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Takeaway Summary Bar at Bottom (Matches Reference Image 1) -->
+    {diagram.takeaway && (
+      <div class="flowchart-takeaway-row">
+        <div class="takeaway-flank-line" aria-hidden="true"></div>
+        <div class="takeaway-pill">
+          <span class="takeaway-text">{diagram.takeaway}</span>
+        </div>
+        <div class="takeaway-flank-line" aria-hidden="true"></div>
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  .clinical-flowchart-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-radius: 20px;
+    padding: 36px 28px;
+    margin-top: 16px;
+    margin-bottom: 48px;
+    box-shadow: 0 4px 20px rgba(15, 35, 64, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Title Banner Pill (Reference Image 1) */
+  .flowchart-header-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .flowchart-title-banner {
+    background: linear-gradient(135deg, #072844 0%, #0F3759 100%);
+    border-radius: 9999px;
+    padding: 10px 42px;
+    box-shadow: 0 4px 14px rgba(7, 40, 68, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    max-width: 90%;
+  }
+
+  .flowchart-title-text {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.45rem;
+    color: #FFFFFF;
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  /* Grid Layout */
+  .flowchart-steps-container {
+    width: 100%;
+    margin-bottom: 32px;
+  }
+
+  .flowchart-steps-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  @media (min-width: 640px) {
+    .flowchart-steps-row {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .flowchart-steps-row {
+      grid-template-columns: repeat(var(--total-steps, 4), 1fr);
+      gap: 16px;
+    }
+  }
+
+  .flowchart-step-col {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+  }
+
+  /* Step Card */
+  .step-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .step-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 35, 64, 0.08);
+  }
+
+  /* Step Header Box (Ice-Blue Capsule Header) */
+  .step-header-box {
+    background-color: #EDF5FD;
+    border-bottom: 1px solid #D6E8FA;
+    padding: 16px 14px 14px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-num-circle {
+    width: 32px;
+    height: 32px;
+    background-color: #072844;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(7, 40, 68, 0.2);
+  }
+
+  .step-card-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #072844;
+    margin: 0 0 6px 0;
+    line-height: 1.25;
+  }
+
+  .step-card-desc {
+    font-size: 0.8125rem;
+    color: #334155;
+    margin: 0;
+    line-height: 1.35;
+    min-height: 34px;
+  }
+
+  /* Illustration Viewport */
+  .step-illustration-box {
+    background-color: #FFFFFF;
+    height: 175px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .step-real-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    max-height: 175px;
+    border-radius: 8px;
+  }
+
+  /* Status Badges at Base of Card */
+  .step-status-pill {
+    margin: 8px 10px 12px 10px;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .status-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .status-text {
+    flex: 1;
+  }
+
+  /* Reference Image 1 Color Palettes */
+  .status-success {
+    background-color: #E8F5E9;
+    color: #1E4620;
+    border: 1.5px solid #C8E6C9;
+  }
+
+  .status-warning {
+    background-color: #FFF8E1;
+    color: #7A4F01;
+    border: 1.5px solid #FFE082;
+  }
+
+  .status-alert {
+    background-color: #FFEBE6;
+    color: #9A2400;
+    border: 1.5px solid #FFCC80;
+  }
+
+  .status-danger {
+    background-color: #FFEBEE;
+    color: #B71C1C;
+    border: 1.5px solid #FFCDD2;
+  }
+
+  .status-info {
+    background-color: #EDF5FD;
+    color: #0369A1;
+    border: 1.5px solid #BAE6FD;
+  }
+
+  /* Directional Connecting Arrows (Reference Image 1) */
+  .flowchart-arrow-connector {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .flowchart-arrow-connector {
+      display: flex;
+      position: absolute;
+      right: -13px;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .arrow-svg {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 1px 2px rgba(10, 88, 202, 0.2));
+    }
+  }
+
+  /* Clinical Takeaway Bar (Reference Image 1) */
+  .flowchart-takeaway-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .takeaway-flank-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #CBD5E1, transparent);
+  }
+
+  .takeaway-pill {
+    background: linear-gradient(135deg, #072844 0%, #0F3759 100%);
+    color: #FFFFFF;
+    border-radius: 9999px;
+    padding: 12px 36px;
+    max-width: 860px;
+    box-shadow: 0 4px 16px rgba(7, 40, 68, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .takeaway-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: center;
+    margin: 0;
+    display: block;
+  }
+
+  @media (max-width: 639px) {
+    .clinical-flowchart-card {
+      padding: 24px 14px;
+    }
+
+    .flowchart-title-banner {
+      padding: 8px 20px;
+    }
+
+    .flowchart-title-text {
+      font-size: 1.15rem;
+    }
+
+    .flowchart-takeaway-row {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .takeaway-flank-line {
+      display: none;
+    }
+
+    .takeaway-pill {
+      border-radius: 12px;
+      padding: 12px 18px;
+    }
+  }
+</style>

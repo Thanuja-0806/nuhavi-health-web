@@ -22,8 +22,9 @@ const currentPath = Astro.url.pathname;
 const isArabic = currentPath.startsWith('/ar') || Astro.props.lang === 'ar';
 const isRussian = currentPath.startsWith('/ru') || Astro.props.lang === 'ru';
 const isFrench = currentPath.startsWith('/fr') || Astro.props.lang === 'fr';
+const isBangla = currentPath.startsWith('/bn') || Astro.props.lang === 'bn';
 
-const lang: SupportedLang = Astro.props.lang || (isArabic ? 'ar' : isRussian ? 'ru' : isFrench ? 'fr' : 'en');
+const lang: SupportedLang = Astro.props.lang || (isArabic ? 'ar' : isRussian ? 'ru' : isFrench ? 'fr' : isBangla ? 'bn' : 'en');
 const dir: 'ltr' | 'rtl' = Astro.props.dir || (isArabic ? 'rtl' : 'ltr');
 
 const previewNotice = Astro.props.previewNotice || null;
@@ -32,12 +33,16 @@ const defaultTitle = isArabic
   ? "نوهـافي هيلث | رعاية طبية متخصصة في الهند"
   : isRussian
   ? "Nuhavi Health | Квалифицированная медицинская помощь в Индии"
+  : isBangla
+  ? "নুহাভি হেলথ | ভারতে বিশেষজ্ঞ চিকিৎসা সেবা"
   : "Nuhavi Health | Expert Medical Care in India";
 
 const defaultDescription = isArabic
   ? "تنسيق طبي متكامل بإشراف أطباء للمرضى الدوليين القادمين للعلاج في الهند."
   : isRussian
   ? "Координация медицинских поездок и лечения иностранных пациентов в ведущих клиниках Индии."
+  : isBangla
+  ? "ভারতে বিশেষজ্ঞ চিকিৎসা সেবা, চিকিৎসকদের সরাসরি নির্দেশনায়। আন্তর্জাতিক রোগীদের জন্য বিশ্বস্ত চিকিৎসা সমন্বয়।"
   : "Nuhavi Health coordinates trusted, seamless medical travel and healthcare journeys for international patients.";
 
 const {
@@ -47,6 +52,7 @@ const {
 
 // Import our design system tokens and baseline styles
 import '../styles/global.css';
+import '../styles/nuhavi-preview.css';
 
 // Import shared Header, Footer, and Floating Chat components
 import Header from '../components/common/Header.astro';
@@ -67,15 +73,15 @@ import ChatWidget from '../components/common/ChatWidget.astro';
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Fonts: Cormorant Garamond (Headings), Inter (UI & Body), IBM Plex Sans Arabic -->
+    <!-- Fonts: Cormorant Garamond (Headings), Inter (UI & Body), Manrope (Editorial/About), IBM Plex Sans Arabic, Noto Sans Bengali -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <!-- Accessible Skip to Content Link -->
     <a href="#main-content" class="skip-to-content">
-      {isArabic ? 'الانتقال إلى المحتوى الرئيسي' : isRussian ? 'Перейти к основному содержимому' : 'Skip to main content'}
+      {isArabic ? 'الانتقال إلى المحتوى الرئيسي' : isRussian ? 'Перейти к основному содержимому' : isBangla ? 'মূল বিষয়বস্তুতে যান' : 'Skip to main content'}
     </a>
 
     <!-- Global Header -->
