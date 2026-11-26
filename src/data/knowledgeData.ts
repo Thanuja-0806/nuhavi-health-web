@@ -801,6 +801,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Angioplasty is a minimally invasive procedure that opens a narrowed or blocked coronary artery without open surgery. In most cases a small mesh tube called a stent is placed to keep the artery open.",
+    "videoExplainer": {
+      "title": "How Angioplasty and Stenting Work",
+      "duration": "40 seconds",
+      "videoSrc": "/videos/nuhavi-cardiology-angioplasty-stenting.mp4",
+      "posterSrc": "/videos/poster-nuhavi-cardiology-angioplasty-stenting.jpg",
+      "captionsSrc": "/videos/nuhavi-cardiology-angioplasty-stenting.vtt",
+      "description": "A 40-second cinematic 3D medical explainer showing coronary artery blockage, catheter navigation, balloon angioplasty, and drug-eluting stent placement."
+    },
     "diagram": {
       "title": "Angioplasty in four steps",
       "takeaway": "Drug-eluting stents scaffold narrowed coronary arteries open to restore uninterrupted blood flow.",
@@ -2863,6 +2871,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Chemotherapy, often called chemo, uses medicines to destroy cancer cells or stop them from growing. For many patients it is a key part of treatment. Knowing what to expect can make it feel much more manageable.",
+    "videoExplainer": {
+      "title": "How Chemotherapy and Radiation Therapy Work",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/WhatsApp-Video-2026-11-24-at-6.34.23-PM.mp4",
+      "posterSrc": "/videos/poster-chemo-radiation.jpg",
+      "captionsSrc": "/videos/nuhavi-oncology-chemotherapy-radiation-therapy.vtt",
+      "description": "A clinical 3D medical animation explaining how chemotherapy travels through the bloodstream and how targeted radiation therapy damages cancer-cell DNA."
+    },
     "diagram": {
       "title": "A typical chemotherapy cycle",
       "takeaway": "Cyclic administration balances cytotoxic tumor reduction with bone marrow and organ recovery intervals.",
@@ -3082,6 +3098,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Radiation therapy, or radiotherapy, uses carefully targeted high-energy rays to destroy cancer cells. About half of all cancer patients receive radiation at some point. It is painless while it is being given, much like having an X-ray.",
+    "videoExplainer": {
+      "title": "How Chemotherapy and Radiation Therapy Work",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/WhatsApp-Video-2026-11-24-at-6.34.23-PM.mp4",
+      "posterSrc": "/videos/poster-chemo-radiation.jpg",
+      "captionsSrc": "/videos/nuhavi-oncology-chemotherapy-radiation-therapy.vtt",
+      "description": "A clinical 3D medical animation explaining how chemotherapy travels through the bloodstream and how targeted radiation therapy damages cancer-cell DNA."
+    },
     "diagram": {
       "title": "Your radiation therapy journey",
       "takeaway": "Stereotactic and targeted radiotherapy maximizes ionizing tumor damage while sparing surrounding healthy organs.",
@@ -5227,6 +5251,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Parkinson's disease is a long-term condition of the brain that mainly affects movement. It develops slowly, often over years. While there is no cure yet, treatment can control symptoms well and help people stay active and independent.",
+    "videoExplainer": {
+      "title": "How Deep Brain Stimulation Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.mp4",
+      "posterSrc": "/videos/poster-nuhavi-neurology-deep-brain-stimulation.jpg",
+      "captionsSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.vtt",
+      "description": "A 65-second cinematic 3D medical explainer illustrating how Deep Brain Stimulation regulates abnormal neural signals to reduce tremor and stiffness in Parkinson's disease and movement disorders."
+    },
     "diagram": {
       "title": "Parkinson's Neurodegenerative Pathophysiology & Management",
       "takeaway": "Restoring dopamine transmission through levodopa and targeted Deep Brain Stimulation restores motor fluency and tremor control.",
@@ -6157,6 +6189,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Deep Brain Stimulation (DBS) is a surgical treatment that uses mild electrical signals to calm abnormal brain activity that causes certain movement disorders. It is often described as a \"pacemaker for the brain\".",
+    "videoExplainer": {
+      "title": "How Deep Brain Stimulation Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.mp4",
+      "posterSrc": "/videos/poster-nuhavi-neurology-deep-brain-stimulation.jpg",
+      "captionsSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.vtt",
+      "description": "A 65-second cinematic 3D medical explainer illustrating how Deep Brain Stimulation regulates abnormal neural signals to reduce tremor and stiffness in Parkinson's disease and movement disorders."
+    },
     "diagram": {
       "title": "How DBS works",
       "takeaway": "High-frequency chronic stimulation of the subthalamic nucleus interrupts aberrant neural oscillatory loops, relieving Parkinsonian tremor and rigidity.",
@@ -7517,6 +7557,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Knee replacement is one of the most successful operations in modern medicine. But surgery is not the first step for knee pain. The right time depends on how much the knee affects your life, not just on what the X-ray shows.",
+    "videoExplainer": {
+      "title": "How Knee and Hip Replacement Surgery Works",
+      "duration": "43 seconds",
+      "videoSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.mp4",
+      "posterSrc": "/videos/poster-nuhavi-orthopedics-knee-hip-replacement.jpg",
+      "captionsSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.vtt",
+      "description": "A 43-second cinematic 3D medical animation illustrating healthy vs arthritic cartilage, total knee replacement components, and total hip replacement ball-and-socket reconstruction."
+    },
     "diagram": {
       "title": "Steps before deciding on surgery",
       "takeaway": "Total knee arthroplasty is indicated when advanced cartilage eburnation and nocturnal pain fail conservative non-operative measures.",
@@ -7710,6 +7758,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "The hip is a ball-and-socket joint that carries your body weight with every step. When it is badly damaged, walking and even sleeping can become painful. A total hip replacement replaces the damaged joint with an artificial one to relieve pain and restore movement.",
+    "videoExplainer": {
+      "title": "How Knee and Hip Replacement Surgery Works",
+      "duration": "43 seconds",
+      "videoSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.mp4",
+      "posterSrc": "/videos/poster-nuhavi-orthopedics-knee-hip-replacement.jpg",
+      "captionsSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.vtt",
+      "description": "A 43-second cinematic 3D medical animation illustrating healthy vs arthritic cartilage, total knee replacement components, and total hip replacement ball-and-socket reconstruction."
+    },
     "diagram": {
       "title": "Parts of a hip replacement",
       "takeaway": "The modular hip prosthesis restores anatomical hip articulation with low-friction, durable bearing surfaces.",
@@ -8806,6 +8862,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Osteoarthritis is the most common type of arthritis. It affects millions of people, especially after the age of 50. Although it cannot be reversed, there is a lot you can do to reduce pain and stay active.",
+    "videoExplainer": {
+      "title": "How Knee and Hip Replacement Surgery Works",
+      "duration": "43 seconds",
+      "videoSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.mp4",
+      "posterSrc": "/videos/poster-nuhavi-orthopedics-knee-hip-replacement.jpg",
+      "captionsSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.vtt",
+      "description": "A 43-second cinematic 3D medical animation illustrating healthy vs arthritic cartilage, total knee replacement components, and total hip replacement ball-and-socket reconstruction."
+    },
     "diagram": {
       "title": "Stages of osteoarthritis care",
       "takeaway": "Stepwise osteoarthritis management progresses from joint offloading and low-impact conditioning to joint-sparing injections and joint replacement.",
@@ -9824,6 +9888,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "\"Slip disc\" is a common term, but the disc does not actually slip out of place. The term describes a disc that has bulged or burst, pressing on nearby nerves. The good news is that most people improve without surgery.",
+    "videoExplainer": {
+      "title": "How Minimally Invasive Spine Surgery Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-spine-minimally-invasive-surgery.jpg",
+      "captionsSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.vtt",
+      "description": "A 45-second cinematic 3D medical animation illustrating lumbar disc herniation, tubular retractor muscle-sparing access, microscopic nerve root decompression, and rapid post-surgical mobility."
+    },
     "diagram": {
       "title": "What happens in a slip disc",
       "takeaway": "Relieving herniated disc pressure on the spinal nerve stops sciatica and prevents persistent neurological deficit.",
@@ -10306,6 +10378,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Minimally invasive spine surgery (MISS) treats spinal problems through small incisions, using special instruments and high-magnification cameras. The goal is to fix the problem while causing less damage to surrounding muscles.",
+    "videoExplainer": {
+      "title": "How Minimally Invasive Spine Surgery Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-spine-minimally-invasive-surgery.jpg",
+      "captionsSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.vtt",
+      "description": "A 45-second cinematic 3D medical animation illustrating lumbar disc herniation, tubular retractor muscle-sparing access, microscopic nerve root decompression, and rapid post-surgical mobility."
+    },
     "diagram": {
       "title": "How keyhole spine surgery works",
       "takeaway": "Tubular muscle-dilating retractors protect paraspinal musculature, reducing post-operative pain, blood loss, and recovery time.",
@@ -10749,6 +10829,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Spine decompression surgery relieves pressure on the spinal cord or nerves. When nerves are squeezed, they cause pain, numbness or weakness in the arms or legs. Creating more space allows them to recover.",
+    "videoExplainer": {
+      "title": "How Minimally Invasive Spine Surgery Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-spine-minimally-invasive-surgery.jpg",
+      "captionsSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.vtt",
+      "description": "A 45-second cinematic 3D medical animation illustrating lumbar disc herniation, tubular retractor muscle-sparing access, microscopic nerve root decompression, and rapid post-surgical mobility."
+    },
     "diagram": {
       "title": "Decompression in four steps",
       "takeaway": "Surgical resection of hypertrophic ligamentum flavum and osteophytes decompresses the central thecal sac and exit nerve roots.",
@@ -17131,6 +17219,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "IVF, or in vitro fertilisation, is a fertility treatment in which eggs and sperm are joined in a laboratory to create embryos. An embryo is then placed in the uterus to try to achieve pregnancy. \"In vitro\" means \"in glass\", referring to the lab dish.",
+    "videoExplainer": {
+      "title": "How IVF and Embryo Transfer Work",
+      "duration": "52 seconds",
+      "videoSrc": "/videos/nuhavi-ivf-treatment.mp4",
+      "posterSrc": "/videos/poster-nuhavi-ivf-treatment.jpg",
+      "captionsSrc": "/videos/nuhavi-ivf-treatment.vtt",
+      "description": "A 52-second cinematic 3D medical animation illustrating natural oocyte conception, hormonal ovarian stimulation, ultrasound-guided egg retrieval, and laboratory fertilisation via conventional IVF and ICSI micromanipulation."
+    },
     "diagram": {
       "title": "IVF in brief",
       "takeaway": "In-vitro fertilization overcomes tubal, male, and ovulatory barriers through controlled laboratory fertilization and blastocyst selection.",
@@ -17981,6 +18077,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Embryo transfer is the step in IVF where an embryo is placed into the uterus. It is usually quick, simple and painless, much like a smear test.",
+    "videoExplainer": {
+      "title": "How IVF and Embryo Transfer Work",
+      "duration": "52 seconds",
+      "videoSrc": "/videos/nuhavi-ivf-treatment.mp4",
+      "posterSrc": "/videos/poster-nuhavi-ivf-treatment.jpg",
+      "captionsSrc": "/videos/nuhavi-ivf-treatment.vtt",
+      "description": "A 52-second cinematic 3D medical animation illustrating natural oocyte conception, hormonal ovarian stimulation, ultrasound-guided egg retrieval, and laboratory fertilisation via conventional IVF and ICSI micromanipulation."
+    },
     "diagram": {
       "title": "Embryo transfer",
       "takeaway": "Catheter placement of a high-grade blastocyst into the vascular endometrial receptive zone is painless and requires no anesthesia.",
@@ -19240,6 +19344,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Bone marrow transplant is recommended for a range of blood cancers and non-cancerous blood disorders. The decision depends on the condition, how it responds to treatment, the patient's fitness and donor availability.",
+    "videoExplainer": {
+      "title": "How Bone Marrow Transplantation Works",
+      "duration": "69 seconds",
+      "videoSrc": "/videos/nuhavi-bone-marrow-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-bone-marrow-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-bone-marrow-transplant.vtt",
+      "description": "A 69-second cinematic 3D medical animation illustrating bone marrow function, diseased marrow, autologous vs allogeneic stem cell sources, conditioning chemotherapy, stem cell infusion, engraftment, and recovery."
+    },
     "diagram": {
       "title": "BMT Clinical Indications: Autologous vs Allogeneic",
       "takeaway": "Stem cell transplantation replaces diseased or eradicated bone marrow with healthy, blood-producing hematopoietic stem cells.",
@@ -19723,6 +19835,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Blood-forming stem cells are the \"seed\" cells from which all blood cells grow. In a transplant, these stem cells are collected, sometimes stored, and then given to the patient to rebuild their blood and immune system.",
+    "videoExplainer": {
+      "title": "How Bone Marrow Transplantation Works",
+      "duration": "69 seconds",
+      "videoSrc": "/videos/nuhavi-bone-marrow-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-bone-marrow-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-bone-marrow-transplant.vtt",
+      "description": "A 69-second cinematic 3D medical animation illustrating bone marrow function, diseased marrow, autologous vs allogeneic stem cell sources, conditioning chemotherapy, stem cell infusion, engraftment, and recovery."
+    },
     "diagram": {
       "title": "Peripheral blood stem cell collection",
       "takeaway": "Continuous-flow apheresis centrifuges peripheral blood to harvest CD34+ hematopoietic stem cells while returning red cells and plasma to the patient.",
@@ -20156,6 +20276,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A bone marrow transplant is a carefully planned journey that takes several weeks in hospital and several months of recovery. Transplant teams count days in relation to \"Day 0\", the day of stem cell infusion.",
+    "videoExplainer": {
+      "title": "How Bone Marrow Transplantation Works",
+      "duration": "69 seconds",
+      "videoSrc": "/videos/nuhavi-bone-marrow-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-bone-marrow-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-bone-marrow-transplant.vtt",
+      "description": "A 69-second cinematic 3D medical animation illustrating bone marrow function, diseased marrow, autologous vs allogeneic stem cell sources, conditioning chemotherapy, stem cell infusion, engraftment, and recovery."
+    },
     "diagram": {
       "title": "The transplant timeline",
       "takeaway": "Conditioning chemotherapy prepares the marrow niche, followed by stem cell infusion and critical supportive care until white counts engraft.",
@@ -21680,6 +21808,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A kidney transplant is considered when the kidneys have failed or are close to failing. For many patients, transplantation offers longer life and better quality of life than long-term dialysis.",
+    "videoExplainer": {
+      "title": "How Kidney Transplantation Works",
+      "duration": "49 seconds",
+      "videoSrc": "/videos/nuhavi-kidney-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-kidney-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-kidney-transplant.vtt",
+      "description": "A 49-second cinematic 3D medical animation illustrating bilateral renal function, chronic kidney failure, living and deceased donor pathways, laparoscopic donor keyhole surgery, and pelvic implantation with microvascular and ureteral anastomoses."
+    },
     "diagram": {
       "title": "Pre-Emptive Kidney Transplant Evaluation Timeline",
       "takeaway": "Receiving a kidney transplant before starting dialysis (pre-emptive) delivers superior long-term graft survival and patient longevity.",
@@ -21905,6 +22041,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A kidney transplant places a healthy kidney from a donor into a person whose kidneys have failed. One healthy kidney can do the work of two. This article explains how the transplant works; see our separate guide on what happens on the day of surgery.",
+    "videoExplainer": {
+      "title": "How Kidney Transplantation Works",
+      "duration": "49 seconds",
+      "videoSrc": "/videos/nuhavi-kidney-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-kidney-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-kidney-transplant.vtt",
+      "description": "A 49-second cinematic 3D medical animation illustrating bilateral renal function, chronic kidney failure, living and deceased donor pathways, laparoscopic donor keyhole surgery, and pelvic implantation with microvascular and ureteral anastomoses."
+    },
     "diagram": {
       "title": "How the new kidney connects",
       "takeaway": "Microvascular and ureteral anastomoses restore immediate filtration and endocrine renal function.",
@@ -22798,6 +22942,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "For living donor transplants, the donor and recipient usually have surgery on the same day, often in adjoining operating theatres. Here is what typically happens.",
+    "videoExplainer": {
+      "title": "How Kidney Transplantation Works",
+      "duration": "49 seconds",
+      "videoSrc": "/videos/nuhavi-kidney-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-kidney-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-kidney-transplant.vtt",
+      "description": "A 49-second cinematic 3D medical animation illustrating bilateral renal function, chronic kidney failure, living and deceased donor pathways, laparoscopic donor keyhole surgery, and pelvic implantation with microvascular and ureteral anastomoses."
+    },
     "diagram": {
       "title": "Surgery day",
       "takeaway": "Laparoscopic donor nephrectomy followed by vascular anastomosis in the recipient extraperitoneal iliac fossa restores immediate urine output.",

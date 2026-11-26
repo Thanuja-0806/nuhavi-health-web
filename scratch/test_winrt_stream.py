@@ -1,0 +1,37 @@
+import subprocess
+
+ps_script = """
+Add-Type -AssemblyName "System.Runtime.WindowsRuntime"
+$asStreamExt = [System.IO.WindowsRuntimeStreamExtensions]
+Write-Host "Found WindowsRuntimeStreamExtensions: $($asStreamExt -ne $null)"
+
+[Windows.Media.SpeechSynthesis.SpeechSynthesizer, Windows.Media, ContentType = WindowsRuntime] | Out-Null
+$synth = New-Object Windows.Media.SpeechSynthesis.SpeechSynthesizer
+
+$voice = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -like "*Mark*" } | Select-Object -First 1
+if (-not $voice) {
+    $voice = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -like "*David*" } | Select-Object -First 1
+}
+$synth.Voice = $voice
+Write-Host "Using Voice: $($synth.Voice.DisplayName)"
+
+$text = "When coronary arteries narrow, blood flow to the heart becomes restricted."
+$streamOp = $synth.SynthesizeTextToStreamAsync($text)
+while ($streamOp.Status -eq 0) {
+    Start-Sleep -Milliseconds 20
+}
+$stream = $streamOp.GetResults()
+Write-Host "Got WinRT stream of size: $($stream.Size) bytes, type: $($stream.ContentType)"
+
+$netStream = [System.IO.WindowsRuntimeStreamExtensions]::AsStreamForRead($stream)
+$fileStream = [System.IO.File]::Create("scratch/winrt_mark_scene1.wav")
+$netStream.CopyTo($fileStream)
+$fileStream.Close()
+$netStream.Close()
+Write-Host "Saved scratch/winrt_mark_scene1.wav successfully!"
+"""
+
+res = subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], capture_output=True, text=True)
+print("Output:\n", res.stdout)
+if res.stderr:
+    print("Error:\n", res.stderr)

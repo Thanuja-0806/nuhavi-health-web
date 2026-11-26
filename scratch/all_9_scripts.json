@@ -1,0 +1,271 @@
+[
+  {
+    "id": "script-02",
+    "title": "How Angioplasty and Stenting Work",
+    "specialtySlug": "cardiology",
+    "specialtyTitle": "Cardiology",
+    "duration": "40 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:06",
+        "narration": "When coronary arteries narrow, blood flow to the heart becomes restricted."
+      },
+      {
+        "time": "0:06-0:13",
+        "narration": "Doctors guide a thin catheter to the heart and use contrast dye to locate the blockage."
+      },
+      {
+        "time": "0:13-0:22",
+        "narration": "A tiny balloon inflates, widening the narrowed artery and restoring space for blood flow."
+      },
+      {
+        "time": "0:22-0:32",
+        "narration": "A mesh stent stays inside the artery, helping keep it open and maintain blood flow."
+      },
+      {
+        "time": "0:32-0:40",
+        "narration": "After angioplasty, prescribed medicines and regular follow-up help protect your heart."
+      }
+    ]
+  },
+  {
+    "id": "script-03",
+    "title": "How CAR-T Cell Therapy Works",
+    "specialtySlug": "oncology",
+    "specialtyTitle": "Oncology",
+    "duration": "40 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:06",
+        "narration": "Your immune system uses T-cells to fight disease, but some cancer cells can hide from them."
+      },
+      {
+        "time": "0:06-0:12",
+        "narration": "CAR-T therapy starts by collecting the patient's own T-cells from the blood."
+      },
+      {
+        "time": "0:12-0:19",
+        "narration": "In a specialised laboratory, these cells receive new receptors that recognise specific cancer markers, such as CD19."
+      },
+      {
+        "time": "0:19-0:24",
+        "narration": "The modified cells are multiplied into millions."
+      },
+      {
+        "time": "0:24-0:30",
+        "narration": "After preparatory chemotherapy, the CAR-T cells are infused back into the body."
+      },
+      {
+        "time": "0:30-0:36",
+        "narration": "They recognise and attack cancer cells, then multiply to continue the fight."
+      },
+      {
+        "time": "0:36-0:40",
+        "narration": "Close monitoring is essential. Ask a haematologist if this treatment may be suitable."
+      }
+    ]
+  },
+  {
+    "id": "script-04",
+    "title": "How Chemotherapy and Radiation Therapy Work",
+    "specialtySlug": "oncology",
+    "specialtyTitle": "Oncology",
+    "duration": "45 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:09",
+        "narration": "Cancer cells grow and divide faster than most normal cells. Chemotherapy and radiation therapy both take advantage of this."
+      },
+      {
+        "time": "0:09-0:15",
+        "narration": "Chemotherapy uses medicines that travel through the bloodstream to reach cancer cells throughout the body."
+      },
+      {
+        "time": "0:15-0:22",
+        "narration": "Because some healthy cells also divide quickly, chemotherapy can cause tiredness, nausea or hair loss."
+      },
+      {
+        "time": "0:22-0:30",
+        "narration": "Radiation therapy uses targeted high-energy rays to damage cancer-cell DNA while protecting nearby healthy organs."
+      },
+      {
+        "time": "0:30-0:38",
+        "narration": "Treatment is painless and usually takes a few minutes daily over several weeks."
+      },
+      {
+        "time": "0:38-0:45",
+        "narration": "Your cancer team plans best treatment, which may combine chemotherapy, radiation or surgery."
+      }
+    ]
+  },
+  {
+    "id": "script-05",
+    "title": "How Deep Brain Stimulation Works",
+    "specialtySlug": "neurology",
+    "specialtyTitle": "Neurology",
+    "duration": "45 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:11",
+        "narration": "In conditions like Parkinson's disease and essential tremor, abnormal signals in deep parts of the brain can cause shaking, stiffness and slow movement."
+      },
+      {
+        "time": "0:11-0:18",
+        "narration": "Medicines often help for many years. But for some people, symptoms become harder to control over time."
+      },
+      {
+        "time": "0:18-0:30",
+        "narration": "Deep Brain Stimulation places very thin electrodes in a precise target deep in the brain. They connect to a small battery-powered device under the skin of the chest, similar to a heart pacemaker."
+      },
+      {
+        "time": "0:30-0:45",
+        "narration": "The device sends mild electrical pulses that help regulate abnormal brain signals, which can reduce tremor and stiffness."
+      }
+    ]
+  },
+  {
+    "id": "script-06",
+    "title": "How Knee and Hip Replacement Surgery Works",
+    "specialtySlug": "orthopedics",
+    "specialtyTitle": "Orthopedics",
+    "duration": "43 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:12",
+        "narration": "Healthy joints are covered with smooth cartilage. In arthritis, this cartilage wears away and bone rubs on bone, causing pain and stiffness."
+      },
+      {
+        "time": "0:12-0:23",
+        "narration": "In a knee replacement, the surgeon removes the damaged surfaces of the thigh and shin bones and fits smooth metal parts with a plastic spacer in between."
+      },
+      {
+        "time": "0:23-0:34",
+        "narration": "In a hip replacement, the worn ball and socket are replaced with a new socket in the pelvis and a ball on a stem fitted into the thigh bone."
+      },
+      {
+        "time": "0:34-0:43",
+        "narration": "Restored joint mobility, smooth articulation, and relief from chronic joint pain."
+      }
+    ]
+  },
+  {
+    "id": "script-07",
+    "title": "How Minimally Invasive Spine Surgery Works",
+    "specialtySlug": "spine-surgery",
+    "specialtyTitle": "Spine Surgery",
+    "duration": "45 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:10",
+        "narration": "When a slipped disc or narrowing of the spine presses on a nerve, it can cause pain, numbness or weakness in the arm or leg."
+      },
+      {
+        "time": "0:10-0:19",
+        "narration": "Most people improve without surgery. When symptoms persist or weakness develops, surgery may be recommended."
+      },
+      {
+        "time": "0:19-0:29",
+        "narration": "Minimally invasive spine surgery uses a small incision and a narrow tube that gently separates the muscles instead of cutting them."
+      },
+      {
+        "time": "0:29-0:41",
+        "narration": "Using a microscope or a tiny camera, the surgeon removes the disc fragment or bone pressing on the nerve."
+      },
+      {
+        "time": "0:41-0:45",
+        "narration": "Restored spinal biomechanics, nerve decompression, and rapid mobility."
+      }
+    ]
+  },
+  {
+    "id": "script-08",
+    "title": "How IVF and Embryo Transfer Work",
+    "specialtySlug": "ivf",
+    "specialtyTitle": "IVF & Reproductive Medicine",
+    "duration": "52 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:11",
+        "narration": "In natural conception, an egg released from the ovary meets sperm in the fallopian tube. IVF carries out this step in a laboratory."
+      },
+      {
+        "time": "0:11-0:20",
+        "narration": "First, hormone injections help the ovaries develop several eggs. Regular scans track their growth."
+      },
+      {
+        "time": "0:20-0:29",
+        "narration": "When the eggs are ready, they are collected in a short procedure under sedation, using a thin needle guided by ultrasound."
+      },
+      {
+        "time": "0:29-0:48",
+        "narration": "In the laboratory, the eggs are combined with sperm. Sometimes a single sperm is injected into each egg, a technique called ICSI."
+      },
+      {
+        "time": "0:48-0:52",
+        "narration": "Restored conception pathway, fertilization, and expert embryology guidance."
+      }
+    ]
+  },
+  {
+    "id": "script-09",
+    "title": "How Bone Marrow Transplantation Works",
+    "specialtySlug": "bone-marrow-transplant",
+    "specialtyTitle": "Bone Marrow Transplant",
+    "duration": "69 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:07",
+        "narration": "Inside your bones is bone marrow, a soft tissue that makes all your blood cells."
+      },
+      {
+        "time": "0:07-0:14",
+        "narration": "When cancer or disease damages this factory, abnormal cells take over."
+      },
+      {
+        "time": "0:14-0:25",
+        "narration": "A transplant replaces the diseased marrow. Healthy stem cells can come from a donor, or sometimes from your own body."
+      },
+      {
+        "time": "0:25-0:32",
+        "narration": "First, chemotherapy or radiation clears the diseased cells to prepare the space."
+      },
+      {
+        "time": "0:32-0:41",
+        "narration": "Then, the new stem cells are given through a simple drip, just like a blood transfusion."
+      },
+      {
+        "time": "0:41-0:54",
+        "narration": "Over the next few weeks, the new cells travel to your bones and start producing healthy blood cells. This is called engraftment."
+      },
+      {
+        "time": "0:54-1:09",
+        "narration": "Full recovery takes time, but this treatment gives your body a fresh start."
+      }
+    ]
+  },
+  {
+    "id": "script-10",
+    "title": "How Kidney Transplantation Works",
+    "specialtySlug": "kidney-transplant",
+    "specialtyTitle": "Kidney Transplant",
+    "duration": "49 seconds",
+    "scenes": [
+      {
+        "time": "0:00-0:10",
+        "narration": "Your kidneys filter waste and extra water from your blood. When they fail, dialysis or a kidney transplant is needed."
+      },
+      {
+        "time": "0:10-0:18",
+        "narration": "A new kidney can come from a living donor, usually a close family member, or from a deceased donor."
+      },
+      {
+        "time": "0:18-0:28",
+        "narration": "For a living donation, the donor's kidney is usually removed by keyhole surgery. The donor lives normally with one kidney."
+      },
+      {
+        "time": "0:28-0:49",
+        "narration": "The new kidney is placed in the lower abdomen, not where the old kidneys are. It is connected to an artery, a vein and the bladder. The old kidneys usually stay in place."
+      }
+    ]
+  }
+]

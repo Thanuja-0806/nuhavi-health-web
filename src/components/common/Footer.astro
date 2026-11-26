@@ -38,6 +38,7 @@ const currentYear = new Date().getFullYear();
 
 // 1. PATIENTS
 const patientsLinks = [
+  { label: isRussian ? 'Для семей в Индии' : isArabic ? 'للعائلات في الهند' : 'For Families in India', href: '/en/for-families-in-india/' },
   { label: isRussian ? 'Направления лечения' : isArabic ? 'العلاجات' : 'Treatments', href: `${prefix}/treatments/` },
   { label: isRussian ? 'Как это работает' : isArabic ? 'كيف نعمل' : 'How it works', href: `${prefix}/how-it-works/` },
   { label: isRussian ? 'Клиники-партнеры' : isArabic ? 'المستشفيات الشريكة' : 'Partner hospitals', href: '/en/hospitals/' },
@@ -47,7 +48,7 @@ const patientsLinks = [
 
 // 2. DOCTORS AND INSTITUTIONS
 const doctorsLinks = [
-  { label: isRussian ? 'Для направляющих врачей' : isArabic ? 'للأطباء المحولين' : 'For referring doctors', href: '/en/doctors/' },
+  { label: isRussian ? 'Для врачей' : isArabic ? 'للأطباء' : 'For doctors', href: '/en/doctors/' },
   { label: isRussian ? 'Партнерство' : isArabic ? 'الشراكات' : 'Partnerships', href: '/en/partnerships/' },
   { label: isRussian ? 'Медицинские миссии' : isArabic ? 'القوافل الطبية' : 'Medical camps', href: '/en/medical-camps/' },
   { label: isRussian ? 'Стажировки' : isArabic ? 'برامج المراقبة السريرية' : 'Observerships', href: '/en/observerships/' },

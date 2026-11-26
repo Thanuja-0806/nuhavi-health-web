@@ -1,0 +1,90 @@
+[
+  {
+    "filename": "nuhavi-cardiology-heart-bypass-surgery.mp4",
+    "before_lufs": -20.49,
+    "before_tp": -0.94,
+    "after_lufs": -16.26,
+    "after_tp": -0.99,
+    "after_lra": 4.0
+  },
+  {
+    "filename": "nuhavi-cardiology-angioplasty-stenting.mp4",
+    "before_lufs": -31.81,
+    "before_tp": -12.89,
+    "after_lufs": -14.17,
+    "after_tp": -0.83,
+    "after_lra": 5.0
+  },
+  {
+    "filename": "nuhavi-oncology-car-t-cell-therapy.mp4",
+    "before_lufs": -33.07,
+    "before_tp": -14.9,
+    "after_lufs": -13.7,
+    "after_tp": -0.87,
+    "after_lra": 4.3
+  },
+  {
+    "filename": "nuhavi-oncology-chemotherapy-radiation-therapy.mp4",
+    "before_lufs": -32.3,
+    "before_tp": -13.88,
+    "after_lufs": -13.71,
+    "after_tp": -0.88,
+    "after_lra": 5.7
+  },
+  {
+    "filename": "nuhavi-neurology-deep-brain-stimulation.mp4",
+    "before_lufs": -31.57,
+    "before_tp": -13.22,
+    "after_lufs": -14.44,
+    "after_tp": -0.87,
+    "after_lra": 4.6
+  },
+  {
+    "filename": "nuhavi-orthopedics-knee-hip-replacement.mp4",
+    "before_lufs": -31.65,
+    "before_tp": -14.79,
+    "after_lufs": -14.16,
+    "after_tp": -0.78,
+    "after_lra": 5.7
+  },
+  {
+    "filename": "nuhavi-spine-minimally-invasive-surgery.mp4",
+    "before_lufs": -32.15,
+    "before_tp": -13.46,
+    "after_lufs": -13.89,
+    "after_tp": -0.91,
+    "after_lra": 4.8
+  },
+  {
+    "filename": "nuhavi-ivf-treatment.mp4",
+    "before_lufs": -32.06,
+    "before_tp": -13.79,
+    "after_lufs": -13.99,
+    "after_tp": -0.74,
+    "after_lra": 4.9
+  },
+  {
+    "filename": "nuhavi-bone-marrow-transplant.mp4",
+    "before_lufs": -33.05,
+    "before_tp": -12.78,
+    "after_lufs": -13.83,
+    "after_tp": -0.87,
+    "after_lra": 4.7
+  },
+  {
+    "filename": "nuhavi-kidney-transplant.mp4",
+    "before_lufs": -30.9,
+    "before_tp": -14.4,
+    "after_lufs": -13.98,
+    "after_tp": -0.86,
+    "after_lra": 4.5
+  },
+  {
+    "filename": "cabg-explainer.mp4",
+    "before_lufs": -27.94,
+    "before_tp": -7.64,
+    "after_lufs": -15.02,
+    "after_tp": -0.63,
+    "after_lra": 5.4
+  }
+]

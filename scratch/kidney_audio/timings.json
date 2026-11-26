@@ -1,0 +1,38 @@
+{
+  "total_duration": 49.3191875,
+  "speech_end_time": 42.3191875,
+  "scenes": [
+    {
+      "id": "s1",
+      "scene_num": 1,
+      "text": "Your kidneys filter waste and extra water from your blood. When they fail, dialysis or a kidney transplant is needed.",
+      "speech_start": 0.35,
+      "speech_end": 9.8565,
+      "duration": 9.5065
+    },
+    {
+      "id": "s2",
+      "scene_num": 2,
+      "text": "A new kidney can come from a living donor, usually a close family member, or from a deceased donor.",
+      "speech_start": 10.0565,
+      "speech_end": 17.6470625,
+      "duration": 7.5905625
+    },
+    {
+      "id": "s3",
+      "scene_num": 3,
+      "text": "For a living donation, the donor's kidney is usually removed by keyhole surgery. The donor lives normally with one kidney.",
+      "speech_start": 17.8470625,
+      "speech_end": 27.7124375,
+      "duration": 9.865375
+    },
+    {
+      "id": "s4",
+      "scene_num": 4,
+      "text": "The new kidney is placed in the lower abdomen, not where the old kidneys are. It is connected to an artery, a vein and the bladder. The old kidneys usually stay in place.",
+      "speech_start": 27.9124375,
+      "speech_end": 42.3191875,
+      "duration": 14.40675
+    }
+  ]
+}

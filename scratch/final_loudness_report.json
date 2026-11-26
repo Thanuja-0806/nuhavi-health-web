@@ -1,0 +1,90 @@
+[
+  {
+    "file": "nuhavi-cardiology-heart-bypass-surgery.mp4",
+    "orig_lufs": -20.49,
+    "orig_tp": -0.94,
+    "final_lufs": -16.05,
+    "final_tp": -0.99,
+    "final_lra": 3.9
+  },
+  {
+    "file": "nuhavi-cardiology-angioplasty-stenting.mp4",
+    "orig_lufs": -31.81,
+    "orig_tp": -12.89,
+    "final_lufs": -16.02,
+    "final_tp": -2.68,
+    "final_lra": 5.0
+  },
+  {
+    "file": "nuhavi-oncology-car-t-cell-therapy.mp4",
+    "orig_lufs": -33.07,
+    "orig_tp": -14.9,
+    "final_lufs": -16.02,
+    "final_tp": -3.19,
+    "final_lra": 4.3
+  },
+  {
+    "file": "nuhavi-oncology-chemotherapy-radiation-therapy.mp4",
+    "orig_lufs": -32.3,
+    "orig_tp": -13.88,
+    "final_lufs": -16.02,
+    "final_tp": -3.19,
+    "final_lra": 5.8
+  },
+  {
+    "file": "nuhavi-neurology-deep-brain-stimulation.mp4",
+    "orig_lufs": -31.57,
+    "orig_tp": -13.22,
+    "final_lufs": -16.01,
+    "final_tp": -2.37,
+    "final_lra": 4.6
+  },
+  {
+    "file": "nuhavi-orthopedics-knee-hip-replacement.mp4",
+    "orig_lufs": -31.65,
+    "orig_tp": -14.79,
+    "final_lufs": -16.03,
+    "final_tp": -2.52,
+    "final_lra": 5.8
+  },
+  {
+    "file": "nuhavi-spine-minimally-invasive-surgery.mp4",
+    "orig_lufs": -32.15,
+    "orig_tp": -13.46,
+    "final_lufs": -16.04,
+    "final_tp": -3.07,
+    "final_lra": 4.8
+  },
+  {
+    "file": "nuhavi-ivf-treatment.mp4",
+    "orig_lufs": -32.06,
+    "orig_tp": -13.79,
+    "final_lufs": -16.02,
+    "final_tp": -2.74,
+    "final_lra": 5.0
+  },
+  {
+    "file": "nuhavi-bone-marrow-transplant.mp4",
+    "orig_lufs": -33.05,
+    "orig_tp": -12.78,
+    "final_lufs": -16.01,
+    "final_tp": -3.09,
+    "final_lra": 4.7
+  },
+  {
+    "file": "nuhavi-kidney-transplant.mp4",
+    "orig_lufs": -30.9,
+    "orig_tp": -14.4,
+    "final_lufs": -16.01,
+    "final_tp": -2.68,
+    "final_lra": 4.5
+  },
+  {
+    "file": "cabg-explainer.mp4",
+    "orig_lufs": -27.94,
+    "orig_tp": -7.64,
+    "final_lufs": -16.06,
+    "final_tp": -1.22,
+    "final_lra": 5.4
+  }
+]

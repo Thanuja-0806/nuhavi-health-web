@@ -1,0 +1,695 @@
+---
+/**
+ * src/pages/en/for-families-in-india/index.astro
+ * Dedicated page: "For Families in India" (Care in India)
+ *
+ * Faithfully reproduces the complete layout, headings, descriptions,
+ * audience jump cards, structured service tables, and insurance section
+ * from the Nuhavi Health reference.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "For Families in India | Nuhavi Health";
+const pageDescription = "The right care in India, wherever your family lives. For families abroad arranging treatment for a parent in India, and for patients travelling to another Indian city for specialist care.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+  <div class="nh-families-page" dir="ltr" lang="en">
+
+    <!-- HERO SECTION -->
+    <header class="families-hero">
+      <div class="nh-wrap">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="nh-crumb">
+          <a href="/en/">Home</a>
+          <span aria-hidden="true" class="crumb-sep">/</span>
+          <span aria-current="page">Care in India</span>
+        </nav>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dash">&mdash;</span> CARE IN INDIA <span class="eyebrow-dash">&mdash;</span>
+          </p>
+          <h1 class="hero-title">The right care in India, wherever your family lives.</h1>
+          <p class="hero-lede">
+            For families abroad arranging treatment for a parent in India, and for patients travelling to another Indian city for specialist care. Our doctors guide the medical decisions, and one coordinator handles everything else.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary-pill" href="/en/request-opinion/">Request a medical opinion</a>
+            <a class="btn-ghost-pill" href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
+              <svg class="wa-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-2.146-.541-1.859-.77-3.053-2.659-3.146-2.783-.092-.124-.755-1.004-.755-1.916 0-.912.478-1.36.648-1.533.17-.173.371-.217.495-.217.124 0 .248 0 .356.006.114.006.265-.043.414.316.155.372.531 1.298.577 1.392.046.093.078.202.016.326-.062.124-.093.202-.186.31-.093.109-.196.243-.28.326-.093.093-.19.195-.082.381.109.186.483.796 1.037 1.289.713.636 1.314.833 1.5.925.186.093.295.078.404-.047.109-.124.465-.541.59-.727.124-.186.248-.155.418-.093.17.062 1.083.511 1.269.604.186.093.31.14.356.217.046.077.046.45-.098.855z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2 AUDIENCE JUMP CARDS -->
+        <div class="audience-cards-grid">
+          <!-- Card 1: Families Living Abroad -->
+          <a class="audience-card" href="#nri-families">
+            <p class="audience-card-kicker">FAMILIES LIVING ABROAD</p>
+            <h3 class="audience-card-title">Arranging care for a parent in India</h3>
+            <p class="audience-card-desc">
+              You can't be there for every appointment. We can, and we keep you informed in your own time zone.
+            </p>
+            <span class="audience-card-link">For NRI families &rarr;</span>
+          </a>
+
+          <!-- Card 2: Patients in India -->
+          <a class="audience-card" href="#travelling-within-india">
+            <p class="audience-card-kicker">PATIENTS IN INDIA</p>
+            <h3 class="audience-card-title">Travelling to another city for treatment</h3>
+            <p class="audience-card-desc">
+              When the right specialist is in another state, we plan the hospital, the travel and the paperwork with you.
+            </p>
+            <span class="audience-card-link">Travelling within India &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: FOR NRI FAMILIES -->
+    <section class="service-section bg-white" id="nri-families">
+      <div class="nh-wrap">
+        <div class="split-service-grid">
+          <!-- Left Column -->
+          <div class="service-header-col">
+            <p class="section-eyebrow">
+              <span class="eyebrow-dash">&mdash;</span> FOR NRI FAMILIES <span class="eyebrow-dash">&mdash;</span>
+            </p>
+            <h2 class="section-heading">Your parent's care, guided by doctors, while you are far away.</h2>
+            <p class="section-text">
+              Many families have to make medical decisions for parents in India over the phone, with incomplete information. We give you a doctor who reviews the reports, a clear plan, and a person on the ground.
+            </p>
+          </div>
+
+          <!-- Right Column: 6 structured rows -->
+          <div class="service-rows-col">
+            <div class="service-row">
+              <div class="row-label">Doctor review</div>
+              <div class="row-detail">
+                A Nuhavi doctor reviews your parent's reports and explains the options to you and to them in plain language.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">The right hospital in any city</div>
+              <div class="row-detail">
+                We suggest suitable specialists and hospitals near your parent or in another city, with the reasons for each and written estimates.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Someone beside them</div>
+              <div class="row-detail">
+                Your coordinator accompanies your parent to specialist appointments, helps them, and arranges transport and language support.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Updates in your time zone</div>
+              <div class="row-detail">
+                Regular updates by phone, WhatsApp or video call, so decisions can be made together even from abroad.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">After discharge</div>
+              <div class="row-detail">
+                Help with the discharge plan, medicines, follow-up appointments and arranging care at home through local providers.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Insurance paperwork</div>
+              <div class="row-detail">
+                Help preparing documents for your parent's health insurance or government scheme, working with the hospital insurance desk.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRAVELLING WITHIN INDIA -->
+    <section class="service-section bg-subtle" id="travelling-within-india">
+      <div class="nh-wrap">
+        <div class="split-service-grid">
+          <!-- Left Column -->
+          <div class="service-header-col">
+            <p class="section-eyebrow">
+              <span class="eyebrow-dash">&mdash;</span> TRAVELLING WITHIN INDIA <span class="eyebrow-dash">&mdash;</span>
+            </p>
+            <h2 class="section-heading">When the right specialist is in another city.</h2>
+            <p class="section-text">
+              Patients often travel across states for complex care, such as cancer treatment, transplants or heart surgery. We help you choose well and arrive prepared.
+            </p>
+          </div>
+
+          <!-- Right Column: 6 structured rows -->
+          <div class="service-rows-col">
+            <div class="service-row">
+              <div class="row-label">Choosing where to go</div>
+              <div class="row-detail">
+                Our doctors review your reports and suggest specialists and hospitals in the city that best suits your case.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Before you travel</div>
+              <div class="row-detail">
+                Appointments, admission dates and written estimates confirmed before you leave home.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Travel and stay</div>
+              <div class="row-detail">
+                Train or flight planning, and accommodation near the hospital for the family, based on your request.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Language and local help</div>
+              <div class="row-detail">
+                Support in Hindi, English and other Indian languages, and a local contact throughout your stay.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Insurance and schemes</div>
+              <div class="row-detail">
+                Checking, before you travel, whether the hospital works with your insurance scheme, and helping with pre-authorisation documents.
+              </div>
+            </div>
+
+            <div class="service-row">
+              <div class="row-label">Back home</div>
+              <div class="row-detail">
+                Your records and follow-up plan sent to your doctor at home, so care continues where you live.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DARK NAVY BANNER (INSURANCE & SCHEMES) -->
+    <section class="insurance-banner-section">
+      <div class="nh-wrap">
+        <div class="insurance-grid">
+          <!-- Left Column -->
+          <div class="insurance-left">
+            <p class="insurance-eyebrow">
+              <span class="eyebrow-dash">&mdash;</span> INSURANCE AND GOVERNMENT SCHEMES <span class="eyebrow-dash">&mdash;</span>
+            </p>
+            <h2 class="insurance-heading">Health insurance, CGHS, ECHS or Ayushman Bharat?</h2>
+            <p class="insurance-desc">
+              Whether your cover can be used depends on the hospital, not on us. We help you check this before you travel.
+            </p>
+          </div>
+
+          <!-- Right Column -->
+          <div class="insurance-right">
+            <ul class="insurance-checklist" role="list">
+              <li class="checklist-item">
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.6667 5L7.50004 14.1667L3.33337 10" stroke="#D2B27A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Private health insurance: cashless at network hospitals, or reimbursement</span>
+              </li>
+              <li class="checklist-item">
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.6667 5L7.50004 14.1667L3.33337 10" stroke="#D2B27A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>CGHS and ECHS: treatment at empanelled hospitals, under scheme rules</span>
+              </li>
+              <li class="checklist-item">
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.6667 5L7.50004 14.1667L3.33337 10" stroke="#D2B27A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Ayushman Bharat (PM-JAY): cashless at empanelled hospitals in any state</span>
+              </li>
+              <li class="checklist-item">
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.6667 5L7.50004 14.1667L3.33337 10" stroke="#D2B27A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>International insurance: check cover for India before you travel</span>
+              </li>
+            </ul>
+
+            <div class="insurance-actions">
+              <a class="btn-brass-pill" href="/en/request-opinion/">Get your cover checked</a>
+              <a class="insurance-guide-link" href="/en/how-it-works/costs-and-fees/">
+                <span>Insurance and payment guide</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  /* Base typography & color tokens matching Nuhavi Health visual design */
+  .nh-families-page {
+    --nh-navy: #0F2347;
+    --nh-deep-navy: #0A1830;
+    --nh-brass: #B08D57;
+    --nh-brass-ink: #86672F;
+    --nh-brass-light: #D2B27A;
+    --nh-slate: #475569;
+    --nh-slate-light: #64748B;
+    --nh-line: #E2E8F0;
+    --nh-surface: #FFFFFF;
+    --nh-subtle: #F8FAFC;
+    --nh-mist: #EDF1F7;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--nh-navy);
+    line-height: 1.5;
+  }
+
+  .nh-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Breadcrumb */
+  .nh-crumb {
+    font-size: 13px;
+    color: var(--nh-slate-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .nh-crumb a {
+    color: var(--nh-slate-light);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .nh-crumb a:hover {
+    color: var(--nh-navy);
+    text-decoration: underline;
+  }
+
+  .crumb-sep {
+    color: #CBD5E1;
+  }
+
+  /* HERO */
+  .families-hero {
+    background-color: var(--nh-surface);
+    padding: 40px 0 64px;
+    border-bottom: 1px solid var(--nh-line);
+  }
+
+  .hero-content {
+    max-width: 820px;
+  }
+
+  .hero-eyebrow,
+  .section-eyebrow,
+  .insurance-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--nh-brass);
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .eyebrow-dash {
+    color: var(--nh-brass);
+    opacity: 0.8;
+  }
+
+  .insurance-eyebrow {
+    color: var(--nh-brass-light);
+  }
+
+  .insurance-eyebrow .eyebrow-dash {
+    color: var(--nh-brass-light);
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--nh-navy);
+    margin: 0 0 20px;
+  }
+
+  .hero-lede {
+    font-size: clamp(16px, 1.8vw, 19px);
+    line-height: 1.6;
+    color: var(--nh-slate);
+    margin: 0 0 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--nh-navy);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-primary-pill:hover {
+    background-color: #173563;
+  }
+
+  .btn-ghost-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #FFFFFF;
+    color: var(--nh-navy);
+    border: 1.5px solid #CBD5E1;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn-ghost-pill:hover {
+    border-color: var(--nh-navy);
+    background-color: #F8FAFC;
+  }
+
+  .wa-btn-icon {
+    fill: #25D366;
+  }
+
+  /* 2 AUDIENCE CARDS */
+  .audience-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .audience-card {
+    display: block;
+    background-color: #FFFFFF;
+    border: 1px solid var(--nh-line);
+    border-radius: 12px;
+    padding: 32px 32px 28px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 6px rgba(15, 35, 71, 0.03);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .audience-card:hover {
+    transform: translateY(-2px);
+    border-color: #CBD5E1;
+    box-shadow: 0 8px 20px rgba(15, 35, 71, 0.08);
+  }
+
+  .audience-card-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nh-brass-ink);
+    margin: 0 0 10px;
+  }
+
+  .audience-card-title {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--nh-navy);
+    margin: 0 0 12px;
+  }
+
+  .audience-card-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--nh-slate);
+    margin: 0 0 24px;
+  }
+
+  .audience-card-link {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--nh-navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.15s ease;
+  }
+
+  .audience-card:hover .audience-card-link {
+    gap: 10px;
+    color: var(--nh-brass-ink);
+  }
+
+  /* SPLIT SERVICES SECTIONS */
+  .service-section {
+    padding: clamp(64px, 8vw, 96px) 0;
+  }
+
+  .bg-white {
+    background-color: #FFFFFF;
+  }
+
+  .bg-subtle {
+    background-color: #F8FAFC;
+    border-top: 1px solid var(--nh-line);
+    border-bottom: 1px solid var(--nh-line);
+  }
+
+  .split-service-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 84px);
+    align-items: start;
+  }
+
+  .service-header-col {
+    position: sticky;
+    top: 96px;
+  }
+
+  .section-heading {
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--nh-navy);
+    margin: 0 0 18px;
+  }
+
+  .section-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--nh-slate);
+    margin: 0;
+  }
+
+  .service-rows-col {
+    border-bottom: 1px solid var(--nh-line);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 28px;
+    padding: 24px 0;
+    border-top: 1px solid var(--nh-line);
+    align-items: baseline;
+  }
+
+  .row-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--nh-navy);
+    line-height: 1.4;
+  }
+
+  .row-detail {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--nh-slate);
+  }
+
+  /* DARK NAVY BANNER (INSURANCE & SCHEMES) */
+  .insurance-banner-section {
+    background-color: var(--nh-deep-navy);
+    color: #FFFFFF;
+    padding: clamp(64px, 8vw, 96px) 0;
+  }
+
+  .insurance-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .insurance-heading {
+    font-size: clamp(28px, 3.4vw, 42px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 18px;
+  }
+
+  .insurance-desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #AEB9CB;
+    margin: 0;
+    max-width: 480px;
+  }
+
+  .insurance-checklist {
+    list-style: none;
+    margin: 0 0 36px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--nh-mist);
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .insurance-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn-brass-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--nh-brass-light);
+    color: var(--nh-deep-navy);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-brass-pill:hover {
+    background-color: #DEBE86;
+    transform: translateY(-1px);
+  }
+
+  .insurance-guide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .insurance-guide-link:hover {
+    color: var(--nh-brass-light);
+    border-color: var(--nh-brass-light);
+  }
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width: 960px) {
+    .split-service-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .service-header-col {
+      position: static;
+    }
+
+    .insurance-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .audience-cards-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 18px 0;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-primary-pill,
+    .btn-ghost-pill {
+      width: 100%;
+    }
+
+    .insurance-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .btn-brass-pill {
+      width: 100%;
+    }
+  }
+</style>

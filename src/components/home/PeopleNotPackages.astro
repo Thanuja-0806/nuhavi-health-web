@@ -41,7 +41,7 @@ const t = {
     : 'We look after your parents\' treatment in India while you\'re abroad — with updates you can rely on.',
   nriLink: isArabic ? 'معرفة المزيد ←' : isRussian ? 'Узнать больше →' : 'Learn more →',
 
-  docTag: isArabic ? 'للأطباء المحولين' : isRussian ? 'ДЛЯ НАПРАВЛЯЮЩИХ ВРАЧЕЙ' : 'FOR REFERRING DOCTORS',
+  docTag: isArabic ? 'للأطباء' : isRussian ? 'ДЛЯ ВРАЧЕЙ' : 'FOR DOCTORS',
   docTitle: isArabic ? 'أحِل مريضك. وابقَ مطلعاً على المسار الطبي.' : isRussian ? 'Направьте пациента. Оставайтесь в курсе лечения.' : 'Refer a patient. Stay in the clinical loop.',
   docDeck: isArabic
     ? 'مراجعة طبية مشتركة بين الأطباء، وتحديثات متواصلة وتقرير خروج شامل لمريضك.'
@@ -69,7 +69,7 @@ const t = {
         <span class="segment-tag">{t.nriTag}</span>
         <h3 class="segment-title">{t.nriTitle}</h3>
         <p class="segment-deck">{t.nriDeck}</p>
-        <a href={requestOpinionHref} class="segment-link">
+        <a href="/en/for-families-in-india/#nri-families" class="segment-link">
           <span>{t.nriLink}</span>
         </a>
       </article>

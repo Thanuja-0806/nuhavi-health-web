@@ -1,0 +1,629 @@
+[
+  {
+    "file": "cabg-explainer.mp4",
+    "path": "public/videos\\cabg-explainer.mp4",
+    "input_i": -27.94,
+    "input_tp": -7.64,
+    "input_lra": 11.5,
+    "raw": {
+      "input_i": "-27.94",
+      "input_tp": "-7.64",
+      "input_lra": "11.50",
+      "input_thresh": "-39.58",
+      "output_i": "-14.95",
+      "output_tp": "-1.00",
+      "output_lra": "4.90",
+      "output_thresh": "-26.57",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.05"
+    }
+  },
+  {
+    "file": "hiw-ar.mp4",
+    "path": "public/videos\\hiw-ar.mp4",
+    "input_i": -17.32,
+    "input_tp": -0.88,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-17.32",
+      "input_tp": "-0.88",
+      "input_lra": "7.20",
+      "input_thresh": "-28.08",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "6.80",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "hiw-bn.mp4",
+    "path": "public/videos\\hiw-bn.mp4",
+    "input_i": -17.32,
+    "input_tp": -0.88,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-17.32",
+      "input_tp": "-0.88",
+      "input_lra": "7.20",
+      "input_thresh": "-28.08",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "6.80",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "hiw-en.mp4",
+    "path": "public/videos\\hiw-en.mp4",
+    "input_i": -17.32,
+    "input_tp": -0.88,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-17.32",
+      "input_tp": "-0.88",
+      "input_lra": "7.20",
+      "input_thresh": "-28.08",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "6.80",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "hiw-es.mp4",
+    "path": "public/videos\\hiw-es.mp4",
+    "input_i": -17.63,
+    "input_tp": 0.33,
+    "input_lra": 6.5,
+    "raw": {
+      "input_i": "-17.63",
+      "input_tp": "0.33",
+      "input_lra": "6.50",
+      "input_thresh": "-27.87",
+      "output_i": "-16.24",
+      "output_tp": "-1.00",
+      "output_lra": "5.20",
+      "output_thresh": "-26.38",
+      "normalization_type": "dynamic",
+      "target_offset": "0.24"
+    }
+  },
+  {
+    "file": "hiw-fr.mp4",
+    "path": "public/videos\\hiw-fr.mp4",
+    "input_i": -16.49,
+    "input_tp": -1.24,
+    "input_lra": 6.9,
+    "raw": {
+      "input_i": "-16.49",
+      "input_tp": "-1.24",
+      "input_lra": "6.90",
+      "input_thresh": "-27.71",
+      "output_i": "-16.12",
+      "output_tp": "-1.00",
+      "output_lra": "6.20",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.12"
+    }
+  },
+  {
+    "file": "hiw-hi.mp4",
+    "path": "public/videos\\hiw-hi.mp4",
+    "input_i": -16.2,
+    "input_tp": -1.31,
+    "input_lra": 6.0,
+    "raw": {
+      "input_i": "-16.20",
+      "input_tp": "-1.31",
+      "input_lra": "6.00",
+      "input_thresh": "-27.25",
+      "output_i": "-16.16",
+      "output_tp": "-1.00",
+      "output_lra": "5.60",
+      "output_thresh": "-27.07",
+      "normalization_type": "dynamic",
+      "target_offset": "0.16"
+    }
+  },
+  {
+    "file": "hiw-pt.mp4",
+    "path": "public/videos\\hiw-pt.mp4",
+    "input_i": -17.42,
+    "input_tp": 0.19,
+    "input_lra": 6.0,
+    "raw": {
+      "input_i": "-17.42",
+      "input_tp": "0.19",
+      "input_lra": "6.00",
+      "input_thresh": "-27.64",
+      "output_i": "-16.15",
+      "output_tp": "-1.00",
+      "output_lra": "5.40",
+      "output_thresh": "-26.26",
+      "normalization_type": "dynamic",
+      "target_offset": "0.15"
+    }
+  },
+  {
+    "file": "hiw-ru.mp4",
+    "path": "public/videos\\hiw-ru.mp4",
+    "input_i": -16.9,
+    "input_tp": -1.13,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-16.90",
+      "input_tp": "-1.13",
+      "input_lra": "7.20",
+      "input_thresh": "-27.36",
+      "output_i": "-16.10",
+      "output_tp": "-1.00",
+      "output_lra": "6.20",
+      "output_thresh": "-26.50",
+      "normalization_type": "dynamic",
+      "target_offset": "0.10"
+    }
+  },
+  {
+    "file": "hiw-so.mp4",
+    "path": "public/videos\\hiw-so.mp4",
+    "input_i": -17.32,
+    "input_tp": -0.88,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-17.32",
+      "input_tp": "-0.88",
+      "input_lra": "7.20",
+      "input_thresh": "-28.08",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "6.80",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "hiw-sw.mp4",
+    "path": "public/videos\\hiw-sw.mp4",
+    "input_i": -17.32,
+    "input_tp": -0.88,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-17.32",
+      "input_tp": "-0.88",
+      "input_lra": "7.20",
+      "input_thresh": "-28.08",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "6.80",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "hiw-uz.mp4",
+    "path": "public/videos\\hiw-uz.mp4",
+    "input_i": -17.32,
+    "input_tp": -0.88,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-17.32",
+      "input_tp": "-0.88",
+      "input_lra": "7.20",
+      "input_thresh": "-28.08",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "6.80",
+      "output_thresh": "-27.00",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "nuhavi-bone-marrow-transplant.mp4",
+    "path": "public/videos\\nuhavi-bone-marrow-transplant.mp4",
+    "input_i": -33.05,
+    "input_tp": -12.78,
+    "input_lra": 10.1,
+    "raw": {
+      "input_i": "-33.05",
+      "input_tp": "-12.78",
+      "input_lra": "10.10",
+      "input_thresh": "-43.55",
+      "output_i": "-13.83",
+      "output_tp": "-1.00",
+      "output_lra": "4.70",
+      "output_thresh": "-24.27",
+      "normalization_type": "dynamic",
+      "target_offset": "-2.17"
+    }
+  },
+  {
+    "file": "nuhavi-cardiology-angioplasty-stenting.mp4",
+    "path": "public/videos\\nuhavi-cardiology-angioplasty-stenting.mp4",
+    "input_i": -31.81,
+    "input_tp": -12.89,
+    "input_lra": 9.2,
+    "raw": {
+      "input_i": "-31.81",
+      "input_tp": "-12.89",
+      "input_lra": "9.20",
+      "input_thresh": "-42.21",
+      "output_i": "-14.12",
+      "output_tp": "-1.00",
+      "output_lra": "4.20",
+      "output_thresh": "-24.46",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.88"
+    }
+  },
+  {
+    "file": "nuhavi-cardiology-heart-bypass-surgery.mp4",
+    "path": "public/videos\\nuhavi-cardiology-heart-bypass-surgery.mp4",
+    "input_i": -20.49,
+    "input_tp": -0.94,
+    "input_lra": 4.1,
+    "raw": {
+      "input_i": "-20.49",
+      "input_tp": "-0.94",
+      "input_lra": "4.10",
+      "input_thresh": "-30.80",
+      "output_i": "-16.22",
+      "output_tp": "-1.00",
+      "output_lra": "3.80",
+      "output_thresh": "-26.52",
+      "normalization_type": "dynamic",
+      "target_offset": "0.22"
+    }
+  },
+  {
+    "file": "nuhavi-ivf-treatment.mp4",
+    "path": "public/videos\\nuhavi-ivf-treatment.mp4",
+    "input_i": -32.06,
+    "input_tp": -13.79,
+    "input_lra": 9.7,
+    "raw": {
+      "input_i": "-32.06",
+      "input_tp": "-13.79",
+      "input_lra": "9.70",
+      "input_thresh": "-42.51",
+      "output_i": "-14.03",
+      "output_tp": "-1.00",
+      "output_lra": "5.20",
+      "output_thresh": "-24.47",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.97"
+    }
+  },
+  {
+    "file": "nuhavi-kidney-transplant.mp4",
+    "path": "public/videos\\nuhavi-kidney-transplant.mp4",
+    "input_i": -30.9,
+    "input_tp": -14.4,
+    "input_lra": 8.3,
+    "raw": {
+      "input_i": "-30.90",
+      "input_tp": "-14.40",
+      "input_lra": "8.30",
+      "input_thresh": "-41.25",
+      "output_i": "-13.92",
+      "output_tp": "-1.00",
+      "output_lra": "4.00",
+      "output_thresh": "-24.27",
+      "normalization_type": "dynamic",
+      "target_offset": "-2.08"
+    }
+  },
+  {
+    "file": "nuhavi-neurology-deep-brain-stimulation.mp4",
+    "path": "public/videos\\nuhavi-neurology-deep-brain-stimulation.mp4",
+    "input_i": -31.57,
+    "input_tp": -13.22,
+    "input_lra": 8.0,
+    "raw": {
+      "input_i": "-31.57",
+      "input_tp": "-13.22",
+      "input_lra": "8.00",
+      "input_thresh": "-41.88",
+      "output_i": "-14.37",
+      "output_tp": "-1.00",
+      "output_lra": "4.10",
+      "output_thresh": "-24.68",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.63"
+    }
+  },
+  {
+    "file": "nuhavi-oncology-car-t-cell-therapy.mp4",
+    "path": "public/videos\\nuhavi-oncology-car-t-cell-therapy.mp4",
+    "input_i": -33.07,
+    "input_tp": -14.9,
+    "input_lra": 10.6,
+    "raw": {
+      "input_i": "-33.07",
+      "input_tp": "-14.90",
+      "input_lra": "10.60",
+      "input_thresh": "-43.46",
+      "output_i": "-13.75",
+      "output_tp": "-1.00",
+      "output_lra": "4.50",
+      "output_thresh": "-24.09",
+      "normalization_type": "dynamic",
+      "target_offset": "-2.25"
+    }
+  },
+  {
+    "file": "nuhavi-oncology-chemotherapy-radiation-therapy.mp4",
+    "path": "public/videos\\nuhavi-oncology-chemotherapy-radiation-therapy.mp4",
+    "input_i": -32.3,
+    "input_tp": -13.88,
+    "input_lra": 11.2,
+    "raw": {
+      "input_i": "-32.30",
+      "input_tp": "-13.88",
+      "input_lra": "11.20",
+      "input_thresh": "-42.65",
+      "output_i": "-13.71",
+      "output_tp": "-1.00",
+      "output_lra": "5.70",
+      "output_thresh": "-23.99",
+      "normalization_type": "dynamic",
+      "target_offset": "-2.29"
+    }
+  },
+  {
+    "file": "nuhavi-orthopedics-knee-hip-replacement.mp4",
+    "path": "public/videos\\nuhavi-orthopedics-knee-hip-replacement.mp4",
+    "input_i": -31.65,
+    "input_tp": -14.79,
+    "input_lra": 9.4,
+    "raw": {
+      "input_i": "-31.65",
+      "input_tp": "-14.79",
+      "input_lra": "9.40",
+      "input_thresh": "-41.96",
+      "output_i": "-14.21",
+      "output_tp": "-1.00",
+      "output_lra": "5.70",
+      "output_thresh": "-24.48",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.79"
+    }
+  },
+  {
+    "file": "nuhavi-spine-minimally-invasive-surgery.mp4",
+    "path": "public/videos\\nuhavi-spine-minimally-invasive-surgery.mp4",
+    "input_i": -32.15,
+    "input_tp": -13.46,
+    "input_lra": 10.2,
+    "raw": {
+      "input_i": "-32.15",
+      "input_tp": "-13.46",
+      "input_lra": "10.20",
+      "input_thresh": "-42.54",
+      "output_i": "-13.90",
+      "output_tp": "-1.00",
+      "output_lra": "4.80",
+      "output_thresh": "-24.24",
+      "normalization_type": "dynamic",
+      "target_offset": "-2.10"
+    }
+  },
+  {
+    "file": "travel-ar.mp4",
+    "path": "public/videos\\travel-ar.mp4",
+    "input_i": -17.04,
+    "input_tp": -1.23,
+    "input_lra": 7.1,
+    "raw": {
+      "input_i": "-17.04",
+      "input_tp": "-1.23",
+      "input_lra": "7.10",
+      "input_thresh": "-27.95",
+      "output_i": "-16.60",
+      "output_tp": "-1.00",
+      "output_lra": "5.50",
+      "output_thresh": "-27.31",
+      "normalization_type": "dynamic",
+      "target_offset": "0.60"
+    }
+  },
+  {
+    "file": "travel-bn.mp4",
+    "path": "public/videos\\travel-bn.mp4",
+    "input_i": -17.04,
+    "input_tp": -1.23,
+    "input_lra": 7.1,
+    "raw": {
+      "input_i": "-17.04",
+      "input_tp": "-1.23",
+      "input_lra": "7.10",
+      "input_thresh": "-27.95",
+      "output_i": "-16.60",
+      "output_tp": "-1.00",
+      "output_lra": "5.50",
+      "output_thresh": "-27.31",
+      "normalization_type": "dynamic",
+      "target_offset": "0.60"
+    }
+  },
+  {
+    "file": "travel-en.mp4",
+    "path": "public/videos\\travel-en.mp4",
+    "input_i": -17.04,
+    "input_tp": -1.23,
+    "input_lra": 7.1,
+    "raw": {
+      "input_i": "-17.04",
+      "input_tp": "-1.23",
+      "input_lra": "7.10",
+      "input_thresh": "-27.95",
+      "output_i": "-16.60",
+      "output_tp": "-1.00",
+      "output_lra": "5.50",
+      "output_thresh": "-27.31",
+      "normalization_type": "dynamic",
+      "target_offset": "0.60"
+    }
+  },
+  {
+    "file": "travel-es.mp4",
+    "path": "public/videos\\travel-es.mp4",
+    "input_i": -17.6,
+    "input_tp": -0.99,
+    "input_lra": 6.2,
+    "raw": {
+      "input_i": "-17.60",
+      "input_tp": "-0.99",
+      "input_lra": "6.20",
+      "input_thresh": "-27.81",
+      "output_i": "-16.28",
+      "output_tp": "-1.00",
+      "output_lra": "4.90",
+      "output_thresh": "-26.40",
+      "normalization_type": "dynamic",
+      "target_offset": "0.28"
+    }
+  },
+  {
+    "file": "travel-fr.mp4",
+    "path": "public/videos\\travel-fr.mp4",
+    "input_i": -16.19,
+    "input_tp": -0.4,
+    "input_lra": 7.2,
+    "raw": {
+      "input_i": "-16.19",
+      "input_tp": "-0.40",
+      "input_lra": "7.20",
+      "input_thresh": "-27.33",
+      "output_i": "-16.47",
+      "output_tp": "-1.00",
+      "output_lra": "6.00",
+      "output_thresh": "-27.17",
+      "normalization_type": "dynamic",
+      "target_offset": "0.47"
+    }
+  },
+  {
+    "file": "travel-hi.mp4",
+    "path": "public/videos\\travel-hi.mp4",
+    "input_i": -16.34,
+    "input_tp": -1.33,
+    "input_lra": 6.3,
+    "raw": {
+      "input_i": "-16.34",
+      "input_tp": "-1.33",
+      "input_lra": "6.30",
+      "input_thresh": "-27.31",
+      "output_i": "-16.27",
+      "output_tp": "-1.00",
+      "output_lra": "5.80",
+      "output_thresh": "-27.08",
+      "normalization_type": "dynamic",
+      "target_offset": "0.27"
+    }
+  },
+  {
+    "file": "travel-pt.mp4",
+    "path": "public/videos\\travel-pt.mp4",
+    "input_i": -17.94,
+    "input_tp": -1.2,
+    "input_lra": 5.8,
+    "raw": {
+      "input_i": "-17.94",
+      "input_tp": "-1.20",
+      "input_lra": "5.80",
+      "input_thresh": "-28.14",
+      "output_i": "-16.38",
+      "output_tp": "-1.00",
+      "output_lra": "4.80",
+      "output_thresh": "-26.50",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    }
+  },
+  {
+    "file": "travel-ru.mp4",
+    "path": "public/videos\\travel-ru.mp4",
+    "input_i": -17.84,
+    "input_tp": -1.02,
+    "input_lra": 6.7,
+    "raw": {
+      "input_i": "-17.84",
+      "input_tp": "-1.02",
+      "input_lra": "6.70",
+      "input_thresh": "-28.06",
+      "output_i": "-16.56",
+      "output_tp": "-1.00",
+      "output_lra": "5.80",
+      "output_thresh": "-26.70",
+      "normalization_type": "dynamic",
+      "target_offset": "0.56"
+    }
+  },
+  {
+    "file": "travel-so.mp4",
+    "path": "public/videos\\travel-so.mp4",
+    "input_i": -17.04,
+    "input_tp": -1.23,
+    "input_lra": 7.1,
+    "raw": {
+      "input_i": "-17.04",
+      "input_tp": "-1.23",
+      "input_lra": "7.10",
+      "input_thresh": "-27.95",
+      "output_i": "-16.60",
+      "output_tp": "-1.00",
+      "output_lra": "5.50",
+      "output_thresh": "-27.31",
+      "normalization_type": "dynamic",
+      "target_offset": "0.60"
+    }
+  },
+  {
+    "file": "travel-sw.mp4",
+    "path": "public/videos\\travel-sw.mp4",
+    "input_i": -17.04,
+    "input_tp": -1.23,
+    "input_lra": 7.1,
+    "raw": {
+      "input_i": "-17.04",
+      "input_tp": "-1.23",
+      "input_lra": "7.10",
+      "input_thresh": "-27.95",
+      "output_i": "-16.60",
+      "output_tp": "-1.00",
+      "output_lra": "5.50",
+      "output_thresh": "-27.31",
+      "normalization_type": "dynamic",
+      "target_offset": "0.60"
+    }
+  },
+  {
+    "file": "travel-uz.mp4",
+    "path": "public/videos\\travel-uz.mp4",
+    "input_i": -17.04,
+    "input_tp": -1.23,
+    "input_lra": 7.1,
+    "raw": {
+      "input_i": "-17.04",
+      "input_tp": "-1.23",
+      "input_lra": "7.10",
+      "input_thresh": "-27.95",
+      "output_i": "-16.60",
+      "output_tp": "-1.00",
+      "output_lra": "5.50",
+      "output_thresh": "-27.31",
+      "normalization_type": "dynamic",
+      "target_offset": "0.60"
+    }
+  }
+]
