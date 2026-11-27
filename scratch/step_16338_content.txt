@@ -1,0 +1,66 @@
+### Implementation Summary: “For Families in India” (Care in India)
+
+Using the high-resolution screenshots provided, the complete **“For Families in India”** section has been reproduced and integrated into the Nuhavi Health website.
+
+---
+
+### Exact Page URL
+- **Live Route**: [`/en/for-families-in-india/`](http://localhost:4321/en/for-families-in-india/)
+- **Section Anchor 1 (NRI Families)**: [`/en/for-families-in-india/#nri-families`](http://localhost:4321/en/for-families-in-india/#nri-families)
+- **Section Anchor 2 (Interstate Travel)**: [`/en/for-families-in-india/#travelling-within-india`](http://localhost:4321/en/for-families-in-india/#travelling-within-india)
+
+---
+
+### Structure & Content Implemented
+
+#### 1. Hero Section
+- **Breadcrumb**: `Home` / `Care in India`
+- **Eyebrow**: `— CARE IN INDIA —` (gold brass `#B08D57`)
+- **Heading (H1)**: *"The right care in India, wherever your family lives."*
+- **Deck**: *"For families abroad arranging treatment for a parent in India, and for patients travelling to another Indian city for specialist care. Our doctors guide the medical decisions, and one coordinator handles everything else."*
+- **Actions**:
+  - `Request a medical opinion` (primary solid navy pill button linking to `/en/request-opinion/`)
+  - `Chat on WhatsApp` (secondary outlined pill button with WhatsApp SVG icon)
+
+#### 2. Audience Jump Cards (2-Column Grid)
+- **Card 1 (Families Living Abroad)**:
+  - Eyebrow: `FAMILIES LIVING ABROAD`
+  - Title: `Arranging care for a parent in India`
+  - Description: `You can't be there for every appointment. We can, and we keep you informed in your own time zone.`
+  - Jump Link: `For NRI families →` (smooth scrolls to `#nri-families`)
+- **Card 2 (Patients in India)**:
+  - Eyebrow: `PATIENTS IN INDIA`
+  - Title: `Travelling to another city for treatment`
+  - Description: `When the right specialist is in another state. We plan the hospital, the travel and the paperwork with you.`
+  - Jump Link: `Travelling within India →` (smooth scrolls to `#travelling-wit
+<truncated 3034 bytes>
+ cashless at network hospitals, or reimbursement`
+  - `✓ CGHS and ECHS: treatment at empanelled hospitals, under scheme rules`
+  - `✓ Ayushman Bharat (PM-JAY): cashless at empanelled hospitals in any state`
+  - `✓ International insurance: check cover for India before you book`
+  - Action Button: `Get your cover checked` (brass gold pill button)
+  - Action Link: `Insurance and payment guide →` (white text with hover transition)
+
+---
+
+### Navigation Integration
+1. **Top Utility Bar** ([Header.astro](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/components/common/Header.astro#L236)): Added `For families in India` as the primary utility link before `For doctors`.
+2. **Footer Navigation** ([Footer.astro](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/components/common/Footer.astro#L39)): Added `For families in India` under the primary Patients menu.
+3. **Homepage Segment Card** ([PeopleNotPackages.astro](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/components/home/PeopleNotPackages.astro#L71)): Linked the `FOR NRI FAMILIES` card directly to `/en/for-families-in-india/#nri-families`.
+
+---
+
+### Files Created & Modified
+- **New Page**:
+  - [`src/pages/en/for-families-in-india/index.astro`](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/pages/en/for-families-in-india/index.astro)
+- **Modified Navigation Components**:
+  - [`src/components/common/Header.astro`](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/components/common/Header.astro)
+  - [`src/components/common/Footer.astro`](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/components/common/Footer.astro)
+  - [`src/components/home/PeopleNotPackages.astro`](file:///c:/Users/91818/OneDrive/Desktop/nuhavi-health-web/src/components/home/PeopleNotPackages.astro)
+
+---
+
+### Build Verification
+- Ran `npm run build`
+- **Result**: `809 page(s) built in 17.07s — Complete!` with **0 errors**.
+- All previous changes (including the "For Doctors" rename) remain untouched and verified.

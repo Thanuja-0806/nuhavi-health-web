@@ -1,0 +1,52 @@
+---
+/**
+ * src/components/knowledge-centre/MedicalSvgIllustration.astro
+ * Renders high-resolution, vector medical illustrations tailored to each individual flowchart step.
+ */
+import { getMedicalSvg } from '../../data/medicalIllustrations';
+
+interface Props {
+  illustrationKey?: string;
+  title?: string;
+  stepNumber?: string;
+  statusType?: string;
+  specialty?: string;
+}
+
+const {
+  illustrationKey = 'clinical-step-1',
+  title = '',
+  stepNumber = '1',
+  statusType = 'info',
+  specialty = 'cardiology'
+} = Astro.props;
+
+const svgHtml = getMedicalSvg({
+  key: illustrationKey,
+  title,
+  stepNumber,
+  statusType,
+  specialty
+});
+---
+
+<div class="medical-svg-viewport" set:html={svgHtml} />
+
+<style>
+  .medical-svg-viewport {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .medical-svg-viewport :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    max-height: 155px;
+    object-fit: contain;
+  }
+</style>

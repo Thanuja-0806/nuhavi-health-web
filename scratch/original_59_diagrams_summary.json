@@ -1,0 +1,769 @@
+[
+  {
+    "slug": "what-is-coronary-artery-disease",
+    "specialty": "cardiology",
+    "title": "What Is Coronary Artery Disease?",
+    "diagramTitle": "How a coronary artery narrows",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Healthy artery",
+      "Plaque builds up",
+      "Artery narrows",
+      "Plaque ruptures"
+    ]
+  },
+  {
+    "slug": "heart-attack-early-warning-signs-you-should-never-ignore",
+    "specialty": "cardiology",
+    "title": "Heart Attack: Early Warning Signs You Should Never Ignore",
+    "diagramTitle": "What to do in a suspected heart attack",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Stop and rest",
+      "Call for help",
+      "Do not drive yourself",
+      "Reach a cath-lab hospital"
+    ]
+  },
+  {
+    "slug": "heart-bypass-surgery-cabg-how-does-it-work",
+    "specialty": "cardiology",
+    "title": "Heart Bypass Surgery (CABG): How Does It Work?",
+    "diagramTitle": "How a bypass graft works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Blocked artery",
+      "Graft harvested",
+      "Graft attached",
+      "Blood rerouted"
+    ]
+  },
+  {
+    "slug": "angioplasty-and-stenting-explained",
+    "specialty": "cardiology",
+    "title": "Angioplasty and Stenting Explained",
+    "diagramTitle": "Angioplasty in four steps",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Access",
+      "Guide wire",
+      "Balloon",
+      "Stent"
+    ]
+  },
+  {
+    "slug": "when-does-a-patient-need-heart-valve-replacement",
+    "specialty": "cardiology",
+    "title": "When Does a Patient Need Heart Valve Replacement?",
+    "diagramTitle": "Choosing a valve treatment",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Assess severity",
+      "Monitor",
+      "Repair if possible",
+      "Replace"
+    ]
+  },
+  {
+    "slug": "what-is-a-pacemaker-and-who-needs-one",
+    "specialty": "cardiology",
+    "title": "What Is a Pacemaker and Who Needs One?",
+    "diagramTitle": "How a pacemaker works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Senses",
+      "Detects a pause",
+      "Sends a pulse",
+      "Records data"
+    ]
+  },
+  {
+    "slug": "understanding-aicd-implantation",
+    "specialty": "cardiology",
+    "title": "Understanding AICD Implantation",
+    "diagramTitle": "How an AICD responds",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Monitors",
+      "Detects danger",
+      "Pacing first",
+      "Shock if needed"
+    ]
+  },
+  {
+    "slug": "heart-failure-symptoms-diagnosis-and-treatment",
+    "specialty": "cardiology",
+    "title": "Heart Failure: Symptoms, Diagnosis and Treatment",
+    "diagramTitle": "Daily heart failure self-care",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Weigh yourself",
+      "Check swelling",
+      "Take medicines",
+      "Limit salt and fluid"
+    ]
+  },
+  {
+    "slug": "life-after-heart-surgery-recovery-and-precautions",
+    "specialty": "cardiology",
+    "title": "Life After Heart Surgery: Recovery and Precautions",
+    "diagramTitle": "Typical recovery timeline",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Days 1 to 7",
+      "Weeks 1 to 6",
+      "Weeks 6 to 12",
+      "After 3 months"
+    ]
+  },
+  {
+    "slug": "understanding-cancer-how-does-it-develop",
+    "specialty": "oncology",
+    "title": "Understanding Cancer: How Does It Develop?",
+    "diagramTitle": "From normal cell to cancer",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Normal cell",
+      "DNA damage",
+      "Uncontrolled growth",
+      "Tumour and spread"
+    ]
+  },
+  {
+    "slug": "understanding-the-different-stages-of-cancer",
+    "specialty": "oncology",
+    "title": "Understanding the Different Stages of Cancer",
+    "diagramTitle": "How cancer is staged",
+    "stepCount": 4,
+    "stepHeadings": [
+      "T: Tumour",
+      "N: Nodes",
+      "M: Metastasis",
+      "Overall stage"
+    ]
+  },
+  {
+    "slug": "chemotherapy-what-should-patients-expect",
+    "specialty": "oncology",
+    "title": "Chemotherapy: What Should Patients Expect?",
+    "diagramTitle": "A typical chemotherapy cycle",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Check-up",
+      "Treatment day",
+      "Rest period",
+      "Next cycle"
+    ]
+  },
+  {
+    "slug": "radiation-therapy-explained",
+    "specialty": "oncology",
+    "title": "Radiation Therapy Explained",
+    "diagramTitle": "Your radiation therapy journey",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Consultation",
+      "Simulation",
+      "Planning",
+      "Treatment"
+    ]
+  },
+  {
+    "slug": "immunotherapy-how-does-it-help-fight-cancer",
+    "specialty": "oncology",
+    "title": "Immunotherapy: How Does It Help Fight Cancer?",
+    "diagramTitle": "How checkpoint inhibitors work",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Cancer hides",
+      "Drug given",
+      "Immune cells wake up",
+      "Attack"
+    ]
+  },
+  {
+    "slug": "cyberknife-understanding-precision-radiation-treatment",
+    "specialty": "oncology",
+    "title": "CyberKnife: Understanding Precision Radiation Treatment",
+    "diagramTitle": "CyberKnife treatment steps",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Imaging",
+      "Planning",
+      "Treatment",
+      "Follow-up"
+    ]
+  },
+  {
+    "slug": "car-t-cell-therapy-how-does-the-treatment-work",
+    "specialty": "oncology",
+    "title": "CAR-T Cell Therapy: How Does the Treatment Work?",
+    "diagramTitle": "How CAR-T cells are made and work",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Collect",
+      "Engineer",
+      "Multiply",
+      "Infuse"
+    ]
+  },
+  {
+    "slug": "what-happens-during-car-t-cell-treatment",
+    "specialty": "oncology",
+    "title": "What Happens During CAR-T Cell Treatment?",
+    "diagramTitle": "The CAR-T journey",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Evaluation",
+      "Manufacturing",
+      "Conditioning",
+      "6"
+    ]
+  },
+  {
+    "slug": "epilepsy-causes-symptoms-and-treatment",
+    "specialty": "neurology",
+    "title": "Epilepsy: Causes, Symptoms and Treatment",
+    "diagramTitle": "Seizure first aid",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Stay calm",
+      "Protect",
+      "Turn on side",
+      "Call for help"
+    ]
+  },
+  {
+    "slug": "what-is-deep-brain-stimulation-dbs",
+    "specialty": "neurology",
+    "title": "What Is Deep Brain Stimulation (DBS)?",
+    "diagramTitle": "How DBS works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Electrodes",
+      "Extension wire",
+      "Stimulator",
+      "Programming"
+    ]
+  },
+  {
+    "slug": "craniotomy-why-is-brain-surgery-performed",
+    "specialty": "neurology",
+    "title": "Craniotomy: Why Is Brain Surgery Performed?",
+    "diagramTitle": "Craniotomy step by step",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Planning",
+      "Opening",
+      "Surgery",
+      "Closure"
+    ]
+  },
+  {
+    "slug": "understanding-stroke-and-its-early-warning-signs",
+    "specialty": "neurology",
+    "title": "Understanding Stroke and Its Early Warning Signs",
+    "diagramTitle": "Spot a stroke: BE FAST",
+    "stepCount": 4,
+    "stepHeadings": [
+      "B: Balance",
+      "F: Face",
+      "A: Arm",
+      "6"
+    ]
+  },
+  {
+    "slug": "recovery-and-rehabilitation-after-a-neurological-condition",
+    "specialty": "neurology",
+    "title": "Recovery and Rehabilitation After a Neurological Condition",
+    "diagramTitle": "The rehabilitation pathway",
+    "stepCount": 4,
+    "stepHeadings": [
+      "In hospital",
+      "Inpatient rehab",
+      "Outpatient",
+      "Home programme"
+    ]
+  },
+  {
+    "slug": "when-do-you-need-a-knee-replacement",
+    "specialty": "orthopedics",
+    "title": "When Do You Need a Knee Replacement?",
+    "diagramTitle": "Steps before deciding on surgery",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Diagnosis",
+      "Conservative care",
+      "Injections",
+      "Surgery"
+    ]
+  },
+  {
+    "slug": "total-hip-replacement-explained",
+    "specialty": "orthopedics",
+    "title": "Total Hip Replacement Explained",
+    "diagramTitle": "Parts of a hip replacement",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Socket (cup)",
+      "Liner",
+      "Ball (head)",
+      "Stem"
+    ]
+  },
+  {
+    "slug": "acl-injury-symptoms-diagnosis-and-treatment",
+    "specialty": "orthopedics",
+    "title": "ACL Injury: Symptoms, Diagnosis and Treatment",
+    "diagramTitle": "Immediate care for a knee injury",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Protect",
+      "Rest and ice",
+      "Compress and elevate",
+      "See a specialist"
+    ]
+  },
+  {
+    "slug": "acl-reconstruction-what-happens-during-surgery",
+    "specialty": "orthopedics",
+    "title": "ACL Reconstruction: What Happens During Surgery?",
+    "diagramTitle": "ACL rehabilitation timeline",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Weeks 0 to 2",
+      "Weeks 2 to 6",
+      "Months 2 to 4",
+      "5"
+    ]
+  },
+  {
+    "slug": "understanding-osteoarthritis",
+    "specialty": "orthopedics",
+    "title": "Understanding Osteoarthritis",
+    "diagramTitle": "Stages of osteoarthritis care",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Early",
+      "Moderate",
+      "Advanced",
+      "Severe"
+    ]
+  },
+  {
+    "slug": "joint-replacement-what-happens-before-and-after-surgery",
+    "specialty": "orthopedics",
+    "title": "Joint Replacement: What Happens Before and After Surgery?",
+    "diagramTitle": "Your joint replacement journey",
+    "stepCount": 4,
+    "stepHeadings": [
+      "2 to 4 weeks before",
+      "Surgery day",
+      "Days 1 to 4",
+      "Weeks 2 to 12"
+    ]
+  },
+  {
+    "slug": "physiotherapy-after-joint-replacement-why-is-it-important",
+    "specialty": "orthopedics",
+    "title": "Physiotherapy After Joint Replacement: Why Is It Important?",
+    "diagramTitle": "Physiotherapy stages",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Stage 1: Hospital",
+      "Stage 2: Weeks 1 to 6",
+      "Stage 3: Weeks 6 to 12",
+      "Stage 4: 3 months+"
+    ]
+  },
+  {
+    "slug": "understanding-slip-disc-and-its-symptoms",
+    "specialty": "spine-surgery",
+    "title": "Understanding Slip Disc and Its Symptoms",
+    "diagramTitle": "What happens in a slip disc",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Healthy disc",
+      "Wear or strain",
+      "Bulge or herniation",
+      "Nerve pressure"
+    ]
+  },
+  {
+    "slug": "minimally-invasive-spine-surgery-explained",
+    "specialty": "spine-surgery",
+    "title": "Minimally Invasive Spine Surgery Explained",
+    "diagramTitle": "How keyhole spine surgery works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Small incision",
+      "Tubular retractor",
+      "Camera or microscope",
+      "Targeted repair"
+    ]
+  },
+  {
+    "slug": "spine-decompression-surgery-explained",
+    "specialty": "spine-surgery",
+    "title": "Spine Decompression Surgery Explained",
+    "diagramTitle": "Decompression in four steps",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Identify",
+      "Access",
+      "Remove pressure",
+      "Protect stability"
+    ]
+  },
+  {
+    "slug": "recovery-after-spine-surgery-what-should-patients-expect",
+    "specialty": "spine-surgery",
+    "title": "Recovery After Spine Surgery: What Should Patients Expect?",
+    "diagramTitle": "Typical recovery after spine surgery",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Day 0 to 2",
+      "Weeks 1 to 2",
+      "Weeks 2 to 6",
+      "Months 3 to 6"
+    ]
+  },
+  {
+    "slug": "fue-versus-fut-hair-transplantation",
+    "specialty": "hair-transplantation",
+    "title": "FUE Versus FUT Hair Transplantation",
+    "diagramTitle": "Two ways to harvest grafts",
+    "stepCount": 4,
+    "stepHeadings": [
+      "FUE",
+      "FUT",
+      "Both",
+      "Result"
+    ]
+  },
+  {
+    "slug": "hair-transplant-procedure-explained",
+    "specialty": "hair-transplantation",
+    "title": "Hair Transplant Procedure Explained",
+    "diagramTitle": "Hair transplant day",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Planning",
+      "Anaesthesia",
+      "Harvesting",
+      "Implantation"
+    ]
+  },
+  {
+    "slug": "recovery-after-hair-transplantation",
+    "specialty": "hair-transplantation",
+    "title": "Recovery After Hair Transplantation",
+    "diagramTitle": "Healing in the first two weeks",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Days 1 to 3",
+      "Days 4 to 7",
+      "Days 7 to 10",
+      "Days 10 to 14"
+    ]
+  },
+  {
+    "slug": "what-to-expect-after-a-hair-transplant",
+    "specialty": "hair-transplantation",
+    "title": "What to Expect After a Hair Transplant",
+    "diagramTitle": "Month-by-month growth",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Weeks 2 to 6",
+      "Months 1 to 3",
+      "Months 3 to 6",
+      "5"
+    ]
+  },
+  {
+    "slug": "gastric-sleeve-surgery-explained",
+    "specialty": "weight-loss-surgery",
+    "title": "Gastric Sleeve Surgery Explained",
+    "diagramTitle": "How sleeve gastrectomy works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Keyhole access",
+      "Stomach reshaped",
+      "Tube-shaped stomach",
+      "Hormone change"
+    ]
+  },
+  {
+    "slug": "gastric-bypass-surgery-explained",
+    "specialty": "weight-loss-surgery",
+    "title": "Gastric Bypass Surgery Explained",
+    "diagramTitle": "How Roux-en-Y gastric bypass works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Small pouch",
+      "Intestine rerouted",
+      "Bypass",
+      "Effects"
+    ]
+  },
+  {
+    "slug": "preparing-for-weight-loss-surgery",
+    "specialty": "weight-loss-surgery",
+    "title": "Preparing for Weight Loss Surgery",
+    "diagramTitle": "Getting ready for surgery",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Evaluation",
+      "Habit change",
+      "Pre-op diet",
+      "Surgery day"
+    ]
+  },
+  {
+    "slug": "recovery-after-bariatric-surgery",
+    "specialty": "weight-loss-surgery",
+    "title": "Recovery After Bariatric Surgery",
+    "diagramTitle": "Recovery milestones",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Day 0 to 1",
+      "Days 2 to 4",
+      "Weeks 1 to 3",
+      "Weeks 4 to 6"
+    ]
+  },
+  {
+    "slug": "diet-after-bariatric-surgery",
+    "specialty": "weight-loss-surgery",
+    "title": "Diet After Bariatric Surgery",
+    "diagramTitle": "Diet stages after surgery",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Stage 1: Clear liquids",
+      "Stage 2: Full liquids",
+      "Stage 3: Purée",
+      "5"
+    ]
+  },
+  {
+    "slug": "what-is-ivf-and-how-does-it-work",
+    "specialty": "ivf",
+    "title": "What Is IVF and How Does It Work?",
+    "diagramTitle": "IVF in brief",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Eggs grow",
+      "Eggs collected",
+      "Fertilised in lab",
+      "Embryo transferred"
+    ]
+  },
+  {
+    "slug": "step-by-step-ivf-treatment-process",
+    "specialty": "ivf",
+    "title": "Step-by-Step IVF Treatment Process",
+    "diagramTitle": "A typical IVF cycle",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Day 1 to 2",
+      "Trigger",
+      "Retrieval",
+      "6"
+    ]
+  },
+  {
+    "slug": "ivf-versus-iui",
+    "specialty": "ivf",
+    "title": "IVF Versus IUI",
+    "diagramTitle": "How IUI works",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Monitoring",
+      "Trigger",
+      "Sperm washed",
+      "Insemination"
+    ]
+  },
+  {
+    "slug": "understanding-egg-retrieval",
+    "specialty": "ivf",
+    "title": "Understanding Egg Retrieval",
+    "diagramTitle": "Egg retrieval day",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Arrive fasting",
+      "Sedation",
+      "Retrieval",
+      "Recovery"
+    ]
+  },
+  {
+    "slug": "embryo-transfer-explained",
+    "specialty": "ivf",
+    "title": "Embryo Transfer Explained",
+    "diagramTitle": "Embryo transfer",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Embryo chosen",
+      "Ultrasound guidance",
+      "Gentle placement",
+      "Rest briefly"
+    ]
+  },
+  {
+    "slug": "what-is-a-bone-marrow-transplant",
+    "specialty": "bone-marrow-transplant",
+    "title": "What Is a Bone Marrow Transplant?",
+    "diagramTitle": "The idea behind a transplant",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Diseased marrow",
+      "Conditioning",
+      "New stem cells",
+      "Engraftment"
+    ]
+  },
+  {
+    "slug": "autologous-versus-allogeneic-transplant",
+    "specialty": "bone-marrow-transplant",
+    "title": "Autologous Versus Allogeneic Transplant",
+    "diagramTitle": "Autologous transplant",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Collect",
+      "Store",
+      "High-dose therapy",
+      "Return"
+    ]
+  },
+  {
+    "slug": "understanding-stem-cell-transplantation",
+    "specialty": "bone-marrow-transplant",
+    "title": "Understanding Stem Cell Transplantation",
+    "diagramTitle": "Peripheral blood stem cell collection",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Mobilisation",
+      "Apheresis",
+      "Collection",
+      "Processing"
+    ]
+  },
+  {
+    "slug": "finding-a-suitable-bone-marrow-donor",
+    "specialty": "bone-marrow-transplant",
+    "title": "Finding a Suitable Bone Marrow Donor",
+    "diagramTitle": "The donor search",
+    "stepCount": 4,
+    "stepHeadings": [
+      "HLA typing",
+      "Siblings tested",
+      "Family half-match",
+      "Registry search"
+    ]
+  },
+  {
+    "slug": "what-happens-during-transplantation",
+    "specialty": "bone-marrow-transplant",
+    "title": "What Happens During Transplantation?",
+    "diagramTitle": "The transplant timeline",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Pre-transplant",
+      "Day 0",
+      "Days 1 to 21",
+      "6"
+    ]
+  },
+  {
+    "slug": "recovery-after-bone-marrow-transplantation",
+    "specialty": "bone-marrow-transplant",
+    "title": "Recovery After Bone Marrow Transplantation",
+    "diagramTitle": "Recovery milestones",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Weeks 1 to 4 after discharge",
+      "Day +100",
+      "Months 3 to 12",
+      "After 1 year"
+    ]
+  },
+  {
+    "slug": "understanding-graft-versus-host-disease",
+    "specialty": "bone-marrow-transplant",
+    "title": "Understanding Graft-Versus-Host Disease",
+    "diagramTitle": "How GVHD happens",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Donor immune cells",
+      "Recognise \"foreign\" tissue",
+      "Attack",
+      "Treatment"
+    ]
+  },
+  {
+    "slug": "kidney-transplant-procedure-explained",
+    "specialty": "kidney-transplant",
+    "title": "Kidney Transplant Procedure Explained",
+    "diagramTitle": "How the new kidney connects",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Placement",
+      "Artery",
+      "Vein",
+      "Ureter"
+    ]
+  },
+  {
+    "slug": "how-is-kidney-donor-compatibility-assessed",
+    "specialty": "kidney-transplant",
+    "title": "How Is Kidney Donor Compatibility Assessed?",
+    "diagramTitle": "Compatibility testing",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Blood group",
+      "HLA typing",
+      "Antibody screen",
+      "Crossmatch"
+    ]
+  },
+  {
+    "slug": "preparing-for-kidney-transplantation",
+    "specialty": "kidney-transplant",
+    "title": "Preparing for Kidney Transplantation",
+    "diagramTitle": "Preparation pathway",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Medical work-up",
+      "Fitness and vaccines",
+      "Legal approval",
+      "Surgery scheduled"
+    ]
+  },
+  {
+    "slug": "what-happens-during-kidney-transplant-surgery",
+    "specialty": "kidney-transplant",
+    "title": "What Happens During Kidney Transplant Surgery?",
+    "diagramTitle": "Surgery day",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Admission",
+      "Donor surgery",
+      "Recipient surgery",
+      "Recovery"
+    ]
+  },
+  {
+    "slug": "recovery-after-kidney-transplantation",
+    "specialty": "kidney-transplant",
+    "title": "Recovery After Kidney Transplantation",
+    "diagramTitle": "Recovery timeline",
+    "stepCount": 4,
+    "stepHeadings": [
+      "Week 1",
+      "Weeks 2 to 6",
+      "Months 2 to 3",
+      "After 3 months"
+    ]
+  }
+]

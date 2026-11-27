@@ -3,21 +3,23 @@
  * src/pages/en/videos/index.astro
  * Nuhavi Health — Clinical Explainer Videos Library
  *
- * Matching User Screenshot (Claude Artifact Reference):
+ * Matching Nuhavi Health Knowledge Centre Design:
  * - Clean light page background (#FAF8F5)
  * - Breadcrumbs: Knowledge Centre / Videos
  * - Hero: "Explainer videos"
- * - Subtitle: "Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage. Each script below is ready for an animation studio; the narration is written to be read at a calm pace."
+ * - Subtitle: "Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage."
  * - 4-column desktop card grid:
- *   - Clean white card, rounded corners (12px), subtle border
- *   - Circular beige play button at top-left (#F5EEDB with #92400E icon)
- *   - Title: e.g. "How Heart Bypass Surgery (CABG) Works"
- *   - Subtitle: "90 seconds · animated explainer"
- *   - Amber badge: "Script ready, to be produced"
- * - Click to open full production script modal view matching screenshot:
- *   - Badge, title, technical meta, "Embedded in: ..." links
- *   - Clean 3-column table: Time | On screen | Narration
- * - Specialty filter support and URL hash deep linking.
+ *   - Produced videos (e.g. How Heart Bypass Surgery Works):
+ *     - Responsive 16:9 playable video element directly on card
+ *     - Title: "How Heart Bypass Surgery (CABG) Works"
+ *     - Subtitle: "1 min 24 sec · animated explainer"
+ *     - Green badge: "Available to watch"
+ *     - Play button starts playback; "View script" opens modal with video & storyboard
+ *   - Unproduced videos:
+ *     - Circular beige play button at top-left
+ *     - Subtitle: e.g. "90 seconds · animated explainer"
+ *     - Amber badge: "Script ready, to be produced"
+ *     - Click to open full production script modal
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { explainerScriptsList } from '../../../data/explainerScripts';
@@ -25,6 +27,8 @@ import { knowledgeArticles } from '../../../data/knowledgeData';
 
 // Map thumbnails and related articles for each script
 const videoCardsData = explainerScriptsList.map((script) => {
+  const isProduced = Boolean(script.isProduced);
+  
   // Related knowledge centre articles
   const related = knowledgeArticles
     .filter((a) => a.specialtySlug === script.specialtySlug)
@@ -34,10 +38,23 @@ const videoCardsData = explainerScriptsList.map((script) => {
       href: `/en/knowledge-centre/${script.specialtySlug}/${a.slug}/`,
     }));
 
+  const duration = script.duration;
+  const videoSrc = script.videoSrc;
+  const posterSrc = script.posterSrc;
+  const captionsSrc = script.captionsSrc;
+  const subtitlesFeature = isProduced
+    ? (captionsSrc ? 'Produced 3D medical animation with voiceover & captions' : 'Produced medical animation with voiceover')
+    : 'Subtitles planned (EN, AR, RU)';
+
   return {
     ...script,
-    badgeText: 'Script ready, to be produced',
-    subtitlesFeature: 'Subtitles planned (EN, AR, RU)',
+    duration,
+    isProduced,
+    videoSrc,
+    posterSrc,
+    captionsSrc,
+    badgeText: isProduced ? 'Available to watch' : 'Script ready, to be produced',
+    subtitlesFeature,
     relatedArticles: related,
   };
 });
@@ -45,7 +62,7 @@ const videoCardsData = explainerScriptsList.map((script) => {
 
 <BaseLayout
   title="Explainer videos | Nuhavi Health Knowledge Centre"
-  description="Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage. Doctor-reviewed production scripts ready for 2D animation."
+  description="Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage. Doctor-reviewed clinical explainers and production scripts."
   lang="en"
 >
   <main class="videos-page" id="main-content">
@@ -62,47 +79,112 @@ const videoCardsData = explainerScriptsList.map((script) => {
         <h1 class="videos-main-title">Explainer videos</h1>
         <p class="videos-main-desc">
           Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage.
-          Each script below is ready for an animation studio; the narration is written to be read at a calm pace.
+          Watch produced medical explainers below or review doctor-reviewed animation storyboards.
         </p>
       </header>
 
-      <!-- 4-COLUMN CARDS GRID (EXACTLY MATCHING SCREENSHOT) -->
+      <!-- 4-COLUMN CARDS GRID -->
       <section class="videos-library-section" aria-label="Clinical explainer video cards">
         <div class="videos-grid-4col">
           {videoCardsData.map((item) => (
-            <article
-              class="video-library-card"
-              data-script-id={item.id}
-              role="button"
-              tabindex="0"
-              aria-label={`Open script for ${item.title}`}
-            >
-              <!-- Circular Play Icon (Beige Circle with Brown Triangle) -->
-              <div class="video-card-play-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#92400E">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
-              </div>
+            item.isProduced ? (
+              /* PRODUCED VIDEO CARD WITH ACTIVE 16:9 PLAYER */
+              <article
+                class="video-library-card video-card-produced"
+                data-script-id={item.id}
+                data-is-produced="true"
+                aria-label={`Watch video: ${item.title}`}
+              >
+                <!-- Responsive 16:9 Video Player -->
+                <div class="card-video-stage">
+                  <video
+                    id={`card-player-${item.id}`}
+                    class="card-video-element"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster={item.posterSrc}
+                    aria-label={item.title}
+                  >
+                    <source src={item.videoSrc} type="video/mp4" />
+                    {item.captionsSrc && (
+                      <track
+                        kind="captions"
+                        src={item.captionsSrc}
+                        srclang="en"
+                        label="English"
+                        default
+                      />
+                    )}
+                    Your browser does not support HTML5 video.
+                  </video>
+                </div>
 
-              <!-- Video Card Info -->
-              <h2 class="video-card-title">{item.title}</h2>
-              <p class="video-card-meta">{item.duration} · animated explainer</p>
+                <div class="card-info-wrap">
+                  <div class="card-header-line">
+                    <button
+                      type="button"
+                      class="video-card-play-icon play-icon-active"
+                      id={`card-play-btn-${item.id}`}
+                      data-player-id={`card-player-${item.id}`}
+                      aria-label="Play video"
+                      title="Play video"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#0F2340">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                    </button>
+                    <div class="card-text-col">
+                      <h2 class="video-card-title card-title-interactive" data-open-modal={item.id}>{item.title}</h2>
+                      <p class="video-card-meta">{item.duration} · animated explainer</p>
+                    </div>
+                  </div>
 
-              <!-- Amber Status Tag -->
-              <div class="video-card-badge-wrap">
-                <span class="video-status-amber-pill">Script ready, to be produced</span>
-              </div>
-            </article>
+                  <!-- Green Status Tag & Script View Link -->
+                  <div class="video-card-badge-wrap">
+                    <span class="video-status-green-pill">Available to watch</span>
+                    <button type="button" class="view-script-link" data-open-modal={item.id}>
+                      View storyboard & script →
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ) : (
+              /* UNPRODUCED SCRIPT CARDS (UNCHANGED) */
+              <article
+                class="video-library-card video-card-unproduced"
+                data-script-id={item.id}
+                role="button"
+                tabindex="0"
+                aria-label={`Open script for ${item.title}`}
+              >
+                <!-- Circular Play Icon (Beige Circle with Brown Triangle) -->
+                <div class="video-card-play-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#92400E">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </div>
+
+                <!-- Video Card Info -->
+                <h2 class="video-card-title">{item.title}</h2>
+                <p class="video-card-meta">{item.duration} · animated explainer</p>
+
+                <!-- Amber Status Tag -->
+                <div class="video-card-badge-wrap">
+                  <span class="video-status-amber-pill">Script ready, to be produced</span>
+                </div>
+              </article>
+            )
           ))}
         </div>
       </section>
 
-      <!-- MODAL DIALOG FOR PRODUCTION SCRIPT VIEW (MATCHES SCREENSHOT 2) -->
+      <!-- MODAL DIALOG (SUPPORTS BOTH PRODUCED VIDEO & SCRIPT TABLE) -->
       <div id="script-modal-backdrop" class="modal-backdrop" aria-hidden="true">
         <div class="modal-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="modal-script-title">
           <div class="modal-top-bar">
-            <span class="modal-status-badge">Script ready, to be produced</span>
-            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close script view">
+            <span class="modal-status-badge" id="modal-status-badge">Script ready, to be produced</span>
+            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -112,6 +194,22 @@ const videoCardsData = explainerScriptsList.map((script) => {
 
           <h2 class="modal-script-title" id="modal-script-title"></h2>
           <p class="modal-script-meta" id="modal-script-meta"></p>
+
+          <!-- PRODUCED 16:9 VIDEO PLAYER IN MODAL -->
+          <div id="modal-video-stage-wrap" class="modal-video-stage" style="display: none;">
+            <video
+              id="modal-video-player"
+              class="modal-video-element"
+              controls
+              playsinline
+              preload="metadata"
+              poster="/videos/poster-nuhavi-cardiology-heart-bypass-surgery.jpg"
+              aria-label="How Heart Bypass Surgery (CABG) Works"
+            >
+              <source id="modal-video-source" src="/videos/nuhavi-cardiology-heart-bypass-surgery.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
 
           <div class="modal-embedded-row" id="modal-embedded-row">
             <span class="embedded-label">Embedded in:</span>
@@ -133,13 +231,13 @@ const videoCardsData = explainerScriptsList.map((script) => {
           </div>
 
           <div class="modal-footer-row">
-            <div class="modal-footer-note">
+            <div class="modal-footer-note" id="modal-footer-note">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C5A880" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="12" y1="16" x2="12" y2="12"></line>
                 <line x1="12" y1="8" x2="12.01" y2="8"></line>
               </svg>
-              <span>Planned release feature: Subtitles in English, Arabic, and Russian. 2D medical animation with zero graphic footage.</span>
+              <span id="modal-note-text">2D medical animation with zero graphic surgical footage.</span>
             </div>
             <a href="/en/request-opinion/" class="modal-opinion-btn">Talk to a doctor</a>
           </div>
@@ -164,16 +262,69 @@ const videoCardsData = explainerScriptsList.map((script) => {
     const closeBtn = document.getElementById('modal-close-btn');
     const titleEl = document.getElementById('modal-script-title');
     const metaEl = document.getElementById('modal-script-meta');
+    const badgeEl = document.getElementById('modal-status-badge');
     const embeddedRow = document.getElementById('modal-embedded-row');
     const embeddedLinksEl = document.getElementById('modal-embedded-links');
     const tbodyEl = document.getElementById('modal-scene-tbody');
+    const modalVideoStage = document.getElementById('modal-video-stage-wrap');
+    const modalVideoPlayer = document.getElementById('modal-video-player');
+    const modalNoteText = document.getElementById('modal-note-text');
 
-    function openModal(scriptId) {
+    // Card video player controls
+    document.querySelectorAll('.video-card-play-icon.play-icon-active').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const playerId = btn.getAttribute('data-player-id');
+        const player = playerId ? document.getElementById(playerId) : null;
+        if (player) {
+          if (player.paused) {
+            player.play();
+          } else {
+            player.pause();
+          }
+        }
+      });
+    });
+
+    function openModal(scriptId, autoPlay = false) {
       const script = scriptMap.get(scriptId);
       if (!script) return;
 
       titleEl.textContent = script.title;
       metaEl.textContent = `${script.duration} · ${script.wordCount} · ${script.style}`;
+
+      if (script.isProduced && script.videoSrc) {
+        // Produced Video: Show 16:9 Video Player in Modal
+        if (badgeEl) {
+          badgeEl.textContent = `Available to watch · ${script.duration}`;
+          badgeEl.className = 'modal-status-badge modal-status-badge-live';
+        }
+        if (modalVideoStage) modalVideoStage.style.display = 'block';
+        if (modalVideoPlayer) {
+          modalVideoPlayer.poster = script.posterSrc || '';
+          const modalSrc = document.getElementById('modal-video-source');
+          if (modalSrc && modalSrc.getAttribute('src') !== script.videoSrc) {
+            modalSrc.setAttribute('src', script.videoSrc);
+            modalVideoPlayer.load();
+          }
+        }
+        if (modalNoteText) {
+          modalNoteText.textContent = 'Full animated medical explainer with synchronized narration and no graphic footage.';
+        }
+        if (autoPlay && modalVideoPlayer) {
+          modalVideoPlayer.play().catch(() => {});
+        }
+      } else {
+        // Unproduced Script: Hide Video Player, Show Standard Badge
+        if (badgeEl) {
+          badgeEl.textContent = 'Script ready, to be produced';
+          badgeEl.className = 'modal-status-badge';
+        }
+        if (modalVideoStage) modalVideoStage.style.display = 'none';
+        if (modalNoteText) {
+          modalNoteText.textContent = 'Planned release feature: Subtitles in English, Arabic, and Russian. 2D medical animation with zero graphic footage.';
+        }
+      }
 
       if (script.relatedArticles && script.relatedArticles.length > 0) {
         embeddedRow.style.display = 'flex';
@@ -209,13 +360,25 @@ const videoCardsData = explainerScriptsList.map((script) => {
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (modalVideoPlayer && !modalVideoPlayer.paused) {
+        modalVideoPlayer.pause();
+      }
       if (history.pushState) {
         history.pushState(null, null, window.location.pathname);
       }
     }
 
-    // Card click events
-    document.querySelectorAll('.video-library-card').forEach((card) => {
+    // Modal Triggers on produced card
+    document.querySelectorAll('[data-open-modal]').forEach((el) => {
+      const scriptId = el.getAttribute('data-open-modal');
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(scriptId);
+      });
+    });
+
+    // Unproduced cards click events
+    document.querySelectorAll('.video-card-unproduced').forEach((card) => {
       const scriptId = card.getAttribute('data-script-id');
       card.addEventListener('click', () => openModal(scriptId));
       card.addEventListener('keydown', (e) => {
@@ -238,7 +401,7 @@ const videoCardsData = explainerScriptsList.map((script) => {
       }
     });
 
-    // Check URL hash on initial load (e.g. #how-heart-bypass-surgery-cabg-works)
+    // Check URL hash on initial load (e.g. #script-01)
     if (window.location.hash) {
       const hashId = window.location.hash.substring(1);
       if (scriptMap.has(hashId)) {
@@ -318,7 +481,7 @@ const videoCardsData = explainerScriptsList.map((script) => {
   }
 
   /* --------------------------------------------------------------------------
-     4-COLUMN GRID OF VIDEO CARDS (EXACT MATCH FOR SCREENSHOT 1)
+     4-COLUMN GRID OF VIDEO CARDS
      -------------------------------------------------------------------------- */
   .videos-grid-4col {
     display: grid;
@@ -348,13 +511,17 @@ const videoCardsData = explainerScriptsList.map((script) => {
     background-color: #FFFFFF;
     border: 1px solid #EFEAE3;
     border-radius: 12px;
-    padding: 1.35rem 1.25rem;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    cursor: pointer;
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     outline: none;
+    position: relative;
+  }
+
+  .video-card-unproduced {
+    cursor: pointer;
   }
 
   .video-library-card:hover,
@@ -364,17 +531,66 @@ const videoCardsData = explainerScriptsList.map((script) => {
     border-color: #CBD5E1;
   }
 
-  /* Round Play Button (Beige Circle with Brown Triangle) */
+  /* Produced Card Video Stage (16:9 Aspect Ratio) */
+  .card-video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #0A1830;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 2px 8px rgba(10, 24, 48, 0.12);
+  }
+
+  .card-video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #0A1830;
+  }
+
+  .card-info-wrap {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-header-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text-col {
+    flex-grow: 1;
+  }
+
+  .card-title-interactive {
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .card-title-interactive:hover {
+    color: #B08D57;
+  }
+
+  /* Round Play Button */
   .video-card-play-icon {
     width: 34px;
     height: 34px;
+    min-width: 34px;
     border-radius: 50%;
     background-color: #F6EFE5;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.15rem;
+    border: none;
+    cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease;
+    padding: 0;
   }
 
   .video-library-card:hover .video-card-play-icon {
@@ -382,23 +598,37 @@ const videoCardsData = explainerScriptsList.map((script) => {
     background-color: #EFE4D3;
   }
 
+  .play-icon-active {
+    background-color: #F4EFE6;
+    border: 1px solid rgba(176, 141, 87, 0.4);
+  }
+
+  .play-icon-active:hover {
+    background-color: #EBDDC6;
+  }
+
   .video-card-title {
     font-size: 0.98rem;
     font-weight: 600;
     color: #0F2340;
     line-height: 1.35;
-    margin: 0 0 0.5rem;
-    flex-grow: 1;
+    margin: 0 0 0.35rem;
   }
 
   .video-card-meta {
     font-size: 0.8rem;
     color: #64748B;
-    margin: 0 0 1.15rem;
+    margin: 0;
   }
 
   .video-card-badge-wrap {
     margin-top: auto;
+    padding-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .video-status-amber-pill {
@@ -412,8 +642,36 @@ const videoCardsData = explainerScriptsList.map((script) => {
     letter-spacing: 0.01em;
   }
 
+  .video-status-green-pill {
+    display: inline-block;
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.65rem;
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+  }
+
+  .view-script-link {
+    background: none;
+    border: none;
+    color: #64748B;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+  }
+
+  .view-script-link:hover {
+    color: #0F2340;
+    text-decoration: underline;
+  }
+
   /* --------------------------------------------------------------------------
-     MODAL DIALOG (EXACT MATCH FOR SCREENSHOT 2)
+     MODAL DIALOG (SUPPORTS VIDEO & SCRIPT TABLE)
      -------------------------------------------------------------------------- */
   .modal-backdrop {
     position: fixed;
@@ -471,6 +729,13 @@ const videoCardsData = explainerScriptsList.map((script) => {
     border-radius: 9999px;
   }
 
+  .modal-status-badge-live {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    font-weight: 700;
+  }
+
   .modal-close-btn {
     background: none;
     border: none;
@@ -503,6 +768,27 @@ const videoCardsData = explainerScriptsList.map((script) => {
     color: #64748B;
     margin: 0 0 1rem;
     line-height: 1.5;
+  }
+
+  /* Modal Video Stage */
+  .modal-video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0A1830;
+    border: 1px solid rgba(15, 35, 64, 0.12);
+    box-shadow: 0 4px 20px rgba(10, 24, 48, 0.1);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #0A1830;
   }
 
   .modal-embedded-row {

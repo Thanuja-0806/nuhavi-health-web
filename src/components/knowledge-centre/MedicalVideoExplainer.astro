@@ -1,0 +1,160 @@
+
+---
+/**
+ * src/components/knowledge-centre/MedicalVideoExplainer.astro
+ * Shared Medical Explainer Video Component.
+ * Embedded across cardiology articles in Nuhavi Health Knowledge Centre.
+ *
+ * Title: "How Heart Bypass Surgery (CABG) Works"
+ * Duration: "1 min 24 sec"
+ * Source: "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4"
+ */
+interface Props {
+  title?: string;
+  duration?: string;
+  videoSrc?: string;
+  posterSrc?: string;
+  captionsSrc?: string;
+  description?: string;
+}
+
+const {
+  title = "How Heart Bypass Surgery (CABG) Works",
+  duration = "1 min 24 sec",
+  videoSrc = "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4",
+  posterSrc = "/videos/poster-nuhavi-cardiology-heart-bypass-surgery.jpg",
+  captionsSrc,
+  description = "A step-by-step medical guide explaining coronary artery disease, bypass grafting, and long-term recovery."
+} = Astro.props;
+---
+
+<div class="medical-video-explainer-card">
+  <!-- Header Bar matching Nuhavi video player standard -->
+  <div class="explainer-header-row">
+    <div class="explainer-title-col">
+      <div class="explainer-badge-line">
+        <span class="explainer-pill-badge">Medical Video Guide</span>
+        <span class="explainer-duration-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          {duration}
+        </span>
+      </div>
+      <h3 class="explainer-video-title">{title}</h3>
+      {description && <p class="explainer-video-deck">{description}</p>}
+    </div>
+  </div>
+
+  <!-- Video Stage Container (16:9 Aspect Ratio) -->
+  <div class="explainer-video-stage">
+    <video
+      id="heart-bypass-video-player"
+      class="explainer-video-element"
+      controls
+      playsinline
+      preload="metadata"
+      poster={posterSrc}
+      aria-label={title}
+    >
+      <source src={videoSrc} type="video/mp4" />
+      {captionsSrc && (
+        <track
+          kind="captions"
+          src={captionsSrc}
+          srclang="en"
+          label="English"
+          default
+        />
+      )}
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+</div>
+
+<style>
+  .medical-video-explainer-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 35, 64, 0.12);
+    border-radius: 14px;
+    padding: clamp(16px, 3vw, 24px);
+    margin: 32px 0;
+    box-shadow: 0 4px 20px rgba(10, 24, 48, 0.06);
+    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .explainer-header-row {
+    margin-bottom: 16px;
+  }
+
+  .explainer-badge-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .explainer-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #F4EFE6;
+    color: #A88B5A;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .explainer-duration-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .explainer-video-title {
+    font-family: var(--font-family-heading, 'Cormorant Garamond', serif);
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-weight: 700;
+    color: #0F2340;
+    margin: 0 0 6px 0;
+    line-height: 1.25;
+  }
+
+  .explainer-video-deck {
+    font-size: 0.925rem;
+    color: #64748B;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .explainer-video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0A1830;
+    border: 1px solid rgba(15, 35, 64, 0.12);
+    box-shadow: 0 4px 20px rgba(10, 24, 48, 0.08);
+  }
+
+  .explainer-video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #0A1830;
+  }
+</style>

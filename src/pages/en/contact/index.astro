@@ -1,28 +1,43 @@
 ---
 /**
  * src/pages/en/contact/index.astro
- * Contact / Talk to a care coordinator — Nuhavi Health
+ * Contact Nuhavi Health | Talk to a Care Coordinator
  *
- * Implements:
- * - Premium, clean navy, gold and white design.
- * - Channels (Telegram, WhatsApp, Email) with approved verification markers.
- * - Coordination hours (Monday to Saturday, 9:00 to 19:00 IST).
- * - Direct link to Request a Medical Opinion.
- * - Prominent clinical emergency warning notice.
+ * Integrated from Nuhavi Site Preview (contact.html).
+ * Source of truth: Nuhavi Site Preview.zip
  */
-
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import ContactView from '../../../components/contact/ContactView.astro';
-import { contactData } from '../../../data/contactData';
+import '../../../styles/nuhavi-preview.css';
 
-const data = contactData.en;
+const pageTitle = "Contact Nuhavi Health | Talk to a Care Coordinator";
+const pageDescription = "A member of our team replies to every message. Talk to a care coordinator, request a medical opinion, or refer a patient.";
 ---
 
-<BaseLayout
-  title={data.metaTitle}
-  description={data.metaDescription}
-  lang="en"
-  dir="ltr"
->
-  <ContactView lang="en" />
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></nav><p class="nh-eyebrow">Contact</p><h1 class="nh-h1">Talk to a person.</h1><p class="nh-lede">A member of our team replies to every message. Please do not send medical reports by chat or email. Your coordinator will send you a secure upload link.</p></div></div></header>
+<section class="nh-section"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Choose your route</p><h2 class="nh-h2">Who are you contacting us as?</h2></div>
+<div class="nh-grid nh-g3">
+<a class="nh-card" href="/en/request-opinion/" data-live="1" title="Request a medical opinion"><p class="nh-card-kicker">Patients and families</p><h3 class="nh-h3">Request a medical opinion</h3><p class="nh-muted">The fastest way to start. A short form, then your coordinator takes over.</p><span class="nh-more">Start an enquiry</span></a>
+<a class="nh-card" href="/en/request-opinion/?type=doctor" data-live="1" title="Refer a patient"><p class="nh-card-kicker">Doctors</p><h3 class="nh-h3">Refer a patient</h3><p class="nh-muted">Send a case summary to our medical team.</p><span class="nh-more">Refer a patient</span></a>
+<a class="nh-card" href="mailto:contact@nuhavihealth.com"><p class="nh-card-kicker">Institutions and partners</p><h3 class="nh-h3">Partnerships</h3><p class="nh-muted"><span class="nh-fill">[partnerships email]</span></p><span class="nh-more">Email us</span></a>
+</div></div></section>
+<section class="nh-section nh-white"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Direct channels</p><h2 class="nh-h2">Message or call us.</h2></div>
+<div class="nh-grid nh-g4">
+<div class="nh-card"><h3 class="nh-h3">WhatsApp</h3><p class="nh-muted"><span class="nh-fill">[WhatsApp number]</span></p></div>
+<div class="nh-card"><h3 class="nh-h3">Telegram</h3><p class="nh-muted"><span class="nh-fill">[Telegram username]</span></p></div>
+<div class="nh-card"><h3 class="nh-h3">Email</h3><p class="nh-muted"><span class="nh-fill">[general email]</span></p></div>
+<div class="nh-card"><h3 class="nh-h3">Phone</h3><p class="nh-muted"><span class="nh-fill">[phone number]</span></p></div>
+</div></div></section>
+<section class="nh-section"><div class="nh-wrap">
+<div class="nh-grid nh-g3">
+<div class="nh-stack"><h3 class="nh-h3">Hours</h3><p class="nh-muted">Monday to Saturday, 9:00 to 19:00 India time (UTC+5:30).</p></div>
+<div class="nh-stack"><h3 class="nh-h3">Office</h3><p class="nh-muted">Nuhavi Health Private Limited<br/><span class="nh-fill">[registered office address]</span>, Hyderabad, Telangana, India<br/>CIN <span class="nh-fill">[CIN]</span></p></div>
+<div class="nh-stack"><h3 class="nh-h3">Grievance Officer</h3><p class="nh-muted"><span class="nh-fill">[name]</span><br/><span class="nh-fill">[email]</span><br/>See our <a class="nh-link" href="/en/grievance/">grievance policy</a>.</p></div>
+</div>
+<div class="nh-alert" style="margin-top:40px"><strong>Is this an emergency?</strong> Do not wait for a reply from us. Go to your nearest emergency department or call your local emergency number. In India, call 112.</div>
+</div></section>
+</div>
 </BaseLayout>

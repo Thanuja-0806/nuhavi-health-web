@@ -1,0 +1,2172 @@
+[
+  {
+    "slug": "what-is-coronary-artery-disease",
+    "title": "What Is Coronary Artery Disease?",
+    "specialty": "cardiology",
+    "diagramTitle": "How a coronary artery narrows",
+    "stepCount": 1,
+    "stepTitles": [
+      "How a coronary artery narrows"
+    ],
+    "stepKeys": [
+      "what-is-coronary-artery-disease-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "heart-attack-early-warning-signs-you-should-never-ignore",
+    "title": "Heart Attack: Early Warning Signs You Should Never Ignore",
+    "specialty": "cardiology",
+    "diagramTitle": "What to do in a suspected heart attack",
+    "stepCount": 1,
+    "stepTitles": [
+      "What to do in a suspected heart attack"
+    ],
+    "stepKeys": [
+      "heart-attack-early-warning-signs-you-should-never-ignore-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "heart-bypass-surgery-cabg-how-does-it-work",
+    "title": "Heart Bypass Surgery (CABG): How Does It Work?",
+    "specialty": "cardiology",
+    "diagramTitle": "How a bypass graft works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How a bypass graft works"
+    ],
+    "stepKeys": [
+      "heart-bypass-surgery-cabg-how-does-it-work-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "angioplasty-and-stenting-explained",
+    "title": "Angioplasty and Stenting Explained",
+    "specialty": "cardiology",
+    "diagramTitle": "Angioplasty in four steps",
+    "stepCount": 1,
+    "stepTitles": [
+      "Angioplasty in four steps"
+    ],
+    "stepKeys": [
+      "angioplasty-and-stenting-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "when-does-a-patient-need-heart-valve-replacement",
+    "title": "When Does a Patient Need Heart Valve Replacement?",
+    "specialty": "cardiology",
+    "diagramTitle": "Choosing a valve treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Choosing a valve treatment"
+    ],
+    "stepKeys": [
+      "when-does-a-patient-need-heart-valve-replacement-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-is-a-pacemaker-and-who-needs-one",
+    "title": "What Is a Pacemaker and Who Needs One?",
+    "specialty": "cardiology",
+    "diagramTitle": "How a pacemaker works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How a pacemaker works"
+    ],
+    "stepKeys": [
+      "what-is-a-pacemaker-and-who-needs-one-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-aicd-implantation",
+    "title": "Understanding AICD Implantation",
+    "specialty": "cardiology",
+    "diagramTitle": "How an AICD responds",
+    "stepCount": 1,
+    "stepTitles": [
+      "How an AICD responds"
+    ],
+    "stepKeys": [
+      "understanding-aicd-implantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "symptoms-of-heart-valve-disease",
+    "title": "Symptoms of Heart Valve Disease",
+    "specialty": "cardiology",
+    "diagramTitle": "Clinical Process: Symptoms of Heart Valve Disease",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Symptoms of Heart Valve Disease"
+    ],
+    "stepKeys": [
+      "symptoms-of-heart-valve-disease-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "heart-failure-symptoms-diagnosis-and-treatment",
+    "title": "Heart Failure: Symptoms, Diagnosis and Treatment",
+    "specialty": "cardiology",
+    "diagramTitle": "Daily heart failure self-care",
+    "stepCount": 1,
+    "stepTitles": [
+      "Daily heart failure self-care"
+    ],
+    "stepKeys": [
+      "heart-failure-symptoms-diagnosis-and-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "life-after-heart-surgery-recovery-and-precautions",
+    "title": "Life After Heart Surgery: Recovery and Precautions",
+    "specialty": "cardiology",
+    "diagramTitle": "Typical recovery timeline",
+    "stepCount": 1,
+    "stepTitles": [
+      "Typical recovery timeline"
+    ],
+    "stepKeys": [
+      "life-after-heart-surgery-recovery-and-precautions-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-cancer-how-does-it-develop",
+    "title": "Understanding Cancer: How Does It Develop?",
+    "specialty": "oncology",
+    "diagramTitle": "From normal cell to cancer",
+    "stepCount": 1,
+    "stepTitles": [
+      "From normal cell to cancer"
+    ],
+    "stepKeys": [
+      "understanding-cancer-how-does-it-develop-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "early-warning-signs-of-cancer",
+    "title": "Early Warning Signs of Cancer",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: Early Warning Signs of Cancer",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Early Warning Signs of Cancer"
+    ],
+    "stepKeys": [
+      "early-warning-signs-of-cancer-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-the-different-stages-of-cancer",
+    "title": "Understanding the Different Stages of Cancer",
+    "specialty": "oncology",
+    "diagramTitle": "How cancer is staged",
+    "stepCount": 1,
+    "stepTitles": [
+      "How cancer is staged"
+    ],
+    "stepKeys": [
+      "understanding-the-different-stages-of-cancer-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "chemotherapy-what-should-patients-expect",
+    "title": "Chemotherapy: What Should Patients Expect?",
+    "specialty": "oncology",
+    "diagramTitle": "A typical chemotherapy cycle",
+    "stepCount": 1,
+    "stepTitles": [
+      "A typical chemotherapy cycle"
+    ],
+    "stepKeys": [
+      "chemotherapy-what-should-patients-expect-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "radiation-therapy-explained",
+    "title": "Radiation Therapy Explained",
+    "specialty": "oncology",
+    "diagramTitle": "Your radiation therapy journey",
+    "stepCount": 1,
+    "stepTitles": [
+      "Your radiation therapy journey"
+    ],
+    "stepKeys": [
+      "radiation-therapy-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "immunotherapy-how-does-it-help-fight-cancer",
+    "title": "Immunotherapy: How Does It Help Fight Cancer?",
+    "specialty": "oncology",
+    "diagramTitle": "How checkpoint inhibitors work",
+    "stepCount": 1,
+    "stepTitles": [
+      "How checkpoint inhibitors work"
+    ],
+    "stepKeys": [
+      "immunotherapy-how-does-it-help-fight-cancer-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "cyberknife-understanding-precision-radiation-treatment",
+    "title": "CyberKnife: Understanding Precision Radiation Treatment",
+    "specialty": "oncology",
+    "diagramTitle": "CyberKnife treatment steps",
+    "stepCount": 1,
+    "stepTitles": [
+      "CyberKnife treatment steps"
+    ],
+    "stepKeys": [
+      "cyberknife-understanding-precision-radiation-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-brain-tumours-and-their-treatment",
+    "title": "Understanding Brain Tumours and Their Treatment",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: Understanding Brain Tumours and Their Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Brain Tumours and Their Treatment"
+    ],
+    "stepKeys": [
+      "understanding-brain-tumours-and-their-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "leukaemia-symptoms-diagnosis-and-treatment",
+    "title": "Leukaemia: Symptoms, Diagnosis and Treatment",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: Leukaemia: Symptoms, Diagnosis and Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Leukaemia: Symptoms, Diagnosis and Treatment"
+    ],
+    "stepKeys": [
+      "leukaemia-symptoms-diagnosis-and-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "car-t-cell-therapy-a-new-approach-to-treating-certain-blood-cancers",
+    "title": "CAR-T Cell Therapy: A New Approach to Treating Certain Blood Cancers",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: CAR-T Cell Therapy: A New Approach to Treating Certain Blood Cancers",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: CAR-T Cell Therapy: A New Approach to Treating Certain Blood Cancers"
+    ],
+    "stepKeys": [
+      "car-t-cell-therapy-a-new-approach-to-treating-certain-blood-cancers-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "car-t-cell-therapy-how-does-the-treatment-work",
+    "title": "CAR-T Cell Therapy: How Does the Treatment Work?",
+    "specialty": "oncology",
+    "diagramTitle": "How CAR-T cells are made and work",
+    "stepCount": 1,
+    "stepTitles": [
+      "How CAR-T cells are made and work"
+    ],
+    "stepKeys": [
+      "car-t-cell-therapy-how-does-the-treatment-work-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "who-may-be-eligible-for-car-t-therapy",
+    "title": "Who May Be Eligible for CAR-T Therapy?",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: Who May Be Eligible for CAR-T Therapy?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Who May Be Eligible for CAR-T Therapy?"
+    ],
+    "stepKeys": [
+      "who-may-be-eligible-for-car-t-therapy-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-happens-during-car-t-cell-treatment",
+    "title": "What Happens During CAR-T Cell Treatment?",
+    "specialty": "oncology",
+    "diagramTitle": "The CAR-T journey",
+    "stepCount": 1,
+    "stepTitles": [
+      "The CAR-T journey"
+    ],
+    "stepKeys": [
+      "what-happens-during-car-t-cell-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "possible-side-effects-and-monitoring-after-car-t-therapy",
+    "title": "Possible Side Effects and Monitoring After CAR-T Therapy",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: Possible Side Effects and Monitoring After CAR-T Therapy",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Possible Side Effects and Monitoring After CAR-T Therapy"
+    ],
+    "stepKeys": [
+      "possible-side-effects-and-monitoring-after-car-t-therapy-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "bone-marrow-transplantation-versus-car-t-therapy",
+    "title": "Bone Marrow Transplantation Versus CAR-T Therapy",
+    "specialty": "oncology",
+    "diagramTitle": "Clinical Process: Bone Marrow Transplantation Versus CAR-T Therapy",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Bone Marrow Transplantation Versus CAR-T Therapy"
+    ],
+    "stepKeys": [
+      "bone-marrow-transplantation-versus-car-t-therapy-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-parkinsons-disease",
+    "title": "Understanding Parkinson's Disease",
+    "specialty": "neurology",
+    "diagramTitle": "Clinical Process: Understanding Parkinson's Disease",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Parkinson's Disease"
+    ],
+    "stepKeys": [
+      "understanding-parkinsons-disease-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "epilepsy-causes-symptoms-and-treatment",
+    "title": "Epilepsy: Causes, Symptoms and Treatment",
+    "specialty": "neurology",
+    "diagramTitle": "Seizure first aid",
+    "stepCount": 1,
+    "stepTitles": [
+      "Seizure first aid"
+    ],
+    "stepKeys": [
+      "epilepsy-causes-symptoms-and-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "brain-haemorrhage-warning-signs-and-emergency-treatment",
+    "title": "Brain Haemorrhage: Warning Signs and Emergency Treatment",
+    "specialty": "neurology",
+    "diagramTitle": "Clinical Process: Brain Haemorrhage: Warning Signs and Emergency Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Brain Haemorrhage: Warning Signs and Emergency Treatment"
+    ],
+    "stepKeys": [
+      "brain-haemorrhage-warning-signs-and-emergency-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "brain-tumours-symptoms-and-treatment-options",
+    "title": "Brain Tumours: Symptoms and Treatment Options",
+    "specialty": "neurology",
+    "diagramTitle": "Clinical Process: Brain Tumours: Symptoms and Treatment Options",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Brain Tumours: Symptoms and Treatment Options"
+    ],
+    "stepKeys": [
+      "brain-tumours-symptoms-and-treatment-options-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-is-deep-brain-stimulation-dbs",
+    "title": "What Is Deep Brain Stimulation (DBS)?",
+    "specialty": "neurology",
+    "diagramTitle": "How DBS works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How DBS works"
+    ],
+    "stepKeys": [
+      "what-is-deep-brain-stimulation-dbs-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "craniotomy-why-is-brain-surgery-performed",
+    "title": "Craniotomy: Why Is Brain Surgery Performed?",
+    "specialty": "neurology",
+    "diagramTitle": "Craniotomy step by step",
+    "stepCount": 1,
+    "stepTitles": [
+      "Craniotomy step by step"
+    ],
+    "stepKeys": [
+      "craniotomy-why-is-brain-surgery-performed-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-stroke-and-its-early-warning-signs",
+    "title": "Understanding Stroke and Its Early Warning Signs",
+    "specialty": "neurology",
+    "diagramTitle": "Spot a stroke: BE FAST",
+    "stepCount": 1,
+    "stepTitles": [
+      "Spot a stroke: BE FAST"
+    ],
+    "stepKeys": [
+      "understanding-stroke-and-its-early-warning-signs-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "alzheimers-disease-and-dementia-explained",
+    "title": "Alzheimer's Disease and Dementia Explained",
+    "specialty": "neurology",
+    "diagramTitle": "Clinical Process: Alzheimer's Disease and Dementia Explained",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Alzheimer's Disease and Dementia Explained"
+    ],
+    "stepKeys": [
+      "alzheimers-disease-and-dementia-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-migraine-and-chronic-headaches",
+    "title": "Understanding Migraine and Chronic Headaches",
+    "specialty": "neurology",
+    "diagramTitle": "Clinical Process: Understanding Migraine and Chronic Headaches",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Migraine and Chronic Headaches"
+    ],
+    "stepKeys": [
+      "understanding-migraine-and-chronic-headaches-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "recovery-and-rehabilitation-after-a-neurological-condition",
+    "title": "Recovery and Rehabilitation After a Neurological Condition",
+    "specialty": "neurology",
+    "diagramTitle": "The rehabilitation pathway",
+    "stepCount": 1,
+    "stepTitles": [
+      "The rehabilitation pathway"
+    ],
+    "stepKeys": [
+      "recovery-and-rehabilitation-after-a-neurological-condition-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "when-do-you-need-a-knee-replacement",
+    "title": "When Do You Need a Knee Replacement?",
+    "specialty": "orthopedics",
+    "diagramTitle": "Steps before deciding on surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Steps before deciding on surgery"
+    ],
+    "stepKeys": [
+      "when-do-you-need-a-knee-replacement-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "total-hip-replacement-explained",
+    "title": "Total Hip Replacement Explained",
+    "specialty": "orthopedics",
+    "diagramTitle": "Parts of a hip replacement",
+    "stepCount": 1,
+    "stepTitles": [
+      "Parts of a hip replacement"
+    ],
+    "stepKeys": [
+      "total-hip-replacement-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "minimally-invasive-hip-replacement",
+    "title": "Minimally Invasive Hip Replacement",
+    "specialty": "orthopedics",
+    "diagramTitle": "Clinical Process: Minimally Invasive Hip Replacement",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Minimally Invasive Hip Replacement"
+    ],
+    "stepKeys": [
+      "minimally-invasive-hip-replacement-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "acl-injury-symptoms-diagnosis-and-treatment",
+    "title": "ACL Injury: Symptoms, Diagnosis and Treatment",
+    "specialty": "orthopedics",
+    "diagramTitle": "Immediate care for a knee injury",
+    "stepCount": 1,
+    "stepTitles": [
+      "Immediate care for a knee injury"
+    ],
+    "stepKeys": [
+      "acl-injury-symptoms-diagnosis-and-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "acl-reconstruction-what-happens-during-surgery",
+    "title": "ACL Reconstruction: What Happens During Surgery?",
+    "specialty": "orthopedics",
+    "diagramTitle": "ACL rehabilitation timeline",
+    "stepCount": 1,
+    "stepTitles": [
+      "ACL rehabilitation timeline"
+    ],
+    "stepKeys": [
+      "acl-reconstruction-what-happens-during-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "shoulder-replacement-who-needs-it",
+    "title": "Shoulder Replacement: Who Needs It?",
+    "specialty": "orthopedics",
+    "diagramTitle": "Clinical Process: Shoulder Replacement: Who Needs It?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Shoulder Replacement: Who Needs It?"
+    ],
+    "stepKeys": [
+      "shoulder-replacement-who-needs-it-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-osteoarthritis",
+    "title": "Understanding Osteoarthritis",
+    "specialty": "orthopedics",
+    "diagramTitle": "Stages of osteoarthritis care",
+    "stepCount": 1,
+    "stepTitles": [
+      "Stages of osteoarthritis care"
+    ],
+    "stepKeys": [
+      "understanding-osteoarthritis-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "sports-injuries-and-their-treatment",
+    "title": "Sports Injuries and Their Treatment",
+    "specialty": "orthopedics",
+    "diagramTitle": "Clinical Process: Sports Injuries and Their Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Sports Injuries and Their Treatment"
+    ],
+    "stepKeys": [
+      "sports-injuries-and-their-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "joint-replacement-what-happens-before-and-after-surgery",
+    "title": "Joint Replacement: What Happens Before and After Surgery?",
+    "specialty": "orthopedics",
+    "diagramTitle": "Your joint replacement journey",
+    "stepCount": 1,
+    "stepTitles": [
+      "Your joint replacement journey"
+    ],
+    "stepKeys": [
+      "joint-replacement-what-happens-before-and-after-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "physiotherapy-after-joint-replacement-why-is-it-important",
+    "title": "Physiotherapy After Joint Replacement: Why Is It Important?",
+    "specialty": "orthopedics",
+    "diagramTitle": "Physiotherapy stages",
+    "stepCount": 1,
+    "stepTitles": [
+      "Physiotherapy stages"
+    ],
+    "stepKeys": [
+      "physiotherapy-after-joint-replacement-why-is-it-important-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-slip-disc-and-its-symptoms",
+    "title": "Understanding Slip Disc and Its Symptoms",
+    "specialty": "spine-surgery",
+    "diagramTitle": "What happens in a slip disc",
+    "stepCount": 1,
+    "stepTitles": [
+      "What happens in a slip disc"
+    ],
+    "stepKeys": [
+      "understanding-slip-disc-and-its-symptoms-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "when-is-spine-surgery-necessary",
+    "title": "When Is Spine Surgery Necessary?",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Clinical Process: When Is Spine Surgery Necessary?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: When Is Spine Surgery Necessary?"
+    ],
+    "stepKeys": [
+      "when-is-spine-surgery-necessary-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "minimally-invasive-spine-surgery-explained",
+    "title": "Minimally Invasive Spine Surgery Explained",
+    "specialty": "spine-surgery",
+    "diagramTitle": "How keyhole spine surgery works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How keyhole spine surgery works"
+    ],
+    "stepKeys": [
+      "minimally-invasive-spine-surgery-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "total-disc-replacement-how-does-it-work",
+    "title": "Total Disc Replacement: How Does It Work?",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Clinical Process: Total Disc Replacement: How Does It Work?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Total Disc Replacement: How Does It Work?"
+    ],
+    "stepKeys": [
+      "total-disc-replacement-how-does-it-work-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "spine-decompression-surgery-explained",
+    "title": "Spine Decompression Surgery Explained",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Decompression in four steps",
+    "stepCount": 1,
+    "stepTitles": [
+      "Decompression in four steps"
+    ],
+    "stepKeys": [
+      "spine-decompression-surgery-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-scoliosis",
+    "title": "Understanding Scoliosis",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Clinical Process: Understanding Scoliosis",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Scoliosis"
+    ],
+    "stepKeys": [
+      "understanding-scoliosis-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "sciatica-causes-symptoms-and-treatment",
+    "title": "Sciatica: Causes, Symptoms and Treatment",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Clinical Process: Sciatica: Causes, Symptoms and Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Sciatica: Causes, Symptoms and Treatment"
+    ],
+    "stepKeys": [
+      "sciatica-causes-symptoms-and-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "cervical-spondylosis-and-neck-pain",
+    "title": "Cervical Spondylosis and Neck Pain",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Clinical Process: Cervical Spondylosis and Neck Pain",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Cervical Spondylosis and Neck Pain"
+    ],
+    "stepKeys": [
+      "cervical-spondylosis-and-neck-pain-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "spinal-stenosis-symptoms-and-treatment",
+    "title": "Spinal Stenosis: Symptoms and Treatment",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Clinical Process: Spinal Stenosis: Symptoms and Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Spinal Stenosis: Symptoms and Treatment"
+    ],
+    "stepKeys": [
+      "spinal-stenosis-symptoms-and-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "recovery-after-spine-surgery-what-should-patients-expect",
+    "title": "Recovery After Spine Surgery: What Should Patients Expect?",
+    "specialty": "spine-surgery",
+    "diagramTitle": "Typical recovery after spine surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Typical recovery after spine surgery"
+    ],
+    "stepKeys": [
+      "recovery-after-spine-surgery-what-should-patients-expect-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-causes-hair-loss",
+    "title": "What Causes Hair Loss?",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Clinical Process: What Causes Hair Loss?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: What Causes Hair Loss?"
+    ],
+    "stepKeys": [
+      "what-causes-hair-loss-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "fue-versus-fut-hair-transplantation",
+    "title": "FUE Versus FUT Hair Transplantation",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Two ways to harvest grafts",
+    "stepCount": 1,
+    "stepTitles": [
+      "Two ways to harvest grafts"
+    ],
+    "stepKeys": [
+      "fue-versus-fut-hair-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "who-is-a-suitable-candidate-for-hair-transplant",
+    "title": "Who Is a Suitable Candidate for Hair Transplant?",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Clinical Process: Who Is a Suitable Candidate for Hair Transplant?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Who Is a Suitable Candidate for Hair Transplant?"
+    ],
+    "stepKeys": [
+      "who-is-a-suitable-candidate-for-hair-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "hair-transplant-procedure-explained",
+    "title": "Hair Transplant Procedure Explained",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Hair transplant day",
+    "stepCount": 1,
+    "stepTitles": [
+      "Hair transplant day"
+    ],
+    "stepKeys": [
+      "hair-transplant-procedure-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "recovery-after-hair-transplantation",
+    "title": "Recovery After Hair Transplantation",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Healing in the first two weeks",
+    "stepCount": 1,
+    "stepTitles": [
+      "Healing in the first two weeks"
+    ],
+    "stepKeys": [
+      "recovery-after-hair-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-hair-transplant-grafts",
+    "title": "Understanding Hair Transplant Grafts",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Clinical Process: Understanding Hair Transplant Grafts",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Hair Transplant Grafts"
+    ],
+    "stepKeys": [
+      "understanding-hair-transplant-grafts-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "common-myths-about-hair-transplantation",
+    "title": "Common Myths About Hair Transplantation",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Clinical Process: Common Myths About Hair Transplantation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Common Myths About Hair Transplantation"
+    ],
+    "stepKeys": [
+      "common-myths-about-hair-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "hair-loss-in-men-and-women",
+    "title": "Hair Loss in Men and Women",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Clinical Process: Hair Loss in Men and Women",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Hair Loss in Men and Women"
+    ],
+    "stepKeys": [
+      "hair-loss-in-men-and-women-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-to-expect-after-a-hair-transplant",
+    "title": "What to Expect After a Hair Transplant",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Month-by-month growth",
+    "stepCount": 1,
+    "stepTitles": [
+      "Month-by-month growth"
+    ],
+    "stepKeys": [
+      "what-to-expect-after-a-hair-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "hair-transplant-aftercare",
+    "title": "Hair Transplant Aftercare",
+    "specialty": "hair-transplantation",
+    "diagramTitle": "Clinical Process: Hair Transplant Aftercare",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Hair Transplant Aftercare"
+    ],
+    "stepKeys": [
+      "hair-transplant-aftercare-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-obesity-and-its-health-risks",
+    "title": "Understanding Obesity and Its Health Risks",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Clinical Process: Understanding Obesity and Its Health Risks",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Obesity and Its Health Risks"
+    ],
+    "stepKeys": [
+      "understanding-obesity-and-its-health-risks-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "who-may-benefit-from-bariatric-surgery",
+    "title": "Who May Benefit from Bariatric Surgery?",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Clinical Process: Who May Benefit from Bariatric Surgery?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Who May Benefit from Bariatric Surgery?"
+    ],
+    "stepKeys": [
+      "who-may-benefit-from-bariatric-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "gastric-sleeve-surgery-explained",
+    "title": "Gastric Sleeve Surgery Explained",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "How sleeve gastrectomy works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How sleeve gastrectomy works"
+    ],
+    "stepKeys": [
+      "gastric-sleeve-surgery-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "gastric-bypass-surgery-explained",
+    "title": "Gastric Bypass Surgery Explained",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "How Roux-en-Y gastric bypass works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How Roux-en-Y gastric bypass works"
+    ],
+    "stepKeys": [
+      "gastric-bypass-surgery-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "bariatric-surgery-versus-lifestyle-management",
+    "title": "Bariatric Surgery Versus Lifestyle Management",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Clinical Process: Bariatric Surgery Versus Lifestyle Management",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Bariatric Surgery Versus Lifestyle Management"
+    ],
+    "stepKeys": [
+      "bariatric-surgery-versus-lifestyle-management-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "preparing-for-weight-loss-surgery",
+    "title": "Preparing for Weight Loss Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Getting ready for surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Getting ready for surgery"
+    ],
+    "stepKeys": [
+      "preparing-for-weight-loss-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "recovery-after-bariatric-surgery",
+    "title": "Recovery After Bariatric Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Recovery milestones",
+    "stepCount": 1,
+    "stepTitles": [
+      "Recovery milestones"
+    ],
+    "stepKeys": [
+      "recovery-after-bariatric-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "diet-after-bariatric-surgery",
+    "title": "Diet After Bariatric Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Diet stages after surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Diet stages after surgery"
+    ],
+    "stepKeys": [
+      "diet-after-bariatric-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "possible-complications-and-precautions-after-bariatric-surgery",
+    "title": "Possible Complications and Precautions After Bariatric Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Clinical Process: Possible Complications and Precautions After Bariatric Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Possible Complications and Precautions After Bariatric Surgery"
+    ],
+    "stepKeys": [
+      "possible-complications-and-precautions-after-bariatric-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "long-term-lifestyle-changes-after-bariatric-surgery",
+    "title": "Long-Term Lifestyle Changes After Bariatric Surgery",
+    "specialty": "weight-loss-surgery",
+    "diagramTitle": "Clinical Process: Long-Term Lifestyle Changes After Bariatric Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Long-Term Lifestyle Changes After Bariatric Surgery"
+    ],
+    "stepKeys": [
+      "long-term-lifestyle-changes-after-bariatric-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-infertility",
+    "title": "Understanding Infertility",
+    "specialty": "ivf",
+    "diagramTitle": "Clinical Process: Understanding Infertility",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Infertility"
+    ],
+    "stepKeys": [
+      "understanding-infertility-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-is-ivf-and-how-does-it-work",
+    "title": "What Is IVF and How Does It Work?",
+    "specialty": "ivf",
+    "diagramTitle": "IVF in brief",
+    "stepCount": 1,
+    "stepTitles": [
+      "IVF in brief"
+    ],
+    "stepKeys": [
+      "what-is-ivf-and-how-does-it-work-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "step-by-step-ivf-treatment-process",
+    "title": "Step-by-Step IVF Treatment Process",
+    "specialty": "ivf",
+    "diagramTitle": "A typical IVF cycle",
+    "stepCount": 1,
+    "stepTitles": [
+      "A typical IVF cycle"
+    ],
+    "stepKeys": [
+      "step-by-step-ivf-treatment-process-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "ivf-versus-iui",
+    "title": "IVF Versus IUI",
+    "specialty": "ivf",
+    "diagramTitle": "How IUI works",
+    "stepCount": 1,
+    "stepTitles": [
+      "How IUI works"
+    ],
+    "stepKeys": [
+      "ivf-versus-iui-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-egg-retrieval",
+    "title": "Understanding Egg Retrieval",
+    "specialty": "ivf",
+    "diagramTitle": "Egg retrieval day",
+    "stepCount": 1,
+    "stepTitles": [
+      "Egg retrieval day"
+    ],
+    "stepKeys": [
+      "understanding-egg-retrieval-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "embryo-transfer-explained",
+    "title": "Embryo Transfer Explained",
+    "specialty": "ivf",
+    "diagramTitle": "Embryo transfer",
+    "stepCount": 1,
+    "stepTitles": [
+      "Embryo transfer"
+    ],
+    "stepKeys": [
+      "embryo-transfer-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-embryo-freezing",
+    "title": "Understanding Embryo Freezing",
+    "specialty": "ivf",
+    "diagramTitle": "Clinical Process: Understanding Embryo Freezing",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Embryo Freezing"
+    ],
+    "stepKeys": [
+      "understanding-embryo-freezing-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "common-reasons-for-ivf-treatment",
+    "title": "Common Reasons for IVF Treatment",
+    "specialty": "ivf",
+    "diagramTitle": "Clinical Process: Common Reasons for IVF Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Common Reasons for IVF Treatment"
+    ],
+    "stepKeys": [
+      "common-reasons-for-ivf-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-to-expect-during-ivf-treatment",
+    "title": "What to Expect During IVF Treatment",
+    "specialty": "ivf",
+    "diagramTitle": "Clinical Process: What to Expect During IVF Treatment",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: What to Expect During IVF Treatment"
+    ],
+    "stepKeys": [
+      "what-to-expect-during-ivf-treatment-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "emotional-and-physical-preparation-for-ivf",
+    "title": "Emotional and Physical Preparation for IVF",
+    "specialty": "ivf",
+    "diagramTitle": "Clinical Process: Emotional and Physical Preparation for IVF",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Emotional and Physical Preparation for IVF"
+    ],
+    "stepKeys": [
+      "emotional-and-physical-preparation-for-ivf-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-is-a-bone-marrow-transplant",
+    "title": "What Is a Bone Marrow Transplant?",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "The idea behind a transplant",
+    "stepCount": 1,
+    "stepTitles": [
+      "The idea behind a transplant"
+    ],
+    "stepKeys": [
+      "what-is-a-bone-marrow-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "who-may-need-a-bone-marrow-transplant",
+    "title": "Who May Need a Bone Marrow Transplant?",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "Clinical Process: Who May Need a Bone Marrow Transplant?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Who May Need a Bone Marrow Transplant?"
+    ],
+    "stepKeys": [
+      "who-may-need-a-bone-marrow-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "autologous-versus-allogeneic-transplant",
+    "title": "Autologous Versus Allogeneic Transplant",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "Autologous transplant",
+    "stepCount": 1,
+    "stepTitles": [
+      "Autologous transplant"
+    ],
+    "stepKeys": [
+      "autologous-versus-allogeneic-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-stem-cell-transplantation",
+    "title": "Understanding Stem Cell Transplantation",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "Peripheral blood stem cell collection",
+    "stepCount": 1,
+    "stepTitles": [
+      "Peripheral blood stem cell collection"
+    ],
+    "stepKeys": [
+      "understanding-stem-cell-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "finding-a-suitable-bone-marrow-donor",
+    "title": "Finding a Suitable Bone Marrow Donor",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "The donor search",
+    "stepCount": 1,
+    "stepTitles": [
+      "The donor search"
+    ],
+    "stepKeys": [
+      "finding-a-suitable-bone-marrow-donor-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-happens-during-transplantation",
+    "title": "What Happens During Transplantation?",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "The transplant timeline",
+    "stepCount": 1,
+    "stepTitles": [
+      "The transplant timeline"
+    ],
+    "stepKeys": [
+      "what-happens-during-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "recovery-after-bone-marrow-transplantation",
+    "title": "Recovery After Bone Marrow Transplantation",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "Recovery milestones",
+    "stepCount": 1,
+    "stepTitles": [
+      "Recovery milestones"
+    ],
+    "stepKeys": [
+      "recovery-after-bone-marrow-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "possible-complications-and-infections-after-bone-marrow-transplant",
+    "title": "Possible Complications and Infections After Bone Marrow Transplant",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "Clinical Process: Possible Complications and Infections After Bone Marrow Transplant",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Possible Complications and Infections After Bone Marrow Transplant"
+    ],
+    "stepKeys": [
+      "possible-complications-and-infections-after-bone-marrow-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-graft-versus-host-disease",
+    "title": "Understanding Graft-Versus-Host Disease",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "How GVHD happens",
+    "stepCount": 1,
+    "stepTitles": [
+      "How GVHD happens"
+    ],
+    "stepKeys": [
+      "understanding-graft-versus-host-disease-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "life-after-bone-marrow-transplantation",
+    "title": "Life After Bone Marrow Transplantation",
+    "specialty": "bone-marrow-transplant",
+    "diagramTitle": "Clinical Process: Life After Bone Marrow Transplantation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Life After Bone Marrow Transplantation"
+    ],
+    "stepKeys": [
+      "life-after-bone-marrow-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-chronic-kidney-disease",
+    "title": "Understanding Chronic Kidney Disease",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Clinical Process: Understanding Chronic Kidney Disease",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Chronic Kidney Disease"
+    ],
+    "stepKeys": [
+      "understanding-chronic-kidney-disease-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "when-does-a-patient-need-a-kidney-transplant",
+    "title": "When Does a Patient Need a Kidney Transplant?",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Clinical Process: When Does a Patient Need a Kidney Transplant?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: When Does a Patient Need a Kidney Transplant?"
+    ],
+    "stepKeys": [
+      "when-does-a-patient-need-a-kidney-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "kidney-transplant-procedure-explained",
+    "title": "Kidney Transplant Procedure Explained",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "How the new kidney connects",
+    "stepCount": 1,
+    "stepTitles": [
+      "How the new kidney connects"
+    ],
+    "stepKeys": [
+      "kidney-transplant-procedure-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "living-donor-versus-deceased-donor-transplantation",
+    "title": "Living Donor Versus Deceased Donor Transplantation",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Clinical Process: Living Donor Versus Deceased Donor Transplantation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Living Donor Versus Deceased Donor Transplantation"
+    ],
+    "stepKeys": [
+      "living-donor-versus-deceased-donor-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "how-is-kidney-donor-compatibility-assessed",
+    "title": "How Is Kidney Donor Compatibility Assessed?",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Compatibility testing",
+    "stepCount": 1,
+    "stepTitles": [
+      "Compatibility testing"
+    ],
+    "stepKeys": [
+      "how-is-kidney-donor-compatibility-assessed-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "preparing-for-kidney-transplantation",
+    "title": "Preparing for Kidney Transplantation",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Preparation pathway",
+    "stepCount": 1,
+    "stepTitles": [
+      "Preparation pathway"
+    ],
+    "stepKeys": [
+      "preparing-for-kidney-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-happens-during-kidney-transplant-surgery",
+    "title": "What Happens During Kidney Transplant Surgery?",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Surgery day",
+    "stepCount": 1,
+    "stepTitles": [
+      "Surgery day"
+    ],
+    "stepKeys": [
+      "what-happens-during-kidney-transplant-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "recovery-after-kidney-transplantation",
+    "title": "Recovery After Kidney Transplantation",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Recovery timeline",
+    "stepCount": 1,
+    "stepTitles": [
+      "Recovery timeline"
+    ],
+    "stepKeys": [
+      "recovery-after-kidney-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-immunosuppressant-medicines",
+    "title": "Understanding Immunosuppressant Medicines",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Clinical Process: Understanding Immunosuppressant Medicines",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Understanding Immunosuppressant Medicines"
+    ],
+    "stepKeys": [
+      "understanding-immunosuppressant-medicines-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "life-after-kidney-transplantation",
+    "title": "Life After Kidney Transplantation",
+    "specialty": "kidney-transplant",
+    "diagramTitle": "Clinical Process: Life After Kidney Transplantation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Process: Life After Kidney Transplantation"
+    ],
+    "stepKeys": [
+      "life-after-kidney-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "living-donor-versus-deceased-donor-liver-transplantation",
+    "title": "Living Donor Versus Deceased Donor Liver Transplantation",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Living Donor Versus Deceased Donor Liver Transplantation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Living Donor Versus Deceased Donor Liver Transplantation"
+    ],
+    "stepKeys": [
+      "living-donor-versus-deceased-donor-liver-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "who-needs-a-liver-transplant",
+    "title": "Who Needs a Liver Transplant? Understanding End-Stage Liver Disease",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Who Needs a Liver Transplant? Understanding End-Stage Liver Disease",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Who Needs a Liver Transplant? Understanding End-Stage Liver Disease"
+    ],
+    "stepKeys": [
+      "who-needs-a-liver-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "liver-donor-evaluation",
+    "title": "The Liver Donor Evaluation: Testing, Safety and Recovery",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: The Liver Donor Evaluation: Testing, Safety and Recovery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: The Liver Donor Evaluation: Testing, Safety and Recovery"
+    ],
+    "stepKeys": [
+      "liver-donor-evaluation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "what-happens-during-liver-transplant-surgery",
+    "title": "What Happens During Liver Transplant Surgery?",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: What Happens During Liver Transplant Surgery?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: What Happens During Liver Transplant Surgery?"
+    ],
+    "stepKeys": [
+      "what-happens-during-liver-transplant-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "pediatric-liver-transplantation",
+    "title": "Pediatric Liver Transplantation: Care and Outcomes",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Pediatric Liver Transplantation: Care and Outcomes",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Pediatric Liver Transplantation: Care and Outcomes"
+    ],
+    "stepKeys": [
+      "pediatric-liver-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "life-after-liver-transplantation",
+    "title": "Life After Liver Transplantation: Recovery and Long-Term Care",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Life After Liver Transplantation: Recovery and Long-Term Care",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Life After Liver Transplantation: Recovery and Long-Term Care"
+    ],
+    "stepKeys": [
+      "life-after-liver-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "immunosuppressive-therapy-after-liver-transplant",
+    "title": "Understanding Immunosuppressive Therapy After Liver Transplant",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Understanding Immunosuppressive Therapy After Liver Transplant",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Understanding Immunosuppressive Therapy After Liver Transplant"
+    ],
+    "stepKeys": [
+      "immunosuppressive-therapy-after-liver-transplant-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "managing-liver-cirrhosis",
+    "title": "Managing Liver Cirrhosis: Medical Therapy to Transplant Evaluation",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Managing Liver Cirrhosis: Medical Therapy to Transplant Evaluation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Managing Liver Cirrhosis: Medical Therapy to Transplant Evaluation"
+    ],
+    "stepKeys": [
+      "managing-liver-cirrhosis-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "nutrition-diet-liver-surgery",
+    "title": "Nutrition and Diet Before and After Liver Surgery",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Nutrition and Diet Before and After Liver Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Nutrition and Diet Before and After Liver Surgery"
+    ],
+    "stepKeys": [
+      "nutrition-diet-liver-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "returning-home-after-liver-transplantation",
+    "title": "Returning Home After Liver Transplantation: Precautions and Follow-Up",
+    "specialty": "liver-transplant",
+    "diagramTitle": "Clinical Pathway: Returning Home After Liver Transplantation: Precautions and Follow-Up",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Returning Home After Liver Transplantation: Precautions and Follow-Up"
+    ],
+    "stepKeys": [
+      "returning-home-after-liver-transplantation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "all-on-4-and-all-on-6-dental-implants-explained",
+    "title": "All-on-4 and All-on-6 Dental Implants Explained",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: All-on-4 and All-on-6 Dental Implants Explained",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: All-on-4 and All-on-6 Dental Implants Explained"
+    ],
+    "stepKeys": [
+      "all-on-4-and-all-on-6-dental-implants-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "full-mouth-dental-rehabilitation",
+    "title": "Full Mouth Dental Rehabilitation: Procedure and Timeline",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Full Mouth Dental Rehabilitation: Procedure and Timeline",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Full Mouth Dental Rehabilitation: Procedure and Timeline"
+    ],
+    "stepKeys": [
+      "full-mouth-dental-rehabilitation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "zygomatic-implants-explained",
+    "title": "Zygomatic Implants for Severe Upper Jaw Bone Loss",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Zygomatic Implants for Severe Upper Jaw Bone Loss",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Zygomatic Implants for Severe Upper Jaw Bone Loss"
+    ],
+    "stepKeys": [
+      "zygomatic-implants-explained-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "single-vs-multiple-tooth-implants",
+    "title": "Single vs Multiple Tooth Implants: What Are Your Options?",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Single vs Multiple Tooth Implants: What Are Your Options?",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Single vs Multiple Tooth Implants: What Are Your Options?"
+    ],
+    "stepKeys": [
+      "single-vs-multiple-tooth-implants-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "bone-grafting-sinus-lifts",
+    "title": "Bone Grafting and Sinus Lifts for Dental Implants",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Bone Grafting and Sinus Lifts for Dental Implants",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Bone Grafting and Sinus Lifts for Dental Implants"
+    ],
+    "stepKeys": [
+      "bone-grafting-sinus-lifts-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "caring-for-your-teeth-and-dental-work",
+    "title": "Caring for Your Teeth and Dental Work",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Caring for Your Teeth and Dental Work",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Caring for Your Teeth and Dental Work"
+    ],
+    "stepKeys": [
+      "caring-for-your-teeth-and-dental-work-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "dental-implants-india-treatment-journey",
+    "title": "Dental Implants in India: Treatment Journey and Travel Timeline",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Dental Implants in India: Treatment Journey and Travel Timeline",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Dental Implants in India: Treatment Journey and Travel Timeline"
+    ],
+    "stepKeys": [
+      "dental-implants-india-treatment-journey-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "orthognathic-jaw-surgery",
+    "title": "Orthognathic Jaw Surgery: Preparation, Surgery and Recovery",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Orthognathic Jaw Surgery: Preparation, Surgery and Recovery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Orthognathic Jaw Surgery: Preparation, Surgery and Recovery"
+    ],
+    "stepKeys": [
+      "orthognathic-jaw-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "cosmetic-dentistry-veneers-crowns",
+    "title": "Cosmetic Dentistry: Veneers, Crowns and Smile Designing",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Cosmetic Dentistry: Veneers, Crowns and Smile Designing",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Cosmetic Dentistry: Veneers, Crowns and Smile Designing"
+    ],
+    "stepKeys": [
+      "cosmetic-dentistry-veneers-crowns-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "post-operative-care-after-dental-surgery",
+    "title": "Post-Operative Care After Advanced Dental Surgery",
+    "specialty": "dental-care",
+    "diagramTitle": "Clinical Pathway: Post-Operative Care After Advanced Dental Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Post-Operative Care After Advanced Dental Surgery"
+    ],
+    "stepKeys": [
+      "post-operative-care-after-dental-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "travelling-to-india-for-ayush-treatment-the-ayush-visa",
+    "title": "Travelling to India for AYUSH Treatment: The AYUSH Visa",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Travelling to India for AYUSH Treatment: The AYUSH Visa",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Travelling to India for AYUSH Treatment: The AYUSH Visa"
+    ],
+    "stepKeys": [
+      "travelling-to-india-for-ayush-treatment-the-ayush-visa-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-panchakarma",
+    "title": "Understanding Panchakarma: The Five Classical Cleansing Therapies",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Understanding Panchakarma: The Five Classical Cleansing Therapies",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Understanding Panchakarma: The Five Classical Cleansing Therapies"
+    ],
+    "stepKeys": [
+      "understanding-panchakarma-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "authentic-ayurveda-rejuvenation",
+    "title": "Authentic Ayurveda Rejuvenation (Rasayana): Principles and Benefits",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Authentic Ayurveda Rejuvenation (Rasayana): Principles and Benefits",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Authentic Ayurveda Rejuvenation (Rasayana): Principles and Benefits"
+    ],
+    "stepKeys": [
+      "authentic-ayurveda-rejuvenation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "integrative-post-operative-recovery",
+    "title": "Integrative Post-Operative Recovery and Healing with AYUSH",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Integrative Post-Operative Recovery and Healing with AYUSH",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Integrative Post-Operative Recovery and Healing with AYUSH"
+    ],
+    "stepKeys": [
+      "integrative-post-operative-recovery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "ayurvedic-management-chronic-conditions",
+    "title": "Ayurvedic Management of Chronic Inflammatory Conditions",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Ayurvedic Management of Chronic Inflammatory Conditions",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Ayurvedic Management of Chronic Inflammatory Conditions"
+    ],
+    "stepKeys": [
+      "ayurvedic-management-chronic-conditions-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "choosing-ayush-hospital-india",
+    "title": "Choosing an Accredited AYUSH Hospital or Wellness Centre in India",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Choosing an Accredited AYUSH Hospital or Wellness Centre in India",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Choosing an Accredited AYUSH Hospital or Wellness Centre in India"
+    ],
+    "stepKeys": [
+      "choosing-ayush-hospital-india-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "diet-dinacharya-ayurveda",
+    "title": "Diet and Daily Regimen (Dinacharya) in Ayurvedic Health",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Diet and Daily Regimen (Dinacharya) in Ayurvedic Health",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Diet and Daily Regimen (Dinacharya) in Ayurvedic Health"
+    ],
+    "stepKeys": [
+      "diet-dinacharya-ayurveda-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "yoga-therapy-rehabilitation",
+    "title": "Yoga Therapy for Cardiac and Neurological Rehabilitation",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Yoga Therapy for Cardiac and Neurological Rehabilitation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Yoga Therapy for Cardiac and Neurological Rehabilitation"
+    ],
+    "stepKeys": [
+      "yoga-therapy-rehabilitation-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "herbal-formulations-safety",
+    "title": "Herbal Formulations and Traditional Medicine Safety in India",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: Herbal Formulations and Traditional Medicine Safety in India",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Herbal Formulations and Traditional Medicine Safety in India"
+    ],
+    "stepKeys": [
+      "herbal-formulations-safety-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "inpatient-ayurveda-treatment-expectations",
+    "title": "What to Expect During an Inpatient Ayurveda Treatment Program",
+    "specialty": "ayush-wellness",
+    "diagramTitle": "Clinical Pathway: What to Expect During an Inpatient Ayurveda Treatment Program",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: What to Expect During an Inpatient Ayurveda Treatment Program"
+    ],
+    "stepKeys": [
+      "inpatient-ayurveda-treatment-expectations-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "laparoscopic-gallbladder-removal",
+    "title": "Laparoscopic Gallbladder Removal (Cholecystectomy) Explained",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Laparoscopic Gallbladder Removal (Cholecystectomy) Explained",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Laparoscopic Gallbladder Removal (Cholecystectomy) Explained"
+    ],
+    "stepKeys": [
+      "laparoscopic-gallbladder-removal-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "minimally-invasive-hernia-repair",
+    "title": "Minimally Invasive Inguinal and Ventral Hernia Repair",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Minimally Invasive Inguinal and Ventral Hernia Repair",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Minimally Invasive Inguinal and Ventral Hernia Repair"
+    ],
+    "stepKeys": [
+      "minimally-invasive-hernia-repair-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "appendicitis-laparoscopic-appendectomy",
+    "title": "Appendicitis Warning Signs and Laparoscopic Appendectomy",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Appendicitis Warning Signs and Laparoscopic Appendectomy",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Appendicitis Warning Signs and Laparoscopic Appendectomy"
+    ],
+    "stepKeys": [
+      "appendicitis-laparoscopic-appendectomy-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "advanced-laparoscopic-gi-surgery",
+    "title": "Advanced Laparoscopic GI Surgery: Benefits and Recovery",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Advanced Laparoscopic GI Surgery: Benefits and Recovery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Advanced Laparoscopic GI Surgery: Benefits and Recovery"
+    ],
+    "stepKeys": [
+      "advanced-laparoscopic-gi-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "minimally-invasive-colorectal-surgery",
+    "title": "Minimally Invasive Colorectal Surgery Protocols",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Minimally Invasive Colorectal Surgery Protocols",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Minimally Invasive Colorectal Surgery Protocols"
+    ],
+    "stepKeys": [
+      "minimally-invasive-colorectal-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "preparing-abdominal-laparoscopic-surgery",
+    "title": "Preparing for Abdominal Laparoscopic Surgery: Pre-Op Checklist",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Preparing for Abdominal Laparoscopic Surgery: Pre-Op Checklist",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Preparing for Abdominal Laparoscopic Surgery: Pre-Op Checklist"
+    ],
+    "stepKeys": [
+      "preparing-abdominal-laparoscopic-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "post-operative-wound-care",
+    "title": "Post-Operative Wound Care and Infection Prevention",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Post-Operative Wound Care and Infection Prevention",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Post-Operative Wound Care and Infection Prevention"
+    ],
+    "stepKeys": [
+      "post-operative-wound-care-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "safe-travel-after-general-surgery",
+    "title": "Safe Travel After General and Laparoscopic Surgery",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Safe Travel After General and Laparoscopic Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Safe Travel After General and Laparoscopic Surgery"
+    ],
+    "stepKeys": [
+      "safe-travel-after-general-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "understanding-general-anaesthesia",
+    "title": "Understanding General Anaesthesia: What Patients Should Know",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Understanding General Anaesthesia: What Patients Should Know",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Understanding General Anaesthesia: What Patients Should Know"
+    ],
+    "stepKeys": [
+      "understanding-general-anaesthesia-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "returning-normal-activities-after-surgery",
+    "title": "Returning to Normal Activities After Day-Care Surgery",
+    "specialty": "general-surgery",
+    "diagramTitle": "Clinical Pathway: Returning to Normal Activities After Day-Care Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Returning to Normal Activities After Day-Care Surgery"
+    ],
+    "stepKeys": [
+      "returning-normal-activities-after-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "rhinoplasty-aesthetic-functional-correction",
+    "title": "Rhinoplasty (Nose Surgery): Aesthetic and Functional Correction",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Rhinoplasty (Nose Surgery): Aesthetic and Functional Correction",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Rhinoplasty (Nose Surgery): Aesthetic and Functional Correction"
+    ],
+    "stepKeys": [
+      "rhinoplasty-aesthetic-functional-correction-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "facelift-and-neck-lift-techniques",
+    "title": "Facelift and Neck Lift: Modern SMAS and Deep-Plane Techniques",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Facelift and Neck Lift: Modern SMAS and Deep-Plane Techniques",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Facelift and Neck Lift: Modern SMAS and Deep-Plane Techniques"
+    ],
+    "stepKeys": [
+      "facelift-and-neck-lift-techniques-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "post-bariatric-body-contouring",
+    "title": "Post-Bariatric Body Contouring After Major Weight Loss",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Post-Bariatric Body Contouring After Major Weight Loss",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Post-Bariatric Body Contouring After Major Weight Loss"
+    ],
+    "stepKeys": [
+      "post-bariatric-body-contouring-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "breast-reconstruction-and-aesthetics",
+    "title": "Breast Reconstruction and Aesthetic Procedures",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Breast Reconstruction and Aesthetic Procedures",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Breast Reconstruction and Aesthetic Procedures"
+    ],
+    "stepKeys": [
+      "breast-reconstruction-and-aesthetics-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "liposuction-high-definition-sculpting",
+    "title": "Liposuction and High-Definition Body Sculpting",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Liposuction and High-Definition Body Sculpting",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Liposuction and High-Definition Body Sculpting"
+    ],
+    "stepKeys": [
+      "liposuction-high-definition-sculpting-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "blepharoplasty-eyelid-surgery",
+    "title": "Blepharoplasty (Eyelid Surgery): Indications and Recovery",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Blepharoplasty (Eyelid Surgery): Indications and Recovery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Blepharoplasty (Eyelid Surgery): Indications and Recovery"
+    ],
+    "stepKeys": [
+      "blepharoplasty-eyelid-surgery-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "scar-revision-reconstructive-care",
+    "title": "Scar Revision and Reconstructive Aesthetic Care",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Scar Revision and Reconstructive Aesthetic Care",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Scar Revision and Reconstructive Aesthetic Care"
+    ],
+    "stepKeys": [
+      "scar-revision-reconstructive-care-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "planning-cosmetic-surgery-india",
+    "title": "Planning Cosmetic Surgery in India: Recovery Timelines and Flying",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Planning Cosmetic Surgery in India: Recovery Timelines and Flying",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Planning Cosmetic Surgery in India: Recovery Timelines and Flying"
+    ],
+    "stepKeys": [
+      "planning-cosmetic-surgery-india-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "non-surgical-facial-aesthetics",
+    "title": "Non-Surgical Facial Aesthetics: Dermal Fillers and Skin Rejuvenation",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Non-Surgical Facial Aesthetics: Dermal Fillers and Skin Rejuvenation",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Non-Surgical Facial Aesthetics: Dermal Fillers and Skin Rejuvenation"
+    ],
+    "stepKeys": [
+      "non-surgical-facial-aesthetics-step-1"
+    ],
+    "isGeneric": false
+  },
+  {
+    "slug": "long-term-results-aesthetic-surgery",
+    "title": "Long-Term Results and Maintenance After Aesthetic Plastic Surgery",
+    "specialty": "cosmetic-surgery",
+    "diagramTitle": "Clinical Pathway: Long-Term Results and Maintenance After Aesthetic Plastic Surgery",
+    "stepCount": 1,
+    "stepTitles": [
+      "Clinical Pathway: Long-Term Results and Maintenance After Aesthetic Plastic Surgery"
+    ],
+    "stepKeys": [
+      "long-term-results-aesthetic-surgery-step-1"
+    ],
+    "isGeneric": false
+  }
+]

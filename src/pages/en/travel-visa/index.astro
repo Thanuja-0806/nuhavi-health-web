@@ -1,0 +1,69 @@
+---
+/**
+ * src/pages/en/travel-visa/index.astro
+ * Medical Travel & Visa Support | Nuhavi Health
+ *
+ * Integrated from Nuhavi Site Preview (travel-visa.html).
+ * Source of truth: Nuhavi Site Preview.zip
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VideoPlayer from '../../../components/common/VideoPlayer.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = "Medical Travel & Visa Support | Nuhavi Health";
+const pageDescription = "Step-by-step guidance from visa invitation to arrival in India. Airport pickup, accommodation, and stay.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Travel, visa and stay</span></nav><p class="nh-eyebrow">Travel, visa and stay</p><h1 class="nh-h1">Practical help for your time in Hyderabad.</h1><p class="nh-lede">How to get a medical visa, what to bring, where to stay and how to pay. Your coordinator helps with each of these, but it helps to know what to expect.</p></div></div></header>
+<section class="nh-section nh-white nh-tight"><div class="nh-wrap" style="max-width:1000px">
+  <VideoPlayer
+    videoId="travel"
+    heading="Coming to India for treatment"
+    submeta="Travel, Visa and Stay · animated, with voiceover"
+    poster="/videos/poster-travel.jpg"
+    defaultLang="en"
+  />
+</div></section>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">Medical visa</p><h2 class="nh-h2">India's e-Medical Visa.</h2><p class="nh-muted">Apply only on the official Government of India portal, <a class="nh-link" href="https://indianvisaonline.gov.in/evisa/" rel="noopener" target="_blank">indianvisaonline.gov.in</a>. Beware of websites that charge extra for the same form.</p></div>
+<ol class="nh-steps"><li><div><h3>Get the hospital invitation letter</h3><p>Once you choose a hospital, we ask it to issue an invitation letter in your name. You upload this with your visa application.</p></div></li><li><div><h3>Apply for the e-Medical Visa</h3><p>The patient applies for an e-Medical Visa. Up to two family members or caregivers can apply for an e-Medical Attendant Visa linked to the patient's visa.</p></div></li><li><div><h3>Check processing times</h3><p>Apply as soon as you have the letter. Check current processing times and fees on the official portal, as they change.</p></div></li><li><div><h3>Registration in India, if needed</h3><p>For longer stays, registration with the Foreigners Regional Registration Office (FRRO) may be required. Your coordinator will tell you if it applies to you.</p></div></li></ol>
+</div></section>
+<section class="nh-section nh-white"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Arriving and staying</p><h2 class="nh-h2">Your stay in Hyderabad.</h2><p class="nh-lede">Hyderabad has several accredited multi-specialty hospitals, a major international airport and serviced accommodation close to its hospital districts.</p></div>
+<div class="nh-grid nh-g4">
+<div class="nh-card"><h3 class="nh-h3">Arrival</h3><p class="nh-muted">Rajiv Gandhi International Airport (HYD). We meet you on arrival and take you to your accommodation or hospital.</p></div>
+<div class="nh-card"><h3 class="nh-h3">Accommodation</h3><p class="nh-muted">Hotels and serviced apartments near your hospital, booked at your request and paid directly to the provider.</p></div>
+<div class="nh-card"><h3 class="nh-h3">Language</h3><p class="nh-muted">Tell us your language when you enquire, and we will arrange language support for consultations where needed.</p></div>
+<div class="nh-card"><h3 class="nh-h3">Daily life</h3><p class="nh-muted">Halal and vegetarian food are widely available, as are places of worship. Your coordinator can arrange a local SIM card.</p></div>
+</div></div></section>
+<section class="nh-section"><div class="nh-wrap">
+<div class="nh-grid nh-g2">
+<div class="nh-stack"><p class="nh-eyebrow">Before you travel</p><h2 class="nh-h2">What to bring.</h2><ul class="nh-ticks"><li>Passport with at least six months' validity, and your e-Medical Visa</li><li>Original medical reports, scans on disc and a copy of everything</li><li>A list of all current medicines, with doses</li><li>Health insurance documents, if your insurer covers treatment abroad</li><li>Your home doctor's contact details</li></ul></div>
+<div class="nh-stack"><p class="nh-eyebrow">Money</p><h2 class="nh-h2">Paying for treatment.</h2><p class="nh-muted">Hospitals usually ask for a deposit on admission and settle the final bill at discharge. Most accept international bank transfers and cards. Your coordinator confirms each hospital's payment rules, in writing, before you travel.</p><p class="nh-muted">Read <a class="nh-link" href="/en/contact/">how costs work</a> for how estimates are prepared.</p></div>
+</div></div></section>
+<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Questions about travelling?</h2><p class="nh-lede">Your coordinator plans the practical side with you once you have chosen a hospital.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/request-opinion/" data-live="1" title="Request a medical opinion">Request a medical opinion</a><a class="nh-btn nh-btn-ghost" href="/en/contact/">Contact us</a></div></div></section>
+</div>
+<script>
+/* Nuhavi video slots: nothing loads from YouTube or Vimeo until the visitor presses play. */
+(function(){
+  document.querySelectorAll(".nh-video").forEach(function(v){
+    var id=(v.getAttribute("data-video-id")||"").trim(), btn=v.querySelector(".nh-video-play");
+    if(!id){v.classList.add("nh-video-pending");btn.disabled=true;return;}
+    btn.addEventListener("click",function(){
+      var host=v.closest("[lang]"),lang=((host&&host.getAttribute("lang"))||document.documentElement.lang||"en").slice(0,2);
+      var vimeo=v.getAttribute("data-provider")==="vimeo";
+      var src=vimeo?"https://player.vimeo.com/video/"+encodeURIComponent(id)+"?autoplay=1&dnt=1&texttrack="+lang
+                   :"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1&cc_lang_pref="+lang+"&hl="+lang;
+      var f=document.createElement("iframe");
+      f.src=src;f.title=(v.querySelector(".nh-video-title")||{}).textContent||"Video";
+      f.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";f.allowFullscreen=true;f.loading="lazy";
+      var frame=v.querySelector(".nh-video-frame");frame.innerHTML="";frame.appendChild(f);frame.classList.add("nh-video-live");
+    });
+  });
+})();
+</script>
+</BaseLayout>

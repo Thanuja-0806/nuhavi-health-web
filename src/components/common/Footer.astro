@@ -2,13 +2,15 @@
 /**
  * Footer.astro
  * Global footer for Nuhavi Health.
- * Features:
- * - Brand wordmark and neutral clinical coordination description.
- * - Prominent gold-accented medical coordination disclaimer callout.
- * - Logically grouped 4-column responsive navigation.
- * - Hospital vetting standard & commercial independence trust indicators.
- * - Mandatory legal links and dynamic copyright year.
- * - Strictly complies with zero invented claims, fake addresses, phone numbers, or social handles.
+ * Implements the exact 4-column navigation structure and brand column from Nuhavi Site Preview.
+ *
+ * Structure:
+ * - Brand Column: NUHAVIHEALTH logo wordmark and neutral clinical coordination description.
+ * - Column 1: PATIENTS (Treatments, How it works, Partner hospitals, Costs, Travel, visa and stay)
+ * - Column 2: DOCTORS AND INSTITUTIONS (For referring doctors, Partnerships, Medical camps, Observerships)
+ * - Column 3: NUHAVI (About, Our standards, Knowledge Centre, Contact)
+ * - Column 4: LEGAL (Privacy notice, Cookie policy, Terms of use, Medical disclaimer, Grievance redressal)
+ * - Bottom Bar: Legal copyright and registered office notice.
  *
  * Fully localized for English (/en/), Russian (/ru/), and Arabic (/ar/ RTL).
  */
@@ -26,405 +28,211 @@ const detectedLang: SupportedLang = currentPath.startsWith('/ar')
   : 'en';
 
 const currentLang: SupportedLang = Astro.props.currentLang || detectedLang;
-const t = translations[currentLang].footer;
-const tNav = translations[currentLang].nav;
+const isArabic = currentLang === 'ar';
+const isRussian = currentLang === 'ru';
 
 const prefix = `/${currentLang}`;
 const homeHref = `${prefix}/`;
-const contactHref = `${prefix}/contact/`;
 
 const currentYear = new Date().getFullYear();
 
+// 1. PATIENTS
 const patientsLinks = [
-  { label: currentLang === 'ru' ? 'Направления лечения' : currentLang === 'ar' ? 'العلاجات' : 'Treatments', href: `${prefix}/treatments/` },
-  { label: currentLang === 'ru' ? 'Клиники-партнеры' : currentLang === 'ar' ? 'المستشفيات الشريكة' : 'Partner hospitals', href: '/en/hospitals/' },
-  { label: currentLang === 'ru' ? 'Стоимость лечения' : currentLang === 'ar' ? 'تكاليف العلاج' : 'Treatment costs', href: currentLang === 'en' ? '/en/cost/' : `${prefix}/how-it-works/costs-and-fees/` },
-  { label: currentLang === 'ru' ? 'Забота о родителях' : currentLang === 'ar' ? 'رعاية الوالدين' : 'Care for Parents', href: `${prefix}/request-opinion/` },
+  { label: isRussian ? 'Для семей в Индии' : isArabic ? 'للعائلات في الهند' : 'For Families in India', href: '/en/for-families-in-india/' },
+  { label: isRussian ? 'Направления лечения' : isArabic ? 'العلاجات' : 'Treatments', href: `${prefix}/treatments/` },
+  { label: isRussian ? 'Как это работает' : isArabic ? 'كيف نعمل' : 'How it works', href: `${prefix}/how-it-works/` },
+  { label: isRussian ? 'Клиники-партнеры' : isArabic ? 'المستشفيات الشريكة' : 'Partner hospitals', href: '/en/hospitals/' },
+  { label: isRussian ? 'Стоимость' : isArabic ? 'التكاليف' : 'Costs', href: currentLang === 'en' ? '/en/cost/' : `${prefix}/how-it-works/costs-and-fees/` },
+  { label: isRussian ? 'Поездка, виза и пребывание' : isArabic ? 'السفر والتأشيرة والإقامة' : 'Travel, visa and stay', href: '/en/travel-visa/' },
 ];
 
-const partnersLinks = [
-  { label: currentLang === 'ru' ? 'Для направляющих врачей' : currentLang === 'ar' ? 'للأطباء المحولين' : 'For referring doctors', href: `${prefix}/contact/` },
-  { label: currentLang === 'ru' ? 'Для клиник' : currentLang === 'ar' ? 'للمستشفيات' : 'For hospitals', href: '/en/hospitals/' },
-  { label: currentLang === 'ru' ? 'Консилиумы и события' : currentLang === 'ar' ? 'المخيمات والفعاليات' : 'Camps & events', href: `${prefix}/contact/` },
+// 2. DOCTORS AND INSTITUTIONS
+const doctorsLinks = [
+  { label: isRussian ? 'Для врачей' : isArabic ? 'للأطباء' : 'For doctors', href: '/en/doctors/' },
+  { label: isRussian ? 'Партнерство' : isArabic ? 'الشراكات' : 'Partnerships', href: '/en/partnerships/' },
+  { label: isRussian ? 'Медицинские миссии' : isArabic ? 'القوافل الطبية' : 'Medical camps', href: '/en/medical-camps/' },
+  { label: isRussian ? 'Стажировки' : isArabic ? 'برامج المراقبة السريرية' : 'Observerships', href: '/en/observerships/' },
 ];
 
-const trustLegalLinks = [
-  { label: currentLang === 'ru' ? 'Как оплачиваются услуги' : currentLang === 'ar' ? 'كيف تدفع أتعابنا' : 'How we\'re paid', href: `${prefix}/about/commercial-relationships/` },
-  { label: currentLang === 'ru' ? 'Редакционная политика' : currentLang === 'ar' ? 'السياسة التحريرية' : 'Editorial policy', href: `${prefix}/about/clinical-governance/` },
-  { label: currentLang === 'ru' ? 'Конфиденциальность' : currentLang === 'ar' ? 'الخصوصية' : 'Privacy', href: '/en/privacy/' },
-  { label: currentLang === 'ru' ? 'Использованные изображения' : currentLang === 'ar' ? 'حقوق الصور' : 'Image credits', href: `${prefix}/about/` },
+// 3. NUHAVI
+const nuhaviLinks = [
+  { label: isRussian ? 'О Нухави' : isArabic ? 'عن نوهـافي' : 'About', href: `${prefix}/about/` },
+  { label: isRussian ? 'Наши стандарты' : isArabic ? 'معاييرنا' : 'Our standards', href: '/en/standards/' },
+  { label: isRussian ? 'База знаний' : isArabic ? 'مركز المعرفة' : 'Knowledge Centre', href: '/en/knowledge-centre/' },
+  { label: isRussian ? 'Контакты' : isArabic ? 'اتصل بنا' : 'Contact', href: `${prefix}/contact/` },
 ];
 
-const legalLinks = [
-  { label: t.privacyPolicy, href: '/en/privacy/' },
-  { label: t.termsConditions, href: '/en/terms/' },
-  { label: t.disclaimer, href: '/en/disclaimer/' },
+// 4. LEGAL
+const legalNavLinks = [
+  { label: isRussian ? 'Политика конфиденциальности' : isArabic ? 'إشعار الخصوصية' : 'Privacy notice', href: '/en/privacy/' },
+  { label: isRussian ? 'Политика файлов cookie' : isArabic ? 'سياسة ملفات تعريف الارتباط' : 'Cookie policy', href: '/en/cookies/' },
+  { label: isRussian ? 'Условия использования' : isArabic ? 'شروط الاستخدام' : 'Terms of use', href: '/en/terms/' },
+  { label: isRussian ? 'Медицинский отказ' : isArabic ? 'إخلاء المسؤولية الطبية' : 'Medical disclaimer', href: '/en/disclaimer/' },
+  { label: isRussian ? 'Рассмотрение жалоб' : isArabic ? 'تسوية الشكاوى' : 'Grievance redressal', href: '/en/grievance/' },
 ];
 
-const trustBannerText: Record<SupportedLang, string> = {
-  en: 'Vetted to published NABH & JCI hospital standards · Direct hospital billing · Zero referral markups',
-  ru: 'Соответствие стандартам NABH и JCI · Прямые расчеты с клиникой · Без скрытых комиссий',
-  ar: 'مستشفيات معتمدة وفق معايير NABH و JCI · دفع مباشر للمستشفى · دون عمولات وساطة',
-  fr: 'Hôpitaux vérifiés selon les normes NABH & JCI · Facturation directe · Zéro commission',
-};
+const patientsHeading = isRussian ? 'Пациентам' : isArabic ? 'المرضى' : 'Patients';
+const doctorsHeading = isRussian ? 'Врачам и клиникам' : isArabic ? 'الأطباء والمؤسسات' : 'Doctors and institutions';
+const nuhaviHeading = isRussian ? 'О Нухави' : isArabic ? 'نوهـافي' : 'Nuhavi';
+const legalHeading = isRussian ? 'Правовая информация' : isArabic ? 'الشؤون القانونية' : 'Legal';
+
+const tagline = isRussian
+  ? 'Врачебная координация и международное сотрудничество, Хайдарабад, Индия.'
+  : isArabic
+  ? 'تنسيق طبي ورعاية متكاملة بإشراف أطباء، حيدر أباد، الهند.'
+  : 'Doctor-led healthcare coordination and collaboration, Hyderabad, India.';
+
+const copyright = isRussian
+  ? `© ${currentYear} Nuhavi Health Private Limited · Юридический адрес: Хайдарабад, Телангана · CIN [CIN]`
+  : isArabic
+  ? `© ${currentYear} شركة نوهـافي هيلث الخاصة المحدودة · المكتب المسجل، حيدر أباد، تيلانجانا · CIN [CIN]`
+  : `© ${currentYear} Nuhavi Health Private Limited · Registered office, Hyderabad, Telangana · CIN [CIN]`;
 ---
 
-<footer class="site-footer">
-  <div class="container footer-container">
-    <!-- Top Footer: Brand, Coordination Role & Grouped Navigation -->
-    <div class="footer-top">
-      <!-- Column 1: Brand Wordmark & Neutral Role Description -->
-      <div class="footer-brand-col">
-        <a href={homeHref} class="footer-logo" aria-label="Nuhavi Health - Home">
-          <div class="footer-brand-wrap">
-            <div class="brand-crest" aria-hidden="true">
-              <svg class="crest-svg" width="34" height="34" viewBox="0 0 36 36" fill="none">
-                <rect width="36" height="36" rx="6" fill="#0F2340" />
-                <path d="M10 26V10L26 26V10" stroke="#A88B5A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <div class="brand-wordmark">
-              <div class="brand-name-row">
-                <span class="logo-name-footer">NUHAVI</span>
-                <span class="logo-suffix-footer">HEALTH</span>
-              </div>
-              <span class="brand-tagline-footer">Clarity before you travel. Care until you're home.</span>
-            </div>
-          </div>
-        </a>
-        <p class="role-description">
-          Nuhavi Health Pvt. Ltd. · Registered office, Hyderabad, Telangana · [CIN]<br />
-          A coordination service, not a hospital. We do not diagnose or treat.
-        </p>
+<footer class="nhx-foot site-footer">
+  <div class="nhx-in footer-container">
+    <div class="nhx-cols footer-cols">
+      <div class="footer-brand">
+        <a class="nhx-logo footer-logo" href={homeHref} style="color:#fff">NUHAVI<span>HEALTH</span></a>
+        <p class="brand-desc" style="margin-top:12px">{tagline}</p>
       </div>
 
-      <!-- Column 2: Patients Group -->
-      <div class="footer-nav-col">
-        <h4 class="col-heading">{currentLang === 'ru' ? 'Пациентам' : currentLang === 'ar' ? 'المرضى' : 'Patients'}</h4>
-        <ul class="footer-link-list">
-          {patientsLinks.map((link) => (
-            <li>
-              <a href={link.href} class="footer-link">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Column 3: Partners Group -->
-      <div class="footer-nav-col">
-        <h4 class="col-heading">{currentLang === 'ru' ? 'Партнерам' : currentLang === 'ar' ? 'الشركاء' : 'Partners'}</h4>
-        <ul class="footer-link-list">
-          {partnersLinks.map((link) => (
-            <li>
-              <a href={link.href} class="footer-link">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Column 4: Trust & Legal Group -->
-      <div class="footer-nav-col">
-        <h4 class="col-heading">{currentLang === 'ru' ? 'Доверие и правовая информация' : currentLang === 'ar' ? 'الثقة والمعلومات القانونية' : 'Trust & Legal'}</h4>
-        <ul class="footer-link-list">
-          {trustLegalLinks.map((link) => (
-            <li>
-              <a href={link.href} class="footer-link">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
-    <!-- Trust Accreditation Ribbon (Vaidam & Jus' Onco inspired trust ribbon) -->
-    <div class="footer-trust-ribbon">
-      <div class="trust-ribbon-content">
-        <span class="trust-ribbon-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-        </span>
-        <span class="trust-ribbon-text">{trustBannerText[currentLang]}</span>
-      </div>
-    </div>
-
-    <!-- Bottom Footer: Copyright & Legal Compliance Bar (PDF Page 7) -->
-    <div class="footer-bottom">
-      <p class="copyright-text">
-        © {currentYear} Nuhavi Health Pvt. Ltd. Information on this site is not medical advice.
-      </p>
-      <div class="footer-bottom-links">
-        {legalLinks.map((link) => (
-          <a href={link.href} class="bottom-legal-link">
-            {link.label}
-          </a>
+      <div class="footer-col">
+        <h4>{patientsHeading}</h4>
+        {patientsLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
         ))}
       </div>
+
+      <div class="footer-col">
+        <h4>{doctorsHeading}</h4>
+        {doctorsLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h4>{nuhaviHeading}</h4>
+        {nuhaviLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h4>{legalHeading}</h4>
+        {legalNavLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div class="nhx-legal footer-legal">
+      <span>{copyright}</span>
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    background-color: var(--color-deep-navy);
-    color: rgba(244, 247, 251, 0.82);
-    padding: var(--space-10) 0 var(--space-6);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-family: var(--font-family-base);
+  .nhx-foot {
+    background: #0A1830;
+    color: #AEB9CB;
+    font: 400 14.5px/1.7 'Manrope', system-ui, -apple-system, sans-serif;
+    padding-block: 56px 32px;
+    border-top: 1px solid rgba(237, 241, 247, 0.08);
   }
 
-  .footer-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+  .nhx-in {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 24px;
   }
 
-  /* --------------------------------------------------------------------------
-     TOP FOOTER: 4-COLUMN RESPONSIVE GRID
-     -------------------------------------------------------------------------- */
-  .footer-top {
+  .nhx-cols {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    grid-template-columns: 1.3fr repeat(4, 1fr);
+    gap: 32px;
   }
 
-  @media (min-width: 640px) {
-    .footer-top {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-6);
-    }
+  .footer-brand {
+    min-width: 0;
   }
 
-  @media (min-width: 1024px) {
-    .footer-top {
-      grid-template-columns: 2.2fr 1fr 1fr 1fr;
-      gap: var(--space-8);
-    }
-  }
-
-  /* Column 1: Brand & Role */
-  .footer-brand-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .footer-logo {
-    text-decoration: none;
-    color: var(--color-paper);
-    display: inline-block;
-  }
-
-  .footer-brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-crest {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .crest-svg {
-    border-radius: 9px;
-  }
-
-  .brand-wordmark {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .brand-name-row {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    line-height: 1;
-  }
-
-  .logo-name-footer {
-    font-size: 1.25rem;
+  .nhx-logo {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.05em;
+    font-size: 20px;
+    text-decoration: none;
+    display: inline-block;
+    color: #FFFFFF !important;
+  }
+
+  .nhx-logo span {
+    color: #B08D57;
+  }
+
+  .brand-desc {
+    margin-top: 12px;
+    color: #AEB9CB;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .footer-col {
+    min-width: 0;
+  }
+
+  .nhx-cols h4 {
+    color: #FFFFFF;
+    font: 700 13px 'Manrope', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+
+  .nhx-cols a {
+    display: block;
+    color: #AEB9CB;
+    text-decoration: none;
+    font-size: 14.5px;
+    line-height: 1.85;
+    transition: color 0.15s ease;
+  }
+
+  .nhx-cols a:hover {
     color: #FFFFFF;
   }
 
-  .logo-suffix-footer {
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--color-gold);
-    text-transform: uppercase;
+  .nhx-legal {
+    border-top: 1px solid rgba(237, 241, 247, 0.16);
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 13.5px;
+    display: grid;
+    gap: 6px;
+    color: #8C9BAE;
   }
 
-  .brand-tagline-footer {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: rgba(244, 247, 251, 0.6);
-    letter-spacing: 0.03em;
-  }
-
-  .role-description {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: rgba(244, 247, 251, 0.72);
-    max-width: 380px;
-  }
-
-  /* Disclaimer Callout Box */
-  .disclaimer-callout {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.775rem;
-    line-height: 1.5;
-    color: rgba(244, 247, 251, 0.7);
-    background-color: rgba(20, 41, 75, 0.65);
-    border-radius: var(--radius-card);
-    padding: 12px 14px;
-    border-left: 3px solid var(--color-gold);
-    max-width: 380px;
-  }
-
-  .disclaimer-icon {
-    color: var(--color-gold);
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: inline-flex;
-  }
-
-  .disclaimer-text {
-    font-size: 0.775rem;
-    line-height: 1.5;
-    color: rgba(244, 247, 251, 0.7);
-    margin: 0;
-  }
-
-  .disclaimer-text strong {
-    color: var(--color-gold);
-  }
-
-  :global([dir="rtl"]) .disclaimer-callout {
-    border-left: none;
-    border-right: 3px solid var(--color-gold);
-  }
-
-  /* Navigation Columns */
-  .footer-nav-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .col-heading {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-gold);
-    margin-bottom: 4px;
-  }
-
-  .footer-link-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-  }
-
-  .footer-link {
-    font-size: 0.875rem;
-    color: rgba(244, 247, 251, 0.8);
-    text-decoration: none;
-    transition: color 0.16s ease, transform 0.16s ease;
-    display: inline-block;
-  }
-
-  .footer-link:hover {
-    color: var(--color-paper);
-    transform: translateX(2px);
-  }
-
-  :global([dir="rtl"]) .footer-link:hover {
-    transform: translateX(-2px);
-  }
-
-  /* --------------------------------------------------------------------------
-     TRUST ACCREDITATION RIBBON
-     -------------------------------------------------------------------------- */
-  .footer-trust-ribbon {
-    padding: 14px 18px;
-    background-color: rgba(20, 41, 75, 0.45);
-    border: 1px solid rgba(196, 154, 60, 0.2);
-    border-radius: var(--radius-card);
-  }
-
-  .trust-ribbon-content {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.8125rem;
-    color: rgba(244, 247, 251, 0.85);
-    font-weight: 500;
-  }
-
-  .trust-ribbon-icon {
-    color: var(--color-gold);
-    flex-shrink: 0;
-    display: inline-flex;
-  }
-
-  /* --------------------------------------------------------------------------
-     BOTTOM FOOTER: COPYRIGHT & LEGAL ROW
-     -------------------------------------------------------------------------- */
-  .footer-bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding-top: var(--space-4);
-    border-top: 1px solid rgba(244, 247, 251, 0.08);
-  }
-
-  @media (min-width: 768px) {
-    .footer-bottom {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
+  @media (max-width: 900px) {
+    .nhx-cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
     }
   }
 
-  .copyright-text {
-    font-size: 0.8125rem;
-    color: rgba(244, 247, 251, 0.5);
+  @media (max-width: 520px) {
+    .nhx-cols {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
   }
 
-  .footer-bottom-links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    flex-wrap: wrap;
+  :global([dir="rtl"]) .nhx-cols {
+    text-align: right;
   }
 
-  .bottom-legal-link {
-    font-size: 0.8125rem;
-    color: rgba(244, 247, 251, 0.65);
-    text-decoration: none;
-    transition: color 0.16s ease;
-  }
-
-  .bottom-legal-link:hover {
-    color: var(--color-paper);
-    text-decoration: underline;
+  :global([dir="rtl"]) .nhx-legal {
+    text-align: right;
   }
 </style>

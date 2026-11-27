@@ -1,0 +1,70 @@
+import subprocess
+import os
+
+os.makedirs("scratch/angio40_female_heera", exist_ok=True)
+
+scenes = [
+    {"id": 1, "text": "When coronary arteries narrow, blood flow to the heart becomes restricted.", "rate": 1.12},
+    {"id": 2, "text": "Doctors guide a thin catheter to the heart and use contrast dye to locate the blockage.", "rate": 1.12},
+    {"id": 3, "text": "A tiny balloon inflates, widening the narrowed artery and restoring space for blood flow.", "rate": 1.12},
+    {"id": 4, "text": "A mesh stent stays inside the artery, helping keep it open and maintain blood flow.", "rate": 1.12},
+    {"id": 5, "text": "After angioplasty, prescribed medicines and regular follow-up help protect your heart.", "rate": 1.12}
+]
+
+ps_script_template = """
+Add-Type -AssemblyName "System.Runtime.WindowsRuntime"
+[Windows.Media.SpeechSynthesis.SpeechSynthesizer, Windows.Media, ContentType = WindowsRuntime] | Out-Null
+
+$synth = New-Object Windows.Media.SpeechSynthesis.SpeechSynthesizer
+$voice = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -like "*Heera*" } | Select-Object -First 1
+$synth.Voice = $voice
+Write-Host "Voice selected: $($synth.Voice.DisplayName)"
+
+$asTaskMethod = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.IsGenericMethod } | Select-Object -First 1
+$closedMethod = $asTaskMethod.MakeGenericMethod([Windows.Media.SpeechSynthesis.SpeechSynthesisStream])
+$asStreamMethod = [System.IO.WindowsRuntimeStreamExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsStreamForRead' -and $_.GetParameters().Count -eq 1 } | Select-Object -First 1
+
+$items = @(
+REPLACE_ITEMS
+)
+
+foreach ($item in $items) {
+    $ssml = @"
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-IN">
+  <prosody rate="$($item.rate)">$($item.text)</prosody>
+</speak>
+"@
+    $op = $synth.SynthesizeSsmlToStreamAsync($ssml)
+    $task = $closedMethod.Invoke($null, @($op))
+    $task.Wait()
+    $stream = $task.Result
+    $netStream = $asStreamMethod.Invoke($null, @($stream))
+    $fs = [System.IO.File]::Create($item.path)
+    $netStream.CopyTo($fs)
+    $fs.Close()
+    $netStream.Close()
+    Write-Host "Generated $($item.path)"
+}
+"""
+
+items_str = []
+for sc in scenes:
+    out_path = f"scratch/angio40_female_heera/scene{sc['id']}.wav".replace("/", "\\")
+    items_str.append(f'    [PSCustomObject]@{{ id = {sc["id"]}; text = "{sc["text"]}"; rate = "{sc["rate"]}"; path = "{out_path}" }}')
+
+ps_script = ps_script_template.replace("REPLACE_ITEMS", "\n".join(items_str))
+
+with open("scratch/synth_female_heera.ps1", "w", encoding="utf-8") as f:
+    f.write(ps_script)
+
+res = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scratch/synth_female_heera.ps1"], capture_output=True, text=True)
+print("Output:\n", res.stdout)
+
+ffmpeg = r"node_modules\ffmpeg-static\ffmpeg.exe"
+print("\n--- Audio Durations (Heera) ---")
+for i in range(1, 6):
+    wav = f"scratch/angio40_female_heera/scene{i}.wav"
+    r = subprocess.run([ffmpeg, "-i", wav], capture_output=True, text=True)
+    for line in r.stderr.splitlines():
+        if "Duration:" in line:
+            print(f"Scene {i}: {line.strip()}")

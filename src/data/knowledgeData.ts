@@ -14,10 +14,15 @@ export interface DiagramStep {
   number: string;
   title: string;
   description: string;
+  status?: string;
+  statusType?: 'info' | 'success' | 'warning' | 'alert' | 'danger';
+  illustrationKey?: string;
+  imageUrl?: string;
 }
 
 export interface ArticleDiagram {
   title: string;
+  takeaway?: string;
   steps: DiagramStep[];
 }
 
@@ -51,6 +56,15 @@ export interface ArticleFAQ {
   a: string;
 }
 
+export interface VideoExplainerData {
+  title: string;
+  duration: string;
+  videoSrc: string;
+  posterSrc: string;
+  captionsSrc?: string;
+  description?: string;
+}
+
 export interface KnowledgeArticle {
   id: string;
   specialtySlug: string;
@@ -62,6 +76,7 @@ export interface KnowledgeArticle {
   reviewer: string;
   reviewDate: string;
   overview: string;
+  videoExplainer?: VideoExplainerData | null;
   diagram?: ArticleDiagram | null;
   sections: ArticleSection[];
   whenToConsult: string;
@@ -161,35 +176,35 @@ export const specialtyCategories: SpecialtyCategory[] = [
   {
     slug: 'liver-transplant',
     title: 'Liver Transplant',
-    articleCount: 0,
+    articleCount: 10,
     description: 'Living-donor and deceased-donor liver transplantation, donor evaluation protocols, and advanced hepatobiliary critical care in India.',
     aliases: ['gastroenterology']
   },
   {
     slug: 'dental-care',
     title: 'Dental Care',
-    articleCount: 0,
+    articleCount: 10,
     description: 'Advanced dental implants, full-mouth rehabilitation, orthognathic surgery, and reconstructive maxillofacial dental procedures.',
     aliases: ['dental']
   },
   {
     slug: 'ayush-wellness',
     title: 'AYUSH Wellness',
-    articleCount: 0,
+    articleCount: 10,
     description: 'Integrative holistic medicine, traditional Ayurveda, authentic Panchakarma rejuvenation therapy, and yoga-based post-operative recovery.',
     aliases: ['ayush']
   },
   {
     slug: 'general-surgery',
     title: 'General Surgery',
-    articleCount: 0,
+    articleCount: 10,
     description: 'Minimally invasive laparoscopic abdominal surgery, hernia repair, gallbladder removal, and emergency surgical care.',
     aliases: ['surgery']
   },
   {
     slug: 'cosmetic-surgery',
     title: 'Cosmetic & Plastic Surgery',
-    articleCount: 0,
+    articleCount: 10,
     description: 'Aesthetic and reconstructive plastic surgery, post-bariatric body contouring, facial reconstruction, and burn scar revision.',
     aliases: ['cosmetic']
   }
@@ -207,28 +222,48 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Your heart is a muscle that needs a constant supply of oxygen-rich blood. That blood reaches it through small vessels called coronary arteries . Coronary artery disease (CAD) happens when these arteries become narrow or blocked, and it is the most common form of heart disease worldwide.",
+    "videoExplainer": {
+      "title": "How Heart Bypass Surgery (CABG) Works",
+      "duration": "1 min 24 sec",
+      "videoSrc": "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-cardiology-heart-bypass-surgery.jpg",
+      "description": "A step-by-step medical guide explaining coronary artery disease, bypass grafting, and long-term recovery."
+    },
     "diagram": {
-      "title": "How a coronary artery narrows",
+      "title": "How a Coronary Artery Narrows",
+      "takeaway": "This can reduce blood flow to the heart and cause chest pain, heart attack or other complications.",
       "steps": [
         {
           "number": "1",
-          "title": "Healthy artery",
-          "description": "Smooth inner wall, free blood flow"
+          "title": "Healthy Artery",
+          "description": "Smooth inner wall, free blood flow",
+          "status": "Blood flows freely to heart muscle",
+          "statusType": "success",
+          "imageUrl": "/images/flowcharts/cardiology/cad-step-1.jpg"
         },
         {
           "number": "2",
-          "title": "Plaque builds up",
-          "description": "Cholesterol and fat collect in the wall"
+          "title": "Plaque Builds Up",
+          "description": "Cholesterol and fat collect in the wall",
+          "status": "Narrower channel for blood",
+          "statusType": "warning",
+          "imageUrl": "/images/flowcharts/cardiology/cad-step-2.jpg"
         },
         {
           "number": "3",
-          "title": "Artery narrows",
-          "description": "Less blood reaches the heart muscle"
+          "title": "Artery Narrows",
+          "description": "Less blood reaches the heart muscle",
+          "status": "Reduced blood flow",
+          "statusType": "alert",
+          "imageUrl": "/images/flowcharts/cardiology/cad-step-3.jpg"
         },
         {
           "number": "4",
-          "title": "Plaque ruptures",
-          "description": "A clot can block the artery completely"
+          "title": "Plaque Ruptures",
+          "description": "A clot can block the artery completely",
+          "status": "Complete blockage",
+          "statusType": "danger",
+          "imageUrl": "/images/flowcharts/cardiology/cad-step-4.jpg"
         }
       ]
     },
@@ -375,28 +410,48 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A heart attack happens when blood flow to part of the heart muscle is suddenly blocked, usually by a clot. The longer the blockage lasts, the more heart muscle is damaged. Recognising the signs early and getting to hospital fast can save a life.",
+    "videoExplainer": {
+      "title": "How Heart Bypass Surgery (CABG) Works",
+      "duration": "1 min 24 sec",
+      "videoSrc": "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-cardiology-heart-bypass-surgery.jpg",
+      "description": "A step-by-step medical guide explaining coronary artery disease, bypass grafting, and long-term recovery."
+    },
     "diagram": {
       "title": "What to do in a suspected heart attack",
+      "takeaway": "Emergency action within the golden hour saves heart muscle and dramatically increases heart attack survival.",
       "steps": [
         {
           "number": "1",
           "title": "Stop and rest",
-          "description": "Sit down, do not exert yourself"
+          "description": "Sit down, do not exert yourself",
+          "status": "Rest immediately to reduce heart strain",
+          "statusType": "warning",
+          "illustrationKey": "heart-attack-step-1"
         },
         {
           "number": "2",
           "title": "Call for help",
-          "description": "Dial 108 or 112, or your local emergency number"
+          "description": "Dial 108 or 112, or your local emergency number",
+          "status": "Call 108 / 112 ambulance immediately",
+          "statusType": "danger",
+          "illustrationKey": "heart-attack-step-2"
         },
         {
           "number": "3",
           "title": "Do not drive yourself",
-          "description": "Wait for an ambulance or be driven"
+          "description": "Wait for an ambulance or be driven",
+          "status": "Paramedic care with continuous ECG",
+          "statusType": "alert",
+          "illustrationKey": "heart-attack-step-3"
         },
         {
           "number": "4",
           "title": "Reach a cath-lab hospital",
-          "description": "Fast treatment saves heart muscle"
+          "description": "Fast treatment saves heart muscle",
+          "status": "Emergency angioplasty saves heart muscle",
+          "statusType": "success",
+          "illustrationKey": "heart-attack-step-4"
         }
       ]
     },
@@ -546,28 +601,48 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Coronary artery bypass grafting, or CABG (pronounced \"cabbage\"), is an operation that creates a new path for blood to reach the heart muscle when the coronary arteries are badly blocked. It is one of the most commonly performed and well-studied heart operations in the world.",
+    "videoExplainer": {
+      "title": "How Heart Bypass Surgery (CABG) Works",
+      "duration": "1 min 24 sec",
+      "videoSrc": "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-cardiology-heart-bypass-surgery.jpg",
+      "description": "A step-by-step medical guide explaining coronary artery disease, bypass grafting, and long-term recovery."
+    },
     "diagram": {
       "title": "How a bypass graft works",
+      "takeaway": "Bypass surgery creates a durable alternative pathway for oxygen-rich blood to reach ischemic heart muscle.",
       "steps": [
         {
           "number": "1",
           "title": "Blocked artery",
-          "description": "Plaque stops blood reaching part of the heart"
+          "description": "Plaque stops blood reaching part of the heart",
+          "status": "Critical arterial occlusion",
+          "statusType": "danger",
+          "illustrationKey": "cabg-step-1"
         },
         {
           "number": "2",
           "title": "Graft harvested",
-          "description": "A vessel is taken from the chest, leg or arm"
+          "description": "A vessel is taken from the chest, leg or arm",
+          "status": "Healthy conduit prepared (LIMA / Vein)",
+          "statusType": "info",
+          "illustrationKey": "cabg-step-2"
         },
         {
           "number": "3",
           "title": "Graft attached",
-          "description": "One end above the blockage, one end below"
+          "description": "One end above the blockage, one end below",
+          "status": "Precision microvascular anastomosis",
+          "statusType": "warning",
+          "illustrationKey": "cabg-step-3"
         },
         {
           "number": "4",
           "title": "Blood rerouted",
-          "description": "Heart muscle receives blood again"
+          "description": "Heart muscle receives blood again",
+          "status": "Coronary perfusion restored",
+          "statusType": "success",
+          "illustrationKey": "cabg-step-4"
         }
       ]
     },
@@ -726,28 +801,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Angioplasty is a minimally invasive procedure that opens a narrowed or blocked coronary artery without open surgery. In most cases a small mesh tube called a stent is placed to keep the artery open.",
+    "videoExplainer": {
+      "title": "How Angioplasty and Stenting Work",
+      "duration": "40 seconds",
+      "videoSrc": "/videos/nuhavi-cardiology-angioplasty-stenting.mp4",
+      "posterSrc": "/videos/poster-nuhavi-cardiology-angioplasty-stenting.jpg",
+      "captionsSrc": "/videos/nuhavi-cardiology-angioplasty-stenting.vtt",
+      "description": "A 40-second cinematic 3D medical explainer showing coronary artery blockage, catheter navigation, balloon angioplasty, and drug-eluting stent placement."
+    },
     "diagram": {
       "title": "Angioplasty in four steps",
+      "takeaway": "Drug-eluting stents scaffold narrowed coronary arteries open to restore uninterrupted blood flow.",
       "steps": [
         {
           "number": "1",
           "title": "Access",
-          "description": "A thin tube enters through the wrist or groin"
+          "description": "A thin tube enters through the wrist or groin",
+          "status": "Transradial / transfemoral sheath access",
+          "statusType": "info",
+          "illustrationKey": "pci-step-1"
         },
         {
           "number": "2",
           "title": "Guide wire",
-          "description": "A fine wire crosses the blockage"
+          "description": "A fine wire crosses the blockage",
+          "status": "Lesion crossed under fluoroscopic guidance",
+          "statusType": "info",
+          "illustrationKey": "pci-step-2"
         },
         {
           "number": "3",
           "title": "Balloon",
-          "description": "A balloon is inflated to push plaque aside"
+          "description": "A balloon is inflated to push plaque aside",
+          "status": "Controlled dilation compresses plaque",
+          "statusType": "warning",
+          "illustrationKey": "pci-step-3"
         },
         {
           "number": "4",
           "title": "Stent",
-          "description": "A mesh tube stays to keep the artery open"
+          "description": "A mesh tube stays to keep the artery open",
+          "status": "Drug-eluting stent permanently deployed",
+          "statusType": "success",
+          "illustrationKey": "pci-step-4"
         }
       ]
     },
@@ -893,26 +989,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Your heart has four valves that open and close with every heartbeat to keep blood flowing in one direction. When a valve becomes too narrow or too leaky, the heart has to work harder. Over time, severe valve disease may need repair or replacement.",
     "diagram": {
       "title": "Choosing a valve treatment",
+      "takeaway": "Timely valve repair or replacement protects cardiac chamber function before irreversible heart failure develops.",
       "steps": [
         {
           "number": "1",
           "title": "Assess severity",
-          "description": "Echo shows how badly the valve is affected"
+          "description": "Echo shows how badly the valve is affected",
+          "status": "Echocardiogram measures transvalvular gradient",
+          "statusType": "info",
+          "illustrationKey": "valve-step-1"
         },
         {
           "number": "2",
           "title": "Monitor",
-          "description": "Mild disease is watched with regular scans"
+          "description": "Mild disease is watched with regular scans",
+          "status": "Serial ultrasound surveillance",
+          "statusType": "info",
+          "illustrationKey": "valve-step-2"
         },
         {
           "number": "3",
           "title": "Repair if possible",
-          "description": "Often preferred for the mitral valve"
+          "description": "Often preferred for the mitral valve",
+          "status": "Leaflet annuloplasty & chordal repair",
+          "statusType": "warning",
+          "illustrationKey": "valve-step-3"
         },
         {
           "number": "4",
           "title": "Replace",
-          "description": "Surgery or TAVI when damage is severe"
+          "description": "Surgery or TAVI when damage is severe",
+          "status": "Bioprosthetic or mechanical valve replacement",
+          "statusType": "success",
+          "illustrationKey": "valve-step-4"
         }
       ]
     },
@@ -1074,26 +1183,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "A pacemaker is a small battery-powered device that helps your heart beat at a steady rate when its natural electrical system becomes too slow or unreliable. Pacemakers are among the most common heart devices and are usually implanted in a short procedure.",
     "diagram": {
       "title": "How a pacemaker works",
+      "takeaway": "An implanted pacemaker delivers physiologic electrical pacing whenever intrinsic heart rate falters.",
       "steps": [
         {
           "number": "1",
           "title": "Senses",
-          "description": "Leads monitor every heartbeat"
+          "description": "Leads monitor every heartbeat",
+          "status": "Continuous intrinsic rhythm sensing",
+          "statusType": "info",
+          "illustrationKey": "pm-step-1"
         },
         {
           "number": "2",
           "title": "Detects a pause",
-          "description": "Heart rate falls too low"
+          "description": "Heart rate falls too low",
+          "status": "Bradycardia or sinus arrest detected",
+          "statusType": "warning",
+          "illustrationKey": "pm-step-2"
         },
         {
           "number": "3",
           "title": "Sends a pulse",
-          "description": "A tiny electrical signal triggers a beat"
+          "description": "A tiny electrical signal triggers a beat",
+          "status": "Pacing stimulus depolarizes myocardium",
+          "statusType": "success",
+          "illustrationKey": "pm-step-3"
         },
         {
           "number": "4",
           "title": "Records data",
-          "description": "Checked at follow-up visits"
+          "description": "Checked at follow-up visits",
+          "status": "Wireless diagnostic telemetry stored",
+          "statusType": "info",
+          "illustrationKey": "pm-step-4"
         }
       ]
     },
@@ -1259,26 +1381,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "An AICD (automatic implantable cardioverter defibrillator), often called an ICD, is a small device placed under the skin that watches your heart rhythm around the clock. If it detects a dangerously fast rhythm that could cause sudden cardiac arrest, it corrects it within seconds.",
     "diagram": {
       "title": "How an AICD responds",
+      "takeaway": "An AICD provides continuous guarding against fatal ventricular arrhythmias with anti-tachycardia pacing and defibrillation.",
       "steps": [
         {
           "number": "1",
           "title": "Monitors",
-          "description": "Watches the heart rhythm continuously"
+          "description": "Watches the heart rhythm continuously",
+          "status": "Real-time electrogram surveillance",
+          "statusType": "info",
+          "illustrationKey": "aicd-step-1"
         },
         {
           "number": "2",
           "title": "Detects danger",
-          "description": "Spots a life-threatening fast rhythm"
+          "description": "Spots a life-threatening fast rhythm",
+          "status": "Ventricular tachycardia or fibrillation detected",
+          "statusType": "danger",
+          "illustrationKey": "aicd-step-2"
         },
         {
           "number": "3",
           "title": "Pacing first",
-          "description": "Rapid pacing may stop it painlessly"
+          "description": "Rapid pacing may stop it painlessly",
+          "status": "Anti-tachycardia pacing (ATP) attempt",
+          "statusType": "warning",
+          "illustrationKey": "aicd-step-3"
         },
         {
           "number": "4",
           "title": "Shock if needed",
-          "description": "Delivers a shock to restore normal rhythm"
+          "description": "Delivers a shock to restore normal rhythm",
+          "status": "Synchronized cardioversion / defibrillation",
+          "statusType": "success",
+          "illustrationKey": "aicd-step-4"
         }
       ]
     },
@@ -1432,7 +1567,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Heart valve disease often develops slowly, and many people get used to symptoms without realising their heart is involved. Knowing the signs helps you get checked early, before the heart muscle is damaged.",
-    "diagram": null,
+    "diagram": {
+      "title": "Heart Valve Disease Progression & Detection",
+      "takeaway": "Early echocardiographic identification of valvular dysfunction prevents irreversible ventricular remodelling and heart failure.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Valve Leaflet Dysfunction",
+          "description": "Leaflets stiffen (stenosis) or fail to close tightly (regurgitation)",
+          "status": "Structural leaflet pathology",
+          "statusType": "warning",
+          "illustrationKey": "valve-leaflet-dysfunction"
+        },
+        {
+          "number": "2",
+          "title": "Turbulent Blood Flow",
+          "description": "Blood flow turbulence generates an audible cardiac murmur",
+          "status": "Auscultatory sign",
+          "statusType": "alert",
+          "illustrationKey": "valve-turbulent-flow"
+        },
+        {
+          "number": "3",
+          "title": "Cardiac Remodelling",
+          "description": "Heart muscle hypertrophies or dilates to compensate for pressure",
+          "status": "Compensatory myocardial stress",
+          "statusType": "danger",
+          "illustrationKey": "valve-cardiac-remodelling"
+        },
+        {
+          "number": "4",
+          "title": "Doppler Echocardiography",
+          "description": "Ultrasound confirms transvalvular gradient and valve area",
+          "status": "Definitive imaging diagnosis",
+          "statusType": "success",
+          "illustrationKey": "valve-doppler-echo"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -1611,26 +1783,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Heart failure means the heart is not pumping blood as well as the body needs. It does not mean the heart has stopped. With the right treatment, many people with heart failure live active lives for many years.",
     "diagram": {
       "title": "Daily heart failure self-care",
+      "takeaway": "Structured daily self-care and fluid tracking keep heart failure compensated and prevent hospital admissions.",
       "steps": [
         {
           "number": "1",
           "title": "Weigh yourself",
-          "description": "Same time every morning"
+          "description": "Same time every morning",
+          "status": "Detect early fluid retention (>1.5kg gain)",
+          "statusType": "info",
+          "illustrationKey": "hf-step-1"
         },
         {
           "number": "2",
           "title": "Check swelling",
-          "description": "Feet, ankles and abdomen"
+          "description": "Feet, ankles and abdomen",
+          "status": "Assess peripheral edema",
+          "statusType": "warning",
+          "illustrationKey": "hf-step-2"
         },
         {
           "number": "3",
           "title": "Take medicines",
-          "description": "Exactly as prescribed"
+          "description": "Exactly as prescribed",
+          "status": "Guideline-directed medical therapy (GDMT)",
+          "statusType": "info",
+          "illustrationKey": "hf-step-3"
         },
         {
           "number": "4",
           "title": "Limit salt and fluid",
-          "description": "As advised by your doctor"
+          "description": "As advised by your doctor",
+          "status": "Maintains optimal volume status",
+          "statusType": "success",
+          "illustrationKey": "hf-step-4"
         }
       ]
     },
@@ -1815,26 +2000,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Recovering from heart surgery is a gradual process. Most people feel stronger week by week, but the first two to three months need care and patience. This guide covers what to expect after open-heart surgery such as bypass or valve surgery.",
     "diagram": {
       "title": "Typical recovery timeline",
+      "takeaway": "Structured post-operative cardiac rehabilitation promotes bone healing and safely restores aerobic endurance.",
       "steps": [
         {
           "number": "1",
           "title": "Days 1 to 7",
-          "description": "ICU, then ward; walking starts"
+          "description": "ICU, then ward; walking starts",
+          "status": "Inpatient mobilization & sternal protection",
+          "statusType": "info",
+          "illustrationKey": "rehab-step-1"
         },
         {
           "number": "2",
           "title": "Weeks 1 to 6",
-          "description": "Home recovery; short daily walks"
+          "description": "Home recovery; short daily walks",
+          "status": "Gradual home walking & wound care",
+          "statusType": "info",
+          "illustrationKey": "rehab-step-2"
         },
         {
           "number": "3",
           "title": "Weeks 6 to 12",
-          "description": "Breastbone heals; cardiac rehab"
+          "description": "Breastbone heals; cardiac rehab",
+          "status": "Sternal osseous union & formal rehab",
+          "statusType": "warning",
+          "illustrationKey": "rehab-step-3"
         },
         {
           "number": "4",
           "title": "After 3 months",
-          "description": "Most people resume full routine"
+          "description": "Most people resume full routine",
+          "status": "Full resumption of daily activities",
+          "statusType": "success",
+          "illustrationKey": "rehab-step-4"
         }
       ]
     },
@@ -2057,26 +2255,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Cancer is not one disease but a group of more than 100 diseases. What they share is that some of the body's cells start growing out of control. Understanding how this happens can make a diagnosis less frightening and treatment easier to follow.",
     "diagram": {
       "title": "From normal cell to cancer",
+      "takeaway": "Accumulation of genetic mutations drives uncontrolled proliferation and the potential for tissue invasion.",
       "steps": [
         {
           "number": "1",
           "title": "Normal cell",
-          "description": "Grows and divides in a controlled way"
+          "description": "Grows and divides in a controlled way",
+          "status": "Regulated cell division & apoptosis",
+          "statusType": "success",
+          "illustrationKey": "cancer-dev-step-1"
         },
         {
           "number": "2",
           "title": "DNA damage",
-          "description": "Changes in genes that control growth"
+          "description": "Changes in genes that control growth",
+          "status": "Oncogene activation & tumor suppressor loss",
+          "statusType": "warning",
+          "illustrationKey": "cancer-dev-step-2"
         },
         {
           "number": "3",
           "title": "Uncontrolled growth",
-          "description": "Damaged cells keep dividing"
+          "description": "Damaged cells keep dividing",
+          "status": "Hyperplasia & dysplasia formation",
+          "statusType": "alert",
+          "illustrationKey": "cancer-dev-step-3"
         },
         {
           "number": "4",
           "title": "Tumour and spread",
-          "description": "Cells may invade nearby tissue and travel elsewhere"
+          "description": "Cells may invade nearby tissue and travel elsewhere",
+          "status": "Basement membrane invasion & metastasis",
+          "statusType": "danger",
+          "illustrationKey": "cancer-dev-step-4"
         }
       ]
     },
@@ -2230,7 +2441,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Cancer is most treatable when it is found early. Many early symptoms are caused by less serious conditions, but symptoms that are new, unexplained and lasting should always be checked.",
-    "diagram": null,
+    "diagram": {
+      "title": "Cancer Early Warning Sign Investigation Pathway",
+      "takeaway": "Prompt clinical evaluation of persistent red-flag symptoms enables curative-stage early cancer detection.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Red-Flag Symptom Recognition",
+          "description": "Unexplained weight loss, persistent lump, hoarseness or bleeding",
+          "status": "Clinical warning signal",
+          "statusType": "alert",
+          "illustrationKey": "cancer-early-warning-symptoms"
+        },
+        {
+          "number": "2",
+          "title": "Primary Clinical Triaging",
+          "description": "Physical examination, blood counts and targeted clinical review",
+          "status": "Specialist physical assessment",
+          "statusType": "info",
+          "illustrationKey": "cancer-primary-triaging"
+        },
+        {
+          "number": "3",
+          "title": "High-Resolution Diagnostic Imaging",
+          "description": "Contrast-enhanced CT, MRI or ultrasound scans of target tissues",
+          "status": "Anatomical lesion localisation",
+          "statusType": "warning",
+          "illustrationKey": "cancer-diagnostic-imaging"
+        },
+        {
+          "number": "4",
+          "title": "Definitive Histopathology",
+          "description": "Image-guided biopsy confirms cellular malignancy and sub-type",
+          "status": "Confirmed tissue diagnosis",
+          "statusType": "success",
+          "illustrationKey": "cancer-histopathology-biopsy"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "General warning signs",
@@ -2416,26 +2664,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "After a cancer diagnosis, one of the first things your doctor works out is the stage . Staging describes how large the cancer is and whether it has spread. It helps doctors choose the best treatment and estimate the outlook.",
     "diagram": {
       "title": "How cancer is staged",
+      "takeaway": "The TNM system establishes anatomical spread to guide precision multidisciplinary oncological treatment.",
       "steps": [
         {
           "number": "1",
           "title": "T: Tumour",
-          "description": "Size and how far it has grown locally"
+          "description": "Size and how far it has grown locally",
+          "status": "Primary tumor dimension & local depth",
+          "statusType": "info",
+          "illustrationKey": "tnm-step-1"
         },
         {
           "number": "2",
           "title": "N: Nodes",
-          "description": "Whether lymph nodes are involved"
+          "description": "Whether lymph nodes are involved",
+          "status": "Regional lymph node drainage assessment",
+          "statusType": "warning",
+          "illustrationKey": "tnm-step-2"
         },
         {
           "number": "3",
           "title": "M: Metastasis",
-          "description": "Whether it has spread to distant organs"
+          "description": "Whether it has spread to distant organs",
+          "status": "Distant organ screening (PET-CT / MRI)",
+          "statusType": "alert",
+          "illustrationKey": "tnm-step-3"
         },
         {
           "number": "4",
           "title": "Overall stage",
-          "description": "Combined into stage 0 to IV"
+          "description": "Combined into stage 0 to IV",
+          "status": "Stage grouping determines treatment protocol",
+          "statusType": "danger",
+          "illustrationKey": "tnm-step-4"
         }
       ]
     },
@@ -2610,28 +2871,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Chemotherapy, often called chemo, uses medicines to destroy cancer cells or stop them from growing. For many patients it is a key part of treatment. Knowing what to expect can make it feel much more manageable.",
+    "videoExplainer": {
+      "title": "How Chemotherapy and Radiation Therapy Work",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/WhatsApp-Video-2026-11-24-at-6.34.23-PM.mp4",
+      "posterSrc": "/videos/poster-chemo-radiation.jpg",
+      "captionsSrc": "/videos/nuhavi-oncology-chemotherapy-radiation-therapy.vtt",
+      "description": "A clinical 3D medical animation explaining how chemotherapy travels through the bloodstream and how targeted radiation therapy damages cancer-cell DNA."
+    },
     "diagram": {
       "title": "A typical chemotherapy cycle",
+      "takeaway": "Cyclic administration balances cytotoxic tumor reduction with bone marrow and organ recovery intervals.",
       "steps": [
         {
           "number": "1",
           "title": "Check-up",
-          "description": "Blood tests and doctor review"
+          "description": "Blood tests and doctor review",
+          "status": "CBC & renal/liver panel verification",
+          "statusType": "info",
+          "illustrationKey": "chemo-step-1"
         },
         {
           "number": "2",
           "title": "Treatment day",
-          "description": "Drugs given by drip or tablets"
+          "description": "Drugs given by drip or tablets",
+          "status": "Intravenous or oral cytotoxic infusion",
+          "statusType": "warning",
+          "illustrationKey": "chemo-step-2"
         },
         {
           "number": "3",
           "title": "Rest period",
-          "description": "Body recovers for 1 to 3 weeks"
+          "description": "Body recovers for 1 to 3 weeks",
+          "status": "Bone marrow & cellular recovery",
+          "statusType": "info",
+          "illustrationKey": "chemo-step-3"
         },
         {
           "number": "4",
           "title": "Next cycle",
-          "description": "Repeated as planned"
+          "description": "Repeated as planned",
+          "status": "Subsequent planned therapeutic cycle",
+          "statusType": "success",
+          "illustrationKey": "chemo-step-4"
         }
       ]
     },
@@ -2816,28 +3098,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Radiation therapy, or radiotherapy, uses carefully targeted high-energy rays to destroy cancer cells. About half of all cancer patients receive radiation at some point. It is painless while it is being given, much like having an X-ray.",
+    "videoExplainer": {
+      "title": "How Chemotherapy and Radiation Therapy Work",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/WhatsApp-Video-2026-11-24-at-6.34.23-PM.mp4",
+      "posterSrc": "/videos/poster-chemo-radiation.jpg",
+      "captionsSrc": "/videos/nuhavi-oncology-chemotherapy-radiation-therapy.vtt",
+      "description": "A clinical 3D medical animation explaining how chemotherapy travels through the bloodstream and how targeted radiation therapy damages cancer-cell DNA."
+    },
     "diagram": {
       "title": "Your radiation therapy journey",
+      "takeaway": "Stereotactic and targeted radiotherapy maximizes ionizing tumor damage while sparing surrounding healthy organs.",
       "steps": [
         {
           "number": "1",
           "title": "Consultation",
-          "description": "Radiation oncologist plans the approach"
+          "description": "Radiation oncologist plans the approach",
+          "status": "Multidisciplinary treatment recommendation",
+          "statusType": "info",
+          "illustrationKey": "radiation-step-1"
         },
         {
           "number": "2",
           "title": "Simulation",
-          "description": "CT scan in treatment position; marks made"
+          "description": "CT scan in treatment position; marks made",
+          "status": "Immobilization mask & simulation CT scan",
+          "statusType": "info",
+          "illustrationKey": "radiation-step-2"
         },
         {
           "number": "3",
           "title": "Planning",
-          "description": "Team designs precise beams"
+          "description": "Team designs precise beams",
+          "status": "Dosimetry contouring & beam angles computed",
+          "statusType": "warning",
+          "illustrationKey": "radiation-step-3"
         },
         {
           "number": "4",
           "title": "Treatment",
-          "description": "Daily sessions of a few minutes"
+          "description": "Daily sessions of a few minutes",
+          "status": "Linear accelerator treatment delivered",
+          "statusType": "success",
+          "illustrationKey": "radiation-step-4"
         }
       ]
     },
@@ -3014,26 +3317,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Your immune system protects you by finding and destroying harmful cells. Cancer cells, however, often find ways to hide from it. Immunotherapy is a group of treatments that help your own immune system recognise and attack cancer.",
     "diagram": {
       "title": "How checkpoint inhibitors work",
+      "takeaway": "Immune checkpoint inhibitors release natural T-cell suppression, empowering the body to eliminate malignant cells.",
       "steps": [
         {
           "number": "1",
           "title": "Cancer hides",
-          "description": "Cancer cells use \"brakes\" to switch off immune cells"
+          "description": "Cancer cells use 'brakes' to switch off immune cells",
+          "status": "PD-L1 / PD-1 inhibitory pathway active",
+          "statusType": "danger",
+          "illustrationKey": "immuno-step-1"
         },
         {
           "number": "2",
           "title": "Drug given",
-          "description": "Checkpoint inhibitor blocks those brakes"
+          "description": "Checkpoint inhibitor blocks those brakes",
+          "status": "Monoclonal antibody binds to checkpoint",
+          "statusType": "warning",
+          "illustrationKey": "immuno-step-2"
         },
         {
           "number": "3",
-          "title": "Immune cells wake up",
-          "description": "T-cells recognise the cancer again"
+          "title": "T-cell awakens",
+          "description": "Immune cells recognize cancer as dangerous",
+          "status": "Cytotoxic CD8+ T-cell activation",
+          "statusType": "info",
+          "illustrationKey": "immuno-step-3"
         },
         {
           "number": "4",
-          "title": "Attack",
-          "description": "Immune system destroys cancer cells"
+          "title": "Targeted attack",
+          "description": "Immune system attacks the tumor cells",
+          "status": "Perforin & granzyme tumor cell lysis",
+          "statusType": "success",
+          "illustrationKey": "immuno-step-4"
         }
       ]
     },
@@ -3204,26 +3520,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Despite its name, CyberKnife does not use a knife and involves no cuts. It is a robotic radiation system that delivers highly focused, high-dose radiation to tumours with great accuracy, usually in just one to five sessions.",
     "diagram": {
       "title": "CyberKnife treatment steps",
+      "takeaway": "Robotic sub-millimeter precision tracks tumor motion in real time, delivering high ablative radiation doses without rigid invasive frames.",
       "steps": [
         {
           "number": "1",
           "title": "Imaging",
-          "description": "CT and MRI map the tumour"
+          "description": "CT and MRI map the tumour",
+          "status": "3D volumetric target contouring",
+          "statusType": "info",
+          "illustrationKey": "cyberknife-understanding-precision-radiation-treatment-step-1"
         },
         {
           "number": "2",
           "title": "Planning",
-          "description": "Hundreds of beam angles calculated"
+          "description": "Hundreds of beam angles calculated",
+          "status": "Robotic real-time respiratory tracking",
+          "statusType": "info",
+          "illustrationKey": "cyberknife-understanding-precision-radiation-treatment-step-2"
         },
         {
           "number": "3",
           "title": "Treatment",
-          "description": "Robot delivers beams; tracks movement"
+          "description": "Robot delivers beams; tracks movement",
+          "status": "Sub-millimeter non-coplanar pencil beams",
+          "statusType": "warning",
+          "illustrationKey": "cyberknife-understanding-precision-radiation-treatment-step-3"
         },
         {
           "number": "4",
           "title": "Follow-up",
-          "description": "Scans check response over months"
+          "description": "Scans check response over months",
+          "status": "Outpatient session with immediate return home",
+          "statusType": "success",
+          "illustrationKey": "cyberknife-understanding-precision-radiation-treatment-step-4"
         }
       ]
     },
@@ -3383,7 +3712,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A brain tumour is a growth of abnormal cells in or around the brain. Some are benign and slow growing; others are cancerous. Treatment depends on the tumour type, its grade, its location and your overall health. This article focuses on types and how cancer treatments are combined.",
-    "diagram": null,
+    "diagram": {
+      "title": "Brain Tumour Resection & Neuronavigation Protocol",
+      "takeaway": "Real-time frameless stereotaxy and intraoperative neuromonitoring maximise tumor clearance while sparing eloquent brain function.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Stereotactic MRI Mapping",
+          "description": "Sub-millimetre 3D MRI contours the tumor boundary and cranial nerves",
+          "status": "Pre-operative structural mapping",
+          "statusType": "info",
+          "illustrationKey": "brain-tumour-mri-mapping"
+        },
+        {
+          "number": "2",
+          "title": "Precision Craniotomy Access",
+          "description": "Small bone window created directly over the lesion trajectory",
+          "status": "Microsurgical cranial access",
+          "statusType": "warning",
+          "illustrationKey": "brain-tumour-craniotomy-access"
+        },
+        {
+          "number": "3",
+          "title": "Ultrasonic Micro-Resection",
+          "description": "Cavitron ultrasonic aspirator cavitates tumor under microscope",
+          "status": "Intraoperative resection",
+          "statusType": "alert",
+          "illustrationKey": "brain-tumour-ultrasonic-resection"
+        },
+        {
+          "number": "4",
+          "title": "Cortical Preservation & Closure",
+          "description": "Electrophysiological testing confirms intact speech and motor pathways",
+          "status": "Functional neurological preservation",
+          "statusType": "success",
+          "illustrationKey": "brain-tumour-cortical-preservation"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Primary and secondary tumours",
@@ -3544,7 +3910,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Leukaemia is a cancer of the blood-forming cells in the bone marrow. Instead of making healthy blood cells, the marrow produces large numbers of abnormal white blood cells that crowd out normal ones.",
-    "diagram": null,
+    "diagram": {
+      "title": "Leukaemia Pathophysiology & Induction Protocol",
+      "takeaway": "Rapid bone marrow aspiration and cytogenetic risk-stratification guide targeted induction chemotherapy to eradicate leukemic blasts.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Abnormal Blast Proliferation",
+          "description": "Immature white blood cells multiply rapidly in bone marrow cavities",
+          "status": "Primary hematologic disruption",
+          "statusType": "danger",
+          "illustrationKey": "leukaemia-blast-proliferation"
+        },
+        {
+          "number": "2",
+          "title": "Bone Marrow Crowding",
+          "description": "Healthy RBCs, normal WBCs and platelets are severely suppressed",
+          "status": "Peripheral cytopenia",
+          "statusType": "alert",
+          "illustrationKey": "leukaemia-marrow-crowding"
+        },
+        {
+          "number": "3",
+          "title": "Iliac Crest Marrow Biopsy",
+          "description": "Aspiration and flow cytometry reveal exact leukaemia phenotype",
+          "status": "Diagnostic flow cytometry",
+          "statusType": "info",
+          "illustrationKey": "leukaemia-iliac-crest-biopsy"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Induction Chemotherapy",
+          "description": "Intensive systemic chemotherapy clears marrow blasts to achieve remission",
+          "status": "Remission induction",
+          "statusType": "success",
+          "illustrationKey": "leukaemia-induction-chemo"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -3730,7 +4133,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "CAR-T cell therapy is a personalised treatment that uses a patient's own immune cells, modified in a laboratory, to find and destroy certain blood cancers. It has given new options to some patients whose cancer returned or did not respond to standard treatment.",
-    "diagram": null,
+    "diagram": {
+      "title": "The CAR-T Cell Engineering and Treatment Cycle",
+      "takeaway": "Reprogramming patient T-cells with chimeric antigen receptors creates a living therapeutic weapon against relapsed hematological malignancies.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Patient T-Cell Apheresis",
+          "description": "Peripheral blood mononuclear cells are collected via apheresis",
+          "status": "Cellular harvesting",
+          "statusType": "info",
+          "illustrationKey": "car-t-cell-apheresis"
+        },
+        {
+          "number": "2",
+          "title": "Viral Vector Transduction",
+          "description": "Disarmed viral vector inserts chimeric antigen receptor (CAR) gene",
+          "status": "Laboratory genetic engineering",
+          "statusType": "warning",
+          "illustrationKey": "car-t-viral-transduction"
+        },
+        {
+          "number": "3",
+          "title": "Ex-Vivo Cell Multiplication",
+          "description": "Millions of reprogrammed CAR-T cells are grown in sterile bioreactors",
+          "status": "Cellular expansion",
+          "statusType": "alert",
+          "illustrationKey": "car-t-ex-vivo-expansion"
+        },
+        {
+          "number": "4",
+          "title": "Infusion & Target Cytotoxicity",
+          "description": "Engineered CAR-T cells bind CD19 on cancer cells and destroy them",
+          "status": "Targeted in-vivo cytotoxicity",
+          "statusType": "success",
+          "illustrationKey": "car-t-target-cytotoxicity"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -3861,26 +4301,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "CAR-T therapy works by teaching a patient's own immune cells to recognise cancer they previously could not see. This article explains the science in simple terms.",
     "diagram": {
       "title": "How CAR-T cells are made and work",
+      "takeaway": "Reprogramming autologous T-cells with synthetic chimeric antigen receptors directs the immune system to recognize and eradicate refractory hematologic malignancies.",
       "steps": [
         {
           "number": "1",
           "title": "Collect",
-          "description": "T-cells removed from blood (apheresis)"
+          "description": "T-cells removed from blood (apheresis)",
+          "status": "Mononuclear cell apheresis harvest",
+          "statusType": "info",
+          "illustrationKey": "car-t-cell-therapy-how-does-the-treatment-work-step-1"
         },
         {
           "number": "2",
           "title": "Engineer",
-          "description": "New CAR receptor added in a lab"
+          "description": "New CAR receptor added in a lab",
+          "status": "Viral vector genetic reprogramming",
+          "statusType": "warning",
+          "illustrationKey": "car-t-cell-therapy-how-does-the-treatment-work-step-2"
         },
         {
           "number": "3",
           "title": "Multiply",
-          "description": "Millions of CAR-T cells grown"
+          "description": "Millions of CAR-T cells grown",
+          "status": "Ex-vivo CAR-T cellular expansion",
+          "statusType": "info",
+          "illustrationKey": "car-t-cell-therapy-how-does-the-treatment-work-step-3"
         },
         {
           "number": "4",
           "title": "Infuse",
-          "description": "Cells return and attack cancer"
+          "description": "Cells return and attack cancer",
+          "status": "Targeted cytotoxicity and tumor clearance",
+          "statusType": "success",
+          "illustrationKey": "car-t-cell-therapy-how-does-the-treatment-work-step-4"
         }
       ]
     },
@@ -4012,7 +4465,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "CAR-T therapy can be powerful, but it is suitable only for carefully selected patients. A specialist team reviews each person in detail before recommending it. This article explains the main factors they consider.",
-    "diagram": null,
+    "diagram": {
+      "title": "CAR-T Patient Eligibility & Multidisciplinary Evaluation",
+      "takeaway": "Rigorous organ reserve assessment and disease-burden staging ensure optimal clinical response with manageable toxicity.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Relapsed / Refractory Staging",
+          "description": "Confirmation that lymphoma or leukaemia has not responded to prior lines",
+          "status": "Disease profile confirmation",
+          "statusType": "warning",
+          "illustrationKey": "car-t-relapsed-staging"
+        },
+        {
+          "number": "2",
+          "title": "Cardiac & Pulmonary Reserve",
+          "description": "Echocardiogram and pulmonary function tests verify adequate organ reserve",
+          "status": "Organ fitness clearance",
+          "statusType": "info",
+          "illustrationKey": "car-t-cardiac-pulmonary-reserve"
+        },
+        {
+          "number": "3",
+          "title": "Target CD19 Antigen Testing",
+          "description": "Biopsy or flow cytometry verifies expression of the target receptor",
+          "status": "Biomarker verification",
+          "statusType": "alert",
+          "illustrationKey": "car-t-antigen-testing"
+        },
+        {
+          "number": "4",
+          "title": "Multidisciplinary Board Sign-Off",
+          "description": "Hematology transplant team and ICU intensivists approve scheduling",
+          "status": "Consensus clinical approval",
+          "statusType": "success",
+          "illustrationKey": "car-t-board-approval"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "1. The type of cancer",
@@ -4186,26 +4676,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "CAR-T treatment is a journey of several weeks rather than a single day. Knowing each step helps patients and families plan travel, time off work and caregiving.",
     "diagram": {
       "title": "The CAR-T journey",
+      "takeaway": "Comprehensive pre-infusion conditioning and proactive cytokine release syndrome monitoring safeguard patient recovery following cell therapy.",
       "steps": [
         {
           "number": "1",
           "title": "Evaluation",
-          "description": "Tests confirm suitability Apheresis T-cells collected over a few hours"
+          "description": "Tests confirm suitability Apheresis T-cells collected over a few hours",
+          "status": "Baseline staging & apheresis collection",
+          "statusType": "info",
+          "illustrationKey": "what-happens-during-car-t-cell-treatment-step-1"
         },
         {
           "number": "2",
           "title": "Manufacturing",
-          "description": "Cells engineered in about 2 to 4 weeks"
+          "description": "Cells engineered in about 2 to 4 weeks",
+          "status": "Lymphodepleting chemotherapy conditioning",
+          "statusType": "warning",
+          "illustrationKey": "what-happens-during-car-t-cell-treatment-step-2"
         },
         {
           "number": "3",
           "title": "Conditioning",
-          "description": "Short chemotherapy prepares the body 5 Infusion Cells returned through a drip"
+          "description": "Short chemotherapy prepares the body 5 Infusion Cells returned through a drip",
+          "status": "Direct intravenous CAR-T cell infusion",
+          "statusType": "info",
+          "illustrationKey": "what-happens-during-car-t-cell-treatment-step-3"
         },
         {
           "number": "4",
           "title": "6",
-          "description": "Monitoring Close watch for about 4 weeks"
+          "description": "Monitoring Close watch for about 4 weeks",
+          "status": "Inpatient neuro & cytokine surveillance",
+          "statusType": "success",
+          "illustrationKey": "what-happens-during-car-t-cell-treatment-step-4"
         }
       ]
     },
@@ -4358,7 +4861,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "CAR-T therapy can cause side effects that are different from chemotherapy. Most are manageable when caught early, which is why patients are monitored closely and caregivers are trained to spot warning signs.",
-    "diagram": null,
+    "diagram": {
+      "title": "Post-CAR-T Monitoring & CRS Protocol",
+      "takeaway": "Structured 24/7 ICU surveillance enables prompt intervention for cytokine release syndrome with tocilizumab and corticosteroids.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Inpatient ICU Surveillance",
+          "description": "Continuous continuous monitoring of temperature, blood pressure and oxygen",
+          "status": "Immediate post-infusion monitoring",
+          "statusType": "info",
+          "illustrationKey": "car-t-icu-surveillance"
+        },
+        {
+          "number": "2",
+          "title": "Cytokine Storm (CRS) Detection",
+          "description": "Surging IL-6 cytokines cause high fever and vascular instability",
+          "status": "Systemic inflammatory response",
+          "statusType": "warning",
+          "illustrationKey": "car-t-crs-detection"
+        },
+        {
+          "number": "3",
+          "title": "Neurological (ICANS) Checks",
+          "description": "Handwriting tests and cognitive scoring identify neurotoxicity early",
+          "status": "Neurological safety scoring",
+          "statusType": "alert",
+          "illustrationKey": "car-t-icans-scoring"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Tocilizumab Therapy",
+          "description": "IL-6 receptor antagonist therapy promptly resolves inflammation",
+          "status": "Targeted immune reversal",
+          "statusType": "success",
+          "illustrationKey": "car-t-tocilizumab-therapy"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "1. Cytokine release syndrome (CRS)",
@@ -4517,7 +5057,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Patients with blood cancers sometimes hear about both bone marrow transplant (BMT) and CAR-T therapy. They are different treatments that work in different ways, and some patients may receive both at different stages.",
-    "diagram": null,
+    "diagram": {
+      "title": "Comparative Treatment Decision: BMT vs CAR-T",
+      "takeaway": "Personalised genomic profiling and donor availability determine whether cellular immunotherapy or stem cell transplantation offers superior cure rates.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Disease & Genetic Profiling",
+          "description": "Cytogenetics, remission depth and previous therapy lines evaluated",
+          "status": "Oncological baseline stratification",
+          "statusType": "info",
+          "illustrationKey": "bmt-vs-cart-profiling"
+        },
+        {
+          "number": "2",
+          "title": "Donor Availability Check",
+          "description": "Full HLA-matched sibling or registry donor search performed for BMT",
+          "status": "Transplant feasibility check",
+          "statusType": "warning",
+          "illustrationKey": "bmt-vs-cart-donor-search"
+        },
+        {
+          "number": "3",
+          "title": "T-Cell Viability Evaluation",
+          "description": "Assessment of patient autologous lymphocytes for CAR-T manufacture",
+          "status": "Cellular fitness testing",
+          "statusType": "alert",
+          "illustrationKey": "bmt-vs-cart-tcell-viability"
+        },
+        {
+          "number": "4",
+          "title": "Personalised Pathway Selection",
+          "description": "Multidisciplinary consensus directs patient to optimal curative modality",
+          "status": "Targeted therapy initiation",
+          "statusType": "success",
+          "illustrationKey": "bmt-vs-cart-pathway-selection"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "The basic difference",
@@ -4674,7 +5251,52 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Parkinson's disease is a long-term condition of the brain that mainly affects movement. It develops slowly, often over years. While there is no cure yet, treatment can control symptoms well and help people stay active and independent.",
-    "diagram": null,
+    "videoExplainer": {
+      "title": "How Deep Brain Stimulation Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.mp4",
+      "posterSrc": "/videos/poster-nuhavi-neurology-deep-brain-stimulation.jpg",
+      "captionsSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.vtt",
+      "description": "A 65-second cinematic 3D medical explainer illustrating how Deep Brain Stimulation regulates abnormal neural signals to reduce tremor and stiffness in Parkinson's disease and movement disorders."
+    },
+    "diagram": {
+      "title": "Parkinson's Neurodegenerative Pathophysiology & Management",
+      "takeaway": "Restoring dopamine transmission through levodopa and targeted Deep Brain Stimulation restores motor fluency and tremor control.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Substantia Nigra Degeneration",
+          "description": "Progressive loss of dopamine-producing neurons in the midbrain",
+          "status": "Neurochemical dopaminergic deficit",
+          "statusType": "warning",
+          "illustrationKey": "parkinsons-substantia-nigra"
+        },
+        {
+          "number": "2",
+          "title": "Basal Ganglia Circuit Imbalance",
+          "description": "Motor regulatory pathways misfire, causing resting tremor and rigidity",
+          "status": "Neural circuit dysregulation",
+          "statusType": "alert",
+          "illustrationKey": "parkinsons-basal-ganglia"
+        },
+        {
+          "number": "3",
+          "title": "Dopaminergic Pharmacotherapy",
+          "description": "Levodopa and dopamine agonists compensate for neurotransmitter deficit",
+          "status": "Medical symptom stabilization",
+          "statusType": "info",
+          "illustrationKey": "parkinsons-dopamine-therapy"
+        },
+        {
+          "number": "4",
+          "title": "Deep Brain Stimulation (DBS)",
+          "description": "Subthalamic nucleus electrodes deliver micro-pulses to normalize motor loops",
+          "status": "Surgical neuromodulation control",
+          "statusType": "success",
+          "illustrationKey": "parkinsons-dbs-modulation"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -4845,26 +5467,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Epilepsy is a condition in which a person has repeated seizures. A seizure is a sudden burst of abnormal electrical activity in the brain. About 70 percent of people with epilepsy can become seizure- free with the right treatment.",
     "diagram": {
       "title": "Seizure first aid",
+      "takeaway": "Immediate calm positioning and airway protection during an acute seizure prevent secondary head trauma and aspiration.",
       "steps": [
         {
           "number": "1",
           "title": "Stay calm",
-          "description": "Note the time"
+          "description": "Note the time",
+          "status": "Keep patient safe from sharp objects",
+          "statusType": "warning",
+          "illustrationKey": "epilepsy-causes-symptoms-and-treatment-step-1"
         },
         {
           "number": "2",
           "title": "Protect",
-          "description": "Move hard objects away; cushion the head"
+          "description": "Move hard objects away; cushion the head",
+          "status": "Turn gently onto side in recovery position",
+          "statusType": "success",
+          "illustrationKey": "epilepsy-causes-symptoms-and-treatment-step-2"
         },
         {
           "number": "3",
           "title": "Turn on side",
-          "description": "Once jerking stops, place in recovery position"
+          "description": "Once jerking stops, place in recovery position",
+          "status": "Do not restrain limbs or insert oral objects",
+          "statusType": "alert",
+          "illustrationKey": "epilepsy-causes-symptoms-and-treatment-step-3"
         },
         {
           "number": "4",
           "title": "Call for help",
-          "description": "If it lasts over 5 minutes or repeats"
+          "description": "If it lasts over 5 minutes or repeats",
+          "status": "Call emergency services if seizure >5 mins",
+          "statusType": "danger",
+          "illustrationKey": "epilepsy-causes-symptoms-and-treatment-step-4"
         }
       ]
     },
@@ -5073,7 +5708,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A brain haemorrhage is bleeding in or around the brain. It is a medical emergency. Fast treatment can save life and reduce long-term disability.",
-    "diagram": null,
+    "diagram": {
+      "title": "Acute Brain Haemorrhage Emergency Pathway",
+      "takeaway": "Hyperacute CT neuroimaging and prompt blood pressure reduction or hematoma evacuation minimise secondary intracranial injury.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Sudden Vascular Rupture",
+          "description": "Weakened cerebral vessel ruptures, leaking blood into brain parenchyma",
+          "status": "Acute hemorrhagic event",
+          "statusType": "danger",
+          "illustrationKey": "haemorrhage-vascular-rupture"
+        },
+        {
+          "number": "2",
+          "title": "Mass Effect & Intracranial Pressure",
+          "description": "Expanding hematoma compresses surrounding brain structures",
+          "status": "Intracranial hypertension",
+          "statusType": "alert",
+          "illustrationKey": "haemorrhage-mass-effect"
+        },
+        {
+          "number": "3",
+          "title": "Emergency Non-Contrast Head CT",
+          "description": "Rapid scan differentiates hemorrhagic from ischemic stroke instantly",
+          "status": "Urgent diagnostic imaging",
+          "statusType": "info",
+          "illustrationKey": "haemorrhage-urgent-head-ct"
+        },
+        {
+          "number": "4",
+          "title": "Surgical Evacuation / Coiling",
+          "description": "Minimally invasive hematoma drainage or endovascular aneurysm repair",
+          "status": "Decompression & hemostasis",
+          "statusType": "success",
+          "illustrationKey": "haemorrhage-surgical-evacuation"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Types of brain bleed",
@@ -5294,7 +5966,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Brain tumours can cause a wide range of symptoms, depending on their size and where they are in the brain. Many symptoms are also caused by common, less serious conditions, so recognising the pattern matters. For tumour types and grades, see our oncology guide.",
-    "diagram": null,
+    "diagram": {
+      "title": "Brain Tumour Diagnostic & Therapeutic Modalities",
+      "takeaway": "Combining awake craniotomy with stereotactic radiotherapy delivers comprehensive tumor control while safeguarding speech and motor skills.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Mass Effect & Peritumoral Edema",
+          "description": "Tumour growth displaces brain tissue, causing headaches and seizures",
+          "status": "Localized cerebral compression",
+          "statusType": "warning",
+          "illustrationKey": "tumour-mass-effect-edema"
+        },
+        {
+          "number": "2",
+          "title": "Functional MRI & Tractography",
+          "description": "Diffusion tensor imaging reveals crucial motor and language white matter tracts",
+          "status": "Advanced functional tractography",
+          "statusType": "info",
+          "illustrationKey": "tumour-functional-mri"
+        },
+        {
+          "number": "3",
+          "title": "Microsurgical Maximum Resection",
+          "description": "Fluorescence-guided surgery removes the contrast-enhancing lesion",
+          "status": "Microscopic oncological excision",
+          "statusType": "alert",
+          "illustrationKey": "tumour-microsurgical-resection"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Stereotactic Radiotherapy",
+          "description": "CyberKnife or Gamma Knife delivers lethal radiation to residual margins",
+          "status": "Adjuvant focal irradiation",
+          "statusType": "success",
+          "illustrationKey": "tumour-stereotactic-radiation"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Common symptoms",
@@ -5480,28 +6189,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Deep Brain Stimulation (DBS) is a surgical treatment that uses mild electrical signals to calm abnormal brain activity that causes certain movement disorders. It is often described as a \"pacemaker for the brain\".",
+    "videoExplainer": {
+      "title": "How Deep Brain Stimulation Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.mp4",
+      "posterSrc": "/videos/poster-nuhavi-neurology-deep-brain-stimulation.jpg",
+      "captionsSrc": "/videos/nuhavi-neurology-deep-brain-stimulation.vtt",
+      "description": "A 65-second cinematic 3D medical explainer illustrating how Deep Brain Stimulation regulates abnormal neural signals to reduce tremor and stiffness in Parkinson's disease and movement disorders."
+    },
     "diagram": {
       "title": "How DBS works",
+      "takeaway": "High-frequency chronic stimulation of the subthalamic nucleus interrupts aberrant neural oscillatory loops, relieving Parkinsonian tremor and rigidity.",
       "steps": [
         {
           "number": "1",
           "title": "Electrodes",
-          "description": "Thin wires placed in a precise brain target"
+          "description": "Thin wires placed in a precise brain target",
+          "status": "MRI target localization & micro-electrode mapping",
+          "statusType": "info",
+          "illustrationKey": "what-is-deep-brain-stimulation-dbs-step-1"
         },
         {
           "number": "2",
           "title": "Extension wire",
-          "description": "Runs under the skin of the neck"
+          "description": "Runs under the skin of the neck",
+          "status": "Subthalamic nucleus quadripolar lead placement",
+          "statusType": "warning",
+          "illustrationKey": "what-is-deep-brain-stimulation-dbs-step-2"
         },
         {
           "number": "3",
           "title": "Stimulator",
-          "description": "Battery device under the collarbone"
+          "description": "Battery device under the collarbone",
+          "status": "Subclavicular neurostimulator IPG tunneling",
+          "statusType": "info",
+          "illustrationKey": "what-is-deep-brain-stimulation-dbs-step-3"
         },
         {
           "number": "4",
           "title": "Programming",
-          "description": "Settings adjusted to control symptoms"
+          "description": "Settings adjusted to control symptoms",
+          "status": "Tailored outpatient impulse programming",
+          "statusType": "success",
+          "illustrationKey": "what-is-deep-brain-stimulation-dbs-step-4"
         }
       ]
     },
@@ -5664,26 +6394,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "A craniotomy is an operation in which a surgeon temporarily removes a small section of the skull to reach the brain. After the procedure, the bone is usually put back in place. It is one of the most common neurosurgical operations.",
     "diagram": {
       "title": "Craniotomy step by step",
+      "takeaway": "Microsurgical craniotomy provides direct optical access for lesion resection, vascular clipping, or decompression while preserving eloquent cortex.",
       "steps": [
         {
           "number": "1",
           "title": "Planning",
-          "description": "MRI/CT and navigation set-up"
+          "description": "MRI/CT and navigation set-up",
+          "status": "Neuro-navigation stealth trajectory planning",
+          "statusType": "info",
+          "illustrationKey": "craniotomy-why-is-brain-surgery-performed-step-1"
         },
         {
           "number": "2",
           "title": "Opening",
-          "description": "A small window of skull bone removed"
+          "description": "A small window of skull bone removed",
+          "status": "Precision bone flap osteotomy elevation",
+          "statusType": "warning",
+          "illustrationKey": "craniotomy-why-is-brain-surgery-performed-step-2"
         },
         {
           "number": "3",
           "title": "Surgery",
-          "description": "Tumour, clot or aneurysm treated"
+          "description": "Tumour, clot or aneurysm treated",
+          "status": "Microsurgical resection under operative microscope",
+          "statusType": "alert",
+          "illustrationKey": "craniotomy-why-is-brain-surgery-performed-step-3"
         },
         {
           "number": "4",
           "title": "Closure",
-          "description": "Bone replaced and fixed with small plates"
+          "description": "Bone replaced and fixed with small plates",
+          "status": "Rigid titanium cranial plate fixation",
+          "statusType": "success",
+          "illustrationKey": "craniotomy-why-is-brain-surgery-performed-step-4"
         }
       ]
     },
@@ -5900,26 +6643,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "A stroke happens when blood supply to part of the brain is suddenly cut off. Brain cells begin to die within minutes. Stroke is a medical emergency, and the faster treatment begins, the better the chances of recovery.",
     "diagram": {
       "title": "Spot a stroke: BE FAST",
+      "takeaway": "Recognizing BE FAST symptoms and arriving at a stroke center within 4.5 hours enables life-saving intravenous thrombolysis and mechanical thrombectomy.",
       "steps": [
         {
           "number": "1",
           "title": "B: Balance",
-          "description": "Sudden loss of balance E: Eyes Sudden vision loss or blurring"
+          "description": "Sudden loss of balance E: Eyes Sudden vision loss or blurring",
+          "status": "Sudden loss of balance or unilateral weakness",
+          "statusType": "warning",
+          "illustrationKey": "understanding-stroke-and-its-early-warning-signs-step-1"
         },
         {
           "number": "2",
           "title": "F: Face",
-          "description": "One side of the face droops"
+          "description": "One side of the face droops",
+          "status": "Acute diplopia, visual loss, or facial droop",
+          "statusType": "alert",
+          "illustrationKey": "understanding-stroke-and-its-early-warning-signs-step-2"
         },
         {
           "number": "3",
           "title": "A: Arm",
-          "description": "One arm weak or numb 5 S: Speech Slurred or strange speech"
+          "description": "One arm weak or numb 5 S: Speech Slurred or strange speech",
+          "status": "Unilateral arm drift or severe speech slurring",
+          "statusType": "danger",
+          "illustrationKey": "understanding-stroke-and-its-early-warning-signs-step-3"
         },
         {
           "number": "4",
           "title": "6",
-          "description": "T: Time Call 108 or 112 now"
+          "description": "T: Time Call 108 or 112 now",
+          "status": "Emergency 108 dispatch — time is brain",
+          "statusType": "danger",
+          "illustrationKey": "understanding-stroke-and-its-early-warning-signs-step-4"
         }
       ]
     },
@@ -6104,7 +6860,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Dementia is not a normal part of ageing. It is a group of conditions that affect memory, thinking and the ability to manage daily life. Alzheimer's disease is the most common cause of dementia.",
-    "diagram": null,
+    "diagram": {
+      "title": "Alzheimer's Neuropathology & Cognitive Support Continuum",
+      "takeaway": "Early biomarker detection and multi-modal cognitive therapy preserve daily living independence and delay memory loss.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Amyloid Beta Plaque Accumulation",
+          "description": "Misfolded proteins form dense toxic plaques between brain neurons",
+          "status": "Initial extracellular pathology",
+          "statusType": "warning",
+          "illustrationKey": "alzheimers-amyloid-plaques"
+        },
+        {
+          "number": "2",
+          "title": "Tau Neurofibrillary Tangles",
+          "description": "Hyperphosphorylated tau collapses internal cellular transport within axons",
+          "status": "Intracellular structural failure",
+          "statusType": "alert",
+          "illustrationKey": "alzheimers-tau-tangles"
+        },
+        {
+          "number": "3",
+          "title": "Synaptic Loss & Hippocampal Atrophy",
+          "description": "Neurodegeneration shrinks memory centers in temporal lobes",
+          "status": "Progressive memory compromise",
+          "statusType": "danger",
+          "illustrationKey": "alzheimers-hippocampal-atrophy"
+        },
+        {
+          "number": "4",
+          "title": "Integrated Cognitive Rehabilitation",
+          "description": "Cholinesterase inhibitors, NMDA regulators and neurocognitive therapies",
+          "status": "Functional support & neuroprotection",
+          "statusType": "success",
+          "illustrationKey": "alzheimers-cognitive-rehab"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Dementia vs Alzheimer's",
@@ -6317,7 +7110,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Headaches are one of the most common health complaints. Most are not dangerous, but frequent or severe headaches can seriously affect work, study and family life. Migraine is a common cause and can be treated effectively.",
-    "diagram": null,
+    "diagram": {
+      "title": "Migraine Neurovascular Cascade & Targeted Abortive Therapy",
+      "takeaway": "Blocking CGRP receptors and neurogenic inflammation halts migraine progression before central sensitization takes hold.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Cortical Spreading Depression",
+          "description": "Slow wave of depolarizing electrical activity propagates across the brain",
+          "status": "Neuro-electrical aura trigger",
+          "statusType": "info",
+          "illustrationKey": "migraine-cortical-depression"
+        },
+        {
+          "number": "2",
+          "title": "Trigeminal Sensory Activation",
+          "description": "Trigeminovascular neurons release inflammatory neuropeptides (CGRP, SP)",
+          "status": "Neurogenic vascular inflammation",
+          "statusType": "warning",
+          "illustrationKey": "migraine-trigeminal-activation"
+        },
+        {
+          "number": "3",
+          "title": "Meningeal Vessel Dilation",
+          "description": "Severe throbbing pain develops as dural blood vessels painfully dilate",
+          "status": "Acute pulsatile cephalea",
+          "statusType": "alert",
+          "illustrationKey": "migraine-vessel-dilation"
+        },
+        {
+          "number": "4",
+          "title": "Targeted CGRP Receptor Blockade",
+          "description": "Gepants and monoclonal antibodies block CGRP binding to abort attacks",
+          "status": "Therapeutic pain termination",
+          "statusType": "success",
+          "illustrationKey": "migraine-cgrp-blockade"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Common types of headache",
@@ -6524,26 +7354,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "After a stroke, brain surgery, brain injury or a progressive neurological condition, many people need help regaining abilities they have lost. Neuro-rehabilitation is a structured programme that helps the brain and body recover as much function and independence as possible.",
     "diagram": {
       "title": "The rehabilitation pathway",
+      "takeaway": "Early multidisciplinary neuro-rehabilitation leverages neuroplasticity to restore functional motor independence and cognitive function.",
       "steps": [
         {
           "number": "1",
           "title": "In hospital",
-          "description": "Early, gentle therapy within days"
+          "description": "Early, gentle therapy within days",
+          "status": "Acute neuro-ICU bed mobilization",
+          "statusType": "info",
+          "illustrationKey": "recovery-and-rehabilitation-after-a-neurological-condition-step-1"
         },
         {
           "number": "2",
           "title": "Inpatient rehab",
-          "description": "Intensive daily therapy"
+          "description": "Intensive daily therapy",
+          "status": "High-intensity inpatient motor re-education",
+          "statusType": "info",
+          "illustrationKey": "recovery-and-rehabilitation-after-a-neurological-condition-step-2"
         },
         {
           "number": "3",
           "title": "Outpatient",
-          "description": "Regular sessions after discharge"
+          "description": "Regular sessions after discharge",
+          "status": "Outpatient gait & speech language therapy",
+          "statusType": "warning",
+          "illustrationKey": "recovery-and-rehabilitation-after-a-neurological-condition-step-3"
         },
         {
           "number": "4",
           "title": "Home programme",
-          "description": "Ongoing exercises and community activity"
+          "description": "Ongoing exercises and community activity",
+          "status": "Independent community and vocational integration",
+          "statusType": "success",
+          "illustrationKey": "recovery-and-rehabilitation-after-a-neurological-condition-step-4"
         }
       ]
     },
@@ -6714,28 +7557,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Knee replacement is one of the most successful operations in modern medicine. But surgery is not the first step for knee pain. The right time depends on how much the knee affects your life, not just on what the X-ray shows.",
+    "videoExplainer": {
+      "title": "How Knee and Hip Replacement Surgery Works",
+      "duration": "43 seconds",
+      "videoSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.mp4",
+      "posterSrc": "/videos/poster-nuhavi-orthopedics-knee-hip-replacement.jpg",
+      "captionsSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.vtt",
+      "description": "A 43-second cinematic 3D medical animation illustrating healthy vs arthritic cartilage, total knee replacement components, and total hip replacement ball-and-socket reconstruction."
+    },
     "diagram": {
       "title": "Steps before deciding on surgery",
+      "takeaway": "Total knee arthroplasty is indicated when advanced cartilage eburnation and nocturnal pain fail conservative non-operative measures.",
       "steps": [
         {
           "number": "1",
           "title": "Diagnosis",
-          "description": "X-ray confirms arthritis severity"
+          "description": "X-ray confirms arthritis severity",
+          "status": "Weight-bearing bilateral knee X-rays",
+          "statusType": "info",
+          "illustrationKey": "when-do-you-need-a-knee-replacement-step-1"
         },
         {
           "number": "2",
           "title": "Conservative care",
-          "description": "Weight control, exercise, medicines"
+          "description": "Weight control, exercise, medicines",
+          "status": "Physiotherapy, weight loss & unloader bracing",
+          "statusType": "info",
+          "illustrationKey": "when-do-you-need-a-knee-replacement-step-2"
         },
         {
           "number": "3",
           "title": "Injections",
-          "description": "May give temporary relief"
+          "description": "May give temporary relief",
+          "status": "Intra-articular steroid or viscosupplementation",
+          "statusType": "warning",
+          "illustrationKey": "when-do-you-need-a-knee-replacement-step-3"
         },
         {
           "number": "4",
           "title": "Surgery",
-          "description": "Considered when pain limits daily life"
+          "description": "Considered when pain limits daily life",
+          "status": "Definitive total knee replacement surgery",
+          "statusType": "success",
+          "illustrationKey": "when-do-you-need-a-knee-replacement-step-4"
         }
       ]
     },
@@ -6894,28 +7758,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "The hip is a ball-and-socket joint that carries your body weight with every step. When it is badly damaged, walking and even sleeping can become painful. A total hip replacement replaces the damaged joint with an artificial one to relieve pain and restore movement.",
+    "videoExplainer": {
+      "title": "How Knee and Hip Replacement Surgery Works",
+      "duration": "43 seconds",
+      "videoSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.mp4",
+      "posterSrc": "/videos/poster-nuhavi-orthopedics-knee-hip-replacement.jpg",
+      "captionsSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.vtt",
+      "description": "A 43-second cinematic 3D medical animation illustrating healthy vs arthritic cartilage, total knee replacement components, and total hip replacement ball-and-socket reconstruction."
+    },
     "diagram": {
       "title": "Parts of a hip replacement",
+      "takeaway": "The modular hip prosthesis restores anatomical hip articulation with low-friction, durable bearing surfaces.",
       "steps": [
         {
           "number": "1",
           "title": "Socket (cup)",
-          "description": "Metal shell fitted into the pelvis"
+          "description": "Porous titanium shell pressed into the pelvis",
+          "status": "Biological bone ingrowth into porous shell",
+          "statusType": "info",
+          "illustrationKey": "hip-step-1"
         },
         {
           "number": "2",
           "title": "Liner",
-          "description": "Smooth plastic or ceramic surface"
+          "description": "Ultra-smooth ceramic or polyethylene insert",
+          "status": "Ultra-low-friction durable bearing liner",
+          "statusType": "info",
+          "illustrationKey": "hip-step-2"
         },
         {
           "number": "3",
           "title": "Ball (head)",
-          "description": "Metal or ceramic ball"
+          "description": "Polished ceramic or cobalt-chrome sphere",
+          "status": "Precision ceramic modular head locked on neck",
+          "statusType": "warning",
+          "illustrationKey": "hip-step-3"
         },
         {
           "number": "4",
           "title": "Stem",
-          "description": "Fits inside the thigh bone"
+          "description": "Tapered titanium stem secured in thigh bone",
+          "status": "Press-fit femoral stem restores leg length",
+          "statusType": "success",
+          "illustrationKey": "hip-step-4"
         }
       ]
     },
@@ -7111,7 +7996,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Minimally invasive hip replacement uses smaller incisions and techniques that disturb less muscle than traditional surgery. The joint replacement itself is the same; what changes is how the surgeon reaches the hip.",
-    "diagram": null,
+    "diagram": {
+      "title": "Minimally Invasive Direct Anterior Hip Replacement",
+      "takeaway": "Preserving muscular attachments through the direct anterior approach enables immediate post-operative weight-bearing and faster recovery.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Intermuscular Interval Access",
+          "description": "7-10cm incision between tensor fasciae latae and sartorius muscles",
+          "status": "Muscle-sparing surgical plane",
+          "statusType": "info",
+          "illustrationKey": "mi-hip-intermuscular-access"
+        },
+        {
+          "number": "2",
+          "title": "Arthritic Joint Capsule Exposure",
+          "description": "Damaged femoral head is osteotomised without cutting abductor tendons",
+          "status": "Anatomical exposure without detachment",
+          "statusType": "warning",
+          "illustrationKey": "mi-hip-capsule-exposure"
+        },
+        {
+          "number": "3",
+          "title": "Precision Component Placement",
+          "description": "Titanium cup and ceramic liner positioned with fluoroscopic guidance",
+          "status": "Rigid press-fit fixation",
+          "statusType": "alert",
+          "illustrationKey": "mi-hip-component-placement"
+        },
+        {
+          "number": "4",
+          "title": "Same-Day Mobilisation",
+          "description": "Intact muscles allow patient to stand and walk within 4 hours of surgery",
+          "status": "Rapid recovery & stability",
+          "statusType": "success",
+          "illustrationKey": "mi-hip-same-day-mobilisation"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -7285,26 +8207,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "The anterior cruciate ligament (ACL) is one of the main ligaments that keeps your knee stable. ACL tears are among the most common sports injuries, especially in football, kabaddi, basketball and badminton.",
     "diagram": {
       "title": "Immediate care for a knee injury",
+      "takeaway": "Immediate RICE therapy and high-field MRI assessment confirm ligament rupture, determining non-operative versus arthroscopic surgical pathways.",
       "steps": [
         {
           "number": "1",
           "title": "Protect",
-          "description": "Stop playing; avoid weight if painful"
+          "description": "Stop playing; avoid weight if painful",
+          "status": "Rest knee and avoid weight-bearing",
+          "statusType": "info",
+          "illustrationKey": "acl-injury-symptoms-diagnosis-and-treatment-step-1"
         },
         {
           "number": "2",
           "title": "Rest and ice",
-          "description": "15 to 20 minutes every few hours"
+          "description": "15 to 20 minutes every few hours",
+          "status": "Apply ice packs 20 minutes every 2 hours",
+          "statusType": "info",
+          "illustrationKey": "acl-injury-symptoms-diagnosis-and-treatment-step-2"
         },
         {
           "number": "3",
           "title": "Compress and elevate",
-          "description": "Reduce swelling"
+          "description": "Reduce swelling",
+          "status": "Compress with elastic bandage to limit effusion",
+          "statusType": "warning",
+          "illustrationKey": "acl-injury-symptoms-diagnosis-and-treatment-step-3"
         },
         {
           "number": "4",
           "title": "See a specialist",
-          "description": "Especially if you heard a pop or the knee gives way"
+          "description": "Especially if you heard a pop or the knee gives way",
+          "status": "Elevate limb above heart level",
+          "statusType": "success",
+          "illustrationKey": "acl-injury-symptoms-diagnosis-and-treatment-step-4"
         }
       ]
     },
@@ -7484,26 +8419,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "ACL reconstruction is a keyhole operation that replaces a torn anterior cruciate ligament with a new ligament, called a graft. It restores stability to the knee so you can return to active life and sports.",
     "diagram": {
       "title": "ACL rehabilitation timeline",
+      "takeaway": "Phased post-operative rehabilitation guides graft remodeling, progressive quadriceps hypertrophy, and safe return to pivoting sports.",
       "steps": [
         {
           "number": "1",
           "title": "Weeks 0 to 2",
-          "description": "Control swelling; regain straightening"
+          "description": "Control swelling; regain straightening",
+          "status": "Full passive knee extension & effusion control",
+          "statusType": "info",
+          "illustrationKey": "acl-reconstruction-what-happens-during-surgery-step-1"
         },
         {
           "number": "2",
           "title": "Weeks 2 to 6",
-          "description": "Walk normally; bend the knee"
+          "description": "Walk normally; bend the knee",
+          "status": "Normal gait mechanics & quad activation",
+          "statusType": "info",
+          "illustrationKey": "acl-reconstruction-what-happens-during-surgery-step-2"
         },
         {
           "number": "3",
           "title": "Months 2 to 4",
-          "description": "Strength and balance training Months 4 to 6 Running and agility drills"
+          "description": "Strength and balance training Months 4 to 6 Running and agility drills",
+          "status": "Jogging, neuromuscular agility & plyometrics",
+          "statusType": "warning",
+          "illustrationKey": "acl-reconstruction-what-happens-during-surgery-step-3"
         },
         {
           "number": "4",
           "title": "5",
-          "description": "Months 9 to 12 Gradual return to sport"
+          "description": "Months 9 to 12 Gradual return to sport",
+          "status": "Functional return-to-sport testing passed",
+          "statusType": "success",
+          "illustrationKey": "acl-reconstruction-what-happens-during-surgery-step-4"
         }
       ]
     },
@@ -7679,7 +8627,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "The shoulder is the most mobile joint in the body. When it is badly damaged by arthritis or injury, simple tasks like combing hair or reaching a shelf can become painful. Shoulder replacement can relieve pain and improve movement when other treatments no longer work.",
-    "diagram": null,
+    "diagram": {
+      "title": "Anatomic vs Reverse Shoulder Arthroplasty",
+      "takeaway": "Reverse shoulder replacement uses the deltoid muscle to power arm elevation when rotator cuff tendons are irremediably torn.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Glenohumeral Cartilage Loss",
+          "description": "Severe bone-on-bone arthritis with severe loss of overhead range of motion",
+          "status": "End-stage joint degeneration",
+          "statusType": "warning",
+          "illustrationKey": "shoulder-cartilage-loss"
+        },
+        {
+          "number": "2",
+          "title": "Rotator Cuff Assessment",
+          "description": "MRI confirms whether supraspinatus and infraspinatus tendons are functional",
+          "status": "Cuff integrity evaluation",
+          "statusType": "info",
+          "illustrationKey": "shoulder-cuff-assessment"
+        },
+        {
+          "number": "3",
+          "title": "Reverse Ball & Socket Inversion",
+          "description": "Glenosphere attached to glenoid socket; cup fitted to humeral shaft",
+          "status": "Biomechanic center-of-rotation shift",
+          "statusType": "alert",
+          "illustrationKey": "shoulder-reverse-inversion"
+        },
+        {
+          "number": "4",
+          "title": "Deltoid-Powered Elevation",
+          "description": "Deltoid muscle effortlessly raises the arm without requiring rotator cuff",
+          "status": "Functional range restoration",
+          "statusType": "success",
+          "illustrationKey": "shoulder-deltoid-elevation"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -7877,28 +8862,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Osteoarthritis is the most common type of arthritis. It affects millions of people, especially after the age of 50. Although it cannot be reversed, there is a lot you can do to reduce pain and stay active.",
+    "videoExplainer": {
+      "title": "How Knee and Hip Replacement Surgery Works",
+      "duration": "43 seconds",
+      "videoSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.mp4",
+      "posterSrc": "/videos/poster-nuhavi-orthopedics-knee-hip-replacement.jpg",
+      "captionsSrc": "/videos/nuhavi-orthopedics-knee-hip-replacement.vtt",
+      "description": "A 43-second cinematic 3D medical animation illustrating healthy vs arthritic cartilage, total knee replacement components, and total hip replacement ball-and-socket reconstruction."
+    },
     "diagram": {
       "title": "Stages of osteoarthritis care",
+      "takeaway": "Stepwise osteoarthritis management progresses from joint offloading and low-impact conditioning to joint-sparing injections and joint replacement.",
       "steps": [
         {
           "number": "1",
           "title": "Early",
-          "description": "Exercise, weight control, education"
+          "description": "Exercise, weight control, education",
+          "status": "Physical activity & quadriceps strengthening",
+          "statusType": "info",
+          "illustrationKey": "understanding-osteoarthritis-step-1"
         },
         {
           "number": "2",
           "title": "Moderate",
-          "description": "Physiotherapy, medicines, supports"
+          "description": "Physiotherapy, medicines, supports",
+          "status": "Paracetamol & topical NSAID analgesia",
+          "statusType": "info",
+          "illustrationKey": "understanding-osteoarthritis-step-2"
         },
         {
           "number": "3",
           "title": "Advanced",
-          "description": "Injections for symptom relief"
+          "description": "Injections for symptom relief",
+          "status": "Ultrasound-guided intra-articular injection",
+          "statusType": "warning",
+          "illustrationKey": "understanding-osteoarthritis-step-3"
         },
         {
           "number": "4",
           "title": "Severe",
-          "description": "Joint replacement considered"
+          "description": "Joint replacement considered",
+          "status": "Joint replacement when severe mobility loss occurs",
+          "statusType": "success",
+          "illustrationKey": "understanding-osteoarthritis-step-4"
         }
       ]
     },
@@ -8116,7 +9122,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Sports injuries can happen to anyone, from professional athletes to weekend players and gym-goers. Most heal well with prompt care, but some need specialist treatment to prevent long-term problems.",
-    "diagram": null,
+    "diagram": {
+      "title": "Athletic Sports Injury Management & Arthroscopic Repair",
+      "takeaway": "Early clinical imaging and minimally invasive arthroscopy restore structural joint stability and prevent chronic post-traumatic osteoarthritis.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Acute Ligament / Meniscal Strain",
+          "description": "Sudden pivot-twist deceleration tears joint cartilage or stabilizing bands",
+          "status": "Acute mechanical injury",
+          "statusType": "danger",
+          "illustrationKey": "sports-acute-strain"
+        },
+        {
+          "number": "2",
+          "title": "High-Resolution 3T MRI Scan",
+          "description": "Detailed MRI defines tear grade, chondral lesions and bone bruising",
+          "status": "Precision soft-tissue imaging",
+          "statusType": "info",
+          "illustrationKey": "sports-3t-mri-scan"
+        },
+        {
+          "number": "3",
+          "title": "Keyhole Arthroscopic Repair",
+          "description": "4mm camera and shaver re-anchor torn labrum or reconstruct ligament",
+          "status": "Minimally invasive repair",
+          "statusType": "alert",
+          "illustrationKey": "sports-arthroscopic-repair"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Sports Biomechanics Rehab",
+          "description": "Kinetic chain strengthening and neuromuscular proprioception training",
+          "status": "Full athletic return",
+          "statusType": "success",
+          "illustrationKey": "sports-biomechanics-rehab"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Common sports injuries",
@@ -8346,26 +9389,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Good preparation and a clear plan for recovery make a real difference to how quickly you get back on your feet after knee or hip replacement. This guide covers what usually happens before and after surgery.",
     "diagram": {
       "title": "Your joint replacement journey",
+      "takeaway": "Preoperative medical optimization combined with day-zero mobilization minimizes surgical risk and accelerates discharge home.",
       "steps": [
         {
           "number": "1",
           "title": "2 to 4 weeks before",
-          "description": "Tests, medicine review, home preparation"
+          "description": "Tests, medicine review, home preparation",
+          "status": "Pre-anesthetic evaluation & bone templating",
+          "statusType": "info",
+          "illustrationKey": "joint-replacement-what-happens-before-and-after-surgery-step-1"
         },
         {
           "number": "2",
           "title": "Surgery day",
-          "description": "Anaesthesia, 1 to 2 hour operation"
+          "description": "Anaesthesia, 1 to 2 hour operation",
+          "status": "Precision robotic-assisted joint replacement",
+          "statusType": "warning",
+          "illustrationKey": "joint-replacement-what-happens-before-and-after-surgery-step-2"
         },
         {
           "number": "3",
           "title": "Days 1 to 4",
-          "description": "Walking with physio; discharge"
+          "description": "Walking with physio; discharge",
+          "status": "Same-day standing & guided corridor walking",
+          "statusType": "success",
+          "illustrationKey": "joint-replacement-what-happens-before-and-after-surgery-step-3"
         },
         {
           "number": "4",
           "title": "Weeks 2 to 12",
-          "description": "Home exercises and follow-up visits"
+          "description": "Home exercises and follow-up visits",
+          "status": "Home exercise regimen & surgical follow-up",
+          "statusType": "success",
+          "illustrationKey": "joint-replacement-what-happens-before-and-after-surgery-step-4"
         }
       ]
     },
@@ -8586,26 +9642,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "A new joint is only part of the solution. Physiotherapy is what turns a successful operation into a successful recovery. The effort you put into exercises in the first three months largely decides how well your new joint works.",
     "diagram": {
       "title": "Physiotherapy stages",
+      "takeaway": "Dedicated daily physiotherapy prevents joint arthrofibrosis, rebuilds muscular stabilizing power, and guarantees full long-term implant performance.",
       "steps": [
         {
           "number": "1",
           "title": "Stage 1: Hospital",
-          "description": "Walking, ankle pumps, safe transfers"
+          "description": "Walking, ankle pumps, safe transfers",
+          "status": "In-bed ankle pumps & quad isometric sets",
+          "statusType": "info",
+          "illustrationKey": "physiotherapy-after-joint-replacement-why-is-it-important-step-1"
         },
         {
           "number": "2",
           "title": "Stage 2: Weeks 1 to 6",
-          "description": "Range of motion, gentle strengthening"
+          "description": "Range of motion, gentle strengthening",
+          "status": "Independent transfer & stair climbing mastery",
+          "statusType": "info",
+          "illustrationKey": "physiotherapy-after-joint-replacement-why-is-it-important-step-2"
         },
         {
           "number": "3",
           "title": "Stage 3: Weeks 6 to 12",
-          "description": "Strength, balance, walking without aids"
+          "description": "Strength, balance, walking without aids",
+          "status": "Progression to single crutch or unassisted gait",
+          "statusType": "warning",
+          "illustrationKey": "physiotherapy-after-joint-replacement-why-is-it-important-step-3"
         },
         {
           "number": "4",
           "title": "Stage 4: 3 months+",
-          "description": "Return to activities and fitness"
+          "description": "Return to activities and fitness",
+          "status": "Full independent recreational mobility restored",
+          "statusType": "success",
+          "illustrationKey": "physiotherapy-after-joint-replacement-why-is-it-important-step-4"
         }
       ]
     },
@@ -8819,28 +9888,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "\"Slip disc\" is a common term, but the disc does not actually slip out of place. The term describes a disc that has bulged or burst, pressing on nearby nerves. The good news is that most people improve without surgery.",
+    "videoExplainer": {
+      "title": "How Minimally Invasive Spine Surgery Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-spine-minimally-invasive-surgery.jpg",
+      "captionsSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.vtt",
+      "description": "A 45-second cinematic 3D medical animation illustrating lumbar disc herniation, tubular retractor muscle-sparing access, microscopic nerve root decompression, and rapid post-surgical mobility."
+    },
     "diagram": {
       "title": "What happens in a slip disc",
+      "takeaway": "Relieving herniated disc pressure on the spinal nerve stops sciatica and prevents persistent neurological deficit.",
       "steps": [
         {
           "number": "1",
           "title": "Healthy disc",
-          "description": "Soft centre held by a tough outer ring"
+          "description": "Intact annular ring cushioning vertebrae",
+          "status": "Normal shock-absorbing disc hydration",
+          "statusType": "success",
+          "illustrationKey": "disc-step-1"
         },
         {
           "number": "2",
           "title": "Wear or strain",
-          "description": "Outer ring weakens or tears"
+          "description": "Fissures develop in the outer annulus fibrosus",
+          "status": "Degenerative radial tear in fibrous ring",
+          "statusType": "warning",
+          "illustrationKey": "disc-step-2"
         },
         {
           "number": "3",
           "title": "Bulge or herniation",
-          "description": "Soft centre pushes out"
+          "description": "Gel-like nucleus pulposus pushes outwards",
+          "status": "Posterolateral disc extrusion beyond canal",
+          "statusType": "alert",
+          "illustrationKey": "disc-step-3"
         },
         {
           "number": "4",
           "title": "Nerve pressure",
-          "description": "Pain, numbness or weakness in the limb"
+          "description": "Herniated fragment pinches the spinal nerve root",
+          "status": "Sciatica & radicular nerve impingement",
+          "statusType": "danger",
+          "illustrationKey": "disc-step-4"
         }
       ]
     },
@@ -9047,7 +10137,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Back and neck pain are extremely common, and the vast majority of cases improve without surgery. Spine surgery is recommended only in specific situations, when the potential benefit clearly outweighs the risks.",
-    "diagram": null,
+    "diagram": {
+      "title": "Spine Surgical Decision Algorithm: Conservative to Operative",
+      "takeaway": "Progressive neurological deficits or intractable radiculopathy indicate prompt surgical decompression before nerve root damage becomes permanent.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Conservative Physical Therapy",
+          "description": "6-8 weeks of core stabilization, NSAIDs and posture modification",
+          "status": "Non-surgical initial care",
+          "statusType": "info",
+          "illustrationKey": "spine-conservative-therapy"
+        },
+        {
+          "number": "2",
+          "title": "Diagnostic Dynamic MRI & X-Ray",
+          "description": "Flexion-extension views assess structural instability and canal narrowing",
+          "status": "Dynamic structural evaluation",
+          "statusType": "warning",
+          "illustrationKey": "spine-dynamic-mri"
+        },
+        {
+          "number": "3",
+          "title": "Neurological Deficit Evaluation",
+          "description": "Foot drop, loss of reflexes, or bowel/bladder red flags (cauda equina)",
+          "status": "Urgent operative trigger",
+          "statusType": "danger",
+          "illustrationKey": "spine-neuro-deficit-eval"
+        },
+        {
+          "number": "4",
+          "title": "Minimally Invasive Intervention",
+          "description": "Tubular microdiscectomy or motion-preserving dynamic stabilization",
+          "status": "Targeted surgical relief",
+          "statusType": "success",
+          "illustrationKey": "spine-mi-intervention"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Most back pain does not need surgery",
@@ -9251,28 +10378,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Minimally invasive spine surgery (MISS) treats spinal problems through small incisions, using special instruments and high-magnification cameras. The goal is to fix the problem while causing less damage to surrounding muscles.",
+    "videoExplainer": {
+      "title": "How Minimally Invasive Spine Surgery Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-spine-minimally-invasive-surgery.jpg",
+      "captionsSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.vtt",
+      "description": "A 45-second cinematic 3D medical animation illustrating lumbar disc herniation, tubular retractor muscle-sparing access, microscopic nerve root decompression, and rapid post-surgical mobility."
+    },
     "diagram": {
       "title": "How keyhole spine surgery works",
+      "takeaway": "Tubular muscle-dilating retractors protect paraspinal musculature, reducing post-operative pain, blood loss, and recovery time.",
       "steps": [
         {
           "number": "1",
           "title": "Small incision",
-          "description": "Often under 2.5 cm"
+          "description": "Often under 2.5 cm",
+          "status": "Targeted fluoroscopic incision localization",
+          "statusType": "info",
+          "illustrationKey": "minimally-invasive-spine-surgery-explained-step-1"
         },
         {
           "number": "2",
           "title": "Tubular retractor",
-          "description": "Gently separates muscles"
+          "description": "Gently separates muscles",
+          "status": "Serial tubular muscle-splitting dilators",
+          "statusType": "info",
+          "illustrationKey": "minimally-invasive-spine-surgery-explained-step-2"
         },
         {
           "number": "3",
           "title": "Camera or microscope",
-          "description": "Magnified view of nerves"
+          "description": "Magnified view of nerves",
+          "status": "Microsurgical decompression under high magnification",
+          "statusType": "warning",
+          "illustrationKey": "minimally-invasive-spine-surgery-explained-step-3"
         },
         {
           "number": "4",
           "title": "Targeted repair",
-          "description": "Disc or bone removed; nerves freed"
+          "description": "Disc or bone removed; nerves freed",
+          "status": "Band-aid dressing with same-day walking",
+          "statusType": "success",
+          "illustrationKey": "minimally-invasive-spine-surgery-explained-step-4"
         }
       ]
     },
@@ -9478,7 +10626,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Total disc replacement removes a damaged spinal disc and replaces it with an artificial one. Unlike spinal fusion, which joins two vertebrae permanently, a disc replacement is designed to keep movement in that part of the spine.",
-    "diagram": null,
+    "diagram": {
+      "title": "Artificial Total Disc Replacement (TDR) Mechanism",
+      "takeaway": "Artificial disc replacement relieves nerve impingement while preserving natural spinal motion, avoiding adjacent segment degeneration.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Degenerated Disc Decompression",
+          "description": "Collapsed, dehydrated disc material is completely excised through anterior access",
+          "status": "Total anterior discectomy",
+          "statusType": "warning",
+          "illustrationKey": "tdr-disc-decompression"
+        },
+        {
+          "number": "2",
+          "title": "Vertebral Endplate Preparation",
+          "description": "Endplates are precision-milled down to vascular subchondral bone",
+          "status": "Endplate seating preparation",
+          "statusType": "info",
+          "illustrationKey": "tdr-endplate-prep"
+        },
+        {
+          "number": "3",
+          "title": "Prosthetic Disc Implantation",
+          "description": "Cobalt-chromium plates with ultra-high molecular weight core are seated",
+          "status": "Motion-preserving implant seated",
+          "statusType": "alert",
+          "illustrationKey": "tdr-prosthetic-implantation"
+        },
+        {
+          "number": "4",
+          "title": "Multi-Axis Spinal Mobility",
+          "description": "Artificial ball-and-socket allows normal flexion, extension and axial rotation",
+          "status": "Full segmental motion restored",
+          "statusType": "success",
+          "illustrationKey": "tdr-multi-axis-mobility"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -9644,28 +10829,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Spine decompression surgery relieves pressure on the spinal cord or nerves. When nerves are squeezed, they cause pain, numbness or weakness in the arms or legs. Creating more space allows them to recover.",
+    "videoExplainer": {
+      "title": "How Minimally Invasive Spine Surgery Works",
+      "duration": "45 seconds",
+      "videoSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.mp4",
+      "posterSrc": "/videos/poster-nuhavi-spine-minimally-invasive-surgery.jpg",
+      "captionsSrc": "/videos/nuhavi-spine-minimally-invasive-surgery.vtt",
+      "description": "A 45-second cinematic 3D medical animation illustrating lumbar disc herniation, tubular retractor muscle-sparing access, microscopic nerve root decompression, and rapid post-surgical mobility."
+    },
     "diagram": {
       "title": "Decompression in four steps",
+      "takeaway": "Surgical resection of hypertrophic ligamentum flavum and osteophytes decompresses the central thecal sac and exit nerve roots.",
       "steps": [
         {
           "number": "1",
           "title": "Identify",
-          "description": "MRI pinpoints the compressed nerve"
+          "description": "MRI pinpoints the compressed nerve",
+          "status": "Preoperative MRI localization of stenosis",
+          "statusType": "info",
+          "illustrationKey": "spine-decompression-surgery-explained-step-1"
         },
         {
           "number": "2",
           "title": "Access",
-          "description": "Open or keyhole approach"
+          "description": "Open or keyhole approach",
+          "status": "Selective laminotomy & facet undercutting",
+          "statusType": "info",
+          "illustrationKey": "spine-decompression-surgery-explained-step-2"
         },
         {
           "number": "3",
           "title": "Remove pressure",
-          "description": "Bone, ligament or disc trimmed"
+          "description": "Bone, ligament or disc trimmed",
+          "status": "Hypertrophied ligamentum flavum excision",
+          "statusType": "warning",
+          "illustrationKey": "spine-decompression-surgery-explained-step-3"
         },
         {
           "number": "4",
           "title": "Protect stability",
-          "description": "Fusion added only if needed"
+          "description": "Fusion added only if needed",
+          "status": "Thecal sac and nerve roots fully mobilized",
+          "statusType": "success",
+          "illustrationKey": "spine-decompression-surgery-explained-step-4"
         }
       ]
     },
@@ -9856,7 +11062,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Scoliosis is a sideways curve of the spine. Seen from behind, a normal spine looks straight, while a spine with scoliosis looks like a \"C\" or \"S\". Most cases are mild and need only monitoring, but some need treatment to stop the curve getting worse.",
-    "diagram": null,
+    "diagram": {
+      "title": "Scoliosis Deformity Assessment & Dual-Rod Correction",
+      "takeaway": "Early scoliosis detection allows bracing for moderate curves and 3D derotation correction with titanium rods for severe curvatures.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Asymmetrical Lateral Curvature",
+          "description": "Spine curves sideways with rotational twisting of ribs and shoulders",
+          "status": "Truncal asymmetry detection",
+          "statusType": "warning",
+          "illustrationKey": "scoliosis-lateral-curvature"
+        },
+        {
+          "number": "2",
+          "title": "Full-Spine EOS & Cobb Angle",
+          "description": "Low-dose EOS radiography measures the exact coronal Cobb angle",
+          "status": "Precision 3D angle calculation",
+          "statusType": "info",
+          "illustrationKey": "scoliosis-eos-cobb-angle"
+        },
+        {
+          "number": "3",
+          "title": "Segmental Pedicle Screw Fixation",
+          "description": "Titanium screws placed bilaterally across each deformed vertebra",
+          "status": "Multi-level segmental anchor",
+          "statusType": "alert",
+          "illustrationKey": "scoliosis-pedicle-screw-fixation"
+        },
+        {
+          "number": "4",
+          "title": "Derotation & Coronal Alignment",
+          "description": "Contoured rods derotate spine back into neutral anatomical balance",
+          "status": "Truncal symmetry restoration",
+          "statusType": "success",
+          "illustrationKey": "scoliosis-derotation-alignment"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Types of scoliosis",
@@ -10035,7 +11278,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Sciatica is pain that travels along the path of the sciatic nerve, from the lower back through the buttock and down the leg. It is a symptom rather than a disease, and it usually improves within weeks.",
-    "diagram": null,
+    "diagram": {
+      "title": "Sciatic Nerve Compression & Microdiscectomy Pathway",
+      "takeaway": "Relieving herniated disc pressure on the L4-S1 nerve roots stops shooting leg pain and restores normal motor power.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Nucleus Pulposus Extrusion",
+          "description": "Disc jelly breaks through the outer annulus into the spinal canal",
+          "status": "Mechanical disc herniation",
+          "statusType": "warning",
+          "illustrationKey": "sciatica-nucleus-extrusion"
+        },
+        {
+          "number": "2",
+          "title": "Nerve Root Chemical Irritation",
+          "description": "Disc enzymes inflame passing nerve root, sending pain down the leg",
+          "status": "Radicular inflammation",
+          "statusType": "danger",
+          "illustrationKey": "sciatica-nerve-irritation"
+        },
+        {
+          "number": "3",
+          "title": "Tubular Keyhole Access",
+          "description": "16mm dilating tube guided under fluoroscopy directly over nerve",
+          "status": "Targeted micro-corridor",
+          "statusType": "info",
+          "illustrationKey": "sciatica-tubular-access"
+        },
+        {
+          "number": "4",
+          "title": "Fragment Excision & Decompression",
+          "description": "Herniated disc fragment removed; nerve root is visibly relaxed",
+          "status": "Full neural decompression",
+          "statusType": "success",
+          "illustrationKey": "sciatica-fragment-excision"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -10248,7 +11528,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Cervical spondylosis is the general term for age-related wear and tear of the discs and joints in the neck. It is very common, especially after 40, and in most people causes only occasional neck stiffness or pain.",
-    "diagram": null,
+    "diagram": {
+      "title": "Cervical Spondylosis Progression & ACDF Treatment",
+      "takeaway": "Anterior cervical discectomy and fusion (ACDF) stabilizes cervical spine segments and frees pinched spinal cord and nerve roots.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Disc Dehydration & Height Loss",
+          "description": "Cervical intervertebral discs dry out, bringing vertebrae closer together",
+          "status": "Degenerative disc thinning",
+          "statusType": "warning",
+          "illustrationKey": "cervical-disc-dehydration"
+        },
+        {
+          "number": "2",
+          "title": "Uncovertebral Osteophyte Spurs",
+          "description": "Bone spurs grow into neural foramina, pinching passing arm nerves",
+          "status": "Foraminal stenosis & radiculopathy",
+          "statusType": "alert",
+          "illustrationKey": "cervical-osteophyte-spurs"
+        },
+        {
+          "number": "3",
+          "title": "Anterior Discectomy & Bone Spur Removal",
+          "description": "Microscope-assisted removal of offending disc and calcified spurs",
+          "status": "Complete spinal cord decompression",
+          "statusType": "info",
+          "illustrationKey": "cervical-anterior-discectomy"
+        },
+        {
+          "number": "4",
+          "title": "Interbody PEEK Cage & Plate Fusion",
+          "description": "Titanium or PEEK cage filled with bone graft locks vertebrae solidly",
+          "status": "Rigid cervical fusion",
+          "statusType": "success",
+          "illustrationKey": "cervical-peek-cage-fusion"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -10466,7 +11783,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Spinal stenosis is a narrowing of the spaces inside the spine that puts pressure on the nerves. It most commonly affects the lower back in people over 50, and it typically causes leg pain or heaviness when walking.",
-    "diagram": null,
+    "diagram": {
+      "title": "Lumbar Spinal Stenosis & Tubular Decompression",
+      "takeaway": "Minimally invasive over-the-top bilateral decompression frees compressed cauda equina nerves through a single unilateral portal.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Hypertrophic Ligamentum Flavum",
+          "description": "Thickened yellow ligament and facet arthrosis squeeze spinal canal",
+          "status": "Central canal constriction",
+          "statusType": "warning",
+          "illustrationKey": "stenosis-ligamentum-hypertrophy"
+        },
+        {
+          "number": "2",
+          "title": "Neurogenic Claudication",
+          "description": "Walking produces progressive numbness, cramping and heaviness in both legs",
+          "status": "Exercise-induced nerve ischemia",
+          "statusType": "danger",
+          "illustrationKey": "stenosis-neurogenic-claudication"
+        },
+        {
+          "number": "3",
+          "title": "Over-the-Top Unilateral Corridor",
+          "description": "Tubular retractor placed on one side; microscope tilted across midline",
+          "status": "Bilateral decompression access",
+          "statusType": "info",
+          "illustrationKey": "stenosis-over-the-top-access"
+        },
+        {
+          "number": "4",
+          "title": "Thecal Sac Pulsatility Restoration",
+          "description": "Thickened ligament shaved away; dural sac expands and pulsates freely",
+          "status": "Restored spinal canal diameter",
+          "statusType": "success",
+          "illustrationKey": "stenosis-thecal-sac-pulsatility"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is it?",
@@ -10682,26 +12036,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Recovery after spine surgery depends on the procedure. A simple discectomy may have you back at a desk job in a couple of weeks, while a spinal fusion can take several months to fully heal. Knowing what to expect helps you recover safely and confidently.",
     "diagram": {
       "title": "Typical recovery after spine surgery",
+      "takeaway": "Observing spine precautions with log-roll turning in the initial weeks protects bone healing and promotes smooth functional recovery.",
       "steps": [
         {
           "number": "1",
           "title": "Day 0 to 2",
-          "description": "Walking begins; pain control"
+          "description": "Walking begins; pain control",
+          "status": "Day 1: Assisted walking & log-rolling technique",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-spine-surgery-what-should-patients-expect-step-1"
         },
         {
           "number": "2",
           "title": "Weeks 1 to 2",
-          "description": "Short walks; wound heals"
+          "description": "Short walks; wound heals",
+          "status": "Weeks 2-6: Walking program, avoid BLT (bending, lifting, twisting)",
+          "statusType": "warning",
+          "illustrationKey": "recovery-after-spine-surgery-what-should-patients-expect-step-2"
         },
         {
           "number": "3",
           "title": "Weeks 2 to 6",
-          "description": "Gradual activity; desk work for many"
+          "description": "Gradual activity; desk work for many",
+          "status": "Weeks 6-12: Core stabilization physiotherapy",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-spine-surgery-what-should-patients-expect-step-3"
         },
         {
           "number": "4",
           "title": "Months 3 to 6",
-          "description": "Full activity; fusion matures"
+          "description": "Full activity; fusion matures",
+          "status": "After 3 months: Unrestricted routine daily activities",
+          "statusType": "success",
+          "illustrationKey": "recovery-after-spine-surgery-what-should-patients-expect-step-4"
         }
       ]
     },
@@ -10961,7 +12328,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Losing 50 to 100 hairs a day is normal. Hair loss becomes a concern when you notice thinning, a receding hairline, bald patches or much more shedding than usual. Finding the cause is the first step to the right treatment.",
-    "diagram": null,
+    "diagram": {
+      "title": "Androgenetic Alopecia Mechanism & DHT Miniaturization",
+      "takeaway": "Targeted anti-androgen therapy blocks 5-alpha reductase, preventing dihydrotestosterone from choking genetically sensitive hair follicles.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "5-Alpha Reductase Conversion",
+          "description": "Enzyme converts circulating testosterone into dihydrotestosterone (DHT)",
+          "status": "Hormonal mediator synthesis",
+          "statusType": "info",
+          "illustrationKey": "hair-5ar-conversion"
+        },
+        {
+          "number": "2",
+          "title": "Follicular Receptor Binding",
+          "description": "DHT binds androgen receptors on dermal papillae of sensitive follicles",
+          "status": "Receptor complex activation",
+          "statusType": "warning",
+          "illustrationKey": "hair-receptor-binding"
+        },
+        {
+          "number": "3",
+          "title": "Progressive Miniaturization",
+          "description": "Anagen growth cycle shortens; hair strands become progressively thinner",
+          "status": "Follicular diameter reduction",
+          "statusType": "alert",
+          "illustrationKey": "hair-miniaturization"
+        },
+        {
+          "number": "4",
+          "title": "Vellus Hair & Latency",
+          "description": "Thick terminal hairs convert to microscopic vellus hairs before dormancy",
+          "status": "Terminal-to-vellus transition",
+          "statusType": "danger",
+          "illustrationKey": "hair-vellus-latency"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "How hair grows",
@@ -11148,26 +12552,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "FUE and FUT are the two main techniques used in modern hair transplantation. Both move hair follicles from the back and sides of the scalp, where hair is usually permanent, to thinning areas. The difference is how the follicles are removed.",
     "diagram": {
       "title": "Two ways to harvest grafts",
+      "takeaway": "Both FUE and FUT provide high-survival follicular units, chosen based on donor density and scar preference.",
       "steps": [
         {
           "number": "1",
-          "title": "FUE",
-          "description": "Individual follicles punched out one by one"
+          "title": "FUE harvesting",
+          "description": "Individual follicular units extracted with 0.8mm punch",
+          "status": "Micro-dot circular healing with no linear scar",
+          "statusType": "info",
+          "illustrationKey": "hair-step-1"
         },
         {
           "number": "2",
-          "title": "FUT",
-          "description": "A thin strip of scalp removed and divided"
+          "title": "FUT harvesting",
+          "description": "Donor strip excised from safe permanent zone",
+          "status": "High-yield stereomicroscopic unit dissection",
+          "statusType": "info",
+          "illustrationKey": "hair-step-2"
         },
         {
           "number": "3",
-          "title": "Both",
-          "description": "Grafts placed in tiny slits in thinning areas"
+          "title": "Graft preservation",
+          "description": "Chilled storage in hypothermic holding solution",
+          "status": "Maximizes follicular viability and yield",
+          "statusType": "warning",
+          "illustrationKey": "hair-step-3"
         },
         {
           "number": "4",
-          "title": "Result",
-          "description": "Natural growth over 9 to 12 months"
+          "title": "Recipient placement",
+          "description": "Dense implantation matching natural angle and direction",
+          "status": "Natural hairline restoration & regrowth",
+          "statusType": "success",
+          "illustrationKey": "hair-step-4"
         }
       ]
     },
@@ -11346,7 +12763,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Hair transplantation can give natural, permanent results, but it is not suitable for everyone. A careful assessment of your hair loss and donor hair decides whether a transplant will help.",
-    "diagram": null,
+    "diagram": {
+      "title": "Donor Area Evaluation & Transplant Suitability Matrix",
+      "takeaway": "High occipital hair density and a stabilized hair loss pattern ensure lifelong, natural-looking coverage.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Trichoscopic Donor Density Scan",
+          "description": "Digital dermatoscope measures follicular units per cm² in safe donor zone",
+          "status": "Donor reserve quantification",
+          "statusType": "info",
+          "illustrationKey": "hair-trichoscopy-density"
+        },
+        {
+          "number": "2",
+          "title": "Hair Calibre & Texture Assessment",
+          "description": "Coarse, wavy hair provides significantly greater optical coverage than fine hair",
+          "status": "Shaft diameter measurement",
+          "statusType": "warning",
+          "illustrationKey": "hair-calibre-texture"
+        },
+        {
+          "number": "3",
+          "title": "Norwood Pattern Stabilization",
+          "description": "Medical stabilization ensures future recession does not isolate transplanted zones",
+          "status": "Long-term pattern stability",
+          "statusType": "alert",
+          "illustrationKey": "hair-norwood-stabilization"
+        },
+        {
+          "number": "4",
+          "title": "Realistic Coverage Blue-Printing",
+          "description": "Conservative, age-appropriate hairline design agreed with patient",
+          "status": "Surgical design approval",
+          "statusType": "success",
+          "illustrationKey": "hair-coverage-blueprinting"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "The key requirement: good donor hair",
@@ -11484,26 +12938,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "A hair transplant is a day-care procedure performed under local anaesthesia. You stay awake and can usually go home the same evening. Here is what typically happens.",
     "diagram": {
       "title": "Hair transplant day",
+      "takeaway": "Meticulous single-follicle micro-punch extraction followed by natural angulation graft seating ensures maximum yield and natural hairline aesthetics.",
       "steps": [
         {
           "number": "1",
           "title": "Planning",
-          "description": "Hairline designed and marked"
+          "description": "Hairline designed and marked",
+          "status": "Hairline design & local ring anesthesia",
+          "statusType": "info",
+          "illustrationKey": "hair-transplant-procedure-explained-step-1"
         },
         {
           "number": "2",
           "title": "Anaesthesia",
-          "description": "Local anaesthesia numbs the scalp"
+          "description": "Local anaesthesia numbs the scalp",
+          "status": "0.8mm micro-punch follicular unit extraction",
+          "statusType": "info",
+          "illustrationKey": "hair-transplant-procedure-explained-step-2"
         },
         {
           "number": "3",
           "title": "Harvesting",
-          "description": "Grafts removed from the donor area"
+          "description": "Grafts removed from the donor area",
+          "status": "Chilled holding solution sorting & counting",
+          "statusType": "warning",
+          "illustrationKey": "hair-transplant-procedure-explained-step-3"
         },
         {
           "number": "4",
           "title": "Implantation",
-          "description": "Grafts placed into tiny slits"
+          "description": "Grafts placed into tiny slits",
+          "status": "High-density sapphire blade slit implantation",
+          "statusType": "success",
+          "illustrationKey": "hair-transplant-procedure-explained-step-4"
         }
       ]
     },
@@ -11685,26 +13152,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "The first two weeks after a hair transplant are about healing the skin and protecting the new grafts. Most people find recovery straightforward with good care. This article covers short-term healing; for long-term growth, see our results timeline.",
     "diagram": {
       "title": "Healing in the first two weeks",
+      "takeaway": "Gentle baby-shampoo cup washes in the first 10 days prevent graft dislodgement while donor punch sites heal completely.",
       "steps": [
         {
           "number": "1",
           "title": "Days 1 to 3",
-          "description": "Mild discomfort; possible forehead swelling"
+          "description": "Mild discomfort; possible forehead swelling",
+          "status": "Days 1-3: Donor bandaging & saline spray on grafts",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-hair-transplantation-step-1"
         },
         {
           "number": "2",
           "title": "Days 4 to 7",
-          "description": "Small scabs; itching begins"
+          "description": "Small scabs; itching begins",
+          "status": "Days 4-7: Gentle cup-rinsing wash without rubbing",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-hair-transplantation-step-2"
         },
         {
           "number": "3",
           "title": "Days 7 to 10",
-          "description": "Scabs fall off with gentle washing"
+          "description": "Scabs fall off with gentle washing",
+          "status": "Days 8-10: Scabs soften and naturally wash away",
+          "statusType": "warning",
+          "illustrationKey": "recovery-after-hair-transplantation-step-3"
         },
         {
           "number": "4",
           "title": "Days 10 to 14",
-          "description": "Redness fades; donor area healed"
+          "description": "Redness fades; donor area healed",
+          "status": "Day 14: Grafts fully secured; normal washing resumes",
+          "statusType": "success",
+          "illustrationKey": "recovery-after-hair-transplantation-step-4"
         }
       ]
     },
@@ -11910,7 +13390,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "\"Grafts\" are the units used to plan and perform a hair transplant. Understanding what a graft is helps you make sense of your treatment plan and set realistic expectations.",
-    "diagram": null,
+    "diagram": {
+      "title": "Follicular Unit Graft Architecture & Anatomical Grading",
+      "takeaway": "Meticulous graft segregation into 1-hair, 2-hair, and 3-hair units ensures seamless soft transitional hairlines and dense crown volume.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Natural Follicular Unit Grouping",
+          "description": "Hair naturally emerges from scalp in clusters of 1, 2, 3 or 4 hairs",
+          "status": "Anatomical unit structure",
+          "statusType": "info",
+          "illustrationKey": "hair-graft-grouping"
+        },
+        {
+          "number": "2",
+          "title": "Stereo-Microscopic Dissection",
+          "description": "Chilled Petri dishes and 20x magnification ensure zero transection",
+          "status": "Microscopic graft refinement",
+          "statusType": "warning",
+          "illustrationKey": "hair-stereo-dissection"
+        },
+        {
+          "number": "3",
+          "title": "Single-Hair Frontal Units",
+          "description": "Finest 1-hair grafts reserved for soft, feathered irregular hairline border",
+          "status": "Aesthetic zone distribution",
+          "statusType": "alert",
+          "illustrationKey": "hair-single-hair-units"
+        },
+        {
+          "number": "4",
+          "title": "Multi-Hair High-Density Units",
+          "description": "Robust 3-to-4 hair units strategically packed behind hairline and crown",
+          "status": "Optical density core",
+          "statusType": "success",
+          "illustrationKey": "hair-multi-hair-units"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is a graft?",
@@ -12089,7 +13606,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Hair transplantation attracts a lot of advertising and misinformation. Separating myth from fact helps you make a well-informed decision.",
-    "diagram": null,
+    "diagram": {
+      "title": "Evidence-Based Facts vs Common Hair Transplant Myths",
+      "takeaway": "Transplanted occipital follicles retain their lifelong genetic immunity to DHT, ensuring permanent, natural hair growth.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Myth: Hair Loss Comes from Washing",
+          "description": "Fact: Shed hairs in the shower are already in the telogen resting phase",
+          "status": "Physiological shedding clarification",
+          "statusType": "info",
+          "illustrationKey": "hair-myth-washing"
+        },
+        {
+          "number": "2",
+          "title": "Myth: Transplanted Hair Falls Out",
+          "description": "Fact: Occipital donor follicles retain lifelong genetic DHT resistance",
+          "status": "Donor dominance permanence",
+          "statusType": "success",
+          "illustrationKey": "hair-myth-permanence"
+        },
+        {
+          "number": "3",
+          "title": "Myth: Surgery is Unbearably Painful",
+          "description": "Fact: Tumescent local anaesthesia with needle-free jet numbing is painless",
+          "status": "Anesthetic comfort reality",
+          "statusType": "warning",
+          "illustrationKey": "hair-myth-anesthesia"
+        },
+        {
+          "number": "4",
+          "title": "Myth: Results are Instantly Visible",
+          "description": "Fact: Shock loss occurs at month 1; dense natural growth begins at month 4-6",
+          "status": "Regrowth timeline expectation",
+          "statusType": "alert",
+          "illustrationKey": "hair-myth-regrowth"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Myth 1: \"Hair transplants look fake.\"",
@@ -12245,7 +13799,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Hair loss affects both men and women, but it usually looks different and can have different causes. Understanding these differences helps guide the right treatment.",
-    "diagram": null,
+    "diagram": {
+      "title": "Norwood (Male) vs Ludwig (Female) Hair Loss Patterns",
+      "takeaway": "Recognizing diffuse central thinning versus frontal bitemporal recession directs gender-tailored hormonal and surgical interventions.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Male Pattern: Bitemporal Recession",
+          "description": "Hairline recedes in M-shape with thinning over vertex crown",
+          "status": "Androgenetic male pattern",
+          "statusType": "warning",
+          "illustrationKey": "hair-male-norwood-pattern"
+        },
+        {
+          "number": "2",
+          "title": "Female Pattern: Diffuse Central Parting",
+          "description": "Frontal hairline preserved while central parting line widens (Ludwig)",
+          "status": "Diffuse female pattern",
+          "statusType": "alert",
+          "illustrationKey": "hair-female-ludwig-pattern"
+        },
+        {
+          "number": "3",
+          "title": "Hormonal & Ferritin Diagnostic Workup",
+          "description": "Thyroid, iron panel, DHEA-S and PCOS profiling for female loss",
+          "status": "Endocrine panel assessment",
+          "statusType": "info",
+          "illustrationKey": "hair-hormonal-ferritin-workup"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Gender-Specific Care",
+          "description": "Oral finasteride/dutasteride for men; spironolactone/PRP/minoxidil for women",
+          "status": "Tailored therapeutic response",
+          "statusType": "success",
+          "illustrationKey": "hair-gender-specific-care"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Hair loss in men",
@@ -12452,26 +14043,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Hair transplant results take patience. Understanding the normal growth timeline helps you avoid unnecessary worry. This article covers the long-term growth phase after the first two weeks of healing.",
     "diagram": {
       "title": "Month-by-month growth",
+      "takeaway": "Telogen effluvium shedding in week 3 is completely physiological; vigorous anagen growth reliably emerges by month 4 to achieve peak density at month 12.",
       "steps": [
         {
           "number": "1",
           "title": "Weeks 2 to 6",
-          "description": "Transplanted hairs shed (normal)"
+          "description": "Transplanted hairs shed (normal)",
+          "status": "Weeks 2-4: Shock loss (shedding of transplanted hair shafts)",
+          "statusType": "warning",
+          "illustrationKey": "what-to-expect-after-a-hair-transplant-step-1"
         },
         {
           "number": "2",
           "title": "Months 1 to 3",
-          "description": "Quiet \"resting\" phase"
+          "description": "Quiet \"resting\" phase",
+          "status": "Months 2-3: Dormant follicle phase below skin",
+          "statusType": "info",
+          "illustrationKey": "what-to-expect-after-a-hair-transplant-step-2"
         },
         {
           "number": "3",
           "title": "Months 3 to 6",
-          "description": "Fine new hairs appear Months 6 to 9 Hair thickens and lengthens"
+          "description": "Fine new hairs appear Months 6 to 9 Hair thickens and lengthens",
+          "status": "Months 4-6: Fine new hairs emerge through scalp",
+          "statusType": "info",
+          "illustrationKey": "what-to-expect-after-a-hair-transplant-step-3"
         },
         {
           "number": "4",
           "title": "5",
-          "description": "Months 12 to 18 Final results visible"
+          "description": "Months 12 to 18 Final results visible",
+          "status": "Months 9-12: Full natural density, thickness, and coverage",
+          "statusType": "success",
+          "illustrationKey": "what-to-expect-after-a-hair-transplant-step-4"
         }
       ]
     },
@@ -12643,7 +14247,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Good aftercare protects your new grafts and helps them grow well. Always follow your own clinic's instructions; this checklist covers the general principles.",
-    "diagram": null,
+    "diagram": {
+      "title": "Post-Operative Graft Care & Regrowth Cycle",
+      "takeaway": "Meticulous saline spraying in the first 72 hours and gentle washing ensure 98%+ graft survival through the permanent regrowth cycle.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Days 1-3: Sterile Saline Hydration",
+          "description": "Frequent saline misting keeps delicate graft crusts soft and hydrated",
+          "status": "Critical graft survival window",
+          "statusType": "info",
+          "illustrationKey": "hair-aftercare-saline-spray"
+        },
+        {
+          "number": "2",
+          "title": "Days 4-10: Gentle Cup Washing",
+          "description": "Foam baby shampoo applied without rubbing to gently rinse crusts away",
+          "status": "Gentle scabbing clearance",
+          "statusType": "warning",
+          "illustrationKey": "hair-aftercare-gentle-wash"
+        },
+        {
+          "number": "3",
+          "title": "Weeks 2-6: Expected Shock Loss",
+          "description": "Hair shafts shed as follicles enter temporary resting phase (normal)",
+          "status": "Catagen shedding phase",
+          "statusType": "alert",
+          "illustrationKey": "hair-aftercare-shock-loss"
+        },
+        {
+          "number": "4",
+          "title": "Months 4-12: Permanent Anagen Growth",
+          "description": "Thick, permanent hair shafts emerge and mature into lifelong coverage",
+          "status": "Lifelong terminal growth",
+          "statusType": "success",
+          "illustrationKey": "hair-aftercare-permanent-growth"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Washing your hair",
@@ -12895,7 +14536,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Obesity is a long-term medical condition, not simply a matter of willpower. It is influenced by genetics, hormones, environment, sleep, stress and lifestyle. Recognising it as a disease helps people get proper medical support.",
-    "diagram": null,
+    "diagram": {
+      "title": "Visceral Adiposity & Metabolic Cascade Pathophysiology",
+      "takeaway": "Excess visceral fat triggers chronic low-grade vascular inflammation and insulin resistance, driving cardiometabolic complications.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Visceral Fat Accumulation",
+          "description": "Deep abdominal adipocytes expand around liver, pancreas and mesentery",
+          "status": "Visceral adipocyte hypertrophy",
+          "statusType": "warning",
+          "illustrationKey": "obesity-visceral-fat"
+        },
+        {
+          "number": "2",
+          "title": "Adipokine & Cytokine Release",
+          "description": "Fat cells secrete inflammatory TNF-alpha, IL-6 and free fatty acids",
+          "status": "Systemic low-grade inflammation",
+          "statusType": "alert",
+          "illustrationKey": "obesity-adipokine-release"
+        },
+        {
+          "number": "3",
+          "title": "Receptor Insulin Resistance",
+          "description": "Muscles and liver fail to take up glucose, raising insulin and blood sugar",
+          "status": "Metabolic syndrome onset",
+          "statusType": "danger",
+          "illustrationKey": "obesity-insulin-resistance"
+        },
+        {
+          "number": "4",
+          "title": "Multi-Organ End-Stage Risks",
+          "description": "Accelerated coronary atherosclerosis, NASH cirrhosis and sleep apnea",
+          "status": "Cardiometabolic disease burden",
+          "statusType": "danger",
+          "illustrationKey": "obesity-multiorgan-risks"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "How is obesity measured?",
@@ -13095,7 +14773,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Bariatric surgery, also called weight loss or metabolic surgery, can lead to substantial, long-lasting weight loss and improve many obesity-related conditions. It is suitable for people who meet certain medical criteria after careful evaluation.",
-    "diagram": null,
+    "diagram": {
+      "title": "Bariatric Candidate Clinical Triaging & Metabolic Clearance",
+      "takeaway": "Patients with BMI ≥35 with comorbidities (or BMI ≥40) achieve sustained diabetes remission and dramatic risk reduction through metabolic surgery.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "BMI & Comorbidity Stratification",
+          "description": "Verification of BMI ≥35 with type 2 diabetes, sleep apnea or hypertension",
+          "status": "Clinical eligibility confirmation",
+          "statusType": "info",
+          "illustrationKey": "bariatric-bmi-stratification"
+        },
+        {
+          "number": "2",
+          "title": "Upper GI Endoscopy & Ultrasound",
+          "description": "Exclusion of hiatal hernia, H. pylori infection and fatty liver grading",
+          "status": "Gastrointestinal anatomy baseline",
+          "statusType": "warning",
+          "illustrationKey": "bariatric-endoscopy-ultrasound"
+        },
+        {
+          "number": "3",
+          "title": "Psychological & Nutritional Readiness",
+          "description": "Dietitian counselling confirms patient readiness for lifelong eating changes",
+          "status": "Behavioural readiness assessment",
+          "statusType": "alert",
+          "illustrationKey": "bariatric-psycho-nutritional"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Metabolic Procedure Match",
+          "description": "Matching patient profile to Sleeve Gastrectomy, Gastric Bypass or MGB",
+          "status": "Tailored surgery selection",
+          "statusType": "success",
+          "illustrationKey": "bariatric-procedure-match"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "General eligibility criteria",
@@ -13296,26 +15011,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Gastric sleeve surgery, or sleeve gastrectomy, is the most commonly performed weight loss operation worldwide. It reduces the size of the stomach and changes hunger hormones, helping people eat less and feel full sooner.",
     "diagram": {
       "title": "How sleeve gastrectomy works",
+      "takeaway": "Vertical sleeve resection permanently restricts stomach volume to 100ml while removing the fundal ghrelin hunger hormone center.",
       "steps": [
         {
           "number": "1",
           "title": "Keyhole access",
-          "description": "4 to 6 small cuts in the abdomen"
+          "description": "4 to 6 small cuts in the abdomen",
+          "status": "Laparoscopic access & greater curve mobilization",
+          "statusType": "info",
+          "illustrationKey": "gastric-sleeve-surgery-explained-step-1"
         },
         {
           "number": "2",
           "title": "Stomach reshaped",
-          "description": "About 75 to 80 percent removed"
+          "description": "About 75 to 80 percent removed",
+          "status": "36-Fr bougie calibrates lesser curvature channel",
+          "statusType": "info",
+          "illustrationKey": "gastric-sleeve-surgery-explained-step-2"
         },
         {
           "number": "3",
           "title": "Tube-shaped stomach",
-          "description": "Holds much less food"
+          "description": "Holds much less food",
+          "status": "Linear stapler transects lateral 80% stomach",
+          "statusType": "warning",
+          "illustrationKey": "gastric-sleeve-surgery-explained-step-3"
         },
         {
           "number": "4",
           "title": "Hormone change",
-          "description": "Less of the hunger hormone ghrelin"
+          "description": "Less of the hunger hormone ghrelin",
+          "status": "Intact 100ml tubular sleeve with appetite suppression",
+          "statusType": "success",
+          "illustrationKey": "gastric-sleeve-surgery-explained-step-4"
         }
       ]
     },
@@ -13510,26 +15238,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Gastric bypass is a well-established weight loss operation that both reduces stomach size and changes how food passes through the digestive system. It is especially effective for type 2 diabetes and acid reflux.",
     "diagram": {
       "title": "How Roux-en-Y gastric bypass works",
+      "takeaway": "Roux-en-Y gastric bypass creates a 30ml proximal gastric pouch connected to the jejunum, producing powerful metabolic and malabsorptive weight loss.",
       "steps": [
         {
           "number": "1",
           "title": "Small pouch",
-          "description": "Egg-sized stomach pouch created"
+          "description": "Egg-sized stomach pouch created",
+          "status": "Small 30ml proximal gastric pouch created",
+          "statusType": "info",
+          "illustrationKey": "gastric-bypass-surgery-explained-step-1"
         },
         {
           "number": "2",
           "title": "Intestine rerouted",
-          "description": "Small bowel connected to the pouch"
+          "description": "Small bowel connected to the pouch",
+          "status": "Roux jejunal limb measured and brought up",
+          "statusType": "warning",
+          "illustrationKey": "gastric-bypass-surgery-explained-step-2"
         },
         {
           "number": "3",
           "title": "Bypass",
-          "description": "Food skips most of the stomach and first part of intestine"
+          "description": "Food skips most of the stomach and first part of intestine",
+          "status": "Gastrojejunostomy anastomosis completed",
+          "statusType": "warning",
+          "illustrationKey": "gastric-bypass-surgery-explained-step-3"
         },
         {
           "number": "4",
           "title": "Effects",
-          "description": "Less food, fewer calories absorbed, hormone changes"
+          "description": "Less food, fewer calories absorbed, hormone changes",
+          "status": "Biliopancreatic limb joined for digestive enzyme transit",
+          "statusType": "success",
+          "illustrationKey": "gastric-bypass-surgery-explained-step-4"
         }
       ]
     },
@@ -13741,7 +15482,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Choosing how to treat obesity is a personal and medical decision. Lifestyle changes, medicines and surgery all have a place. Understanding what each offers helps you have an informed conversation with your doctor.",
-    "diagram": null,
+    "diagram": {
+      "title": "Hormonal Reset: Metabolic Surgery vs Calorie Restriction",
+      "takeaway": "Bariatric surgery permanently resets hypothalamic hunger signaling by suppressing ghrelin and elevating GLP-1 and PYY satiety peptides.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Dieting: The Starvation Response",
+          "description": "Calorie restriction triggers rising ghrelin and a plummeting metabolic rate",
+          "status": "Diet-induced metabolic slowdown",
+          "statusType": "warning",
+          "illustrationKey": "bariatric-starvation-response"
+        },
+        {
+          "number": "2",
+          "title": "Fundus Resection / Ghrelin Drop",
+          "description": "Excision of the stomach fundus slashes ghrelin levels by over 80%",
+          "status": "Hunger hormone suppression",
+          "statusType": "alert",
+          "illustrationKey": "bariatric-ghrelin-drop"
+        },
+        {
+          "number": "3",
+          "title": "Incretin (GLP-1 / PYY) Surges",
+          "description": "Rapid food transit to distal bowel stimulates profound natural satiety peptides",
+          "status": "Incretin metabolic boost",
+          "statusType": "info",
+          "illustrationKey": "bariatric-incretin-surges"
+        },
+        {
+          "number": "4",
+          "title": "Long-Term Set-Point Reset",
+          "description": "Brain body-weight set point lowers, enabling sustained 70%+ excess weight loss",
+          "status": "Permanent metabolic reset",
+          "statusType": "success",
+          "illustrationKey": "bariatric-setpoint-reset"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Lifestyle management",
@@ -13956,26 +15734,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Good preparation makes bariatric surgery safer and helps you adapt more easily afterwards. Preparation usually begins several weeks before your operation.",
     "diagram": {
       "title": "Getting ready for surgery",
+      "takeaway": "A structured 2-week liver-shrinking low-carbohydrate diet reduces left hepatic lobe volume, making laparoscopic visualization safer.",
       "steps": [
         {
           "number": "1",
           "title": "Evaluation",
-          "description": "Tests and team assessments"
+          "description": "Tests and team assessments",
+          "status": "Multidisciplinary bariatric team clearance",
+          "statusType": "info",
+          "illustrationKey": "preparing-for-weight-loss-surgery-step-1"
         },
         {
           "number": "2",
           "title": "Habit change",
-          "description": "Practise eating slowly; stop smoking"
+          "description": "Practise eating slowly; stop smoking",
+          "status": "2-week very low-calorie liver shrinking diet",
+          "statusType": "warning",
+          "illustrationKey": "preparing-for-weight-loss-surgery-step-2"
         },
         {
           "number": "3",
           "title": "Pre-op diet",
-          "description": "Low-calorie, often liquid diet"
+          "description": "Low-calorie, often liquid diet",
+          "status": "Pre-admission cardiopulmonary testing",
+          "statusType": "info",
+          "illustrationKey": "preparing-for-weight-loss-surgery-step-3"
         },
         {
           "number": "4",
           "title": "Surgery day",
-          "description": "Fasting; admission; operation"
+          "description": "Fasting; admission; operation",
+          "status": "Overnight fasting and morning surgical check-in",
+          "statusType": "success",
+          "illustrationKey": "preparing-for-weight-loss-surgery-step-4"
         }
       ]
     },
@@ -14204,26 +15995,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Most people recover quickly after keyhole bariatric surgery. The first few weeks focus on healing, hydration and gradually adjusting to your new way of eating. This article covers physical recovery; see our separate guide on diet stages.",
     "diagram": {
       "title": "Recovery milestones",
+      "takeaway": "Early mobilization on the evening of surgery prevents deep vein thrombosis while strict fluid sips safeguard gastrointestinal staple lines.",
       "steps": [
         {
           "number": "1",
           "title": "Day 0 to 1",
-          "description": "Walking begins; sips of fluid"
+          "description": "Walking begins; sips of fluid",
+          "status": "Day of surgery: Corridor walking & incentive spirometry",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-bariatric-surgery-step-1"
         },
         {
           "number": "2",
           "title": "Days 2 to 4",
-          "description": "Discharge home"
+          "description": "Discharge home",
+          "status": "Day 1: Clear liquids 30ml every 15 minutes",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-bariatric-surgery-step-2"
         },
         {
           "number": "3",
           "title": "Weeks 1 to 3",
-          "description": "Return to light activity and desk work"
+          "description": "Return to light activity and desk work",
+          "status": "Weeks 1-2: Protein shakes & hydration goal >1.5L",
+          "statusType": "warning",
+          "illustrationKey": "recovery-after-bariatric-surgery-step-3"
         },
         {
           "number": "4",
           "title": "Weeks 4 to 6",
-          "description": "Most normal activities; exercise builds"
+          "description": "Most normal activities; exercise builds",
+          "status": "Month 1 onwards: Transition to soft puréed nutrition",
+          "statusType": "success",
+          "illustrationKey": "recovery-after-bariatric-surgery-step-4"
         }
       ]
     },
@@ -14438,26 +16242,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Your diet after bariatric surgery changes in stages to protect your stomach while it heals. Over time, you move towards a balanced, protein-rich diet in much smaller portions. Always follow your own team's timeline, as plans vary.",
     "diagram": {
       "title": "Diet stages after surgery",
+      "takeaway": "Graduated post-bariatric dietary progression protects stomach healing before advancing to nutrient-dense whole foods.",
       "steps": [
         {
           "number": "1",
           "title": "Stage 1: Clear liquids",
-          "description": "First few days"
+          "description": "First few days",
+          "status": "Weeks 1-2: Clear liquid and strained protein fluids",
+          "statusType": "info",
+          "illustrationKey": "diet-after-bariatric-surgery-step-1"
         },
         {
           "number": "2",
           "title": "Stage 2: Full liquids",
-          "description": "About weeks 1 to 2"
+          "description": "About weeks 1 to 2",
+          "status": "Weeks 3-4: Smooth puréed high-protein foods",
+          "statusType": "info",
+          "illustrationKey": "diet-after-bariatric-surgery-step-2"
         },
         {
           "number": "3",
           "title": "Stage 3: Purée",
-          "description": "About weeks 3 to 4 Stage 4: Soft foods About weeks 5 to 6"
+          "description": "About weeks 3 to 4 Stage 4: Soft foods About weeks 5 to 6",
+          "status": "Month 2: Soft solid foods, chewing thoroughly",
+          "statusType": "warning",
+          "illustrationKey": "diet-after-bariatric-surgery-step-3"
         },
         {
           "number": "4",
           "title": "5",
-          "description": "Stage 5: Regular healthy diet From about week 6 to 8"
+          "description": "Stage 5: Regular healthy diet From about week 6 to 8",
+          "status": "Month 3+: Balanced long-term high-protein solid diet",
+          "statusType": "success",
+          "illustrationKey": "diet-after-bariatric-surgery-step-4"
         }
       ]
     },
@@ -14653,7 +16470,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Bariatric surgery is considered safe when performed at experienced centres, with a risk profile similar to other common abdominal operations. Like all surgery, it has possible complications. Knowing them helps you recognise problems early and reduce your risk.",
-    "diagram": null,
+    "diagram": {
+      "title": "Bariatric Safety Protocols & Staple-Line Protection",
+      "takeaway": "Intraoperative leak testing and strict adherence to the staged liquid-to-solid progression protect surgical staple lines and prevent dumping syndrome.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Intraoperative Methylene Blue Leak Test",
+          "description": "High-pressure dye testing under laparoscopy ensures staple line is 100% airtight",
+          "status": "Immediate surgical seal verification",
+          "statusType": "info",
+          "illustrationKey": "bariatric-leak-test"
+        },
+        {
+          "number": "2",
+          "title": "Early Mobilisation & DVT Prophylaxis",
+          "description": "Walking within 3 hours and pneumatic compression calves prevent blood clots",
+          "status": "Venous thromboembolism protection",
+          "statusType": "warning",
+          "illustrationKey": "bariatric-dvt-prophylaxis"
+        },
+        {
+          "number": "3",
+          "title": "Avoiding Simple Sugars (Anti-Dumping)",
+          "description": "Slow eating and zero high-sugar fluids prevent hyperosmolar reactive dumping",
+          "status": "Nutritional tolerance control",
+          "statusType": "alert",
+          "illustrationKey": "bariatric-anti-dumping"
+        },
+        {
+          "number": "4",
+          "title": "Prophylactic Gallstone Ultrasound",
+          "description": "Ursodeoxycholic acid therapy prevents gallstones during rapid weight drop",
+          "status": "Biliary protection regimen",
+          "statusType": "success",
+          "illustrationKey": "bariatric-gallstone-prevention"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Early complications (first few weeks)",
@@ -14868,7 +16722,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Bariatric surgery is a powerful tool, but long-term success depends on the habits you build. The first 12 to 18 months bring the most weight loss. What you do in the years after decides whether that weight stays off.",
-    "diagram": null,
+    "diagram": {
+      "title": "Long-Term Bariatric Nutrition & Fitness Continuum",
+      "takeaway": "Daily chewable bariatric multivitamins and 60-80g of high-biological-value protein protect muscle mass while body fat rapidly melts away.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Protein-First Meal Strategy",
+          "description": "Consuming 60-80 grams of high-protein foods first at every small meal",
+          "status": "Lean muscle mass preservation",
+          "statusType": "info",
+          "illustrationKey": "bariatric-protein-first"
+        },
+        {
+          "number": "2",
+          "title": "Daily Micronutrient Supplementation",
+          "description": "Lifelong bariatric vitamins: iron, calcium citrate, vitamin D and B12",
+          "status": "Deficiency prevention protocol",
+          "statusType": "warning",
+          "illustrationKey": "bariatric-micronutrient-supp"
+        },
+        {
+          "number": "3",
+          "title": "Structured Hydration Timing",
+          "description": "Drinking 2 liters of water daily between meals (never during food)",
+          "status": "Pouch volume preservation",
+          "statusType": "alert",
+          "illustrationKey": "bariatric-hydration-timing"
+        },
+        {
+          "number": "4",
+          "title": "Progressive Resistance Training",
+          "description": "150 minutes weekly of strength workouts to elevate basal metabolic rate",
+          "status": "Lifelong fitness maintenance",
+          "statusType": "success",
+          "illustrationKey": "bariatric-resistance-training"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Eating habits for life",
@@ -15102,7 +16993,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Infertility is more common than many people realise, affecting about 1 in 6 people worldwide at some point. It is a medical condition, not anyone's fault, and in many cases it can be treated.",
-    "diagram": null,
+    "diagram": {
+      "title": "Dual-Partner Fertility Diagnostic Workup",
+      "takeaway": "Simultaneous evaluation of ovarian reserve, tubal patency and semen parameters identifies treatable causes of subfertility.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Advanced Semen Analysis",
+          "description": "Assessing sperm count, progressive motility, vitality and strict morphology",
+          "status": "Male reproductive parameter check",
+          "statusType": "info",
+          "illustrationKey": "fertility-semen-analysis"
+        },
+        {
+          "number": "2",
+          "title": "Ovarian Reserve (AMH & AFC)",
+          "description": "Blood Anti-Müllerian Hormone and transvaginal Antral Follicle Count",
+          "status": "Egg reserve quantification",
+          "statusType": "warning",
+          "illustrationKey": "fertility-ovarian-reserve"
+        },
+        {
+          "number": "3",
+          "title": "Tubal Patency Testing (HSG / HyCoSy)",
+          "description": "Contrast dye ultrasound confirms open, healthy fallopian tubes",
+          "status": "Tubal transit verification",
+          "statusType": "alert",
+          "illustrationKey": "fertility-tubal-patency"
+        },
+        {
+          "number": "4",
+          "title": "Targeted Conception Roadmap",
+          "description": "Ovulation induction, IUI, or advanced IVF based on specific clinical findings",
+          "status": "Personalised treatment plan",
+          "statusType": "success",
+          "illustrationKey": "fertility-treatment-roadmap"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What is infertility?",
@@ -15291,28 +17219,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "IVF, or in vitro fertilisation, is a fertility treatment in which eggs and sperm are joined in a laboratory to create embryos. An embryo is then placed in the uterus to try to achieve pregnancy. \"In vitro\" means \"in glass\", referring to the lab dish.",
+    "videoExplainer": {
+      "title": "How IVF and Embryo Transfer Work",
+      "duration": "52 seconds",
+      "videoSrc": "/videos/nuhavi-ivf-treatment.mp4",
+      "posterSrc": "/videos/poster-nuhavi-ivf-treatment.jpg",
+      "captionsSrc": "/videos/nuhavi-ivf-treatment.vtt",
+      "description": "A 52-second cinematic 3D medical animation illustrating natural oocyte conception, hormonal ovarian stimulation, ultrasound-guided egg retrieval, and laboratory fertilisation via conventional IVF and ICSI micromanipulation."
+    },
     "diagram": {
       "title": "IVF in brief",
+      "takeaway": "In-vitro fertilization overcomes tubal, male, and ovulatory barriers through controlled laboratory fertilization and blastocyst selection.",
       "steps": [
         {
           "number": "1",
           "title": "Eggs grow",
-          "description": "Medicines help several eggs mature"
+          "description": "Medicines help several eggs mature",
+          "status": "Daily gonadotropin ovarian stimulation",
+          "statusType": "info",
+          "illustrationKey": "what-is-ivf-and-how-does-it-work-step-1"
         },
         {
           "number": "2",
           "title": "Eggs collected",
-          "description": "Retrieved from the ovaries"
+          "description": "Retrieved from the ovaries",
+          "status": "Ultrasound-guided transvaginal oocyte retrieval",
+          "statusType": "warning",
+          "illustrationKey": "what-is-ivf-and-how-does-it-work-step-2"
         },
         {
           "number": "3",
           "title": "Fertilised in lab",
-          "description": "Combined with sperm"
+          "description": "Combined with sperm",
+          "status": "ICSI micro-injection or standard IVF insemination",
+          "statusType": "info",
+          "illustrationKey": "what-is-ivf-and-how-does-it-work-step-3"
         },
         {
           "number": "4",
           "title": "Embryo transferred",
-          "description": "Placed in the uterus"
+          "description": "Placed in the uterus",
+          "status": "Day 5 blastocyst ultrasound-guided embryo transfer",
+          "statusType": "success",
+          "illustrationKey": "what-is-ivf-and-how-does-it-work-step-4"
         }
       ]
     },
@@ -15485,26 +17434,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "An IVF cycle follows a sequence of carefully timed steps. Knowing what happens at each stage helps you plan and feel more in control. A typical fresh cycle takes about four to six weeks from start to pregnancy test.",
     "diagram": {
       "title": "A typical IVF cycle",
+      "takeaway": "Close ultrasound and hormonal monitoring synchronizes follicular maturity with the final hCG/GnRH trigger injection.",
       "steps": [
         {
           "number": "1",
           "title": "Day 1 to 2",
-          "description": "Baseline scan and blood tests Days 2 to 12 Daily hormone injections; monitoring scans 7 About 2 weeks later Pregnancy blood test"
+          "description": "Baseline scan and blood tests Days 2 to 12 Daily hormone injections; monitoring scans 7 About 2 weeks later Pregnancy blood test",
+          "status": "Baseline hormonal profile & antral follicle count",
+          "statusType": "info",
+          "illustrationKey": "step-by-step-ivf-treatment-process-step-1"
         },
         {
           "number": "2",
           "title": "Trigger",
-          "description": "Final injection about 34 to 36 hours before retrieval"
+          "description": "Final injection about 34 to 36 hours before retrieval",
+          "status": "Controlled stimulation injections for 10-12 days",
+          "statusType": "info",
+          "illustrationKey": "step-by-step-ivf-treatment-process-step-2"
         },
         {
           "number": "3",
           "title": "Retrieval",
-          "description": "Eggs collected under sedation 5 Days 1 to 5 Embryos grow in the lab"
+          "description": "Eggs collected under sedation 5 Days 1 to 5 Embryos grow in the lab",
+          "status": "36-hour timed trigger injection for final maturation",
+          "statusType": "warning",
+          "illustrationKey": "step-by-step-ivf-treatment-process-step-3"
         },
         {
           "number": "4",
           "title": "6",
-          "description": "Transfer Embryo placed in the uterus"
+          "description": "Transfer Embryo placed in the uterus",
+          "status": "Oocyte retrieval followed by embryo culture",
+          "statusType": "success",
+          "illustrationKey": "step-by-step-ivf-treatment-process-step-4"
         }
       ]
     },
@@ -15664,26 +17626,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "IUI and IVF are two of the most common fertility treatments. They work very differently and suit different situations. Many couples start with simpler treatments before moving to IVF, but this depends on the cause of infertility.",
     "diagram": {
       "title": "How IUI works",
+      "takeaway": "Intrauterine insemination concentrates motile sperm and delivers them directly into the uterine cavity during natural or mildly stimulated ovulation.",
       "steps": [
         {
           "number": "1",
           "title": "Monitoring",
-          "description": "Follicle growth tracked with scans"
+          "description": "Follicle growth tracked with scans",
+          "status": "Follicular development tracked by serial ultrasound",
+          "statusType": "info",
+          "illustrationKey": "ivf-versus-iui-step-1"
         },
         {
           "number": "2",
           "title": "Trigger",
-          "description": "Ovulation timed with an injection or test"
+          "description": "Ovulation timed with an injection or test",
+          "status": "Ovulation triggered when dominant follicle reaches 18mm",
+          "statusType": "warning",
+          "illustrationKey": "ivf-versus-iui-step-2"
         },
         {
           "number": "3",
           "title": "Sperm washed",
-          "description": "Best sperm concentrated in the lab"
+          "description": "Best sperm concentrated in the lab",
+          "status": "Sperm sample density gradient washing & concentration",
+          "statusType": "info",
+          "illustrationKey": "ivf-versus-iui-step-3"
         },
         {
           "number": "4",
           "title": "Insemination",
-          "description": "Sperm placed in the uterus with a thin catheter"
+          "description": "Sperm placed in the uterus with a thin catheter",
+          "status": "Catheter placement of motile sperm into uterine fundus",
+          "statusType": "success",
+          "illustrationKey": "ivf-versus-iui-step-4"
         }
       ]
     },
@@ -15883,26 +17858,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Egg retrieval, also called oocyte pick-up, is the step in IVF when mature eggs are collected from the ovaries. It is a short, minor procedure, usually done under sedation.",
     "diagram": {
       "title": "Egg retrieval day",
+      "takeaway": "Transvaginal ultrasound-guided aspiration retrieves mature oocytes under light intravenous sedation in under 20 minutes.",
       "steps": [
         {
           "number": "1",
           "title": "Arrive fasting",
-          "description": "About 34 to 36 hours after trigger"
+          "description": "About 34 to 36 hours after trigger",
+          "status": "Fasting arrival 35 hours post trigger shot",
+          "statusType": "info",
+          "illustrationKey": "understanding-egg-retrieval-step-1"
         },
         {
           "number": "2",
           "title": "Sedation",
-          "description": "Light anaesthesia for comfort"
+          "description": "Light anaesthesia for comfort",
+          "status": "Intravenous conscious sedation administered",
+          "statusType": "info",
+          "illustrationKey": "understanding-egg-retrieval-step-2"
         },
         {
           "number": "3",
           "title": "Retrieval",
-          "description": "Needle guided by ultrasound"
+          "description": "Needle guided by ultrasound",
+          "status": "Ultrasound-guided needle aspirates follicular fluid",
+          "statusType": "warning",
+          "illustrationKey": "understanding-egg-retrieval-step-3"
         },
         {
           "number": "4",
           "title": "Recovery",
-          "description": "Rest for 1 to 2 hours; go home"
+          "description": "Rest for 1 to 2 hours; go home",
+          "status": "Embryology lab confirms mature oocytes retrieved",
+          "statusType": "success",
+          "illustrationKey": "understanding-egg-retrieval-step-4"
         }
       ]
     },
@@ -16089,28 +18077,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Embryo transfer is the step in IVF where an embryo is placed into the uterus. It is usually quick, simple and painless, much like a smear test.",
+    "videoExplainer": {
+      "title": "How IVF and Embryo Transfer Work",
+      "duration": "52 seconds",
+      "videoSrc": "/videos/nuhavi-ivf-treatment.mp4",
+      "posterSrc": "/videos/poster-nuhavi-ivf-treatment.jpg",
+      "captionsSrc": "/videos/nuhavi-ivf-treatment.vtt",
+      "description": "A 52-second cinematic 3D medical animation illustrating natural oocyte conception, hormonal ovarian stimulation, ultrasound-guided egg retrieval, and laboratory fertilisation via conventional IVF and ICSI micromanipulation."
+    },
     "diagram": {
       "title": "Embryo transfer",
+      "takeaway": "Catheter placement of a high-grade blastocyst into the vascular endometrial receptive zone is painless and requires no anesthesia.",
       "steps": [
         {
           "number": "1",
           "title": "Embryo chosen",
-          "description": "Best embryo selected by the embryologist"
+          "description": "Best embryo selected by the embryologist",
+          "status": "Embryologist verifies top-grade blastocyst",
+          "statusType": "info",
+          "illustrationKey": "embryo-transfer-explained-step-1"
         },
         {
           "number": "2",
           "title": "Ultrasound guidance",
-          "description": "Abdominal scan shows the uterus"
+          "description": "Abdominal scan shows the uterus",
+          "status": "Abdominal ultrasound ensures full bladder visualization",
+          "statusType": "info",
+          "illustrationKey": "embryo-transfer-explained-step-2"
         },
         {
           "number": "3",
           "title": "Gentle placement",
-          "description": "Thin catheter places the embryo"
+          "description": "Thin catheter places the embryo",
+          "status": "Soft transfer catheter loaded and passed through cervix",
+          "statusType": "warning",
+          "illustrationKey": "embryo-transfer-explained-step-3"
         },
         {
           "number": "4",
           "title": "Rest briefly",
-          "description": "Then resume normal light activity"
+          "description": "Then resume normal light activity",
+          "status": "Blastocyst gently deposited 1.5cm from uterine fundus",
+          "statusType": "success",
+          "illustrationKey": "embryo-transfer-explained-step-4"
         }
       ]
     },
@@ -16265,7 +18274,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Embryo freezing, also called cryopreservation, allows good-quality embryos from an IVF cycle to be stored for future use. It has become a routine and important part of modern IVF.",
-    "diagram": null,
+    "diagram": {
+      "title": "Ultra-Rapid Vitrification & Cryo-Storage Protocol",
+      "takeaway": "Liquid nitrogen vitrification avoids ice crystal formation, achieving >95% embryo survival for future frozen embryo transfer (FET).",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Blastocyst Quality Grading",
+          "description": "Day 5-6 blastocysts evaluated under microscope for inner cell mass & trophectoderm",
+          "status": "Embryological grading",
+          "statusType": "info",
+          "illustrationKey": "embryo-blastocyst-grading"
+        },
+        {
+          "number": "2",
+          "title": "Cryoprotectant Dehydration",
+          "description": "Embryo cells dehydrated in sucrose-cryoprotectant solution to extract water",
+          "status": "Cellular cryoprotection",
+          "statusType": "warning",
+          "illustrationKey": "embryo-cryoprotectant-prep"
+        },
+        {
+          "number": "3",
+          "title": "Flash-Freezing in Liquid Nitrogen",
+          "description": "Instant immersion at -196°C transforms liquid into glass without ice crystals",
+          "status": "Ultra-rapid vitrification",
+          "statusType": "alert",
+          "illustrationKey": "embryo-flash-freezing"
+        },
+        {
+          "number": "4",
+          "title": "Secure Liquid Nitrogen Dewars",
+          "description": "Stored in monitored cryogenic tanks ready for future thaw and transfer",
+          "status": "Indefinite viable preservation",
+          "statusType": "success",
+          "illustrationKey": "embryo-cryo-dewars"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "How does it work?",
@@ -16428,7 +18474,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "IVF is recommended for a range of fertility problems. Sometimes it is the first choice; other times it is used after simpler treatments have not worked. Here are the most common reasons.",
-    "diagram": null,
+    "diagram": {
+      "title": "Clinical Indications for In Vitro Fertilization (IVF)",
+      "takeaway": "IVF directly overcomes mechanical, genetic and severe male-factor barriers to achieve healthy singleton pregnancies.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Tubal Factor Infertility",
+          "description": "Blocked or damaged fallopian tubes prevent sperm from reaching egg naturally",
+          "status": "Mechanical transit barrier",
+          "statusType": "warning",
+          "illustrationKey": "ivf-reason-tubal-factor"
+        },
+        {
+          "number": "2",
+          "title": "Severe Male Factor (Oligozoospermia)",
+          "description": "Low sperm count or poor motility overcome by ICSI micro-injection",
+          "status": "Direct micromanipulation",
+          "statusType": "alert",
+          "illustrationKey": "ivf-reason-male-factor"
+        },
+        {
+          "number": "3",
+          "title": "Endometriosis & Ovarian Scarring",
+          "description": "Pelvic adhesions and inflammatory fluid toxic to natural fertilization bypassed",
+          "status": "Inflammatory environment bypass",
+          "statusType": "danger",
+          "illustrationKey": "ivf-reason-endometriosis"
+        },
+        {
+          "number": "4",
+          "title": "PGT-A Genetic Screening Need",
+          "description": "Preventing chromosomal aneuploidies and inherited genetic disorders",
+          "status": "Genetic embryo selection",
+          "statusType": "success",
+          "illustrationKey": "ivf-reason-pgta-genetics"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "1. Blocked or damaged fallopian tubes",
@@ -16572,7 +18655,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Knowing what IVF actually feels like day to day can make treatment much less daunting. While every person's experience is different, here is what many people go through.",
-    "diagram": null,
+    "diagram": {
+      "title": "The Complete Step-by-Step IVF Treatment Timeline",
+      "takeaway": "From daily hormone injections to ultrasound egg pickup and blastocyst transfer, each stage is monitored with precision.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Controlled Ovarian Stimulation",
+          "description": "Daily FSH/LH injections stimulate multiple follicles to mature simultaneously",
+          "status": "Follicular recruitment phase",
+          "statusType": "info",
+          "illustrationKey": "ivf-timeline-stimulation"
+        },
+        {
+          "number": "2",
+          "title": "Ultrasound-Guided Oocyte Pickup",
+          "description": "Gentle aspiration needle collects follicular fluid under short sedation",
+          "status": "Egg retrieval procedure",
+          "statusType": "warning",
+          "illustrationKey": "ivf-timeline-oocyte-pickup"
+        },
+        {
+          "number": "3",
+          "title": "Laboratory Fertilization & Culture",
+          "description": "ICSI or standard insemination followed by 5 days in tri-gas incubators",
+          "status": "Blastocyst development",
+          "statusType": "alert",
+          "illustrationKey": "ivf-timeline-lab-culture"
+        },
+        {
+          "number": "4",
+          "title": "Soft-Catheter Embryo Transfer",
+          "description": "Top-grade blastocyst placed gently into the uterine cavity under ultrasound",
+          "status": "Uterine embryo transfer",
+          "statusType": "success",
+          "illustrationKey": "ivf-timeline-embryo-transfer"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Injections",
@@ -16784,7 +18904,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Preparing for IVF is about giving yourself the best possible chance of success and feeling ready for the journey ahead. Preparation ideally begins about three months before treatment, as eggs and sperm take that long to mature.",
-    "diagram": null,
+    "diagram": {
+      "title": "Holistic IVF Preparation & Endometrial Priming",
+      "takeaway": "Optimizing body composition, thyroid function, and uterine blood flow prepares the endometrium for successful embryo implantation.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Nutritional Pre-Conception Priming",
+          "description": "CoQ10, methylfolate, vitamin D and Mediterranean anti-inflammatory diet",
+          "status": "Oocyte quality enhancement",
+          "statusType": "info",
+          "illustrationKey": "ivf-prep-nutritional-priming"
+        },
+        {
+          "number": "2",
+          "title": "Endocrine & Thyroid Tuning",
+          "description": "Ensuring TSH <2.5 mIU/L, HbA1c normal and prolactin tightly balanced",
+          "status": "Hormonal micro-environment optimization",
+          "statusType": "warning",
+          "illustrationKey": "ivf-prep-endocrine-tuning"
+        },
+        {
+          "number": "3",
+          "title": "Uterine Lining Doppler Scan",
+          "description": "Verifying trilaminar endometrial pattern and thickness ≥8mm before transfer",
+          "status": "Endometrial receptivity check",
+          "statusType": "alert",
+          "illustrationKey": "ivf-prep-uterine-doppler"
+        },
+        {
+          "number": "4",
+          "title": "Psychological Support & Mindfulness",
+          "description": "Counselling and stress-reduction protocols to lower cortisol spikes",
+          "status": "Emotional resilience & support",
+          "statusType": "success",
+          "illustrationKey": "ivf-prep-psychological-support"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Physical preparation for women",
@@ -17003,26 +19160,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "A bone marrow transplant (BMT) replaces damaged or diseased bone marrow with healthy blood- forming stem cells. Despite its name, it is not surgery. The new cells are given through a drip, much like a blood transfusion.",
     "diagram": {
       "title": "The idea behind a transplant",
+      "takeaway": "Conditioning clears diseased hematopoietic marrow, allowing healthy donor stem cells to establish normal blood production.",
       "steps": [
         {
           "number": "1",
           "title": "Diseased marrow",
-          "description": "Not making healthy blood cells"
+          "description": "Marrow fails or produces malignant abnormal cells",
+          "status": "Hematopoietic dysfunction / leukemia",
+          "statusType": "danger",
+          "illustrationKey": "bmt-step-1"
         },
         {
           "number": "2",
           "title": "Conditioning",
-          "description": "Chemotherapy clears the old marrow"
+          "description": "Chemotherapy & immunotherapy clears old marrow",
+          "status": "Myeloablative preparation clears marrow space",
+          "statusType": "warning",
+          "illustrationKey": "bmt-step-2"
         },
         {
           "number": "3",
           "title": "New stem cells",
-          "description": "Healthy cells given through a drip"
+          "description": "Healthy CD34+ cells given through central drip",
+          "status": "Intravenous infusion of stem cell graft",
+          "statusType": "info",
+          "illustrationKey": "bmt-step-3"
         },
         {
           "number": "4",
           "title": "Engraftment",
-          "description": "New marrow starts making blood"
+          "description": "New marrow takes root and produces healthy blood",
+          "status": "Neutrophil & platelet count recovery",
+          "statusType": "success",
+          "illustrationKey": "bmt-step-4"
         }
       ]
     },
@@ -17174,7 +19344,52 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Bone marrow transplant is recommended for a range of blood cancers and non-cancerous blood disorders. The decision depends on the condition, how it responds to treatment, the patient's fitness and donor availability.",
-    "diagram": null,
+    "videoExplainer": {
+      "title": "How Bone Marrow Transplantation Works",
+      "duration": "69 seconds",
+      "videoSrc": "/videos/nuhavi-bone-marrow-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-bone-marrow-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-bone-marrow-transplant.vtt",
+      "description": "A 69-second cinematic 3D medical animation illustrating bone marrow function, diseased marrow, autologous vs allogeneic stem cell sources, conditioning chemotherapy, stem cell infusion, engraftment, and recovery."
+    },
+    "diagram": {
+      "title": "BMT Clinical Indications: Autologous vs Allogeneic",
+      "takeaway": "Stem cell transplantation replaces diseased or eradicated bone marrow with healthy, blood-producing hematopoietic stem cells.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Hematological Malignancy (Leukaemia / Lymphoma)",
+          "description": "Bone marrow produces cancerous blast cells refractory to standard chemotherapy",
+          "status": "Primary hematologic failure",
+          "statusType": "danger",
+          "illustrationKey": "bmt-need-hematologic-malignancy"
+        },
+        {
+          "number": "2",
+          "title": "Severe Aplastic Anemia / Marrow Failure",
+          "description": "Marrow stops making blood cells; life-threatening infections and bleeding",
+          "status": "Complete bone marrow aplasia",
+          "statusType": "alert",
+          "illustrationKey": "bmt-need-aplastic-anemia"
+        },
+        {
+          "number": "3",
+          "title": "Inherited Disorders (Thalassemia / Sickle Cell)",
+          "description": "Genetic hemoglobin defects cured permanently by healthy donor marrow",
+          "status": "Genetic red cell defect",
+          "statusType": "warning",
+          "illustrationKey": "bmt-need-inherited-disorders"
+        },
+        {
+          "number": "4",
+          "title": "Stem Cell Reconstitution",
+          "description": "Donor hematopoietic stem cells establish lifetime healthy blood factory",
+          "status": "Curative hematopoiesis",
+          "statusType": "success",
+          "illustrationKey": "bmt-need-stem-reconstitution"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Blood cancers",
@@ -17361,26 +19576,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "There are two main types of bone marrow transplant. The key difference is where the stem cells come from: your own body or a donor. Each has its own uses, benefits and risks.",
     "diagram": {
       "title": "Autologous transplant",
+      "takeaway": "Autologous transplantation uses the patient's own cryopreserved stem cells to rescue bone marrow following high-dose myeloablative chemotherapy.",
       "steps": [
         {
           "number": "1",
           "title": "Collect",
-          "description": "Patient's own stem cells collected"
+          "description": "Patient's own stem cells collected",
+          "status": "G-CSF mobilization & peripheral apheresis collection",
+          "statusType": "info",
+          "illustrationKey": "autologous-versus-allogeneic-transplant-step-1"
         },
         {
           "number": "2",
           "title": "Store",
-          "description": "Frozen in the lab"
+          "description": "Frozen in the lab",
+          "status": "Cryopreservation at -196°C in liquid nitrogen",
+          "statusType": "info",
+          "illustrationKey": "autologous-versus-allogeneic-transplant-step-2"
         },
         {
           "number": "3",
           "title": "High-dose therapy",
-          "description": "Chemotherapy given"
+          "description": "Chemotherapy given",
+          "status": "High-dose conditioning chemotherapy clears tumor",
+          "statusType": "warning",
+          "illustrationKey": "autologous-versus-allogeneic-transplant-step-3"
         },
         {
           "number": "4",
           "title": "Return",
-          "description": "Patient's cells infused to rebuild marrow"
+          "description": "Patient's cells infused to rebuild marrow",
+          "status": "Thawed stem cell re-infusion rescues hematopoiesis",
+          "statusType": "success",
+          "illustrationKey": "autologous-versus-allogeneic-transplant-step-4"
         }
       ]
     },
@@ -17607,28 +19835,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Blood-forming stem cells are the \"seed\" cells from which all blood cells grow. In a transplant, these stem cells are collected, sometimes stored, and then given to the patient to rebuild their blood and immune system.",
+    "videoExplainer": {
+      "title": "How Bone Marrow Transplantation Works",
+      "duration": "69 seconds",
+      "videoSrc": "/videos/nuhavi-bone-marrow-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-bone-marrow-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-bone-marrow-transplant.vtt",
+      "description": "A 69-second cinematic 3D medical animation illustrating bone marrow function, diseased marrow, autologous vs allogeneic stem cell sources, conditioning chemotherapy, stem cell infusion, engraftment, and recovery."
+    },
     "diagram": {
       "title": "Peripheral blood stem cell collection",
+      "takeaway": "Continuous-flow apheresis centrifuges peripheral blood to harvest CD34+ hematopoietic stem cells while returning red cells and plasma to the patient.",
       "steps": [
         {
           "number": "1",
           "title": "Mobilisation",
-          "description": "Injections move stem cells into the blood"
+          "description": "Injections move stem cells into the blood",
+          "status": "Daily G-CSF injections push stem cells into blood",
+          "statusType": "info",
+          "illustrationKey": "understanding-stem-cell-transplantation-step-1"
         },
         {
           "number": "2",
           "title": "Apheresis",
-          "description": "Blood passes through a collection machine"
+          "description": "Blood passes through a collection machine",
+          "status": "Bilateral antecubital vein apheresis machine circuit",
+          "statusType": "warning",
+          "illustrationKey": "understanding-stem-cell-transplantation-step-2"
         },
         {
           "number": "3",
           "title": "Collection",
-          "description": "Stem cells separated; rest returned"
+          "description": "Stem cells separated; rest returned",
+          "status": "Laser optical sensor harvests buffy coat stem cells",
+          "statusType": "info",
+          "illustrationKey": "understanding-stem-cell-transplantation-step-3"
         },
         {
           "number": "4",
           "title": "Processing",
-          "description": "Cells counted, stored or infused"
+          "description": "Cells counted, stored or infused",
+          "status": "Laboratory validates CD34+ cell target count (>2x10^6/kg)",
+          "statusType": "success",
+          "illustrationKey": "understanding-stem-cell-transplantation-step-4"
         }
       ]
     },
@@ -17826,26 +20075,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "For an allogeneic transplant, finding the right donor is a crucial step. The donor's tissue type needs to match the patient's as closely as possible to reduce complications.",
     "diagram": {
       "title": "The donor search",
+      "takeaway": "High-resolution 10/10 HLA matching across HLA-A, B, C, DRB1, and DQB1 minimizes graft rejection and graft-versus-host disease.",
       "steps": [
         {
           "number": "1",
           "title": "HLA typing",
-          "description": "Patient's tissue type tested"
+          "description": "Patient's tissue type tested",
+          "status": "Patient HLA molecular typing across 10 loci",
+          "statusType": "info",
+          "illustrationKey": "finding-a-suitable-bone-marrow-donor-step-1"
         },
         {
           "number": "2",
           "title": "Siblings tested",
-          "description": "About 1 in 4 chance of a full match"
+          "description": "About 1 in 4 chance of a full match",
+          "status": "Sibling typing (25% chance of identical 10/10 match)",
+          "statusType": "info",
+          "illustrationKey": "finding-a-suitable-bone-marrow-donor-step-2"
         },
         {
           "number": "3",
           "title": "Family half-match",
-          "description": "Parents, children or siblings considered"
+          "description": "Parents, children or siblings considered",
+          "status": "Haploidentical 5/10 match testing (parent/child)",
+          "statusType": "warning",
+          "illustrationKey": "finding-a-suitable-bone-marrow-donor-step-3"
         },
         {
           "number": "4",
           "title": "Registry search",
-          "description": "Unrelated volunteers worldwide"
+          "description": "Unrelated volunteers worldwide",
+          "status": "International unrelated donor registry query (DKMS/BeTheMatch)",
+          "statusType": "success",
+          "illustrationKey": "finding-a-suitable-bone-marrow-donor-step-4"
         }
       ]
     },
@@ -18014,28 +20276,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A bone marrow transplant is a carefully planned journey that takes several weeks in hospital and several months of recovery. Transplant teams count days in relation to \"Day 0\", the day of stem cell infusion.",
+    "videoExplainer": {
+      "title": "How Bone Marrow Transplantation Works",
+      "duration": "69 seconds",
+      "videoSrc": "/videos/nuhavi-bone-marrow-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-bone-marrow-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-bone-marrow-transplant.vtt",
+      "description": "A 69-second cinematic 3D medical animation illustrating bone marrow function, diseased marrow, autologous vs allogeneic stem cell sources, conditioning chemotherapy, stem cell infusion, engraftment, and recovery."
+    },
     "diagram": {
       "title": "The transplant timeline",
+      "takeaway": "Conditioning chemotherapy prepares the marrow niche, followed by stem cell infusion and critical supportive care until white counts engraft.",
       "steps": [
         {
           "number": "1",
           "title": "Pre-transplant",
-          "description": "Tests, central line, donor collection Day -7 to -1 Conditioning chemotherapy"
+          "description": "Tests, central line, donor collection Day -7 to -1 Conditioning chemotherapy",
+          "status": "Days -7 to -1: Conditioning chemo & protective isolation",
+          "statusType": "warning",
+          "illustrationKey": "what-happens-during-transplantation-step-1"
         },
         {
           "number": "2",
           "title": "Day 0",
-          "description": "Stem cell infusion"
+          "description": "Stem cell infusion",
+          "status": "Day 0: Stem cell infusion through central venous line",
+          "statusType": "info",
+          "illustrationKey": "what-happens-during-transplantation-step-2"
         },
         {
           "number": "3",
           "title": "Days 1 to 21",
-          "description": "Low counts; protective care 5 Engraftment Counts recover"
+          "description": "Low counts; protective care 5 Engraftment Counts recover",
+          "status": "Days +1 to +14: Aplastic phase with broad-spectrum support",
+          "statusType": "alert",
+          "illustrationKey": "what-happens-during-transplantation-step-3"
         },
         {
           "number": "4",
           "title": "6",
-          "description": "Day +100 Key recovery milestone"
+          "description": "Day +100 Key recovery milestone",
+          "status": "Days +14 to +21: Absolute neutrophil count >500 confirms engraftment",
+          "statusType": "success",
+          "illustrationKey": "what-happens-during-transplantation-step-4"
         }
       ]
     },
@@ -18218,26 +20501,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Recovery after a bone marrow transplant is gradual. While blood counts may recover within weeks, the immune system takes months to a year or more to rebuild fully . Careful precautions during this time help prevent complications.",
     "diagram": {
       "title": "Recovery milestones",
+      "takeaway": "Close outpatient monitoring in the first 100 days detects early infections or graft-versus-host disease while donor immunity matures.",
       "steps": [
         {
           "number": "1",
           "title": "Weeks 1 to 4 after discharge",
-          "description": "Frequent clinic visits"
+          "description": "Frequent clinic visits",
+          "status": "Days +14 to +30: Discharge home; twice-weekly lab checks",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-bone-marrow-transplantation-step-1"
         },
         {
           "number": "2",
           "title": "Day +100",
-          "description": "Key milestone; many restrictions eased"
+          "description": "Key milestone; many restrictions eased",
+          "status": "Day +100: Bone marrow biopsy confirms donor chimerism",
+          "statusType": "warning",
+          "illustrationKey": "recovery-after-bone-marrow-transplantation-step-2"
         },
         {
           "number": "3",
           "title": "Months 3 to 12",
-          "description": "Immune system rebuilds"
+          "description": "Immune system rebuilds",
+          "status": "Months 6-12: Immunosuppression taper & T-cell maturation",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-bone-marrow-transplantation-step-3"
         },
         {
           "number": "4",
           "title": "After 1 year",
-          "description": "Re-vaccination; return to routine"
+          "description": "Re-vaccination; return to routine",
+          "status": "Year 1+: Childhood immunization schedule re-administration",
+          "statusType": "success",
+          "illustrationKey": "recovery-after-bone-marrow-transplantation-step-4"
         }
       ]
     },
@@ -18460,7 +20756,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Bone marrow transplant is a powerful treatment, but it carries significant risks because the body's blood and immune systems are temporarily weakened. Transplant teams work hard to prevent, detect and treat complications early.",
-    "diagram": null,
+    "diagram": {
+      "title": "Post-BMT HEPA Isolation & Neutropenic Care Protocol",
+      "takeaway": "Strict positive-pressure HEPA isolation and prophylactic antimicrobials protect vulnerable patients until engraftment occurs.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Absolute Neutropenia Window",
+          "description": "Conditioning wipes out WBC count to zero (ANC <500/µL) for 10-14 days",
+          "status": "Extreme infection vulnerability",
+          "statusType": "danger",
+          "illustrationKey": "bmt-comp-neutropenia-window"
+        },
+        {
+          "number": "2",
+          "title": "Positive-Pressure HEPA Isolation",
+          "description": "Patient resides in laminar-airflow sterile room preventing fungal spore inhalation",
+          "status": "Environmental pathogen barrier",
+          "statusType": "info",
+          "illustrationKey": "bmt-comp-hepa-isolation"
+        },
+        {
+          "number": "3",
+          "title": "Prophylactic Antimicrobial Triad",
+          "description": "Continuous antifungal (posaconazole), antiviral (acyclovir) and antibacterial coverage",
+          "status": "Broad-spectrum infection shield",
+          "statusType": "warning",
+          "illustrationKey": "bmt-comp-antimicrobial-triad"
+        },
+        {
+          "number": "4",
+          "title": "WBC Engraftment & Marrow Recovery",
+          "description": "Donor cells take root; absolute neutrophil count climbs steadily above 1,000",
+          "status": "Immune system re-emergence",
+          "statusType": "success",
+          "illustrationKey": "bmt-comp-engraftment-recovery"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Infections",
@@ -18697,26 +21030,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Graft-versus-host disease (GVHD) is a complication that can occur after an allogeneic (donor) bone marrow transplant. It happens when immune cells from the donor recognise the patient's body as foreign and attack it. It does not occur after autologous transplants.",
     "diagram": {
       "title": "How GVHD happens",
+      "takeaway": "Prophylactic calcineurin inhibitors and early corticosteroid therapy control donor T-cell alloreactivity against recipient tissue.",
       "steps": [
         {
           "number": "1",
           "title": "Donor immune cells",
-          "description": "Arrive with the transplant"
+          "description": "Arrive with the transplant",
+          "status": "Donor T-cells recognize recipient minor histocompatibility antigens",
+          "statusType": "info",
+          "illustrationKey": "understanding-graft-versus-host-disease-step-1"
         },
         {
           "number": "2",
           "title": "Recognise \"foreign\" tissue",
-          "description": "Patient's cells look different"
+          "description": "Patient's cells look different",
+          "status": "Cytokine cascade triggers inflammatory response",
+          "statusType": "warning",
+          "illustrationKey": "understanding-graft-versus-host-disease-step-2"
         },
         {
           "number": "3",
           "title": "Attack",
-          "description": "Skin, gut, liver and other organs affected"
+          "description": "Skin, gut, liver and other organs affected",
+          "status": "Maculopapular rash, elevated bilirubin, or diarrhea appear",
+          "statusType": "danger",
+          "illustrationKey": "understanding-graft-versus-host-disease-step-3"
         },
         {
           "number": "4",
           "title": "Treatment",
-          "description": "Immune-suppressing medicines calm the reaction"
+          "description": "Immune-suppressing medicines calm the reaction",
+          "status": "Prompt systemic corticosteroid therapy restores tolerance",
+          "statusType": "success",
+          "illustrationKey": "understanding-graft-versus-host-disease-step-4"
         }
       ]
     },
@@ -18945,7 +21291,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Many people go on to live full, active lives after a bone marrow transplant. Life after transplant involves gradually returning to normal routines while continuing long-term health care.",
-    "diagram": null,
+    "diagram": {
+      "title": "Long-Term BMT Chimerism & Immune Re-Vaccination Timeline",
+      "takeaway": "Serial donor chimerism testing and full re-vaccination restore normal active life and lifelong disease remission.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Day 30-100: Donor Chimerism Testing",
+          "description": "PCR tests confirm 100% of circulating blood cells belong to the healthy donor",
+          "status": "Complete donor engraftment",
+          "statusType": "info",
+          "illustrationKey": "bmt-life-donor-chimerism"
+        },
+        {
+          "number": "2",
+          "title": "GVHD Surveillance & Steroid Taper",
+          "description": "Monitoring skin, liver and gut; tapering cyclosporine/tacrolimus safely",
+          "status": "Immune tolerance induction",
+          "statusType": "warning",
+          "illustrationKey": "bmt-life-gvhd-surveillance"
+        },
+        {
+          "number": "3",
+          "title": "Year 1: Comprehensive Re-Vaccination",
+          "description": "Re-administering childhood vaccines as the newly built immune system matures",
+          "status": "Immunological memory reconstruction",
+          "statusType": "alert",
+          "illustrationKey": "bmt-life-revaccination"
+        },
+        {
+          "number": "4",
+          "title": "Full Unrestricted Living",
+          "description": "Return to school, professional career, exercise and international travel",
+          "status": "Complete quality of life restoration",
+          "statusType": "success",
+          "illustrationKey": "bmt-life-unrestricted-living"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Long-term follow-up",
@@ -19122,7 +21505,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "Chronic kidney disease (CKD) means the kidneys are gradually losing their ability to filter waste and excess fluid from the blood. It often develops silently over years. Early detection can slow its progress.",
-    "diagram": null,
+    "diagram": {
+      "title": "CKD Nephron Loss Stages & Glomerular Filtration Decline",
+      "takeaway": "Controlling blood pressure and proteinuria in early CKD stages slows eGFR decline and postpones dialysis.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Glomerular Hyperfiltration",
+          "description": "Surviving nephrons work under high pressure, leaking microalbumin in urine",
+          "status": "Early structural kidney damage",
+          "statusType": "warning",
+          "illustrationKey": "ckd-glomerular-hyperfiltration"
+        },
+        {
+          "number": "2",
+          "title": "Fibrotic Nephron Scarring",
+          "description": "Chronic hypertension and hyperglycemia cause glomerulosclerosis and tubular atrophy",
+          "status": "Progressive renal scarring",
+          "statusType": "alert",
+          "illustrationKey": "ckd-fibrotic-scarring"
+        },
+        {
+          "number": "3",
+          "title": "eGFR Decline <15 mL/min (Stage 5)",
+          "description": "Kidneys can no longer clear urea and creatinine; fluid and toxins build up",
+          "status": "End-stage renal disease (ESRD)",
+          "statusType": "danger",
+          "illustrationKey": "ckd-egfr-decline-stage5"
+        },
+        {
+          "number": "4",
+          "title": "Renal Replacement Therapy",
+          "description": "Initiation of maintenance hemodialysis, peritoneal dialysis or pre-emptive transplant",
+          "status": "Life-sustaining renal replacement",
+          "statusType": "success",
+          "illustrationKey": "ckd-renal-replacement"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "What do the kidneys do?",
@@ -19388,7 +21808,52 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A kidney transplant is considered when the kidneys have failed or are close to failing. For many patients, transplantation offers longer life and better quality of life than long-term dialysis.",
-    "diagram": null,
+    "videoExplainer": {
+      "title": "How Kidney Transplantation Works",
+      "duration": "49 seconds",
+      "videoSrc": "/videos/nuhavi-kidney-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-kidney-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-kidney-transplant.vtt",
+      "description": "A 49-second cinematic 3D medical animation illustrating bilateral renal function, chronic kidney failure, living and deceased donor pathways, laparoscopic donor keyhole surgery, and pelvic implantation with microvascular and ureteral anastomoses."
+    },
+    "diagram": {
+      "title": "Pre-Emptive Kidney Transplant Evaluation Timeline",
+      "takeaway": "Receiving a kidney transplant before starting dialysis (pre-emptive) delivers superior long-term graft survival and patient longevity.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "eGFR Reaches 20 mL/min Threshold",
+          "description": "Nephrologist initiates workup before uremic symptoms require emergency dialysis",
+          "status": "Timely transplant referral",
+          "statusType": "info",
+          "illustrationKey": "kt-need-egfr-threshold"
+        },
+        {
+          "number": "2",
+          "title": "Cardiovascular Risk Stratification",
+          "description": "Coronary angiogram or stress echocardiogram confirms heart is fit for surgery",
+          "status": "Cardiac surgical clearance",
+          "statusType": "warning",
+          "illustrationKey": "kt-need-cardiovascular-clearance"
+        },
+        {
+          "number": "3",
+          "title": "Bladder & Vascular Iliac Anatomy",
+          "description": "Ultrasound and CT confirm healthy iliac arteries and unobstructed bladder",
+          "status": "Anatomical recipient site check",
+          "statusType": "alert",
+          "illustrationKey": "kt-need-iliac-anatomy"
+        },
+        {
+          "number": "4",
+          "title": "Pre-Emptive Living Donor Surgery",
+          "description": "Transplant performed prior to dialysis initiation for optimal lifetime outcomes",
+          "status": "Curative pre-emptive grafting",
+          "statusType": "success",
+          "illustrationKey": "kt-need-preemptive-surgery"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "When is it recommended?",
@@ -19576,28 +22041,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A kidney transplant places a healthy kidney from a donor into a person whose kidneys have failed. One healthy kidney can do the work of two. This article explains how the transplant works; see our separate guide on what happens on the day of surgery.",
+    "videoExplainer": {
+      "title": "How Kidney Transplantation Works",
+      "duration": "49 seconds",
+      "videoSrc": "/videos/nuhavi-kidney-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-kidney-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-kidney-transplant.vtt",
+      "description": "A 49-second cinematic 3D medical animation illustrating bilateral renal function, chronic kidney failure, living and deceased donor pathways, laparoscopic donor keyhole surgery, and pelvic implantation with microvascular and ureteral anastomoses."
+    },
     "diagram": {
       "title": "How the new kidney connects",
+      "takeaway": "Microvascular and ureteral anastomoses restore immediate filtration and endocrine renal function.",
       "steps": [
         {
           "number": "1",
           "title": "Placement",
-          "description": "Lower abdomen, right or left side"
+          "description": "Lower abdomen, extraperitoneal iliac fossa",
+          "status": "Right or left iliac fossa preparation",
+          "statusType": "info",
+          "illustrationKey": "kidney-step-1"
         },
         {
           "number": "2",
           "title": "Artery",
-          "description": "Joined to an artery supplying the leg"
+          "description": "Renal artery anastomosed to external iliac artery",
+          "status": "End-to-side arterial vascular anastomosis",
+          "statusType": "warning",
+          "illustrationKey": "kidney-step-2"
         },
         {
           "number": "3",
           "title": "Vein",
-          "description": "Joined to a nearby vein"
+          "description": "Renal vein anastomosed to external iliac vein",
+          "status": "Venous clamp release & immediate reperfusion",
+          "statusType": "warning",
+          "illustrationKey": "kidney-step-3"
         },
         {
           "number": "4",
           "title": "Ureter",
-          "description": "Connected to the bladder; urine flows"
+          "description": "Connected to the bladder; urine flows",
+          "status": "Ureteroneocystostomy with immediate urine flow",
+          "statusType": "success",
+          "illustrationKey": "kidney-step-4"
         }
       ]
     },
@@ -19760,7 +22246,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A donated kidney can come from a living person or from someone who has died. Both can be life- changing. Understanding the differences helps patients and families plan.",
-    "diagram": null,
+    "diagram": {
+      "title": "Living vs Deceased Donor Kidney: Ischemia & Outcomes",
+      "takeaway": "Living donor kidneys have minimal cold ischemia time, functioning instantly on the operating table with double the graft lifespan.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Living Donor: Laparoscopic Harvest",
+          "description": "Donor kidney removed via keyhole laparoscopy with zero damage to vascular pedicle",
+          "status": "Minimally invasive donor nephrectomy",
+          "statusType": "info",
+          "illustrationKey": "kt-donor-laparoscopic-harvest"
+        },
+        {
+          "number": "2",
+          "title": "Cold Ischemia Time Under 1 Hour",
+          "description": "Living graft transferred directly between adjoining OR suites with minimal chill time",
+          "status": "Ultra-low ischemic injury",
+          "statusType": "success",
+          "illustrationKey": "kt-donor-low-ischemia"
+        },
+        {
+          "number": "3",
+          "title": "Deceased Donor: Extended Transit",
+          "description": "Deceased organ transported in ice-box (12-24 hrs), risking delayed graft function",
+          "status": "Extended cold preservation",
+          "statusType": "warning",
+          "illustrationKey": "kt-donor-deceased-transit"
+        },
+        {
+          "number": "4",
+          "title": "Immediate On-Table Urine Output",
+          "description": "Living kidney pinks up and produces golden urine immediately upon vascular unclamping",
+          "status": "Instant graft function",
+          "statusType": "success",
+          "illustrationKey": "kt-donor-instant-urine"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Living donor transplant",
@@ -19951,26 +22474,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Before a kidney transplant, doctors carry out several tests to check whether a donor's kidney is likely to be accepted by the recipient's immune system. This reduces the risk of rejection.",
     "diagram": {
       "title": "Compatibility testing",
+      "takeaway": "ABO blood typing, HLA crossmatching, and donor CT angiography guarantee immunological safety and excellent graft survival.",
       "steps": [
         {
           "number": "1",
           "title": "Blood group",
-          "description": "Checks ABO compatibility"
+          "description": "Checks ABO compatibility",
+          "status": "ABO blood grouping & basic serology match",
+          "statusType": "info",
+          "illustrationKey": "how-is-kidney-donor-compatibility-assessed-step-1"
         },
         {
           "number": "2",
           "title": "HLA typing",
-          "description": "Compares tissue markers"
+          "description": "Compares tissue markers",
+          "status": "HLA molecular typing & Luminex antibody screen",
+          "statusType": "info",
+          "illustrationKey": "how-is-kidney-donor-compatibility-assessed-step-2"
         },
         {
           "number": "3",
           "title": "Antibody screen",
-          "description": "Checks recipient antibodies against donors"
+          "description": "Checks recipient antibodies against donors",
+          "status": "Flow cytometry crossmatch confirms zero pre-formed antibodies",
+          "statusType": "warning",
+          "illustrationKey": "how-is-kidney-donor-compatibility-assessed-step-3"
         },
         {
           "number": "4",
           "title": "Crossmatch",
-          "description": "Final test mixing donor cells with recipient blood"
+          "description": "Final test mixing donor cells with recipient blood",
+          "status": "3D renal CT angiogram assesses vascular anatomy",
+          "statusType": "success",
+          "illustrationKey": "how-is-kidney-donor-compatibility-assessed-step-4"
         }
       ]
     },
@@ -20156,26 +22692,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "Preparing well for a kidney transplant helps surgery go smoothly and supports long-term success. Preparation involves medical tests, lifestyle changes, legal documentation and practical planning.",
     "diagram": {
       "title": "Preparation pathway",
+      "takeaway": "Rigorous clinical, cardiac, and state authorization committee clearance ensures safety for both recipient and living kidney donor.",
       "steps": [
         {
           "number": "1",
           "title": "Medical work-up",
-          "description": "Recipient and donor tests"
+          "description": "Recipient and donor tests",
+          "status": "Cardiopulmonary stress testing & infection clearance",
+          "statusType": "info",
+          "illustrationKey": "preparing-for-kidney-transplantation-step-1"
         },
         {
           "number": "2",
           "title": "Fitness and vaccines",
-          "description": "Infections treated; vaccines updated"
+          "description": "Infections treated; vaccines updated",
+          "status": "Living donor voluntary counseling & kidney health check",
+          "statusType": "info",
+          "illustrationKey": "preparing-for-kidney-transplantation-step-2"
         },
         {
           "number": "3",
           "title": "Legal approval",
-          "description": "Documents and committee clearance"
+          "description": "Documents and committee clearance",
+          "status": "Statutory authorization committee legal clearance",
+          "statusType": "warning",
+          "illustrationKey": "preparing-for-kidney-transplantation-step-3"
         },
         {
           "number": "4",
           "title": "Surgery scheduled",
-          "description": "Admission planned"
+          "description": "Admission planned",
+          "status": "Pre-transplant admission & final crossmatch re-check",
+          "statusType": "success",
+          "illustrationKey": "preparing-for-kidney-transplantation-step-4"
         }
       ]
     },
@@ -20393,28 +22942,49 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "For living donor transplants, the donor and recipient usually have surgery on the same day, often in adjoining operating theatres. Here is what typically happens.",
+    "videoExplainer": {
+      "title": "How Kidney Transplantation Works",
+      "duration": "49 seconds",
+      "videoSrc": "/videos/nuhavi-kidney-transplant.mp4",
+      "posterSrc": "/videos/poster-nuhavi-kidney-transplant.jpg",
+      "captionsSrc": "/videos/nuhavi-kidney-transplant.vtt",
+      "description": "A 49-second cinematic 3D medical animation illustrating bilateral renal function, chronic kidney failure, living and deceased donor pathways, laparoscopic donor keyhole surgery, and pelvic implantation with microvascular and ureteral anastomoses."
+    },
     "diagram": {
       "title": "Surgery day",
+      "takeaway": "Laparoscopic donor nephrectomy followed by vascular anastomosis in the recipient extraperitoneal iliac fossa restores immediate urine output.",
       "steps": [
         {
           "number": "1",
           "title": "Admission",
-          "description": "Final checks and crossmatch"
+          "description": "Final checks and crossmatch",
+          "status": "Donor keyhole laparoscopic nephrectomy (3-4 hours)",
+          "statusType": "info",
+          "illustrationKey": "what-happens-during-kidney-transplant-surgery-step-1"
         },
         {
           "number": "2",
           "title": "Donor surgery",
-          "description": "Keyhole removal of one kidney"
+          "description": "Keyhole removal of one kidney",
+          "status": "Cold preservation flush with Custodiol solution",
+          "statusType": "info",
+          "illustrationKey": "what-happens-during-kidney-transplant-surgery-step-2"
         },
         {
           "number": "3",
           "title": "Recipient surgery",
-          "description": "New kidney connected"
+          "description": "New kidney connected",
+          "status": "Recipient iliac artery & vein vascular anastomoses",
+          "statusType": "warning",
+          "illustrationKey": "what-happens-during-kidney-transplant-surgery-step-3"
         },
         {
           "number": "4",
           "title": "Recovery",
-          "description": "Close monitoring in the transplant unit"
+          "description": "Close monitoring in the transplant unit",
+          "status": "Immediate reperfusion with brisk intraoperative urine production",
+          "statusType": "success",
+          "illustrationKey": "what-happens-during-kidney-transplant-surgery-step-4"
         }
       ]
     },
@@ -20651,26 +23221,39 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "overview": "The first three months after a kidney transplant are the most important for recovery. This is when the risk of rejection and infection is highest and medicines are adjusted most often.",
     "diagram": {
       "title": "Recovery timeline",
+      "takeaway": "Strict compliance with immunosuppressive medications and hydration protects the new allograft and prevents rejection episodes.",
       "steps": [
         {
           "number": "1",
           "title": "Week 1",
-          "description": "Hospital monitoring; walking starts"
+          "description": "Hospital monitoring; walking starts",
+          "status": "Days 1-3: Surgical ICU fluid balance & daily creatinine",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-kidney-transplantation-step-1"
         },
         {
           "number": "2",
           "title": "Weeks 2 to 6",
-          "description": "Frequent blood tests; stent removal"
+          "description": "Frequent blood tests; stent removal",
+          "status": "Days 4-7: Ward mobilization & immunosuppressive education",
+          "statusType": "info",
+          "illustrationKey": "recovery-after-kidney-transplantation-step-2"
         },
         {
           "number": "3",
           "title": "Months 2 to 3",
-          "description": "Medicines adjusted; visits reduce"
+          "description": "Medicines adjusted; visits reduce",
+          "status": "Weeks 2-6: Outpatient labs twice weekly & stent removal",
+          "statusType": "warning",
+          "illustrationKey": "recovery-after-kidney-transplantation-step-3"
         },
         {
           "number": "4",
           "title": "After 3 months",
-          "description": "Return to most normal activities"
+          "description": "Return to most normal activities",
+          "status": "Month 3+: Normal diet, work resumption & stable renal function",
+          "statusType": "success",
+          "illustrationKey": "recovery-after-kidney-transplantation-step-4"
         }
       ]
     },
@@ -20928,7 +23511,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "After a transplant, the body's immune system sees the new organ as foreign and tries to attack it. Immunosuppressant, or anti-rejection, medicines lower the immune response to protect the new organ. They must be taken for as long as the transplant works.",
-    "diagram": null,
+    "diagram": {
+      "title": "Triple-Drug Immunosuppression Mechanism & Target Levels",
+      "takeaway": "Combining calcineurin inhibitors, antimetabolites, and steroids prevents T-cell mediated and antibody-mediated allograft rejection.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Tacrolimus Calcineurin Blockade",
+          "description": "Inhibits calcineurin phosphatase, preventing IL-2 transcription and T-cell cloning",
+          "status": "Primary T-cell suppression",
+          "statusType": "info",
+          "illustrationKey": "kt-immuno-tacrolimus-block"
+        },
+        {
+          "number": "2",
+          "title": "Mycophenolate (MMF) DNA Inhibition",
+          "description": "Blocks inosine monophosphate dehydrogenase, arresting lymphocyte proliferation",
+          "status": "Antimetabolite cell division arrest",
+          "statusType": "warning",
+          "illustrationKey": "kt-immuno-mmf-inhibition"
+        },
+        {
+          "number": "3",
+          "title": "Low-Dose Prednisolone Anti-Inflammation",
+          "description": "Suppresses inflammatory cytokines and cell-mediated immune attacks",
+          "status": "Steroid baseline coverage",
+          "statusType": "alert",
+          "illustrationKey": "kt-immuno-prednisolone-cover"
+        },
+        {
+          "number": "4",
+          "title": "Therapeutic Drug Monitoring (Trough Levels)",
+          "description": "Precise blood testing prevents toxicity while guaranteeing rejection protection",
+          "status": "Optimal therapeutic window",
+          "statusType": "success",
+          "illustrationKey": "kt-immuno-drug-monitoring"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "How do they work?",
@@ -21153,7 +23773,44 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     "reviewDate": "pending",
     "draftStatus": "DRAFT — For Specialist Review",
     "overview": "A successful kidney transplant can give people the freedom to work, travel, exercise and enjoy family life without dialysis. Protecting the new kidney for the long term depends on daily habits and regular care.",
-    "diagram": null,
+    "diagram": {
+      "title": "Post-Transplant Recovery, Hydration & Serum Creatinine Tracking",
+      "takeaway": "Maintaining 3 liters of daily hydration and strictly monitoring morning trough levels protect allograft longevity for decades.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Daily Serum Creatinine Baseline",
+          "description": "Morning blood tests confirm stable creatinine between 0.9 and 1.3 mg/dL",
+          "status": "Graft clearance stability",
+          "statusType": "info",
+          "illustrationKey": "kt-life-creatinine-baseline"
+        },
+        {
+          "number": "2",
+          "title": "Strict 3-Litre Daily Hydration",
+          "description": "High fluid intake keeps donor kidney well-perfused and prevents crystallization",
+          "status": "Renal perfusion optimization",
+          "statusType": "success",
+          "illustrationKey": "kt-life-hydration-target"
+        },
+        {
+          "number": "3",
+          "title": "Infection Vigilance & BK Virus Screen",
+          "description": "Regular PCR checks screen for cytomegalovirus (CMV) and BK nephropathy",
+          "status": "Viral nephropathy screening",
+          "statusType": "warning",
+          "illustrationKey": "kt-life-bk-virus-screen"
+        },
+        {
+          "number": "4",
+          "title": "Active Professional Life Resumption",
+          "description": "Patients return to full-time career, sports and family life free from dialysis",
+          "status": "Complete life revitalisation",
+          "statusType": "success",
+          "illustrationKey": "kt-life-active-resumption"
+        }
+      ]
+    },
     "sections": [
       {
         "heading": "Long-term follow-up",
@@ -21362,6 +24019,7106 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       "What is the expected recovery timeline before I can safely travel?",
       "What follow-up tests or rehabilitation will I need once I return home?",
       "Who will be my primary point of contact during and after treatment?"
+    ]
+  },
+  {
+    "id": "art-106",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "living-donor-versus-deceased-donor-liver-transplantation",
+    "title": "Living Donor Versus Deceased Donor Liver Transplantation",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on living donor versus deceased donor liver transplantation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Living vs Deceased Donor Liver Grafting & Regeneration",
+      "takeaway": "Living donor liver transplantation (LDLT) utilizes a healthy right hepatic lobe that regenerates to full functional volume within 6-8 weeks.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "3D CT Hepatic Volumetry",
+          "description": "Precise volumetric analysis ensures remaining donor liver remnant is >30-35%",
+          "status": "Donor safety volumetry",
+          "statusType": "info",
+          "illustrationKey": "liver-volumetry-analysis"
+        },
+        {
+          "number": "2",
+          "title": "Right Lobe Hepatectomy (Couinaud V-VIII)",
+          "description": "Meticulous anatomical parenchymal transection with CUSA ultrasonic aspirator",
+          "status": "Donor partial resection",
+          "statusType": "warning",
+          "illustrationKey": "liver-right-lobe-resection"
+        },
+        {
+          "number": "3",
+          "title": "Microvascular Anastomoses",
+          "description": "Hepatic vein, portal vein and hepatic artery microsurgically reconnected in recipient",
+          "status": "Vascular revascularization",
+          "statusType": "alert",
+          "illustrationKey": "liver-microvascular-anastomosis"
+        },
+        {
+          "number": "4",
+          "title": "Rapid 6-Week Hypertrophic Regeneration",
+          "description": "Both donor and recipient liver lobes double in size, restoring complete normal volume",
+          "status": "Complete functional regeneration",
+          "statusType": "success",
+          "illustrationKey": "liver-hypertrophic-regeneration"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding living donor versus deceased donor liver transplantation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding living donor versus deceased donor liver transplantation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for living donor versus deceased donor liver transplantation?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Living Donor Versus Deceased Donor Liver Transplantation",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-107",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "who-needs-a-liver-transplant",
+    "title": "Who Needs a Liver Transplant? Understanding End-Stage Liver Disease",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on who needs a liver transplant? understanding end-stage liver disease, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "End-Stage Liver Disease (ESLD) & MELD Score Prioritization",
+      "takeaway": "The MELD score calculates 90-day mortality risk based on bilirubin, INR, and creatinine, directing donor liver allocation to those in greatest need.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Decompensated Cirrhosis Onset",
+          "description": "Ascites, jaundice, coagulopathy and hepatic encephalopathy develop",
+          "status": "Hepatic functional failure",
+          "statusType": "warning",
+          "illustrationKey": "liver-decompensated-cirrhosis"
+        },
+        {
+          "number": "2",
+          "title": "MELD-Na Score Calculation",
+          "description": "Formula incorporates bilirubin, creatinine, INR and serum sodium",
+          "status": "Objective mortality risk scoring",
+          "statusType": "alert",
+          "illustrationKey": "liver-meld-calculation"
+        },
+        {
+          "number": "3",
+          "title": "Hepatocellular Carcinoma (HCC) Milan Criteria",
+          "description": "Single tumour ≤5cm or up to 3 tumours ≤3cm qualify for curative transplant",
+          "status": "Oncological eligibility staging",
+          "statusType": "info",
+          "illustrationKey": "liver-hcc-milan-criteria"
+        },
+        {
+          "number": "4",
+          "title": "Active Transplant Waitlisting / LDLT",
+          "description": "Priority placement on national organ registry or scheduled living donor transplant",
+          "status": "Approved surgical candidate",
+          "statusType": "success",
+          "illustrationKey": "liver-waitlist-ldlt"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding who needs a liver transplant? understanding end-stage liver disease is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding who needs a liver transplant? understanding end-stage liver disease is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for who needs a liver transplant? understanding end-stage liver disease?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Who Needs a Liver Transplant? Understanding End-Stage Liver Disease",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-108",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "liver-donor-evaluation",
+    "title": "The Liver Donor Evaluation: Testing, Safety and Recovery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on the liver donor evaluation: testing, safety and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Living Liver Donor Safety & Three-Phase Evaluation Protocol",
+      "takeaway": "Rigorous multi-phase donor screening prioritizes donor safety above all else, ensuring zero long-term impact on donor health.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Phase 1: Blood & Tissue Compatibility",
+          "description": "ABO blood grouping, liver function tests, viral hepatitis panel and cardiac clearance",
+          "status": "Initial biological compatibility",
+          "statusType": "info",
+          "illustrationKey": "donor-phase1-testing"
+        },
+        {
+          "number": "2",
+          "title": "Phase 2: High-Resolution CT & MRCP Angiography",
+          "description": "Detailed mapping of hepatic artery branches, portal veins and biliary tree anatomy",
+          "status": "Vascular & biliary roadmapping",
+          "statusType": "warning",
+          "illustrationKey": "donor-phase2-mrcp"
+        },
+        {
+          "number": "3",
+          "title": "Phase 3: Liver Biopsy & Independent Committee",
+          "description": "Confirming <5% steatosis (fat) and independent legal authorization clearance",
+          "status": "Histological & ethical authorization",
+          "statusType": "alert",
+          "illustrationKey": "donor-phase3-biopsy"
+        },
+        {
+          "number": "4",
+          "title": "Surgery Scheduling & Post-Op Recovery",
+          "description": "Smooth partial hepatectomy with expected return to normal work within 4-6 weeks",
+          "status": "Approved living liver donor",
+          "statusType": "success",
+          "illustrationKey": "donor-approved-scheduling"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding the liver donor evaluation: testing, safety and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding the liver donor evaluation: testing, safety and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for the liver donor evaluation: testing, safety and recovery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining The Liver Donor Evaluation: Testing, Safety and Recovery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-109",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "what-happens-during-liver-transplant-surgery",
+    "title": "What Happens During Liver Transplant Surgery?",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on what happens during liver transplant surgery?, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Liver Transplant Intraoperative Stages: Explant to Reperfusion",
+      "takeaway": "Total diseased hepatectomy followed by piggyback IVC preservation and precise vascular anastomoses ensures immediate organ viability.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Diseased Liver Explant (Total Hepatectomy)",
+          "description": "Cirrhotic liver dissected and mobilized off inferior vena cava and diaphragm",
+          "status": "Diseased organ excision",
+          "statusType": "danger",
+          "illustrationKey": "liver-op-diseased-explant"
+        },
+        {
+          "number": "2",
+          "title": "Anhepatic Phase & Piggyback IVC Clamp",
+          "description": "Recipient inferior vena cava is clamped while maintaining hemodynamic venous return",
+          "status": "Hemodynamic stability maintenance",
+          "statusType": "warning",
+          "illustrationKey": "liver-op-anhepatic-piggyback"
+        },
+        {
+          "number": "3",
+          "title": "Portal Vein & Hepatic Artery Reconnection",
+          "description": "Microvascular suturing restores arterial and venous inflow; liver turns bright pink",
+          "status": "Allograft vascular reperfusion",
+          "statusType": "alert",
+          "illustrationKey": "liver-op-reperfusion-vascular"
+        },
+        {
+          "number": "4",
+          "title": "Duct-to-Duct Biliary Reconstruction",
+          "description": "Donor bile duct meticulously sutured to recipient common bile duct over stent",
+          "status": "Biliary drainage restoration",
+          "statusType": "success",
+          "illustrationKey": "liver-op-biliary-reconstruction"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding what happens during liver transplant surgery? is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding what happens during liver transplant surgery? is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for what happens during liver transplant surgery??",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining What Happens During Liver Transplant Surgery?",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-110",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "pediatric-liver-transplantation",
+    "title": "Pediatric Liver Transplantation: Care and Outcomes",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on pediatric liver transplantation: care and outcomes, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Pediatric Liver Transplant: Biliary Atresia & Reduced Grafts",
+      "takeaway": "Reduced-size or split left-lateral segment grafts from parent donors restore life and normal physical development in infants with biliary atresia.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Biliary Atresia & Kasai Failure",
+          "description": "Obliterated bile ducts cause progressive neonatal biliary cirrhosis",
+          "status": "Pediatric cholestatic failure",
+          "statusType": "warning",
+          "illustrationKey": "peds-biliary-atresia"
+        },
+        {
+          "number": "2",
+          "title": "Left Lateral Segment (Couinaud II & III) Graft",
+          "description": "Small, tailored liver segment harvested from adult parent donor",
+          "status": "Size-matched segmental graft",
+          "statusType": "info",
+          "illustrationKey": "peds-left-lateral-graft"
+        },
+        {
+          "number": "3",
+          "title": "Microvascular Anastomosis Under Loupes",
+          "description": "Reconnecting delicate 2mm infant hepatic arteries using 9-0 micro-sutures",
+          "status": "Microsurgical arterial anastomosis",
+          "statusType": "alert",
+          "illustrationKey": "peds-microvascular-anastomosis"
+        },
+        {
+          "number": "4",
+          "title": "Roux-en-Y Hepaticojejunostomy",
+          "description": "Donor bile duct connected directly to a loop of small intestine",
+          "status": "Intestinal biliary drainage",
+          "statusType": "success",
+          "illustrationKey": "peds-roux-en-y-drainage"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding pediatric liver transplantation: care and outcomes is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding pediatric liver transplantation: care and outcomes is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for pediatric liver transplantation: care and outcomes?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Pediatric Liver Transplantation: Care and Outcomes",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-111",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "life-after-liver-transplantation",
+    "title": "Life After Liver Transplantation: Recovery and Long-Term Care",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on life after liver transplantation: recovery and long-term care, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Liver Transplant Recovery Milestones: ICU to Long-Term Health",
+      "takeaway": "Monitoring liver enzymes and compliance with immunosuppression allows liver transplant recipients to lead fully active, unrestricted lives.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "ICU Extubation & Biliary Drain Monitoring",
+          "description": "Breathing tube removed on Day 1; golden-brown bile output confirms graft function",
+          "status": "Immediate post-operative stability",
+          "statusType": "info",
+          "illustrationKey": "liver-rec-icu-extubation"
+        },
+        {
+          "number": "2",
+          "title": "Step-Down Ward & Oral Nutrition",
+          "description": "Transitioning to solid food, walking the corridors and oral medication education",
+          "status": "Ward mobilization & education",
+          "statusType": "warning",
+          "illustrationKey": "liver-rec-ward-nutrition"
+        },
+        {
+          "number": "3",
+          "title": "Trough Tacrolimus & LFT Stabilization",
+          "description": "Serial monitoring of AST, ALT, Bilirubin and therapeutic immunosuppressant levels",
+          "status": "Targeted biochemical stability",
+          "statusType": "alert",
+          "illustrationKey": "liver-rec-lft-stabilization"
+        },
+        {
+          "number": "4",
+          "title": "Return to Sports & Professional Career",
+          "description": "At month 3-6, patients return to full athletic activities and normal employment",
+          "status": "Long-term vibrant health",
+          "statusType": "success",
+          "illustrationKey": "liver-rec-career-return"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding life after liver transplantation: recovery and long-term care is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding life after liver transplantation: recovery and long-term care is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for life after liver transplantation: recovery and long-term care?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Life After Liver Transplantation: Recovery and Long-Term Care",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-112",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "immunosuppressive-therapy-after-liver-transplant",
+    "title": "Understanding Immunosuppressive Therapy After Liver Transplant",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on understanding immunosuppressive therapy after liver transplant, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Post-Liver Transplant Immunosuppression & Rejection Prevention",
+      "takeaway": "The liver is the most immunotolerant solid organ, allowing gradual tapering of immunosuppressants to low maintenance levels.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Calcineurin Inhibitors (Tacrolimus Base)",
+          "description": "Tacrolimus inhibits T-cell interleukin-2 production to prevent acute rejection",
+          "status": "Primary anti-rejection mainstay",
+          "statusType": "info",
+          "illustrationKey": "liver-immuno-tacrolimus-base"
+        },
+        {
+          "number": "2",
+          "title": "Adjuvant Mycophenolate Mofetil (MMF)",
+          "description": "Blocks purine synthesis, allowing lower tacrolimus doses to protect kidneys",
+          "status": "Renal-sparing adjuvant",
+          "statusType": "warning",
+          "illustrationKey": "liver-immuno-mmf-adjuvant"
+        },
+        {
+          "number": "3",
+          "title": "Steroid Weaning at 3 Months",
+          "description": "Prednisolone tapered off completely within 90 days to avoid long-term side effects",
+          "status": "Steroid-free protocol transition",
+          "statusType": "alert",
+          "illustrationKey": "liver-immuno-steroid-wean"
+        },
+        {
+          "number": "4",
+          "title": "Low-Dose Lifetime Monotherapy",
+          "description": "Patients maintain stable graft function on minimal single-agent immunosuppression",
+          "status": "Long-term allograft tolerance",
+          "statusType": "success",
+          "illustrationKey": "liver-immuno-lifetime-mono"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding understanding immunosuppressive therapy after liver transplant is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding understanding immunosuppressive therapy after liver transplant is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for understanding immunosuppressive therapy after liver transplant?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Understanding Immunosuppressive Therapy After Liver Transplant",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-113",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "managing-liver-cirrhosis",
+    "title": "Managing Liver Cirrhosis: Medical Therapy to Transplant Evaluation",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on managing liver cirrhosis: medical therapy to transplant evaluation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Liver Cirrhosis Medical Stabilization & Complication Prevention",
+      "takeaway": "Aggressive medical management of portal hypertension and ascites stabilizes liver cirrhosis and delays disease progression.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Portal Pressure Reduction (Beta-Blockers)",
+          "description": "Carvedilol or propranolol lowers portal venous pressure to prevent variceal bleeding",
+          "status": "Variceal hemorrhage prevention",
+          "statusType": "info",
+          "illustrationKey": "cirrhosis-beta-blockers"
+        },
+        {
+          "number": "2",
+          "title": "Ascites Control (Spironolactone & Furosemide)",
+          "description": "Dual diuretic therapy and salt restriction prevent abdominal fluid buildup",
+          "status": "Fluid balance management",
+          "statusType": "warning",
+          "illustrationKey": "cirrhosis-diuretic-ascites"
+        },
+        {
+          "number": "3",
+          "title": "Encephalopathy Prevention (Lactulose / Rifaximin)",
+          "description": "Trapping ammonia in the colon protects cognitive clarity and brain function",
+          "status": "Neuro-toxin clearance",
+          "statusType": "alert",
+          "illustrationKey": "cirrhosis-lactulose-ammonia"
+        },
+        {
+          "number": "4",
+          "title": "Biannual Ultrasound & AFP HCC Surveillance",
+          "description": "Every 6 months to detect any early liver nodule at a curable microscopic stage",
+          "status": "Malignancy surveillance protocol",
+          "statusType": "success",
+          "illustrationKey": "cirrhosis-afp-surveillance"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding managing liver cirrhosis: medical therapy to transplant evaluation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding managing liver cirrhosis: medical therapy to transplant evaluation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for managing liver cirrhosis: medical therapy to transplant evaluation?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Managing Liver Cirrhosis: Medical Therapy to Transplant Evaluation",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-114",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "nutrition-diet-liver-surgery",
+    "title": "Nutrition and Diet Before and After Liver Surgery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on nutrition and diet before and after liver surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Pre- & Post-Operative Nutritional Protocol for Liver Disease",
+      "takeaway": "High-protein, branched-chain amino acid (BCAA) nutrition reverses muscle wasting and accelerates liver regeneration after surgery.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Sarcopenia & Muscle Wasting Assessment",
+          "description": "Bioimpedance and handgrip dynamometry quantify protein-calorie malnutrition",
+          "status": "Nutritional status staging",
+          "statusType": "warning",
+          "illustrationKey": "liver-nutr-sarcopenia-eval"
+        },
+        {
+          "number": "2",
+          "title": "High-Protein Late Evening Snack (LES)",
+          "description": "A 200-calorie complex carb & protein bedtime snack prevents overnight muscle breakdown",
+          "status": "Nocturnal catabolism prevention",
+          "statusType": "info",
+          "illustrationKey": "liver-nutr-late-evening-snack"
+        },
+        {
+          "number": "3",
+          "title": "BCAA Supplementation (Leucine / Isoleucine)",
+          "description": "Branched-chain amino acids support hepatic protein synthesis without raising ammonia",
+          "status": "Targeted metabolic fuel",
+          "statusType": "alert",
+          "illustrationKey": "liver-nutr-bcaa-supplements"
+        },
+        {
+          "number": "4",
+          "title": "Post-Surgery Anabolic Recovery Diet",
+          "description": "1.2-1.5g protein/kg body weight powers rapid hepatic cellular regeneration",
+          "status": "Accelerated tissue regeneration",
+          "statusType": "success",
+          "illustrationKey": "liver-nutr-anabolic-recovery"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding nutrition and diet before and after liver surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding nutrition and diet before and after liver surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for nutrition and diet before and after liver surgery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Nutrition and Diet Before and After Liver Surgery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-115",
+    "specialtySlug": "liver-transplant",
+    "specialtyTitle": "Liver Transplant",
+    "slug": "returning-home-after-liver-transplantation",
+    "title": "Returning Home After Liver Transplantation: Precautions and Follow-Up",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on returning home after liver transplantation: precautions and follow-up, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Returning Home: Precautions, Hygiene & Infection Shield",
+      "takeaway": "Structured home hygiene, sun protection, and prompt reporting of fever ensure smooth, worry-free long-term transplant success.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Safe Home Environment Setup",
+          "description": "Clean living quarters, avoidance of indoor molds, dust and unpasteurized foods",
+          "status": "Sterile recovery perimeter",
+          "statusType": "info",
+          "illustrationKey": "home-safe-environment"
+        },
+        {
+          "number": "2",
+          "title": "Strict Medication Timing & Pillboxes",
+          "description": "Taking immunosuppressants exactly 12 hours apart without missed doses",
+          "status": "Medication adherence discipline",
+          "statusType": "warning",
+          "illustrationKey": "home-medication-timing"
+        },
+        {
+          "number": "3",
+          "title": "Daily Vital Signs & Temperature Log",
+          "description": "Recording temperature, blood pressure and weight every morning and evening",
+          "status": "Early warning surveillance",
+          "statusType": "alert",
+          "illustrationKey": "home-daily-vital-logs"
+        },
+        {
+          "number": "4",
+          "title": "Tele-Consultation & Local Lab Link",
+          "description": "Periodic blood reports reviewed by transplant hepatologist via telemedicine",
+          "status": "Seamless continuity of care",
+          "statusType": "success",
+          "illustrationKey": "home-teleconsult-monitoring"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding returning home after liver transplantation: precautions and follow-up is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding returning home after liver transplantation: precautions and follow-up is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for returning home after liver transplantation: precautions and follow-up?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Returning Home After Liver Transplantation: Precautions and Follow-Up",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-116",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "all-on-4-and-all-on-6-dental-implants-explained",
+    "title": "All-on-4 and All-on-6 Dental Implants Explained",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on all-on-4 and all-on-6 dental implants explained, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "All-on-4 / All-on-6 Immediate Loading Implant Protocol",
+      "takeaway": "Tilting posterior implants at 45° engages dense cortical bone, avoiding sinus grafts and enabling immediate same-day fixed teeth.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "3D CBCT Virtual Implant Planning",
+          "description": "Cone-beam CT maps alveolar bone density and pinpoints inferior alveolar nerve",
+          "status": "Virtual surgical simulation",
+          "statusType": "info",
+          "illustrationKey": "allon4-cbct-planning"
+        },
+        {
+          "number": "2",
+          "title": "Strategic Angled Posterior Implants",
+          "description": "Two posterior implants tilted at 45° bypass maxillary sinuses and mental nerve",
+          "status": "Maximal cortical bone anchorage",
+          "statusType": "warning",
+          "illustrationKey": "allon4-angled-implants"
+        },
+        {
+          "number": "3",
+          "title": "Multi-Unit Abutment Connection",
+          "description": "Angled abutments correct divergence to create a parallel prosthetic path",
+          "status": "Prosthetic alignment achieved",
+          "statusType": "alert",
+          "illustrationKey": "allon4-multi-unit-abutments"
+        },
+        {
+          "number": "4",
+          "title": "Immediate Fixed Acrylic/Zirconia Bridge",
+          "description": "Screw-retained complete arch bridge attached within 24 hours of surgery",
+          "status": "Immediate smile & function",
+          "statusType": "success",
+          "illustrationKey": "allon4-fixed-bridge-loading"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding all-on-4 and all-on-6 dental implants explained is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding all-on-4 and all-on-6 dental implants explained is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for all-on-4 and all-on-6 dental implants explained?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining All-on-4 and All-on-6 Dental Implants Explained",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-117",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "full-mouth-dental-rehabilitation",
+    "title": "Full Mouth Dental Rehabilitation: Procedure and Timeline",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on full mouth dental rehabilitation: procedure and timeline, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Full Mouth Dental Rehabilitation: Wax-Up to Zirconia Arch",
+      "takeaway": "Rebuilding lost vertical dimension of occlusion restores balanced chewing mechanics and youthful facial aesthetics.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Facebow & Centric Occlusion Analysis",
+          "description": "Diagnostic models mounted on semi-adjustable articulator map bite collapse",
+          "status": "Biomechanic occlusal mapping",
+          "statusType": "info",
+          "illustrationKey": "full-mouth-facebow-analysis"
+        },
+        {
+          "number": "2",
+          "title": "Diagnostic Wax-Up & Mock-Up Trial",
+          "description": "Previewing new tooth shape, length and vertical dimension directly in the mouth",
+          "status": "Aesthetic & phonetic verification",
+          "statusType": "warning",
+          "illustrationKey": "full-mouth-waxup-mockup"
+        },
+        {
+          "number": "3",
+          "title": "Full Arch Implant & Core Preparations",
+          "description": "Precision root canal therapies, crown preparations and implant fixtures placed",
+          "status": "Comprehensive foundational prep",
+          "statusType": "alert",
+          "illustrationKey": "full-mouth-core-preparations"
+        },
+        {
+          "number": "4",
+          "title": "Final Monolithic Zirconia Delivery",
+          "description": "CAD/CAM milled multilayer zirconia arches cemented with perfect occlusion",
+          "status": "Lifetime aesthetic mastication",
+          "statusType": "success",
+          "illustrationKey": "full-mouth-zirconia-delivery"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding full mouth dental rehabilitation: procedure and timeline is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding full mouth dental rehabilitation: procedure and timeline is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for full mouth dental rehabilitation: procedure and timeline?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Full Mouth Dental Rehabilitation: Procedure and Timeline",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-118",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "zygomatic-implants-explained",
+    "title": "Zygomatic Implants for Severe Upper Jaw Bone Loss",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on zygomatic implants for severe upper jaw bone loss, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Zygomatic Implants for Severe Maxillary Bone Loss",
+      "takeaway": "Anchoring long implants directly into dense cheekbones (zygoma) provides solid fixed teeth without needing massive bone grafts.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Severe Maxillary Alveolar Atrophy",
+          "description": "Extensive upper jaw bone loss leaves zero ridge for conventional implants",
+          "status": "Extreme maxillary resorption",
+          "statusType": "danger",
+          "illustrationKey": "zygoma-alveolar-atrophy"
+        },
+        {
+          "number": "2",
+          "title": "Extra-Maxillary Surgical Trajectory",
+          "description": "45-55mm titanium implant guided safely along lateral sinus wall to cheekbone",
+          "status": "Trans-sinus trajectory guidance",
+          "statusType": "warning",
+          "illustrationKey": "zygoma-surgical-trajectory"
+        },
+        {
+          "number": "3",
+          "title": "Rigid Zygomatic Bone Tri-Cortical Anchorage",
+          "description": "Dense cortical cheekbone provides immediate high primary torque (>45 Ncm)",
+          "status": "Dense cortical osseointegration",
+          "statusType": "alert",
+          "illustrationKey": "zygoma-cortical-anchorage"
+        },
+        {
+          "number": "4",
+          "title": "Immediate Fixed Upper Arch Prosthesis",
+          "description": "Rigid fixed full-arch prosthesis loaded immediately, eliminating loose dentures",
+          "status": "Immediate masticatory stability",
+          "statusType": "success",
+          "illustrationKey": "zygoma-fixed-prosthesis"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding zygomatic implants for severe upper jaw bone loss is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding zygomatic implants for severe upper jaw bone loss is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for zygomatic implants for severe upper jaw bone loss?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Zygomatic Implants for Severe Upper Jaw Bone Loss",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-119",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "single-vs-multiple-tooth-implants",
+    "title": "Single vs Multiple Tooth Implants: What Are Your Options?",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on single vs multiple tooth implants: what are your options?, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Single Tooth vs Multiple Implant Bridge Biomechanics",
+      "takeaway": "Independent single-tooth implants preserve adjacent healthy enamel without requiring invasive shaving for conventional bridges.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Single Tooth: Preserving Adjacent Enamel",
+          "description": "Titanium screw replaces root without grinding down adjacent healthy teeth",
+          "status": "Enamel-sparing single restoration",
+          "statusType": "info",
+          "illustrationKey": "implants-single-enamel-sparing"
+        },
+        {
+          "number": "2",
+          "title": "Multiple Missing: 2-Implant 3-Unit Bridge",
+          "description": "Two implants support three crowns, bridging gap without an implant for each",
+          "status": "Cost-effective multi-unit bridge",
+          "statusType": "warning",
+          "illustrationKey": "implants-multiple-bridge"
+        },
+        {
+          "number": "3",
+          "title": "Alveolar Bone Preservation",
+          "description": "Masticatory forces stimulate bone receptors, preventing facial bone shrinkage",
+          "status": "Bone resorption prevention",
+          "statusType": "alert",
+          "illustrationKey": "implants-bone-preservation"
+        },
+        {
+          "number": "4",
+          "title": "Custom Zirconia Emergence Profile",
+          "description": "Custom screw-retained crown matches natural gum contour and shade flawlessly",
+          "status": "Natural gingival aesthetics",
+          "statusType": "success",
+          "illustrationKey": "implants-zirconia-emergence"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding single vs multiple tooth implants: what are your options? is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding single vs multiple tooth implants: what are your options? is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for single vs multiple tooth implants: what are your options??",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Single vs Multiple Tooth Implants: What Are Your Options?",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-120",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "bone-grafting-sinus-lifts",
+    "title": "Bone Grafting and Sinus Lifts for Dental Implants",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on bone grafting and sinus lifts for dental implants, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Sinus Lift & Lateral Window Bone Augmentation Protocol",
+      "takeaway": "Elevating the delicate Schneiderian sinus membrane and placing bio-compatible bone graft creates adequate vertical bone height for implants.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Maxillary Sinus Pneumatization",
+          "description": "Sinus expands downward as alveolar ridge shrinks after tooth extraction",
+          "status": "Inadequate vertical bone height",
+          "statusType": "warning",
+          "illustrationKey": "sinus-pneumatization"
+        },
+        {
+          "number": "2",
+          "title": "Lateral Bony Window Creation",
+          "description": "Piezosurgery creates a microscopic oval window in lateral maxillary wall",
+          "status": "Ultra-gentle piezoelectric cut",
+          "statusType": "info",
+          "illustrationKey": "sinus-lateral-window"
+        },
+        {
+          "number": "3",
+          "title": "Schneiderian Membrane Elevation",
+          "description": "Intact sinus lining gently elevated upward without any tear or perforation",
+          "status": "Sub-antral cavity creation",
+          "statusType": "alert",
+          "illustrationKey": "sinus-membrane-elevation"
+        },
+        {
+          "number": "4",
+          "title": "Bone Particulate Packing & Healing",
+          "description": "Mineralized bone matrix packed and covered with resorbable collagen membrane",
+          "status": "Consolidated new osteoid bone",
+          "statusType": "success",
+          "illustrationKey": "sinus-bone-packing"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding bone grafting and sinus lifts for dental implants is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding bone grafting and sinus lifts for dental implants is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for bone grafting and sinus lifts for dental implants?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Bone Grafting and Sinus Lifts for Dental Implants",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-121",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "caring-for-your-teeth-and-dental-work",
+    "title": "Caring for Your Teeth and Dental Work",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on caring for your teeth and dental work, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Comprehensive Oral Hygiene & Implant Maintenance Protocol",
+      "takeaway": "Water flossing and non-abrasive maintenance prevent peri-implant mucositis and protect expensive crown and bridge restorations.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Water Flosser / Interdental Brushing",
+          "description": "Pressurized water pulsates beneath bridges and around implant emergence profiles",
+          "status": "Subgingival plaque disruption",
+          "statusType": "info",
+          "illustrationKey": "dental-water-flossing"
+        },
+        {
+          "number": "2",
+          "title": "Sonic Toothbrushing Technique",
+          "description": "2 minutes twice daily with soft-bristled non-abrasive paste along gumlines",
+          "status": "Enamel & margin polishing",
+          "statusType": "success",
+          "illustrationKey": "dental-sonic-brushing"
+        },
+        {
+          "number": "3",
+          "title": "Nightguard for Bruxism & Grinding",
+          "description": "Custom hard-soft occlusal guard prevents ceramic chipping during sleep",
+          "status": "Prosthetic fracture protection",
+          "statusType": "warning",
+          "illustrationKey": "dental-nightguard-protection"
+        },
+        {
+          "number": "4",
+          "title": "Biannual Prophylaxis & Peri-Implant Check",
+          "description": "Carbon-fiber scaling and probing confirm zero pocket depth and stable bone",
+          "status": "Lifelong implant stability",
+          "statusType": "success",
+          "illustrationKey": "dental-biannual-prophylaxis"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding caring for your teeth and dental work is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding caring for your teeth and dental work is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for caring for your teeth and dental work?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Caring for Your Teeth and Dental Work",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-122",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "dental-implants-india-treatment-journey",
+    "title": "Dental Implants in India: Treatment Journey and Travel Timeline",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on dental implants in india: treatment journey and travel timeline, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Dental Tourism Travel Timeline: Scan, Surgery & Smile",
+      "takeaway": "Combining digital planning with world-class clinics allows international patients to complete full-mouth restorations in 7-10 days.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Day 1: Arrival & 3D CBCT Smile Design",
+          "description": "Airport pickup, clinical checkup, digital impression and 3D imaging",
+          "status": "Digital treatment roadmap",
+          "statusType": "info",
+          "illustrationKey": "travel-day1-cbct-planning"
+        },
+        {
+          "number": "2",
+          "title": "Day 2-3: Guided Implant Placement",
+          "description": "Minimally invasive computer-guided keyhole surgery under local anesthesia",
+          "status": "Precision surgical placement",
+          "statusType": "warning",
+          "illustrationKey": "travel-day2-guided-surgery"
+        },
+        {
+          "number": "3",
+          "title": "Day 4-6: CAD/CAM Prosthetic Fabrication",
+          "description": "In-house dental lab mills high-strength temporary or permanent zirconia arches",
+          "status": "Digital robotic milling",
+          "statusType": "alert",
+          "illustrationKey": "travel-day4-cadcam-milling"
+        },
+        {
+          "number": "4",
+          "title": "Day 7-8: Final Try-In & Occlusal Delivery",
+          "description": "Bite adjustment, permanent torquing and departure with a dazzling smile",
+          "status": "Completed clinical delivery",
+          "statusType": "success",
+          "illustrationKey": "travel-day7-final-delivery"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding dental implants in india: treatment journey and travel timeline is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding dental implants in india: treatment journey and travel timeline is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for dental implants in india: treatment journey and travel timeline?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Dental Implants in India: Treatment Journey and Travel Timeline",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-123",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "orthognathic-jaw-surgery",
+    "title": "Orthognathic Jaw Surgery: Preparation, Surgery and Recovery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on orthognathic jaw surgery: preparation, surgery and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Orthognathic Double Jaw Surgery: Le Fort I & BSSO",
+      "takeaway": "Correcting jaw disharmony aligns bite, resolves obstructive sleep apnea, and creates symmetrical facial harmony.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Pre-Surgical Orthodontic Decompensation",
+          "description": "Braces align teeth within each individual jaw prior to surgical repositioning",
+          "status": "Dental arch preparation",
+          "statusType": "info",
+          "illustrationKey": "jaw-pre-surgical-braces"
+        },
+        {
+          "number": "2",
+          "title": "Le Fort I Maxillary Osteotomy",
+          "description": "Upper jaw mobilized, repositioned 3-dimensionally and secured with titanium plates",
+          "status": "Maxillary skeletal repositioning",
+          "statusType": "warning",
+          "illustrationKey": "jaw-lefort1-osteotomy"
+        },
+        {
+          "number": "3",
+          "title": "Bilateral Sagittal Split Osteotomy (BSSO)",
+          "description": "Lower jaw split along sagittal plane to advance or set back mandible",
+          "status": "Mandibular alignment & fixation",
+          "statusType": "alert",
+          "illustrationKey": "jaw-bsso-mandibular"
+        },
+        {
+          "number": "4",
+          "title": "Class I Occlusion & Airway Expansion",
+          "description": "Perfect intercuspation of teeth with significantly expanded pharyngeal airway",
+          "status": "Ideal functional bite & airway",
+          "statusType": "success",
+          "illustrationKey": "jaw-class1-airway-expansion"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding orthognathic jaw surgery: preparation, surgery and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding orthognathic jaw surgery: preparation, surgery and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for orthognathic jaw surgery: preparation, surgery and recovery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Orthognathic Jaw Surgery: Preparation, Surgery and Recovery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-124",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "cosmetic-dentistry-veneers-crowns",
+    "title": "Cosmetic Dentistry: Veneers, Crowns and Smile Designing",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on cosmetic dentistry: veneers, crowns and smile designing, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Porcelain Laminate Veneers: Smile Design & Bonding",
+      "takeaway": "Ultra-thin 0.3mm ceramic veneers bond to outer enamel, permanently transforming tooth shape, color, and smile radiance.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Digital Smile Design (DSD) Simulation",
+          "description": "Facial photography and 3D simulation preview ideal tooth proportion and lip symmetry",
+          "status": "Facial aesthetics simulation",
+          "statusType": "info",
+          "illustrationKey": "veneers-dsd-simulation"
+        },
+        {
+          "number": "2",
+          "title": "Conservative Micro-Enamel Preparation",
+          "description": "Ultra-thin 0.3-0.5mm tooth preparation entirely confined to outer enamel layer",
+          "status": "Enamel-preserving prep",
+          "statusType": "warning",
+          "illustrationKey": "veneers-micro-preparation"
+        },
+        {
+          "number": "3",
+          "title": "Master Ceramist Feldspathic Layering",
+          "description": "Handcrafted layering of translucent porcelain mimics natural light reflection",
+          "status": "Artisanal ceramic artistry",
+          "statusType": "alert",
+          "illustrationKey": "veneers-feldspathic-layering"
+        },
+        {
+          "number": "4",
+          "title": "Resin Cement Light-Curing Fusion",
+          "description": "Silane primer and dual-cure resin permanently fuse veneer to tooth structure",
+          "status": "Indestructible chemical bond",
+          "statusType": "success",
+          "illustrationKey": "veneers-light-cure-bonding"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding cosmetic dentistry: veneers, crowns and smile designing is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding cosmetic dentistry: veneers, crowns and smile designing is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for cosmetic dentistry: veneers, crowns and smile designing?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Cosmetic Dentistry: Veneers, Crowns and Smile Designing",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-125",
+    "specialtySlug": "dental-care",
+    "specialtyTitle": "Dental Care",
+    "slug": "post-operative-care-after-dental-surgery",
+    "title": "Post-Operative Care After Advanced Dental Surgery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on post-operative care after advanced dental surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Post-Op Care After Advanced Oral Surgery & Extraction",
+      "takeaway": "Preserving the initial blood clot prevents painful dry socket (alveolar osteitis) and ensures rapid bone and soft-tissue healing.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Hour 1-2: Firm Gauze Compression",
+          "description": "Biting firmly on sterile gauze packs establishes stable initial hemostatic clot",
+          "status": "Hemostatic clot stabilization",
+          "statusType": "info",
+          "illustrationKey": "postop-gauze-compression"
+        },
+        {
+          "number": "2",
+          "title": "Days 1-2: Zero Straws, Spitting or Smoking",
+          "description": "Avoiding negative oral pressure prevents dislodgement of the blood clot (dry socket)",
+          "status": "Dry socket prevention rule",
+          "statusType": "warning",
+          "illustrationKey": "postop-no-straws-spitting"
+        },
+        {
+          "number": "3",
+          "title": "Intermittent Ice Packs & Soft Cold Diet",
+          "description": "Ice applied to cheek 20 mins on / 20 mins off minimizes facial swelling",
+          "status": "Edema & inflammation control",
+          "statusType": "alert",
+          "illustrationKey": "postop-ice-packs-diet"
+        },
+        {
+          "number": "4",
+          "title": "Warm Salt Water Rinses from Day 3",
+          "description": "Gentle rinsing after meals promotes epithelialization and tissue healing",
+          "status": "Healthy mucosal closure",
+          "statusType": "success",
+          "illustrationKey": "postop-salt-water-rinse"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding post-operative care after advanced dental surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding post-operative care after advanced dental surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for post-operative care after advanced dental surgery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Post-Operative Care After Advanced Dental Surgery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-126",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "travelling-to-india-for-ayush-treatment-the-ayush-visa",
+    "title": "Travelling to India for AYUSH Treatment: The AYUSH Visa",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on travelling to india for ayush treatment: the ayush visa, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "AYUSH Visa Application & NABH Hospital Admission Process",
+      "takeaway": "India's dedicated Ayush (AY) Visa enables seamless international travel for authentic Ayurveda, Yoga, and Naturopathy therapies.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Medical Visa Invitation Letter",
+          "description": "Accredited NABH AYUSH hospital reviews medical records and issues invitation",
+          "status": "Official hospital endorsement",
+          "statusType": "info",
+          "illustrationKey": "ayush-visa-invitation"
+        },
+        {
+          "number": "2",
+          "title": "Online e-Ayush Visa Portal Submission",
+          "description": "Submission of passport, hospital letter and medical records for swift grant",
+          "status": "Government visa processing",
+          "statusType": "warning",
+          "illustrationKey": "ayush-visa-online-submission"
+        },
+        {
+          "number": "3",
+          "title": "Arrival & Comprehensive Vaidya Assessment",
+          "description": "In-depth consultation: Nadi Pariksha (pulse), Prakriti and Vikriti diagnosis",
+          "status": "Classical Ayurvedic diagnosis",
+          "statusType": "alert",
+          "illustrationKey": "ayush-visa-vaidya-assessment"
+        },
+        {
+          "number": "4",
+          "title": "Residential Cleansing & Wellness Initiation",
+          "description": "Commencement of customized daily herbal treatments, yoga and organic diet",
+          "status": "Inpatient treatment active",
+          "statusType": "success",
+          "illustrationKey": "ayush-visa-residential-cleansing"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding travelling to india for ayush treatment: the ayush visa is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding travelling to india for ayush treatment: the ayush visa is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for travelling to india for ayush treatment: the ayush visa?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Travelling to India for AYUSH Treatment: The AYUSH Visa",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-127",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "understanding-panchakarma",
+    "title": "Understanding Panchakarma: The Five Classical Cleansing Therapies",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on understanding panchakarma: the five classical cleansing therapies, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "The Classical 5-Action Panchakarma Cleansing Sequence",
+      "takeaway": "The sequential stages of Purva Karma, Pradhana Karma, and Paschat Karma dislodge deep cellular toxins and restore dosha balance.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Purva Karma: Snehana & Swedana",
+          "description": "Internal medicated ghee and warm herbal oil massages loosen deep cellular toxins",
+          "status": "Pre-cleansing tissue lubrication",
+          "statusType": "info",
+          "illustrationKey": "panchakarma-snehana-swedana"
+        },
+        {
+          "number": "2",
+          "title": "Pradhana Karma: Vamana & Virechana",
+          "description": "Therapeutic emesis and controlled purgation eliminate Pitta and Kapha toxins",
+          "status": "Upper & lower GI toxin evacuation",
+          "statusType": "warning",
+          "illustrationKey": "panchakarma-vamana-virechana"
+        },
+        {
+          "number": "3",
+          "title": "Basti (Herbal Enemas) & Nasya",
+          "description": "Medicated oil/decoction enemas clear Vata; herbal nasal drops clear head sinuses",
+          "status": "Systemic dosha normalization",
+          "statusType": "alert",
+          "illustrationKey": "panchakarma-basti-nasya"
+        },
+        {
+          "number": "4",
+          "title": "Paschat Karma: Samsarjana Krama Diet",
+          "description": "Gradual graduated reintroduction of light gruels to ignite digestive fire (Agni)",
+          "status": "Digestive fire revitalization",
+          "statusType": "success",
+          "illustrationKey": "panchakarma-samsarjana-diet"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding understanding panchakarma: the five classical cleansing therapies is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding understanding panchakarma: the five classical cleansing therapies is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for understanding panchakarma: the five classical cleansing therapies?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Understanding Panchakarma: The Five Classical Cleansing Therapies",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-128",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "authentic-ayurveda-rejuvenation",
+    "title": "Authentic Ayurveda Rejuvenation (Rasayana): Principles and Benefits",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on authentic ayurveda rejuvenation (rasayana): principles and benefits, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Ayurveda Rasayana Therapy: Ojas Building & Vitality",
+      "takeaway": "Rasayana formulations enhance cellular longevity, boost Ojas (immunity), and slow degenerative aging processes.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Pre-Rasayana Metabolic Cleansing",
+          "description": "Gentle detox ensures digestive channels are clear to absorb rejuvenating herbs",
+          "status": "Channel clearance (Srotas)",
+          "statusType": "info",
+          "illustrationKey": "rasayana-channel-clearing"
+        },
+        {
+          "number": "2",
+          "title": "Agni Ignition & Herbal Bioavailability",
+          "description": "Enhancing metabolic fire so tissues (Dhatus) assimilate phytonutrients",
+          "status": "Metabolic fire optimization",
+          "statusType": "warning",
+          "illustrationKey": "rasayana-agni-ignition"
+        },
+        {
+          "number": "3",
+          "title": "Classical Rasayana Administration",
+          "description": "Formulations like Chyawanprash, Ashwagandha and Brahmi nourish deep tissues",
+          "status": "Nutritive tissue assimilation",
+          "statusType": "alert",
+          "illustrationKey": "rasayana-herbal-administration"
+        },
+        {
+          "number": "4",
+          "title": "Ojas & Immune Vitality Rejuvenation",
+          "description": "Deep physical stamina, radiant complexion and heightened mental clarity",
+          "status": "Optimal vitality & resilience",
+          "statusType": "success",
+          "illustrationKey": "rasayana-ojas-vitality"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding authentic ayurveda rejuvenation (rasayana): principles and benefits is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding authentic ayurveda rejuvenation (rasayana): principles and benefits is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for authentic ayurveda rejuvenation (rasayana): principles and benefits?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Authentic Ayurveda Rejuvenation (Rasayana): Principles and Benefits",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-129",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "integrative-post-operative-recovery",
+    "title": "Integrative Post-Operative Recovery and Healing with AYUSH",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on integrative post-operative recovery and healing with ayush, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Integrative AYUSH & Modern Surgical Recovery Protocol",
+      "takeaway": "Combining modern surgery with Ayurvedic wound healing herbs and gentle pranayama accelerates tissue repair and reduces pain.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Modern Surgical Incision Clearance",
+          "description": "Surgeon confirms primary wound closure and absence of acute complications",
+          "status": "Post-surgical clearance baseline",
+          "statusType": "info",
+          "illustrationKey": "integrative-surgical-clearance"
+        },
+        {
+          "number": "2",
+          "title": "Herbal Anti-Inflammatory Support",
+          "description": "Curcumin, Boswellia (Shallaki) and Guggulu reduce post-surgical swelling",
+          "status": "Phytochemical edema reduction",
+          "statusType": "warning",
+          "illustrationKey": "integrative-anti-inflammatory"
+        },
+        {
+          "number": "3",
+          "title": "Pranayama & Diaphragmatic Breathwork",
+          "description": "Nadi Shodhana breathing oxygenates tissues and soothes autonomic nervous system",
+          "status": "Parasympathetic pain relief",
+          "statusType": "alert",
+          "illustrationKey": "integrative-pranayama-breathing"
+        },
+        {
+          "number": "4",
+          "title": "Abhyanga & Scar Mobilization",
+          "description": "Gentle warm medicated oil massage softens scar tissue and restores mobility",
+          "status": "Functional tissue remodeling",
+          "statusType": "success",
+          "illustrationKey": "integrative-scar-mobilization"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding integrative post-operative recovery and healing with ayush is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding integrative post-operative recovery and healing with ayush is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for integrative post-operative recovery and healing with ayush?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Integrative Post-Operative Recovery and Healing with AYUSH",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-130",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "ayurvedic-management-chronic-conditions",
+    "title": "Ayurvedic Management of Chronic Inflammatory Conditions",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on ayurvedic management of chronic inflammatory conditions, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Ayurvedic Chronic Disease Management & Inflammation Protocol",
+      "takeaway": "Addressing root metabolic imbalances (Ama) with customized diet, lifestyle, and herbal compounds stabilizes chronic conditions.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Ama (Metabolic Endotoxin) Identification",
+          "description": "White tongue coating, lethargy and joint stiffness signal accumulated Ama",
+          "status": "Metabolic toxin diagnosis",
+          "statusType": "warning",
+          "illustrationKey": "chronic-ama-identification"
+        },
+        {
+          "number": "2",
+          "title": "Deepana-Pachana Digestive Kindle",
+          "description": "Ginger, black pepper and cumin herbal teas kindle digestion to digest Ama",
+          "status": "Endotoxin digestion & elimination",
+          "statusType": "info",
+          "illustrationKey": "chronic-deepana-pachana"
+        },
+        {
+          "number": "3",
+          "title": "Targeted Herbal Formulations",
+          "description": "Single-herb and polyherbal extracts tailored to arthritis, asthma or gut issues",
+          "status": "Targeted tissue therapeutic",
+          "statusType": "alert",
+          "illustrationKey": "chronic-targeted-herbal"
+        },
+        {
+          "number": "4",
+          "title": "Long-Term Lifestyle (Pathya) Adherence",
+          "description": "Wholesome seasonal habits and mindful eating prevent disease recurrence",
+          "status": "Sustained symptomatic remission",
+          "statusType": "success",
+          "illustrationKey": "chronic-pathya-adherence"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding ayurvedic management of chronic inflammatory conditions is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding ayurvedic management of chronic inflammatory conditions is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for ayurvedic management of chronic inflammatory conditions?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Ayurvedic Management of Chronic Inflammatory Conditions",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-131",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "choosing-ayush-hospital-india",
+    "title": "Choosing an Accredited AYUSH Hospital or Wellness Centre in India",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on choosing an accredited ayush hospital or wellness centre in india, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "AYUSH Hospital Selection: Accreditation & Clinical Checks",
+      "takeaway": "Selecting a NABH-accredited AYUSH hospital ensures standardized herbal preparations, qualified doctors, and hygienic treatment facilities.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "NABH Accreditation Verification",
+          "description": "Confirming hospital holds National Accreditation Board for Hospitals certification",
+          "status": "Quality standard compliance",
+          "statusType": "info",
+          "illustrationKey": "ayush-hosp-nabh-accreditation"
+        },
+        {
+          "number": "2",
+          "title": "Doctor Qualification & Credentials",
+          "description": "Ensuring senior Vaidyas hold BAMS / MD (Ayurveda) recognized university degrees",
+          "status": "Physician credential check",
+          "statusType": "warning",
+          "illustrationKey": "ayush-hosp-doctor-credentials"
+        },
+        {
+          "number": "3",
+          "title": "In-House GMP Herbal Pharmacy",
+          "description": "Medicines prepared in certified Good Manufacturing Practice sterile facilities",
+          "status": "Medicine purity guarantee",
+          "statusType": "alert",
+          "illustrationKey": "ayush-hosp-gmp-pharmacy"
+        },
+        {
+          "number": "4",
+          "title": "Integrated Emergency Medical Backup",
+          "description": "On-site allopathic ICU and diagnostic lab for complete patient safety",
+          "status": "Total clinical safety net",
+          "statusType": "success",
+          "illustrationKey": "ayush-hosp-emergency-backup"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding choosing an accredited ayush hospital or wellness centre in india is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding choosing an accredited ayush hospital or wellness centre in india is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for choosing an accredited ayush hospital or wellness centre in india?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Choosing an Accredited AYUSH Hospital or Wellness Centre in India",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-132",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "diet-dinacharya-ayurveda",
+    "title": "Diet and Daily Regimen (Dinacharya) in Ayurvedic Health",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on diet and daily regimen (dinacharya) in ayurvedic health, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Dinacharya: Daily Ayurvedic Circadian Health Routine",
+      "takeaway": "Aligning daily habits with biological circadian dosha cycles optimizes digestion, sleep architecture, and mental clarity.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Brahma Muhurta (Dawn Awakening)",
+          "description": "Waking 90 minutes before sunrise when atmospheric Vata brings clarity and peace",
+          "status": "Circadian clock synchronization",
+          "statusType": "info",
+          "illustrationKey": "dinacharya-brahma-muhurta"
+        },
+        {
+          "number": "2",
+          "title": "Oral Cleansing: Jihwa Nirlekhana & Gandusha",
+          "description": "Copper tongue scraping and sesame oil pulling remove overnight oral toxins",
+          "status": "Upper digestive detox",
+          "statusType": "warning",
+          "illustrationKey": "dinacharya-oral-cleansing"
+        },
+        {
+          "number": "3",
+          "title": "Midday Meal at Peak Pitta",
+          "description": "Consuming the largest meal between 12 and 1 PM when digestive fire is strongest",
+          "status": "Maximal digestive assimilation",
+          "statusType": "alert",
+          "illustrationKey": "dinacharya-midday-meal"
+        },
+        {
+          "number": "4",
+          "title": "Nidra: Early Sleep Before 10 PM",
+          "description": "Retiring early in the Kapha cycle ensures deep cellular repair and melatonin surge",
+          "status": "Restorative nighttime healing",
+          "statusType": "success",
+          "illustrationKey": "dinacharya-nidra-sleep"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding diet and daily regimen (dinacharya) in ayurvedic health is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding diet and daily regimen (dinacharya) in ayurvedic health is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for diet and daily regimen (dinacharya) in ayurvedic health?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Diet and Daily Regimen (Dinacharya) in Ayurvedic Health",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-133",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "yoga-therapy-rehabilitation",
+    "title": "Yoga Therapy for Cardiac and Neurological Rehabilitation",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on yoga therapy for cardiac and neurological rehabilitation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Medical Yoga Therapy: Asana, Pranayama & Autonomic Balance",
+      "takeaway": "Tailored yoga asanas and vagus nerve-stimulating breathwork lower blood pressure, reduce cortisol, and accelerate neuromuscular rehab.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Postural & Biomechanical Alignment",
+          "description": "Gentle supported asanas with blocks and straps realign spine and joints",
+          "status": "Musculoskeletal stabilization",
+          "statusType": "info",
+          "illustrationKey": "yoga-postural-alignment"
+        },
+        {
+          "number": "2",
+          "title": "Slow Vagus-Activating Pranayama",
+          "description": "Bhramari (humming bee) and Ujjayi breath stimulate vagal parasympathetic tone",
+          "status": "Autonomic nervous relaxation",
+          "statusType": "warning",
+          "illustrationKey": "yoga-vagus-pranayama"
+        },
+        {
+          "number": "3",
+          "title": "Yoga Nidra (Conscious Deep Relaxation)",
+          "description": "Guided progressive body rotation induces regenerative theta brainwave states",
+          "status": "Deep neuromuscular de-stressing",
+          "statusType": "alert",
+          "illustrationKey": "yoga-nidra-relaxation"
+        },
+        {
+          "number": "4",
+          "title": "Functional Dynamic Integration",
+          "description": "Regaining balance, cardiovascular endurance and mental calm for daily living",
+          "status": "Holistic mind-body recovery",
+          "statusType": "success",
+          "illustrationKey": "yoga-functional-integration"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding yoga therapy for cardiac and neurological rehabilitation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding yoga therapy for cardiac and neurological rehabilitation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for yoga therapy for cardiac and neurological rehabilitation?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Yoga Therapy for Cardiac and Neurological Rehabilitation",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-134",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "herbal-formulations-safety",
+    "title": "Herbal Formulations and Traditional Medicine Safety in India",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on herbal formulations and traditional medicine safety in india, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Ayurvedic Herbal Quality & Heavy Metal Safety Standards",
+      "takeaway": "Stringent ICP-MS heavy metal testing and microbial screening ensure that modern standardized Ayurvedic formulations are 100% safe.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Botanical Authentication & Sourcing",
+          "description": "DNA barcoding and macroscopic verification confirm pure authentic herbs",
+          "status": "Raw material botanical check",
+          "statusType": "info",
+          "illustrationKey": "ayush-safety-botanical-auth"
+        },
+        {
+          "number": "2",
+          "title": "ICP-MS Heavy Metal Testing",
+          "description": "Inductively coupled plasma testing certifies zero lead, mercury, arsenic or cadmium",
+          "status": "Heavy metal safety screening",
+          "statusType": "warning",
+          "illustrationKey": "ayush-safety-icpms-testing"
+        },
+        {
+          "number": "3",
+          "title": "Microbial & Pesticide Screening",
+          "description": "Testing for aflatoxins, E. coli, Salmonella and chemical pesticide residues",
+          "status": "Biological & chemical purity",
+          "statusType": "alert",
+          "illustrationKey": "ayush-safety-microbial-screen"
+        },
+        {
+          "number": "4",
+          "title": "Standardized Certificate of Analysis (CoA)",
+          "description": "Every batch released with full analytical documentation for international export",
+          "status": "Certified medical-grade purity",
+          "statusType": "success",
+          "illustrationKey": "ayush-safety-certificate-analysis"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding herbal formulations and traditional medicine safety in india is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding herbal formulations and traditional medicine safety in india is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for herbal formulations and traditional medicine safety in india?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Herbal Formulations and Traditional Medicine Safety in India",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-135",
+    "specialtySlug": "ayush-wellness",
+    "specialtyTitle": "AYUSH Wellness",
+    "slug": "inpatient-ayurveda-treatment-expectations",
+    "title": "What to Expect During an Inpatient Ayurveda Treatment Program",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on what to expect during an inpatient ayurveda treatment program, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Inpatient Ayurveda Treatment Program: Daily Schedule",
+      "takeaway": "Immersive inpatient Ayurvedic care coordinates treatments, physician checks, and herbal meals in a tranquil healing sanctuary.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Morning Consultation & Pulse Diagnosis",
+          "description": "Daily checkup with treating doctor to review sleep, digestion and therapy adjustments",
+          "status": "Daily clinical monitoring",
+          "statusType": "info",
+          "illustrationKey": "ayush-inp-morning-consult"
+        },
+        {
+          "number": "2",
+          "title": "Major Therapy Session (Abhyanga / Shirodhara)",
+          "description": "75-90 minutes of rhythmic medicated oil therapies administered by two therapists",
+          "status": "Intensive restorative therapy",
+          "statusType": "warning",
+          "illustrationKey": "ayush-inp-major-therapy"
+        },
+        {
+          "number": "3",
+          "title": "Tailored Sattvic Healing Meals",
+          "description": "Freshly prepared, organic vegetarian meals prescribed according to dosha state",
+          "status": "Medicinal dietary nourishment",
+          "statusType": "alert",
+          "illustrationKey": "ayush-inp-sattvic-meals"
+        },
+        {
+          "number": "4",
+          "title": "Evening Guided Meditation & Rest",
+          "description": "Chanting, meditation and herbal decoctions promote deep restorative sleep",
+          "status": "Nocturnal cellular repair",
+          "statusType": "success",
+          "illustrationKey": "ayush-inp-evening-meditation"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding what to expect during an inpatient ayurveda treatment program is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding what to expect during an inpatient ayurveda treatment program is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for what to expect during an inpatient ayurveda treatment program?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining What to Expect During an Inpatient Ayurveda Treatment Program",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-136",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "laparoscopic-gallbladder-removal",
+    "title": "Laparoscopic Gallbladder Removal (Cholecystectomy) Explained",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on laparoscopic gallbladder removal (cholecystectomy) explained, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Laparoscopic Cholecystectomy: Trocar Access to Extraction",
+      "takeaway": "Clipping the cystic duct and artery within Calot's triangle allows safe gallbladder removal through tiny keyhole incisions.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "4-Port Trocar Access & Pneumoperitoneum",
+          "description": "Umbilical port placed and CO₂ insufflated to 12-14 mmHg for clear vision",
+          "status": "Minimally invasive keyhole entry",
+          "statusType": "info",
+          "illustrationKey": "chole-trocar-pneumo"
+        },
+        {
+          "number": "2",
+          "title": "Calot's Triangle Critical View of Safety",
+          "description": "Dissecting cystic duct and cystic artery free from all surrounding tissue",
+          "status": "Critical view of safety (CVS)",
+          "statusType": "warning",
+          "illustrationKey": "chole-calots-triangle"
+        },
+        {
+          "number": "3",
+          "title": "Titanium Hem-o-lok Clipping & Transection",
+          "description": "Two proximal clips and one distal clip placed before sharp division",
+          "status": "Airtight vascular ligation",
+          "statusType": "alert",
+          "illustrationKey": "chole-clipping-transection"
+        },
+        {
+          "number": "4",
+          "title": "Endobag Gallbladder Extraction via Umbilicus",
+          "description": "Gallbladder placed in sterile bag and retrieved without peritoneal spillage",
+          "status": "Spill-free organ retrieval",
+          "statusType": "success",
+          "illustrationKey": "chole-endobag-extraction"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding laparoscopic gallbladder removal (cholecystectomy) explained is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding laparoscopic gallbladder removal (cholecystectomy) explained is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for laparoscopic gallbladder removal (cholecystectomy) explained?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Laparoscopic Gallbladder Removal (Cholecystectomy) Explained",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-137",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "minimally-invasive-hernia-repair",
+    "title": "Minimally Invasive Inguinal and Ventral Hernia Repair",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on minimally invasive inguinal and ventral hernia repair, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Laparoscopic TAPP/TEP Inguinal Hernia Mesh Repair",
+      "takeaway": "Placing a large polypropylene mesh in the pre-peritoneal space covers all potential hernia orifices with minimal recurrence.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Pre-Peritoneal Space Creation",
+          "description": "Balloon dissection or peritoneal flap creates optical corridor behind abdominal wall",
+          "status": "Anatomical plane development",
+          "statusType": "info",
+          "illustrationKey": "hernia-pre-peritoneal-space"
+        },
+        {
+          "number": "2",
+          "title": "Hernia Sac Reduction from Myopectineal Orifice",
+          "description": "Protruding fat or bowel gently pulled back into abdominal cavity",
+          "status": "Complete hernia sac reduction",
+          "statusType": "warning",
+          "illustrationKey": "hernia-sac-reduction"
+        },
+        {
+          "number": "3",
+          "title": "15x10cm Lightweight Mesh Placement",
+          "description": "Large porous mesh covers direct, indirect and femoral hernia triangles completely",
+          "status": "Tension-free defect coverage",
+          "statusType": "alert",
+          "illustrationKey": "hernia-mesh-placement"
+        },
+        {
+          "number": "4",
+          "title": "Peritoneal Flap Closure & Deflation",
+          "description": "Peritoneum closed over mesh with absorbable clips, preventing bowel adhesions",
+          "status": "Adhesion-free peritoneal closure",
+          "statusType": "success",
+          "illustrationKey": "hernia-peritoneal-closure"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding minimally invasive inguinal and ventral hernia repair is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding minimally invasive inguinal and ventral hernia repair is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for minimally invasive inguinal and ventral hernia repair?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Minimally Invasive Inguinal and Ventral Hernia Repair",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-138",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "appendicitis-laparoscopic-appendectomy",
+    "title": "Appendicitis Warning Signs and Laparoscopic Appendectomy",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on appendicitis warning signs and laparoscopic appendectomy, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Acute Appendicitis & Laparoscopic Appendectomy Protocol",
+      "takeaway": "Prompt keyhole appendectomy prevents appendix perforation, peritonitis, and protracted hospital stays.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Fecalith Obstruction & Appendiceal Inflammation",
+          "description": "Blocked appendiceal lumen causes swelling, ischemia and right lower quadrant pain",
+          "status": "Acute inflammatory obstruction",
+          "statusType": "danger",
+          "illustrationKey": "append-fecalith-inflammation"
+        },
+        {
+          "number": "2",
+          "title": "3-Port Laparoscopic Visualization",
+          "description": "Camera and micro-instruments locate inflamed appendix at cecal base",
+          "status": "Keyhole visual localization",
+          "statusType": "info",
+          "illustrationKey": "append-laparoscopic-ports"
+        },
+        {
+          "number": "3",
+          "title": "Mesoappendix Bipolar Cautery & Endoloop Ligation",
+          "description": "Appendicular artery coagulated; base secured with double pre-tied Endoloops",
+          "status": "Base vascular ligation",
+          "statusType": "warning",
+          "illustrationKey": "append-endoloop-ligation"
+        },
+        {
+          "number": "4",
+          "title": "Endobag Retrieval & Peritoneal Wash",
+          "description": "Appendix removed inside specimen pouch followed by warm saline wash",
+          "status": "Clean intra-abdominal closure",
+          "statusType": "success",
+          "illustrationKey": "append-endobag-retrieval"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding appendicitis warning signs and laparoscopic appendectomy is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding appendicitis warning signs and laparoscopic appendectomy is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for appendicitis warning signs and laparoscopic appendectomy?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Appendicitis Warning Signs and Laparoscopic Appendectomy",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-139",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "advanced-laparoscopic-gi-surgery",
+    "title": "Advanced Laparoscopic GI Surgery: Benefits and Recovery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on advanced laparoscopic gi surgery: benefits and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Advanced Laparoscopic GI Surgery: Precision Dissection",
+      "takeaway": "High-definition 4K laparoscopy and ultrasonic shears allow intricate gastrointestinal surgery with minimal blood loss and fast recovery.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "4K Ultra-HD Diagnostic Laparoscopy",
+          "description": "Magnified optical inspection of peritoneal cavity, liver and mesenteric borders",
+          "status": "High-definition cavity mapping",
+          "statusType": "info",
+          "illustrationKey": "lapgi-4k-visualization"
+        },
+        {
+          "number": "2",
+          "title": "Ultrasonic Shears Energy Dissection",
+          "description": "Simultaneous tissue cutting and vessel coagulation up to 5mm with minimal thermal spread",
+          "status": "Harmonic energy dissection",
+          "statusType": "warning",
+          "illustrationKey": "lapgi-ultrasonic-shears"
+        },
+        {
+          "number": "3",
+          "title": "Intracorporeal Laparoscopic Suturing",
+          "description": "Microsurgical needle drivers create leak-proof bowel anastomoses inside the body",
+          "status": "Precision intracorporeal suture",
+          "statusType": "alert",
+          "illustrationKey": "lapgi-intracorporeal-suture"
+        },
+        {
+          "number": "4",
+          "title": "Early Bowel Function Return",
+          "description": "Minimal handling of bowel enables same-day liquids and discharge within 48 hours",
+          "status": "Rapid gastrointestinal recovery",
+          "statusType": "success",
+          "illustrationKey": "lapgi-early-bowel-return"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding advanced laparoscopic gi surgery: benefits and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding advanced laparoscopic gi surgery: benefits and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for advanced laparoscopic gi surgery: benefits and recovery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Advanced Laparoscopic GI Surgery: Benefits and Recovery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-140",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "minimally-invasive-colorectal-surgery",
+    "title": "Minimally Invasive Colorectal Surgery Protocols",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on minimally invasive colorectal surgery protocols, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Laparoscopic Colorectal Resection: TME & Stapled Anastomosis",
+      "takeaway": "Following embryonic total mesorectal excision (TME) planes maximizes oncological clearance while preserving urinary and sexual nerve bundles.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "High Ligation of Inferior Mesenteric Artery",
+          "description": "Vascular pedicle clipped at origin to clear regional lymphatic drainage basin",
+          "status": "Radical oncological lymphadenectomy",
+          "statusType": "info",
+          "illustrationKey": "colon-high-ligation-ima"
+        },
+        {
+          "number": "2",
+          "title": "Total Mesorectal Excision (TME) Plane",
+          "description": "Sharp dissection along holy plane preserves pelvic autonomic nerve plexuses",
+          "status": "Nerve-sparing oncological plane",
+          "statusType": "warning",
+          "illustrationKey": "colon-tme-holy-plane"
+        },
+        {
+          "number": "3",
+          "title": "Double-Stapled Circular Anastomosis",
+          "description": "Circular end-to-end stapler connects colon to rectum without manual tension",
+          "status": "Mechanical circular anastomosis",
+          "statusType": "alert",
+          "illustrationKey": "colon-circular-stapling"
+        },
+        {
+          "number": "4",
+          "title": "Airtight Bubble Leak Test",
+          "description": "Rigid sigmoidoscopy under saline immersion confirms intact, leak-proof seal",
+          "status": "Anastomotic integrity verified",
+          "statusType": "success",
+          "illustrationKey": "colon-bubble-leak-test"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding minimally invasive colorectal surgery protocols is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding minimally invasive colorectal surgery protocols is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for minimally invasive colorectal surgery protocols?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Minimally Invasive Colorectal Surgery Protocols",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-141",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "preparing-abdominal-laparoscopic-surgery",
+    "title": "Preparing for Abdominal Laparoscopic Surgery: Pre-Op Checklist",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on preparing for abdominal laparoscopic surgery: pre-op checklist, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Laparoscopic Pre-Operative Preparation Checklist",
+      "takeaway": "Pre-operative carbohydrate loading and bowel preparation reduce surgical stress and accelerate post-operative recovery (ERAS protocol).",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Pre-Anesthetic Cardiac & Blood Clearance",
+          "description": "ECG, complete blood counts, coagulation profile and chest radiography",
+          "status": "Anesthetic safety clearance",
+          "statusType": "info",
+          "illustrationKey": "preop-cardiac-clearance"
+        },
+        {
+          "number": "2",
+          "title": "ERAS Clear Carbohydrate Loading",
+          "description": "Clear carbohydrate drink 2 hours before surgery prevents insulin resistance and dehydration",
+          "status": "Metabolic pre-habilitation",
+          "statusType": "warning",
+          "illustrationKey": "preop-carbohydrate-drink"
+        },
+        {
+          "number": "3",
+          "title": "Chlorhexidine Antiseptic Shower",
+          "description": "Pre-operative skin decolonization dramatically lowers surgical site infection rates",
+          "status": "Cutaneous infection prevention",
+          "statusType": "alert",
+          "illustrationKey": "preop-chlorhexidine-shower"
+        },
+        {
+          "number": "4",
+          "title": "Sequential Pneumatic Compression Calf Boots",
+          "description": "Calf sleeves applied before anesthesia induction prevent deep vein thrombosis (DVT)",
+          "status": "Venous thromboembolism protection",
+          "statusType": "success",
+          "illustrationKey": "preop-pneumatic-boots"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding preparing for abdominal laparoscopic surgery: pre-op checklist is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding preparing for abdominal laparoscopic surgery: pre-op checklist is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for preparing for abdominal laparoscopic surgery: pre-op checklist?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Preparing for Abdominal Laparoscopic Surgery: Pre-Op Checklist",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-142",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "post-operative-wound-care",
+    "title": "Post-Operative Wound Care and Infection Prevention",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on post-operative wound care and infection prevention, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Surgical Wound Healing Phases & Infection Prevention",
+      "takeaway": "Keeping surgical dressings clean and dry for the first 48 hours allows primary epithelial seal formation, preventing wound infection.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Hemostasis & Fibrin Clot Formation",
+          "description": "Platelet plug and fibrin mesh seal severed micro-capillaries within hours",
+          "status": "Initial vascular seal",
+          "statusType": "info",
+          "illustrationKey": "wound-hemostasis-fibrin"
+        },
+        {
+          "number": "2",
+          "title": "48-Hour Sterile Dressing Barrier",
+          "description": "Waterproof barrier dressing shields incision from external bacteria",
+          "status": "Bacterial contamination barrier",
+          "statusType": "warning",
+          "illustrationKey": "wound-sterile-dressing"
+        },
+        {
+          "number": "3",
+          "title": "Granulation & Collagen Cross-Linking",
+          "description": "Fibroblasts synthesize collagen, steadily strengthening wound tensile strength",
+          "status": "Dermal structural rebuilding",
+          "statusType": "alert",
+          "illustrationKey": "wound-collagen-granulation"
+        },
+        {
+          "number": "4",
+          "title": "Flat, Pliant Hairline Scar Formation",
+          "description": "Incision matures into faint hairline mark without keloid or hypertrophic thickening",
+          "status": "Clean aesthetic scar maturation",
+          "statusType": "success",
+          "illustrationKey": "wound-clean-hairline-scar"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding post-operative wound care and infection prevention is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding post-operative wound care and infection prevention is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for post-operative wound care and infection prevention?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Post-Operative Wound Care and Infection Prevention",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-143",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "safe-travel-after-general-surgery",
+    "title": "Safe Travel After General and Laparoscopic Surgery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on safe travel after general and laparoscopic surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Safe Air Travel Protocol After Laparoscopic Surgery",
+      "takeaway": "Waiting for laparoscopic gas absorption and wearing graduated compression stockings ensure safe, comfortable long-haul flights.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Peritoneal Gas (CO₂) Resorption",
+          "description": "Residual CO₂ fully absorbed by body tissues over 48-72 hours, preventing cabin pain",
+          "status": "Gas cavity resolution",
+          "statusType": "info",
+          "illustrationKey": "travel-gas-resorption"
+        },
+        {
+          "number": "2",
+          "title": "Fit-to-Fly Clinical Examination",
+          "description": "Surgeon checks wound closure, bowel regularity and absence of fever before issuing certificate",
+          "status": "Physician medical clearance",
+          "statusType": "warning",
+          "illustrationKey": "travel-fit-to-fly"
+        },
+        {
+          "number": "3",
+          "title": "Graduated Compression Stockings (Class II)",
+          "description": "18-24 mmHg knee-high stockings maintain venous velocity in pressurized cabin",
+          "status": "In-flight DVT prophylaxis",
+          "statusType": "alert",
+          "illustrationKey": "travel-compression-stockings"
+        },
+        {
+          "number": "4",
+          "title": "In-Flight Hydration & Aisle Strolls",
+          "description": "Drinking 250ml water per hour and hourly walks down the aircraft aisle",
+          "status": "Safe international journey",
+          "statusType": "success",
+          "illustrationKey": "travel-inflight-hydration"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding safe travel after general and laparoscopic surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding safe travel after general and laparoscopic surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for safe travel after general and laparoscopic surgery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Safe Travel After General and Laparoscopic Surgery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-144",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "understanding-general-anaesthesia",
+    "title": "Understanding General Anaesthesia: What Patients Should Know",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on understanding general anaesthesia: what patients should know, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "General Anaesthesia Continuum: Induction to PACU Recovery",
+      "takeaway": "Modern multimodal general anaesthesia combines short-acting agents, airway control, and depth-of-anaesthesia monitoring for gentle waking.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Pre-Oxygenation & IV Induction",
+          "description": "100% oxygen via mask followed by IV propofol producing calm sleep in 30 seconds",
+          "status": "Smooth unconsciousness induction",
+          "statusType": "info",
+          "illustrationKey": "anesth-iv-induction"
+        },
+        {
+          "number": "2",
+          "title": "Endotracheal Airway & BIS Monitoring",
+          "description": "Securing airway with breathing tube while BIS brainwave monitor ensures perfect depth",
+          "status": "Secure ventilation & brain monitoring",
+          "statusType": "warning",
+          "illustrationKey": "anesth-airway-bis-monitor"
+        },
+        {
+          "number": "3",
+          "title": "Inhalational Maintenance & Analgesia",
+          "description": "Sevoflurane vapor and continuous multimodal analgesia prevent any surgical sensation",
+          "status": "Balanced operative maintenance",
+          "statusType": "alert",
+          "illustrationKey": "anesth-balanced-maintenance"
+        },
+        {
+          "number": "4",
+          "title": "Neuromuscular Reversal & PACU Emergence",
+          "description": "Sugammadex rapidly reverses muscle relaxation; patient awakens clear-headed in recovery",
+          "status": "Rapid, clear-headed recovery",
+          "statusType": "success",
+          "illustrationKey": "anesth-reversal-pacu"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding understanding general anaesthesia: what patients should know is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding understanding general anaesthesia: what patients should know is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for understanding general anaesthesia: what patients should know?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Understanding General Anaesthesia: What Patients Should Know",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-145",
+    "specialtySlug": "general-surgery",
+    "specialtyTitle": "General Surgery",
+    "slug": "returning-normal-activities-after-surgery",
+    "title": "Returning to Normal Activities After Day-Care Surgery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on returning to normal activities after day-care surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Graduated Return to Activity & Work Milestones",
+      "takeaway": "Following a staged activity timeline prevents incisional hernia formation while allowing prompt return to work and driving.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Days 1-3: Gentle Indoor Walking",
+          "description": "Frequent light strolls around the house prevent blood clots and stimulate bowels",
+          "status": "Initial home mobilization",
+          "statusType": "info",
+          "illustrationKey": "activity-gentle-walking"
+        },
+        {
+          "number": "2",
+          "title": "Week 1-2: Desk Work & Light Driving",
+          "description": "Return to sedentary office work and driving once pain medicines are discontinued",
+          "status": "Sedentary activity resumption",
+          "statusType": "warning",
+          "illustrationKey": "activity-desk-work-driving"
+        },
+        {
+          "number": "3",
+          "title": "Weeks 3-4: Aerobic Cardio & Stretching",
+          "description": "Brisk walking, stationary cycling and gentle stretching without straining abdomen",
+          "status": "Cardiovascular endurance building",
+          "statusType": "alert",
+          "illustrationKey": "activity-cardio-stretching"
+        },
+        {
+          "number": "4",
+          "title": "Week 6: Heavy Lifting & Sports Clearance",
+          "description": "Full gym workouts, heavy lifting (>10kg) and competitive sports cleared by surgeon",
+          "status": "Unrestricted athletic capability",
+          "statusType": "success",
+          "illustrationKey": "activity-heavy-lifting-sports"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding returning to normal activities after day-care surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding returning to normal activities after day-care surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for returning to normal activities after day-care surgery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Returning to Normal Activities After Day-Care Surgery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-146",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "rhinoplasty-aesthetic-functional-correction",
+    "title": "Rhinoplasty (Nose Surgery): Aesthetic and Functional Correction",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on rhinoplasty (nose surgery): aesthetic and functional correction, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Open Structural Rhinoplasty: Aesthetic & Airway Correction",
+      "takeaway": "Open rhinoplasty sculpts nasal bone and cartilage while straightening the septum (septoplasty) for balanced breathing and aesthetics.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Inverted-V Columellar Incision",
+          "description": "Small stair-step incision allows skin to be elevated, exposing complete cartilaginous framework",
+          "status": "Surgical exposure & visualization",
+          "statusType": "info",
+          "illustrationKey": "rhino-columellar-incision"
+        },
+        {
+          "number": "2",
+          "title": "Dorsal Hump Reduction & Smoothing",
+          "description": "Piezosurgery gently shaves bony and cartilaginous bridge bump without fracturing nasal bones",
+          "status": "Dorsal profile refinement",
+          "statusType": "warning",
+          "illustrationKey": "rhino-dorsal-hump-reduction"
+        },
+        {
+          "number": "3",
+          "title": "Spreader & Columellar Strut Grafts",
+          "description": "Autologous septal cartilage reinforces internal nasal valve and prevents tip droop",
+          "status": "Internal airway & structural support",
+          "statusType": "alert",
+          "illustrationKey": "rhino-spreader-strut-grafts"
+        },
+        {
+          "number": "4",
+          "title": "External Thermoplastic Splinting",
+          "description": "Custom splint stabilizes remodeled nasal bones in perfect symmetry for 7 days",
+          "status": "Protective structural splinting",
+          "statusType": "success",
+          "illustrationKey": "rhino-thermoplastic-splint"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding rhinoplasty (nose surgery): aesthetic and functional correction is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding rhinoplasty (nose surgery): aesthetic and functional correction is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for rhinoplasty (nose surgery): aesthetic and functional correction?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Rhinoplasty (Nose Surgery): Aesthetic and Functional Correction",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-147",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "facelift-and-neck-lift-techniques",
+    "title": "Facelift and Neck Lift: Modern SMAS and Deep-Plane Techniques",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on facelift and neck lift: modern smas and deep-plane techniques, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Deep Plane & SMAS Facelift: Vertical Vector Rejuvenation",
+      "takeaway": "Releasing the facial retaining ligaments and vertically repositioning the deep SMAS layer delivers natural rejuvenation without a pulled look.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Inconspicuous Pre-Auricular Incision",
+          "description": "Incision carefully hidden around tragus and into hairline curves",
+          "status": "Concealed surgical hairline corridor",
+          "statusType": "info",
+          "illustrationKey": "face-preauricular-incision"
+        },
+        {
+          "number": "2",
+          "title": "Sub-SMAS Deep Plane Dissection",
+          "description": "Surgical plane entered beneath the superficial musculoaponeurotic system",
+          "status": "Deep anatomical plane entry",
+          "statusType": "warning",
+          "illustrationKey": "face-deep-plane-dissection"
+        },
+        {
+          "number": "3",
+          "title": "Zygomatic & Retaining Ligament Release",
+          "description": "Releasing tethered facial ligaments allows jowls and malar fat pads to float upwards",
+          "status": "Complete ligamentous release",
+          "statusType": "alert",
+          "illustrationKey": "face-ligament-release"
+        },
+        {
+          "number": "4",
+          "title": "Vertical Vector Suspension & Tension-Free Closure",
+          "description": "Deep tissues suspended vertically; skin redraped with zero tension on earlobes",
+          "status": "Natural youthful facial contour",
+          "statusType": "success",
+          "illustrationKey": "face-vertical-suspension"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding facelift and neck lift: modern smas and deep-plane techniques is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding facelift and neck lift: modern smas and deep-plane techniques is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for facelift and neck lift: modern smas and deep-plane techniques?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Facelift and Neck Lift: Modern SMAS and Deep-Plane Techniques",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-148",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "post-bariatric-body-contouring",
+    "title": "Post-Bariatric Body Contouring After Major Weight Loss",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on post-bariatric body contouring after major weight loss, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Circumferential Body Lift / Lower Abdominoplasty Protocol",
+      "takeaway": "Excision of redundant lax skin folds combined with rectus abdominis muscle repair restores a tight, athletic body silhouette.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Standing Pre-Op Symmetry Markings",
+          "description": "Precision mapping of excess skin apron (pannus) while patient is standing upright",
+          "status": "Standing topographical demarcation",
+          "statusType": "info",
+          "illustrationKey": "contour-standing-markings"
+        },
+        {
+          "number": "2",
+          "title": "Rectus Diastasis Muscle Plication",
+          "description": "Internal heavy permanent suturing draws separated abdominal wall muscles together",
+          "status": "Abdominal core tightening",
+          "statusType": "warning",
+          "illustrationKey": "contour-rectus-plication"
+        },
+        {
+          "number": "3",
+          "title": "Redundant Pannus Resection",
+          "description": "Surgical excision of sagging apron of lower abdominal skin and fat",
+          "status": "Bulk tissue contour excision",
+          "statusType": "alert",
+          "illustrationKey": "contour-pannus-resection"
+        },
+        {
+          "number": "4",
+          "title": "Layered Tension-Free Closure & Compression",
+          "description": "Barbed sutures distribute tension across superficial fascial system; compression garment on",
+          "status": "Athletic body contour achieved",
+          "statusType": "success",
+          "illustrationKey": "contour-tension-free-closure"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding post-bariatric body contouring after major weight loss is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding post-bariatric body contouring after major weight loss is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for post-bariatric body contouring after major weight loss?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Post-Bariatric Body Contouring After Major Weight Loss",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-149",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "breast-reconstruction-and-aesthetics",
+    "title": "Breast Reconstruction and Aesthetic Procedures",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on breast reconstruction and aesthetic procedures, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Autologous DIEP Flap vs Implant Breast Reconstruction",
+      "takeaway": "Reconstructing the breast using patient's own lower abdominal tissue (DIEP flap) recreates a soft, warm, natural breast that ages naturally.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "DIEP Perforator Harvest",
+          "description": "Lower abdominal skin and fat harvested while preserving rectus abdominis muscle integrity",
+          "status": "Muscle-sparing tissue harvest",
+          "statusType": "info",
+          "illustrationKey": "breast-diep-harvest"
+        },
+        {
+          "number": "2",
+          "title": "Internal Mammary Microvascular Anastomosis",
+          "description": "Deep inferior epigastric vessels sutured to internal mammary vessels under microscope",
+          "status": "Microvascular revascularization",
+          "statusType": "warning",
+          "illustrationKey": "breast-mammary-anastomosis"
+        },
+        {
+          "number": "3",
+          "title": "Mound Shaping & Symmetrical Projection",
+          "description": "Tissue tailored into natural anatomical teardrop projection matching contralateral breast",
+          "status": "Anatomical breast mound creation",
+          "statusType": "alert",
+          "illustrationKey": "breast-mound-projection"
+        },
+        {
+          "number": "4",
+          "title": "Nipple-Areolar Complex Reconstruction",
+          "description": "Local skin flap nipple creation followed by 3D micropigmentation medical tattooing",
+          "status": "Complete aesthetic restoration",
+          "statusType": "success",
+          "illustrationKey": "breast-nipple-areola"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding breast reconstruction and aesthetic procedures is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding breast reconstruction and aesthetic procedures is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for breast reconstruction and aesthetic procedures?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Breast Reconstruction and Aesthetic Procedures",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-150",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "liposuction-high-definition-sculpting",
+    "title": "Liposuction and High-Definition Body Sculpting",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on liposuction and high-definition body sculpting, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "VASER High-Definition Ultrasound Liposculpture",
+      "takeaway": "Ultrasound energy emulsifies stubborn fat while preserving blood vessels, allowing fine etching of muscular shadows and athletic contours.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Tumescent Solution Infiltration",
+          "description": "Saline, adrenaline and lidocaine injected to constrict blood vessels and numb tissues",
+          "status": "Hemostatic tissue priming",
+          "statusType": "info",
+          "illustrationKey": "lipo-tumescent-infiltration"
+        },
+        {
+          "number": "2",
+          "title": "VASER Ultrasonic Cavitation",
+          "description": "High-frequency acoustic probes shake fat cells loose from collagen without tearing nerves",
+          "status": "Selective fat cell emulsification",
+          "statusType": "warning",
+          "illustrationKey": "lipo-vaser-cavitation"
+        },
+        {
+          "number": "3",
+          "title": "Power-Assisted Cannula Aspiration",
+          "description": "Micro-cannulas gently suction out liquefied fat through tiny 3mm hidden puncture sites",
+          "status": "High-definition fat removal",
+          "statusType": "alert",
+          "illustrationKey": "lipo-cannula-aspiration"
+        },
+        {
+          "number": "4",
+          "title": "Anatomical Etching & Skin Retraction",
+          "description": "Selective shadow sculpting reveals rectus abdominis and oblique muscle borders",
+          "status": "Sculpted muscular definition",
+          "statusType": "success",
+          "illustrationKey": "lipo-anatomical-etching"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding liposuction and high-definition body sculpting is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding liposuction and high-definition body sculpting is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for liposuction and high-definition body sculpting?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Liposuction and High-Definition Body Sculpting",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-151",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "blepharoplasty-eyelid-surgery",
+    "title": "Blepharoplasty (Eyelid Surgery): Indications and Recovery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on blepharoplasty (eyelid surgery): indications and recovery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Upper & Lower Blepharoplasty: Hooding & Fat Bag Removal",
+      "takeaway": "Precision excision of hooded upper eyelid skin and transconjunctival lower fat repositioning restores youthful, refreshed eyes.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Upper Crease Pinch Marking",
+          "description": "Calibrated calipers mark excess drooping skin precisely within natural supratarsal fold",
+          "status": "Natural eyelid crease demarcation",
+          "statusType": "info",
+          "illustrationKey": "bleph-crease-marking"
+        },
+        {
+          "number": "2",
+          "title": "Redundant Skin & Muscle Excision",
+          "description": "Overhanging skin and strip of orbicularis muscle excised without impairing eye closure",
+          "status": "Hooding relief & clear vision",
+          "statusType": "warning",
+          "illustrationKey": "bleph-redundant-skin-excision"
+        },
+        {
+          "number": "3",
+          "title": "Transconjunctival Lower Fat Repositioning",
+          "description": "Lower eyelid fat pads transposed into tear trough groove through hidden inside-eyelid cut",
+          "status": "Tear trough hollow correction",
+          "statusType": "alert",
+          "illustrationKey": "bleph-fat-repositioning"
+        },
+        {
+          "number": "4",
+          "title": "Subcuticular Hairline Closure",
+          "description": "Microscopic 6-0 sutures close skin seamlessly, leaving an invisible crease scar",
+          "status": "Refreshed, alert eye appearance",
+          "statusType": "success",
+          "illustrationKey": "bleph-subcuticular-closure"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding blepharoplasty (eyelid surgery): indications and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding blepharoplasty (eyelid surgery): indications and recovery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for blepharoplasty (eyelid surgery): indications and recovery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Blepharoplasty (Eyelid Surgery): Indications and Recovery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-152",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "scar-revision-reconstructive-care",
+    "title": "Scar Revision and Reconstructive Aesthetic Care",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on scar revision and reconstructive aesthetic care, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Surgical Scar Revision: Z-Plasty & Tension Realignment",
+      "takeaway": "Z-plasty changes the direction of a contracted scar to match relaxed skin tension lines, breaking up straight-line visibility.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Contracted Hypertrophic Scar Analysis",
+          "description": "Assessing scar contracture across joint or facial relaxed skin tension lines (RSTL)",
+          "status": "Biomechanical vector assessment",
+          "statusType": "warning",
+          "illustrationKey": "scar-contracture-analysis"
+        },
+        {
+          "number": "2",
+          "title": "Geometric Z-Plasty Flap Design",
+          "description": "Central limb excision flanked by two 60-degree angled triangular skin flaps",
+          "status": "Geometric flap planning",
+          "statusType": "info",
+          "illustrationKey": "scar-zplasty-flaps"
+        },
+        {
+          "number": "3",
+          "title": "Triangular Flap Transposition",
+          "description": "Interchanging triangular flaps reorients scar line by 90 degrees along natural skin folds",
+          "status": "Vector realignment & lengthening",
+          "statusType": "alert",
+          "illustrationKey": "scar-flap-transposition"
+        },
+        {
+          "number": "4",
+          "title": "Tension-Free Micro-Suturing & Silicone Care",
+          "description": "Inverted intradermal sutures and medical-grade silicone gel sheet healing",
+          "status": "Inconspicuous flat hairline scar",
+          "statusType": "success",
+          "illustrationKey": "scar-silicone-healing"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding scar revision and reconstructive aesthetic care is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding scar revision and reconstructive aesthetic care is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for scar revision and reconstructive aesthetic care?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Scar Revision and Reconstructive Aesthetic Care",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-153",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "planning-cosmetic-surgery-india",
+    "title": "Planning Cosmetic Surgery in India: Recovery Timelines and Flying",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on planning cosmetic surgery in india: recovery timelines and flying, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "International Cosmetic Surgery Travel & Recovery Timeline",
+      "takeaway": "Structured travel scheduling with pre-flight virtual consults ensures ample recovery time before safe international return.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Virtual 3D Consultation & Surgical Plan",
+          "description": "High-res photos and video consultation with board-certified plastic surgeon",
+          "status": "Pre-travel aesthetic planning",
+          "statusType": "info",
+          "illustrationKey": "cosmetic-travel-virtual-consult"
+        },
+        {
+          "number": "2",
+          "title": "Day 1: In-Person Assessment & Markings",
+          "description": "Comprehensive physical examination, anesthesia clearance and 3D simulation review",
+          "status": "Surgical clearance & demarcation",
+          "statusType": "warning",
+          "illustrationKey": "cosmetic-travel-inperson-markings"
+        },
+        {
+          "number": "3",
+          "title": "Days 2-7: Accredited Hospital & Luxury Recovery",
+          "description": "Surgery in NABH/JCI theater followed by recovery resort stay with nursing support",
+          "status": "Monitored post-op healing",
+          "statusType": "alert",
+          "illustrationKey": "cosmetic-travel-luxury-recovery"
+        },
+        {
+          "number": "4",
+          "title": "Day 10-14: Suture Removal & Safe Flight Home",
+          "description": "Final clinical inspection, splint removal and fit-to-fly certification",
+          "status": "Safe departure with gorgeous results",
+          "statusType": "success",
+          "illustrationKey": "cosmetic-travel-safe-flight"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding planning cosmetic surgery in india: recovery timelines and flying is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding planning cosmetic surgery in india: recovery timelines and flying is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for planning cosmetic surgery in india: recovery timelines and flying?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Planning Cosmetic Surgery in India: Recovery Timelines and Flying",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-154",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "non-surgical-facial-aesthetics",
+    "title": "Non-Surgical Facial Aesthetics: Dermal Fillers and Skin Rejuvenation",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on non-surgical facial aesthetics: dermal fillers and skin rejuvenation, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Non-Surgical Facial Aesthetics: Hyaluronic Acid & Neuromodulators",
+      "takeaway": "Deep cannula hyaluronic acid placement restores youthful midface volume while neuromodulators soften dynamic expression lines.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Facial Fat Pad Vector Assessment",
+          "description": "Mapping volume loss in deep medial cheek fat, temples and piriform aperture",
+          "status": "3D facial volume mapping",
+          "statusType": "info",
+          "illustrationKey": "nonsurg-fatpad-mapping"
+        },
+        {
+          "number": "2",
+          "title": "Micro-Cannula Dermal Filler Placement",
+          "description": "Blunt-tip flexible cannula deposits cross-linked hyaluronic acid on periosteum",
+          "status": "Vascular-safe volume restoration",
+          "statusType": "warning",
+          "illustrationKey": "nonsurg-cannula-filler"
+        },
+        {
+          "number": "3",
+          "title": "Targeted Neuromodulator Micro-Injections",
+          "description": "Botulinum protein injected into frontalis, corrugator and orbicularis muscles",
+          "status": "Dynamic wrinkle relaxation",
+          "statusType": "alert",
+          "illustrationKey": "nonsurg-neuromodulator-botox"
+        },
+        {
+          "number": "4",
+          "title": "Natural, Rejuvenated Harmony",
+          "description": "Lifted cheekbones, softened nasolabial folds and smooth, unwrinkled forehead",
+          "status": "Radiant non-surgical rejuvenation",
+          "statusType": "success",
+          "illustrationKey": "nonsurg-natural-harmony"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding non-surgical facial aesthetics: dermal fillers and skin rejuvenation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding non-surgical facial aesthetics: dermal fillers and skin rejuvenation is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for non-surgical facial aesthetics: dermal fillers and skin rejuvenation?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Non-Surgical Facial Aesthetics: Dermal Fillers and Skin Rejuvenation",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
+    ]
+  },
+  {
+    "id": "art-155",
+    "specialtySlug": "cosmetic-surgery",
+    "specialtyTitle": "Cosmetic & Plastic Surgery",
+    "slug": "long-term-results-aesthetic-surgery",
+    "title": "Long-Term Results and Maintenance After Aesthetic Plastic Surgery",
+    "readingTime": "2 min read",
+    "reviewer": "to be assigned",
+    "reviewDate": "pending",
+    "draftStatus": "DRAFT — For Specialist Review",
+    "overview": "This patient education guide provides clear, evidence-based medical information on long-term results and maintenance after aesthetic plastic surgery, explaining clinical indications, treatment stages, and recovery expectations.",
+    "diagram": {
+      "title": "Maintaining Aesthetic Surgery Results: Skin Health & Sun Shield",
+      "takeaway": "Daily broad-spectrum SPF 50+, medical-grade retinoids, and healthy lifestyle choices preserve aesthetic surgery results for 10-15+ years.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Broad-Spectrum SPF 50+ UVA/UVB Shield",
+          "description": "Preventing ultraviolet degradation of newly healed dermal collagen and elastin fibers",
+          "status": "Photodamage protection shield",
+          "statusType": "info",
+          "illustrationKey": "longterm-spf50-shield"
+        },
+        {
+          "number": "2",
+          "title": "Medical-Grade Retinoid Night Care",
+          "description": "Prescription tretinoin stimulates epidermal cell turnover and dermal collagen synthesis",
+          "status": "Active collagen regeneration",
+          "statusType": "warning",
+          "illustrationKey": "longterm-retinoid-care"
+        },
+        {
+          "number": "3",
+          "title": "Stable Weight Maintenance",
+          "description": "Avoiding large weight fluctuations preserves tight skin contours and body shape",
+          "status": "Contour stability preservation",
+          "statusType": "alert",
+          "illustrationKey": "longterm-stable-weight"
+        },
+        {
+          "number": "4",
+          "title": "Annual Non-Invasive Skin Tightening",
+          "description": "Ultrasound (Ultherapy) or radiofrequency maintenance maintains surgical firmness for decades",
+          "status": "Decade-long youthful vitality",
+          "statusType": "success",
+          "illustrationKey": "longterm-annual-tightening"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "What is it?",
+        "content": "Understanding long-term results and maintenance after aesthetic plastic surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists.",
+        "paragraphs": [
+          "Understanding long-term results and maintenance after aesthetic plastic surgery is essential for patients and families planning medical care in India. This condition requires comprehensive evaluation by qualified medical specialists."
+        ],
+        "bullets": [
+          {
+            "text": "Comprehensive assessment by experienced multidisciplinary specialists."
+          },
+          {
+            "text": "State-of-the-art diagnostic imaging and modern surgical technology."
+          },
+          {
+            "text": "Personalized care pathway designed for safety and accelerated recovery."
+          }
+        ],
+        "callouts": [
+          "All surgical and medical decisions must be confirmed through face-to-face evaluation with your treating specialist team."
+        ]
+      },
+      {
+        "heading": "How does treatment work?",
+        "content": "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+        "paragraphs": [
+          "Modern medical care combines evidence-based surgical protocols with personalized recovery monitoring to optimize clinical outcomes.",
+          "Your medical team evaluates individual risk factors, anatomical considerations, and medical history before recommending the appropriate procedure."
+        ],
+        "bullets": [
+          {
+            "text": "Minimally invasive approaches are prioritized where clinically feasible."
+          },
+          {
+            "text": "Detailed pre-operative counseling ensures patient understanding and readiness."
+          },
+          {
+            "text": "Comprehensive pain management protocols support early ambulation and comfort."
+          }
+        ],
+        "callouts": []
+      },
+      {
+        "heading": "Recovery and aftercare",
+        "content": "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+        "paragraphs": [
+          "Recovery following treatment requires structured post-operative care, adherence to prescribed medications, and regular clinical follow-up.",
+          "Most patients achieve excellent functional recovery when following specialist discharge guidelines and lifestyle recommendations."
+        ],
+        "bullets": [
+          {
+            "text": "Follow all wound care and activity restriction instructions carefully."
+          },
+          {
+            "text": "Attend all scheduled outpatient follow-up consultations and diagnostic checks."
+          },
+          {
+            "text": "Maintain direct communication with your clinical care coordinator."
+          }
+        ],
+        "callouts": []
+      }
+    ],
+    "whenToConsult": "Seek immediate specialist medical consultation if you experience sudden worsening symptoms, persistent fever, severe pain, wound discharge, or unexpected bleeding.",
+    "faqs": [
+      {
+        "q": "What is the success rate for long-term results and maintenance after aesthetic plastic surgery?",
+        "a": "Success rates are favorable when performed by accredited specialists in experienced tertiary care centres. Your doctor will discuss specific outcomes based on your overall health and clinical staging."
+      },
+      {
+        "q": "How long should an international patient plan to stay in India?",
+        "a": "Stay duration typically ranges from 1 to 3 weeks depending on the procedure complexity and required post-operative recovery milestones before flying."
+      },
+      {
+        "q": "What medical documents should I bring for consultation?",
+        "a": "Bring all previous clinical summaries, imaging discs (CT, MRI, X-rays), blood test reports, histopathology slides if applicable, and current prescription lists."
+      }
+    ],
+    "disclaimer": "This patient education material is for informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals regarding individual medical conditions.",
+    "illustrationPlaceholder": "Clinical flowchart explaining Long-Term Results and Maintenance After Aesthetic Plastic Surgery",
+    "assessmentIncludes": "Specialist consultation, targeted diagnostics, and clinical evaluation.",
+    "recordsToSend": "Recent medical summaries, laboratory results, and imaging scans.",
+    "commonOptions": "Evidence-based surgical, medical, and interventional therapies.",
+    "hospitalFacilities": "Dedicated modular operating suites, specialized intensive care, and private recovery rooms.",
+    "timeInIndia": "1 to 3 weeks based on procedural requirements.",
+    "recoveryAndFollowUp": "Structured post-discharge monitoring and digital telemedicine reviews.",
+    "costRange": "Affordable, transparent institutional pricing package.",
+    "questionsToAsk": [
+      "What are the primary clinical indications for this procedure?",
+      "What surgical approach or technique is best suited for my case?",
+      "What are the expected recovery milestones before I can safely travel home?"
     ]
   }
 ];

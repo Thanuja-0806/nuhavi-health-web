@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Nuhavi · how-it-works · en</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;display=swap">
+<style>
+.nh-lang{position:relative;font-family:"Manrope","Noto Sans Arabic","Noto Sans Bengali","Noto Sans Devanagari",system-ui,sans-serif;font-size:14px}
+.nh-lang summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font-weight:600;color:inherit}
+.nh-lang summary::-webkit-details-marker{display:none}
+.nh-lang summary::after{content:"";width:6px;height:6px;border-inline-end:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.nh-lang summary:focus-visible,.nh-lang a:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
+.nh-lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:50;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid #D9E0EA;border-radius:12px;box-shadow:0 12px 32px rgba(15,35,71,.14);min-width:220px;display:grid;gap:2px}
+.nh-lang a{display:flex;justify-content:space-between;gap:16px;padding:8px 12px;border-radius:8px;color:#1F2B3D;text-decoration:none}
+.nh-lang a:hover{background:#F5F7FA}
+.nh-lang a[aria-current]{color:#0F2347;font-weight:700;background:#F1E8D8}
+.nh-lang a span{color:#556377;font-size:12.5px}
+</style>
+</head><body>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#F5F7FA;font-family:Manrope,system-ui,sans-serif}
+.nhx-note{background:#0A1830;color:#D2B27A;font:600 12.5px/1.4 Manrope,system-ui,sans-serif;text-align:center;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.nhx-top{background:#0F2347;color:#EDF1F7;font:500 13.5px Manrope,system-ui,sans-serif}
+.nhx-top .nhx-in{display:flex;gap:22px;justify-content:flex-end;flex-wrap:wrap;padding-block:8px}
+.nhx-top a{color:#EDF1F7;text-decoration:none}
+.nhx-top .nh-lang{color:#EDF1F7}.nhx-top .nh-lang summary{padding:0 4px}
+.nhx-in{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.nhx-bar{background:#fff;border-bottom:1px solid #D9E0EA;position:sticky;top:0;z-index:5}
+.nhx-bar .nhx-in{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap;padding-block:10px}
+.nhx-logo{font:800 19px Manrope,system-ui,sans-serif;letter-spacing:.06em;color:#0F2347;text-decoration:none}
+.nhx-logo span{color:#B08D57}
+.nhx-nav{display:flex;gap:20px;flex-wrap:wrap;flex:1}
+.nhx-nav a{font:600 14.5px Manrope,system-ui,sans-serif;color:#1F2B3D;text-decoration:none}
+.nhx-nav a:hover,.nhx-nav a[aria-current]{color:#86672F}
+.nhx-cta{background:#0F2347;color:#fff;text-decoration:none;font:700 14px Manrope,system-ui,sans-serif;padding:11px 18px;border-radius:999px;white-space:nowrap}
+.nhx-foot{background:#0A1830;color:#AEB9CB;font:400 14.5px/1.7 Manrope,system-ui,sans-serif;padding-block:56px 32px}
+.nhx-cols{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px}
+.nhx-cols h4{color:#fff;font:700 13px Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.nhx-cols a{display:block;color:#AEB9CB;text-decoration:none}
+.nhx-cols a:hover{color:#fff}
+.nhx-legal{border-top:1px solid rgba(237,241,247,.16);margin-top:40px;padding-top:20px;font-size:13.5px;display:grid;gap:6px}
+@media (max-width:900px){.nhx-cols{grid-template-columns:1fr 1fr}.nhx-nav{order:3;flex-basis:100%;gap:14px}}
+@media (max-width:520px){.nhx-cols{grid-template-columns:1fr}}
+
+</style>
+<div class="nhx-note">Preview only. The header and footer show the proposed menu; on the live site, keep your existing header and footer components and update their links.</div>
+<div class="nhx-top"><div class="nhx-in"><a href="doctors.html">For referring doctors</a><a href="partnerships.html">For institutions</a><a href="#">WhatsApp</a><a href="#">Telegram</a>
+<details class="nh-lang"><summary aria-label="Choose language">English</summary><ul><li><a href="how-it-works.html" lang="en" aria-current="true">English</a></li><li><a href="#" lang="bn">বাংলা <span>not yet translated</span></a></li><li><a href="#" lang="ar">العربية <span>not yet translated</span></a></li><li><a href="#" lang="ru">Русский <span>not yet translated</span></a></li><li><a href="#" lang="fr">Français <span>not yet translated</span></a></li><li><a href="#" lang="sw">Kiswahili <span>not yet translated</span></a></li><li><a href="#" lang="uz">O‘zbek <span>not yet translated</span></a></li><li><a href="#" lang="pt">Português <span>not yet translated</span></a></li><li><a href="#" lang="es">Español <span>not yet translated</span></a></li><li><a href="#" lang="hi">हिन्दी <span>not yet translated</span></a></li></ul></details></div></div>
+<header class="nhx-bar"><div class="nhx-in"><a class="nhx-logo" href="index.html">NUHAVI<span>HEALTH</span></a><nav class="nhx-nav" aria-label="Main"><a href="treatments.html">Treatments</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="hospitals.html">Hospitals</a><a href="cost.html">Costs</a><a href="medical-camps.html">Medical camps</a><a href="observerships.html">Observerships</a><a href="#" data-live="1" title="Existing page on the live site">Knowledge Centre</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="nhx-cta" href="#" data-live="1" title="Existing page on the live site">Request a medical opinion</a></div></header>
+<main>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Nuhavi page sections v1. Same tokens as the About Us section. Everything is scoped under .nh-pg. Light, editorial; navy bands; brass only for rules, numbers and key words. Uses logical properties so Arabic (dir="rtl") mirrors cleanly. */
+.nh-pg{
+  --paper:#F5F7FA;--surface:#FFFFFF;--heading:#0F2347;--ink:#1F2B3D;--muted:#556377;--line:#D9E0EA;
+  --brass:#B08D57;--brass-ink:#86672F;--brass-soft:#F1E8D8;
+  --band:#0F2347;--band-deep:#0A1830;--band-fg:#EDF1F7;--band-muted:#AEB9CB;--band-brass:#D2B27A;--band-line:rgba(237,241,247,.16);
+  --ok:#1E6B4F;--ok-soft:#E3F1EA;--wait:#6A5A2E;--wait-soft:#F4EEDD;
+  --font:"Manrope","Noto Sans Arabic","Noto Sans Bengali","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wrap:1180px;--radius:14px;
+}
+.nh-pg{display:block;width:100%;margin:0;padding:0;border:0;max-width:none;float:none;position:relative;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;font-weight:400;text-align:start;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.nh-pg *,.nh-pg *::before,.nh-pg *::after{box-sizing:border-box}
+.nh-pg h1,.nh-pg h2,.nh-pg h3,.nh-pg h4,.nh-pg p,.nh-pg ul,.nh-pg ol,.nh-pg li,.nh-pg dl,.nh-pg dt,.nh-pg dd,.nh-pg figure,.nh-pg table,.nh-pg blockquote{margin:0;padding:0;font-family:var(--font);text-transform:none;border:0;background:none;box-shadow:none}
+.nh-pg section,.nh-pg div,.nh-pg article,.nh-pg aside,.nh-pg nav{margin:0;padding:0;border:0;background:transparent;box-shadow:none;float:none;width:auto;max-width:none;min-height:0}
+.nh-pg h1,.nh-pg h2,.nh-pg h3,.nh-pg h4{color:var(--heading);text-wrap:balance;letter-spacing:-.02em;line-height:1.15}
+.nh-pg h1::before,.nh-pg h1::after,.nh-pg h2::before,.nh-pg h2::after,.nh-pg h3::after{content:none}
+.nh-pg ul,.nh-pg ol{list-style:none}
+.nh-pg a{color:inherit;text-decoration:none;box-shadow:none}
+.nh-pg svg{display:block;overflow:visible}
+.nh-pg svg text{font-family:var(--font)}
+.nh-pg a:focus-visible,.nh-pg button:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+
+.nh-pg .nh-wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:480px){.nh-pg .nh-wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+.nh-pg .nh-section{padding-block:clamp(64px,8vw,112px)}
+.nh-pg .nh-section.nh-tight{padding-block:clamp(48px,6vw,80px)}
+.nh-pg .nh-section+.nh-section:not(.nh-band):not(.nh-white){border-top:1px solid var(--line)}
+.nh-pg .nh-white{background:var(--surface)}
+.nh-pg .nh-stack{display:grid;gap:20px;align-content:start}
+.nh-pg .nh-head{display:grid;gap:16px;max-width:760px;margin-bottom:clamp(36px,4vw,56px)}
+.nh-pg .nh-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+.nh-pg .nh-eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.nh-pg .nh-h1{font-size:clamp(38px,5.6vw,66px);line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.nh-pg .nh-h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700}
+.nh-pg .nh-h3{font-size:20px;line-height:1.3;font-weight:700}
+.nh-pg .nh-lede{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--muted);max-width:62ch}
+.nh-pg .nh-muted{color:var(--muted)}
+.nh-pg .nh-small{font-size:15px;line-height:1.6}
+.nh-pg .nh-brass{color:var(--brass-ink)}
+.nh-pg p+p{margin-top:14px}
+.nh-pg .nh-prose{max-width:68ch}
+.nh-pg .nh-prose a,.nh-pg .nh-inline a,.nh-pg a.nh-link{color:var(--heading);font-weight:600;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.nh-pg .nh-fill{background:var(--brass-soft);color:var(--wait);font-weight:600;padding:0 .3em;border-radius:4px;white-space:normal}
+
+/* buttons */
+.nh-pg .nh-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.nh-pg .nh-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;font:700 15.5px/1.2 var(--font);letter-spacing:.005em;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.nh-pg .nh-btn-primary{background:var(--heading);color:#fff}
+.nh-pg .nh-btn-primary:hover{background:var(--band-deep)}
+.nh-pg .nh-btn-ghost{border-color:var(--heading);color:var(--heading);background:transparent}
+.nh-pg .nh-btn-ghost:hover{background:var(--heading);color:#fff}
+.nh-pg .nh-band .nh-btn-primary{background:var(--band-brass);color:var(--band-deep)}
+.nh-pg .nh-band .nh-btn-primary:hover{background:#E2C792}
+.nh-pg .nh-band .nh-btn-ghost{border-color:var(--band-fg);color:var(--band-fg)}
+.nh-pg .nh-band .nh-btn-ghost:hover{background:var(--band-fg);color:var(--band-deep)}
+.nh-pg .nh-more{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--heading);font-size:15.5px}
+.nh-pg .nh-more::after{content:"→";color:var(--brass-ink);transition:transform .2s}
+[dir="rtl"] .nh-pg .nh-more::after{content:"←"}
+.nh-pg .nh-more:hover::after{transform:translateX(4px)}
+
+/* page hero */
+.nh-pg .nh-hero{padding-block:clamp(56px,7vw,96px) clamp(48px,6vw,80px);border-bottom:1px solid var(--line);background:var(--surface)}
+.nh-pg .nh-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.nh-pg .nh-hero-copy{display:grid;gap:24px;min-width:0}
+.nh-pg .nh-hero-aside{min-width:0}
+.nh-pg .nh-crumb{font-size:14px;color:var(--muted)}
+.nh-pg .nh-crumb a{color:var(--muted)}
+.nh-pg .nh-crumb a:hover{color:var(--heading)}
+@media (max-width:880px){.nh-pg .nh-hero-grid{grid-template-columns:1fr}}
+
+/* grids and cards */
+.nh-pg .nh-grid{display:grid;gap:clamp(16px,2vw,24px)}
+.nh-pg .nh-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nh-pg .nh-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nh-pg .nh-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.nh-pg .nh-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.nh-pg .nh-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.nh-pg .nh-g2,.nh-pg .nh-g3,.nh-pg .nh-g4{grid-template-columns:1fr}}
+.nh-pg .nh-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.nh-pg .nh-white .nh-card{background:var(--paper)}
+.nh-pg a.nh-card{transition:border-color .2s,transform .2s}
+.nh-pg a.nh-card:hover{border-color:var(--brass);transform:translateY(-2px)}
+.nh-pg .nh-card .nh-more{margin-top:auto;padding-top:6px}
+.nh-pg .nh-card-kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink)}
+.nh-pg .nh-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+@media (max-width:880px){.nh-pg .nh-split{grid-template-columns:1fr}}
+
+/* speciality chips */
+.nh-pg .nh-chips{display:flex;flex-wrap:wrap;gap:10px}
+.nh-pg .nh-chips a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:600;font-size:15.5px;color:var(--heading);transition:border-color .2s,background .2s}
+.nh-pg .nh-chips a:hover{border-color:var(--brass);background:var(--surface)}
+.nh-pg .nh-chips a.nh-chip-more{background:var(--heading);border-color:var(--heading);color:#fff}
+.nh-pg .nh-chips a.nh-chip-more:hover{background:var(--band-deep)}
+/* video slots: navy poster frame with a brass play button; the player loads only on click */
+.nh-pg .nh-video{margin:0;width:100%}
+.nh-pg .nh-video-frame{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:var(--radius);overflow:hidden;background:radial-gradient(circle at 1.5px 1.5px,rgba(210,178,122,.22) 1.4px,transparent 1.6px) 0 0/18px 18px,linear-gradient(135deg,var(--band) 0%,var(--band-deep) 100%);color:var(--band-fg);display:grid;place-items:center}
+.nh-pg .nh-video-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(10,24,48,.85),transparent);pointer-events:none}
+.nh-pg .nh-video-play{position:relative;z-index:2;width:clamp(64px,8vw,84px);height:clamp(64px,8vw,84px);border-radius:50%;border:0;background:var(--band-brass);color:var(--band-deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px rgba(210,178,122,.18);transition:transform .2s,box-shadow .2s}
+.nh-pg .nh-video-play svg{margin-inline-start:4px}
+.nh-pg[dir="rtl"] .nh-video-play svg{margin-inline-start:0;margin-inline-end:4px;transform:none}
+.nh-pg .nh-video-play:hover{transform:scale(1.05);box-shadow:0 0 0 14px rgba(210,178,122,.22)}
+.nh-pg .nh-video-play:disabled{cursor:default;opacity:.55;transform:none;box-shadow:0 0 0 10px rgba(210,178,122,.1)}
+.nh-pg .nh-video-meta{position:absolute;z-index:2;inset-inline:clamp(18px,3vw,32px);bottom:clamp(16px,2.6vw,28px);display:grid;gap:4px;text-align:start}
+.nh-pg .nh-video-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--band-brass)}
+.nh-pg .nh-video-title{color:#fff;font-size:clamp(17px,2vw,22px);font-weight:700;line-height:1.25}
+.nh-pg .nh-video-time{display:flex;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--band-muted);font-variant-numeric:tabular-nums}
+.nh-pg .nh-video-soon{display:none;padding:0 8px;border-radius:999px;border:1px solid var(--band-line)}
+.nh-pg .nh-video-pending .nh-video-soon{display:inline-block}
+.nh-pg .nh-video-live{display:block}
+.nh-pg .nh-video-live::after{content:none}
+.nh-pg .nh-video-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.nh-pg:is(:lang(ar),:lang(bn),:lang(hi)) .nh-video-kicker{letter-spacing:0;text-transform:none}
+@media (max-width:520px){.nh-pg .nh-video-meta{bottom:12px}.nh-pg .nh-video-kicker{display:none}.nh-pg .nh-video-play{width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){.nh-pg .nh-video-play{transition:none}}
+/* status pills: information, used where status really differs */
+.nh-pg .nh-pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.nh-pg .nh-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.nh-pg .nh-pill-ok{background:var(--ok-soft);color:var(--ok)}
+.nh-pg .nh-pill-wait{background:var(--wait-soft);color:var(--wait)}
+.nh-pg .nh-pill-wait::before{background:transparent;border:1.5px solid currentColor}
+
+/* real sequences */
+.nh-pg .nh-steps{display:grid;gap:0;counter-reset:nhstep}
+.nh-pg .nh-steps>li{counter-increment:nhstep;display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding-block:26px;border-top:1px solid var(--line)}
+.nh-pg .nh-steps>li:last-child{border-bottom:1px solid var(--line)}
+.nh-pg .nh-steps>li::before{content:counter(nhstep,decimal-leading-zero);font-size:28px;font-weight:300;color:var(--brass-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.nh-pg .nh-steps h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.nh-pg .nh-steps p{color:var(--muted)}
+.nh-pg .nh-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);counter-reset:nhstep}
+.nh-pg .nh-strip>li{counter-increment:nhstep;display:grid;gap:10px;padding-top:18px;border-top:2px solid var(--heading);align-content:start}
+.nh-pg .nh-strip>li::before{content:counter(nhstep);font-size:14px;font-weight:800;color:var(--brass-ink);letter-spacing:.1em}
+.nh-pg .nh-strip h3{font-size:18px}
+.nh-pg .nh-strip p{color:var(--muted);font-size:15.5px}
+@media (max-width:880px){.nh-pg .nh-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.nh-pg .nh-strip{grid-template-columns:1fr}}
+
+/* lists */
+.nh-pg .nh-ticks{display:grid;gap:12px}
+.nh-pg .nh-ticks>li{position:relative;padding-inline-start:30px}
+.nh-pg .nh-ticks>li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:14px;height:8px;border-inline-start:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(-45deg)}
+[dir="rtl"] .nh-pg .nh-ticks>li::before{transform:rotate(45deg)}
+.nh-pg .nh-dashes{display:grid;gap:12px}
+.nh-pg .nh-dashes>li{position:relative;padding-inline-start:26px}
+.nh-pg .nh-dashes>li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:12px;height:1.5px;background:var(--muted)}
+.nh-pg .nh-cols2{columns:2;column-gap:40px}
+.nh-pg .nh-cols2>li{break-inside:avoid;margin-bottom:12px}
+@media (max-width:640px){.nh-pg .nh-cols2{columns:1}}
+.nh-pg .nh-defs{display:grid;gap:0}
+.nh-pg .nh-defs>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;padding-block:20px;border-top:1px solid var(--line)}
+.nh-pg .nh-defs>div:last-child{border-bottom:1px solid var(--line)}
+.nh-pg .nh-defs dt{font-weight:700;color:var(--heading)}
+.nh-pg .nh-defs dd{color:var(--muted)}
+@media (max-width:640px){.nh-pg .nh-defs>div{grid-template-columns:1fr;gap:6px}}
+
+/* two-column comparison */
+.nh-pg .nh-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.nh-pg .nh-compare>div{padding:clamp(22px,2.6vw,34px);display:grid;gap:16px;align-content:start}
+.nh-pg .nh-compare>div+div{border-inline-start:1px solid var(--line);background:var(--paper)}
+@media (max-width:720px){.nh-pg .nh-compare{grid-template-columns:1fr}.nh-pg .nh-compare>div+div{border-inline-start:0;border-top:1px solid var(--line)}}
+
+/* note / callout */
+.nh-pg .nh-note{border-inline-start:3px solid var(--brass);background:var(--surface);padding:18px 22px;border-radius:0 10px 10px 0;color:var(--ink);font-size:15.5px}
+[dir="rtl"] .nh-pg .nh-note{border-radius:10px 0 0 10px}
+.nh-pg .nh-note strong{color:var(--heading)}
+.nh-pg .nh-alert{border:1.5px solid #B4432F;background:#FBEDEA;color:#6E2414;border-radius:12px;padding:18px 22px;font-size:15.5px}
+.nh-pg .nh-alert strong{color:#6E2414}
+
+/* navy band */
+.nh-pg .nh-band{background:var(--band);color:var(--band-fg)}
+.nh-pg .nh-band h2,.nh-pg .nh-band h3{color:#fff}
+.nh-pg .nh-band .nh-eyebrow{color:var(--band-brass)}
+.nh-pg .nh-band .nh-lede,.nh-pg .nh-band .nh-muted{color:var(--band-muted)}
+.nh-pg .nh-band .nh-card{background:rgba(255,255,255,.04);border-color:var(--band-line)}
+.nh-pg .nh-band .nh-card p{color:var(--band-muted)}
+.nh-pg .nh-band .nh-more{color:#fff}
+.nh-pg .nh-band .nh-more::after{color:var(--band-brass)}
+.nh-pg .nh-band .nh-fill{background:rgba(210,178,122,.18);color:var(--band-brass)}
+.nh-pg .nh-close{text-align:start}
+.nh-pg .nh-close-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px);align-items:end}
+@media (max-width:880px){.nh-pg .nh-close-grid{grid-template-columns:1fr;align-items:start}}
+
+/* table */
+.nh-pg .nh-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.nh-pg table.nh-table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:560px}
+.nh-pg .nh-table th,.nh-pg .nh-table td{text-align:start;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.nh-pg .nh-table th{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--paper)}
+.nh-pg .nh-table tr:last-child td{border-bottom:0}
+.nh-pg .nh-table td:first-child{font-weight:700;color:var(--heading)}
+
+/* legal prose */
+.nh-pg .nh-legal{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.nh-pg .nh-toc{position:sticky;top:96px;display:grid;gap:10px;font-size:14.5px}
+.nh-pg .nh-toc a{color:var(--muted)}
+.nh-pg .nh-toc a:hover{color:var(--heading)}
+.nh-pg .nh-legal-body{display:grid;gap:40px;max-width:72ch}
+.nh-pg .nh-legal-body section{display:grid;gap:14px;scroll-margin-top:96px}
+.nh-pg .nh-legal-body h2{font-size:24px;font-weight:700}
+.nh-pg .nh-legal-body h3{font-size:18px;font-weight:700}
+.nh-pg .nh-legal-body ul{display:grid;gap:8px}
+.nh-pg .nh-legal-body ul>li{position:relative;padding-inline-start:22px}
+.nh-pg .nh-legal-body ul>li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:10px;height:1.5px;background:var(--brass)}
+.nh-pg .nh-meta{font-size:14.5px;color:var(--muted)}
+@media (max-width:880px){.nh-pg .nh-legal{grid-template-columns:1fr}.nh-pg .nh-toc{position:static;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}}
+
+/* home route graphic */
+.nh-pg .nh-route-art{width:100%;height:auto;max-width:560px;margin-inline:auto}
+.nh-pg .nh-r-arc{fill:none;stroke:var(--brass);stroke-width:1.5;opacity:.55;stroke-dasharray:3 6}
+.nh-pg .nh-r-flow{fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:12 500;animation:nh-flow 6s linear infinite}
+@keyframes nh-flow{from{stroke-dashoffset:512}to{stroke-dashoffset:0}}
+.nh-pg .nh-r-node{fill:var(--surface);stroke:var(--heading);stroke-width:1.6}
+.nh-pg .nh-r-hub{fill:var(--heading)}
+.nh-pg .nh-r-halo{fill:var(--brass);opacity:.14}
+.nh-pg .nh-r-label{font:700 11px var(--font);letter-spacing:.12em;text-transform:uppercase;fill:var(--heading)}
+.nh-pg .nh-r-sub{font:500 11px var(--font);fill:var(--muted)}
+/* languages: Manrope covers Latin and Cyrillic; Noto fills Arabic, Bangla and Devanagari */
+.nh-pg:lang(ar){--font:"Noto Sans Arabic","Manrope",system-ui,sans-serif}
+.nh-pg:lang(bn){--font:"Noto Sans Bengali","Manrope",system-ui,sans-serif}
+.nh-pg:lang(hi){--font:"Noto Sans Devanagari","Manrope",system-ui,sans-serif}
+.nh-pg:is(:lang(ar),:lang(bn),:lang(hi)) :is(h1,h2,h3,h4,.nh-eyebrow,.nh-card-kicker,.nh-table th,.nh-r-label){letter-spacing:0;text-transform:none}
+.nh-pg:is(:lang(ar),:lang(bn),:lang(hi)) :is(h1,h2,h3,h4){line-height:1.35}
+.nh-pg:is(:lang(ar),:lang(bn),:lang(hi)){line-height:1.8}
+[dir="rtl"] .nh-pg .nh-more:hover::after,.nh-pg[dir="rtl"] .nh-more:hover::after{transform:translateX(-4px)}
+.nh-pg[dir="rtl"] .nh-more::after{content:"←"}
+.nh-pg[dir="rtl"] .nh-ticks>li::before{transform:rotate(45deg)}
+.nh-pg[dir="rtl"] .nh-note{border-radius:10px 0 0 10px}
+/* world map (home hero): dotted land, India in brass, arcs from every continent. The map itself never mirrors; labels are HTML so they stay readable and translatable. */
+.nh-pg .nh-hero-world{padding-bottom:clamp(32px,4vw,56px)}
+.nh-pg .nh-hero-centre{max-width:820px;margin-inline:auto;text-align:center;justify-items:center}
+.nh-pg .nh-hero-centre .nh-actions{justify-content:center}
+.nh-pg .nh-map{margin:clamp(28px,4vw,48px) 0 0;display:grid;gap:14px}
+.nh-pg .nh-map-stage{position:relative;width:100%;max-width:1120px;margin-inline:auto;aspect-ratio:1000/470}
+.nh-pg .nh-map-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.nh-pg .nh-m-land{fill:none;stroke:#C9D2DF;stroke-width:4.2;stroke-linecap:round}
+.nh-pg .nh-m-india{fill:none;stroke:var(--brass);stroke-width:6;stroke-linecap:round}
+.nh-pg .nh-m-arc{fill:none;stroke:var(--heading);stroke-width:1.1;opacity:.28}
+.nh-pg .nh-m-flow{fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:16 1400;animation:nh-mflow 8s linear infinite}
+@keyframes nh-mflow{from{stroke-dashoffset:1416}to{stroke-dashoffset:0}}
+.nh-pg .nh-m-node{fill:var(--surface);stroke:var(--heading);stroke-width:1.6}
+.nh-pg .nh-m-hub{fill:var(--heading);stroke:var(--surface);stroke-width:2}
+.nh-pg .nh-m-halo{fill:var(--brass);opacity:.16}
+.nh-pg .nh-m-pulse{fill:none;stroke:var(--brass);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:nh-mpulse 3.2s ease-out infinite}
+@keyframes nh-mpulse{from{transform:scale(1);opacity:.7}to{transform:scale(4.2);opacity:0}}
+.nh-pg .nh-map-labels{position:absolute;inset:0;pointer-events:none}
+.nh-pg .nh-map-label{position:absolute;transform:translate(-50%,calc(-100% - 10px));font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--heading);white-space:nowrap;background:rgba(255,255,255,.82);padding:2px 7px;border-radius:5px;line-height:1.4}
+.nh-pg .nh-map-label.nh-below{transform:translate(-50%,10px)}
+.nh-pg .nh-map-hub{transform:translate(14px,calc(-100% - 4px));text-transform:none;letter-spacing:0;background:var(--heading);color:#fff;padding:6px 12px;border-radius:8px;display:grid;gap:0;text-align:start}
+.nh-pg .nh-map-hub strong{font-size:15px;font-weight:800;color:#fff}
+.nh-pg .nh-map-hub span{font-size:11.5px;font-weight:500;color:var(--band-muted)}
+.nh-pg .nh-map figcaption{text-align:center;font-size:14.5px;color:var(--muted)}
+.nh-pg:is(:lang(ar),:lang(bn),:lang(hi)) .nh-map-label{letter-spacing:0;text-transform:none}
+@media (max-width:760px){.nh-pg .nh-map-label:not(.nh-map-hub){font-size:10px;padding:1px 5px;letter-spacing:.04em}.nh-pg .nh-map-hub span{display:none}.nh-pg .nh-map-hub{padding:4px 9px}}
+@media (max-width:520px){.nh-pg .nh-map-label:not(.nh-map-hub){display:none}.nh-pg .nh-map-stage{width:calc(100% + 24px);margin-inline:-12px}}
+@media (prefers-reduced-motion:reduce){.nh-pg .nh-m-flow{animation:none;stroke-dasharray:none;opacity:.55}.nh-pg .nh-m-pulse{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.nh-pg .nh-r-flow{animation:none;stroke-dasharray:none;opacity:.8}.nh-pg a.nh-card,.nh-pg .nh-btn,.nh-pg .nh-more::after{transition:none}}
+</style>
+<div class="nh-pg" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">How it works</span></nav><p class="nh-eyebrow">How it works</p><h1 class="nh-h1">From your first message to recovery at home.</h1><p class="nh-lede">This is the full journey, step by step: what you do, what we do, and what you receive. Most families start with nothing more than a short enquiry.</p><div class="nh-actions"><a class="nh-btn nh-btn-primary" href="#" data-live="1" title="Existing page on the live site">Request a medical opinion</a></div></div></div></header>
+<section class="nh-section nh-white nh-tight"><div class="nh-wrap" style="max-width:1000px">
+<!-- VIDEO SLOT "how-it-works": paste the YouTube or Vimeo video ID into data-video-id, and set data-provider to "youtube" or "vimeo". Upload captions (subtitles) for each site language on YouTube or Vimeo. Until an ID is added, the frame shows "Video coming soon". -->
+<figure class="nh-video" data-provider="youtube" data-slot="how-it-works" data-video-id="">
+<div class="nh-video-frame">
+<button aria-label="Play video: Your journey with Nuhavi, from first message to home" class="nh-video-play" type="button"><svg aria-hidden="true" height="28" viewbox="0 0 24 24" width="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg></button>
+<div class="nh-video-meta"><p class="nh-video-kicker">The patient journey</p><h3 class="nh-video-title">Your journey with Nuhavi, from first message to home</h3><p class="nh-video-time"><span class="nh-video-dur">1½ min</span><span class="nh-video-soon">Video coming soon</span></p></div>
+</div>
+</figure>
+</div></section>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack" style="position:sticky;top:96px"><p class="nh-eyebrow">The journey</p><h2 class="nh-h2">Six steps, one named coordinator.</h2><p class="nh-muted">You can stop at any step. If our doctors think treatment closer to home is the better option, we will tell you.</p></div>
+<ol class="nh-steps"><li><div><h3>Send a short enquiry</h3><p>Tell us who the patient is, where you live and what treatment you are looking for. A coordinator replies to guide you through the next step. There is no payment and no commitment at this stage.</p></div></li><li><div><h3>Share your medical records securely</h3><p>Your coordinator sends you a secure upload link for reports, scans and prescriptions. Please do not send medical records by WhatsApp, Telegram or email.</p></div></li><li><div><h3>Doctor review</h3><p>A Nuhavi doctor reviews your records, prepares a clinical summary and asks suitable specialists at two or three accredited hospitals for their opinion. If information is missing, we tell you exactly which tests are needed.</p></div></li><li><div><h3>Compare your options and decide</h3><p>You receive each hospital's written treatment plan, itemised estimate and expected time in India, explained side by side by your coordinator. You decide, with your family and your own doctor.</p></div></li><li><div><h3>Travel and treatment</h3><p>We help with the hospital invitation letter for your visa, meet you at the airport, arrange your stay if you wish, and stay with you through consultations, admission and discharge.</p></div></li><li><div><h3>Home and follow-up</h3><p>You leave with your discharge summary and full records, and we send them to your doctor at home. We stay in touch after you return and help with any questions about recovery.</p></div></li></ol>
+</div></section>
+<section class="nh-section nh-white"><div class="nh-wrap">
+<div class="nh-head"><p class="nh-eyebrow">Your coordinator</p><h2 class="nh-h2">What your coordinator does for you.</h2><p class="nh-lede">One person, who knows your case, handles the practical side so your family can focus on the patient.</p></div>
+<ul class="nh-ticks nh-cols2">
+<li>Collects and organises your medical records</li>
+<li>Requests hospital opinions and written estimates</li>
+<li>Explains your options in plain language</li>
+<li>Helps with the hospital invitation letter for your visa</li>
+<li>Meets you at the airport</li>
+<li>Arranges accommodation and local transport, if you wish</li>
+<li>Arranges language support at consultations, where needed</li>
+<li>Sends daily updates to your family at home</li>
+<li>Stays in touch after you return home</li>
+</ul>
+</div></section>
+<section class="nh-section"><div class="nh-wrap nh-split">
+<div class="nh-stack"><p class="nh-eyebrow">When you go home</p><h2 class="nh-h2">What you take home with you.</h2></div>
+<div class="nh-stack"><ul class="nh-ticks"><li>Discharge summary and operation notes from the hospital</li><li>All test results, scans and reports from your treatment</li><li>Your medicines list and how long to take each one</li><li>A follow-up plan your own doctor can act on</li><li>A direct contact for questions during recovery</li></ul>
+<p class="nh-note">The hospital and its specialists are responsible for your treatment. Read <a class="nh-link" href="standards.html">our standards</a> to see where our role ends and theirs begins.</p></div>
+</div></section>
+<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Ready to start?</h2><p class="nh-lede">Your first step is a short enquiry. Your coordinator will guide you from there.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="#" data-live="1" title="Existing page on the live site">Request a medical opinion</a><a class="nh-btn nh-btn-ghost" href="travel-visa.html">Travel, visa and stay</a></div></div></section>
+</div>
+<script>
+/* Nuhavi video slots: nothing loads from YouTube or Vimeo until the visitor presses play. */
+(function(){
+  document.querySelectorAll(".nh-video").forEach(function(v){
+    var id=(v.getAttribute("data-video-id")||"").trim(), btn=v.querySelector(".nh-video-play");
+    if(!id){v.classList.add("nh-video-pending");btn.disabled=true;return;}
+    btn.addEventListener("click",function(){
+      var host=v.closest("[lang]"),lang=((host&&host.getAttribute("lang"))||document.documentElement.lang||"en").slice(0,2);
+      var vimeo=v.getAttribute("data-provider")==="vimeo";
+      var src=vimeo?"https://player.vimeo.com/video/"+encodeURIComponent(id)+"?autoplay=1&dnt=1&texttrack="+lang
+                   :"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1&cc_lang_pref="+lang+"&hl="+lang;
+      var f=document.createElement("iframe");
+      f.src=src;f.title=(v.querySelector(".nh-video-title")||{}).textContent||"Video";
+      f.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";f.allowFullscreen=true;f.loading="lazy";
+      var frame=v.querySelector(".nh-video-frame");frame.innerHTML="";frame.appendChild(f);frame.classList.add("nh-video-live");
+    });
+  });
+})();
+</script>
+</main>
+<footer class="nhx-foot"><div class="nhx-in"><div class="nhx-cols">
+<div><a class="nhx-logo" href="index.html" style="color:#fff">NUHAVI<span>HEALTH</span></a><p style="margin-top:12px">Doctor-led healthcare coordination and collaboration, Hyderabad, India.</p></div>
+<div><h4>Patients</h4><a href="treatments.html">Treatments</a><a href="how-it-works.html">How it works</a><a href="hospitals.html">Partner hospitals</a><a href="cost.html">Costs</a><a href="travel-visa.html">Travel, visa and stay</a></div>
+<div><h4>Doctors and institutions</h4><a href="doctors.html">For referring doctors</a><a href="partnerships.html">Partnerships</a><a href="medical-camps.html">Medical camps</a><a href="observerships.html">Observerships</a></div>
+<div><h4>Nuhavi</h4><a href="about.html">About</a><a href="standards.html">Our standards</a><a href="#" data-live="1" title="Existing page on the live site">Knowledge Centre</a><a href="contact.html">Contact</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy notice</a><a href="cookies.html">Cookie policy</a><a href="terms.html">Terms of use</a><a href="disclaimer.html">Medical disclaimer</a><a href="grievance.html">Grievance redressal</a></div>
+</div>
+<div class="nhx-legal"><span>© 2026 Nuhavi Health Private Limited · Registered office, Hyderabad, Telangana · CIN [CIN]</span></div>
+</div></footer>
+</body></html>

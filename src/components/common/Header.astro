@@ -108,6 +108,7 @@ const navLinks = [
   { label: t.resources, href: '/en/knowledge-centre/' },
   { label: t.videos, href: videosHref },
   { label: t.about, href: aboutHref },
+  { label: t.contact, href: contactHref },
 ];
 
 /**
@@ -233,8 +234,12 @@ const langLabels: Record<SupportedLang, string> = {
         </nav>
       </div>
       <div class="top-bar-right">
+        <a href="/en/for-families-in-india/" class="top-bar-link">
+          {isArabic ? 'للعائلات في الهند' : isRussian ? 'Для семей в Индии' : 'For Families in India'}
+        </a>
+        <span class="top-bar-divider" aria-hidden="true">·</span>
         <a href="/en/doctors/" class="top-bar-link">
-          {isArabic ? 'للأطباء المحولين' : isRussian ? 'Для направляющих врачей' : isFrench ? 'Pour les médecins référents' : 'For referring doctors'}
+          {isArabic ? 'للأطباء' : isRussian ? 'Для врачей' : isFrench ? 'Pour les médecins référents' : 'For doctors'}
         </a>
         <span class="top-bar-divider" aria-hidden="true">·</span>
         <a href="/en/hospitals/" class="top-bar-link">
@@ -510,6 +515,11 @@ const langLabels: Record<SupportedLang, string> = {
           <li>
             <a href={homeHref} class={`mobile-link ${currentPath === homeHref ? 'active' : ''}`}>
               <span>{currentLang === 'ru' ? 'Главная' : currentLang === 'ar' ? 'الرئيسية' : 'Home'}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/en/for-families-in-india/" class={`mobile-link ${currentPath.includes('for-families-in-india') ? 'active' : ''}`}>
+              <span>{isArabic ? 'للعائلات في الهند' : isRussian ? 'Для семей в Индии' : 'For Families in India'}</span>
             </a>
           </li>
 
