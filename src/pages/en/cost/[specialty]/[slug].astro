@@ -1,0 +1,332 @@
+---
+/**
+ * src/pages/en/cost/[specialty]/[slug].astro
+ * Individual Treatment Cost Page — Nuhavi Health
+ *
+ * Preserves the exact PDF indicative cost range & average for each individual
+ * procedure and presents the 8 structured Vaidam-aligned sections in exact order
+ * right below the procedure table using original Nuhavi wording.
+ */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import CostGuidanceSections from '../../../../components/cost/CostGuidanceSections.astro';
+import {
+  getAllTreatmentDetailPaths,
+  type TreatmentDetailPageData,
+} from '../../../../data/treatmentCostCatalog';
+import '../../../../styles/nuhavi-preview.css';
+
+export function getStaticPaths() {
+  return getAllTreatmentDetailPaths().map((entry) => ({
+    params: {
+      specialty: entry.specialty.id,
+      slug: entry.procedure.slug,
+    },
+    props: {
+      entry,
+    },
+  }));
+}
+
+interface Props {
+  entry: TreatmentDetailPageData;
+}
+
+const { entry } = Astro.props;
+const { specialty, procedure, relatedProcedures } = entry;
+
+const pageTitle = `${procedure.procedure} Cost in India | Nuhavi Health`;
+const pageDescription = `Indicative cost of ${procedure.procedure} in India: USD ${procedure.range} (average USD ${procedure.average}). Review treatment overview, Nuhavi services, treatment types, cost factors, expenses, recovery, and insurance coverage.`;
+
+const faqs = [
+  {
+    q: `What does the indicative USD ${procedure.range} range cover for ${procedure.procedure.toLowerCase()}?`,
+    a: `The indicative USD ${procedure.range} range (average USD ${procedure.average}) typically covers surgeon and anaesthesia fees, planned inpatient room and nursing, routine medicines and consumables, and standard inpatient tests. Pre-travel investigations, flights, visa, accommodation outside hospital and extended ICU care beyond the plan are excluded. ${specialty.note}`,
+  },
+  {
+    q: `How do I obtain an accurate written quote for ${procedure.procedure.toLowerCase()}?`,
+    a: `Send your medical reports and diagnostic scans through our medical enquiry form. Nuhavi doctors review your clinical summary and obtain written, itemised estimates from two or three specialist hospitals in India showing exact inclusions, currency, validity date and expected stay.`,
+  },
+  {
+    q: `Why can two hospitals quote different prices for ${procedure.procedure.toLowerCase()}?`,
+    a: `Written estimates vary based on disease stage, hospital and city, surgical approach (minimally invasive, robotic or open), implant or medicine brand selection, ward room category and expected length of inpatient recovery.`,
+  },
+  {
+    q: `Can health insurance cover ${procedure.procedure.toLowerCase()} in India?`,
+    a: `Whether your policy covers treatment in India depends on your policy wording and the treating hospital's empanelment, not on Nuhavi. International policyholders usually need prior written insurer approval or a Guarantee of Payment, while Indian residents may use network cashless or reimbursement subject to policy or scheme rules.`,
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+<div class="nh-pg" dir="ltr" lang="en">
+
+  <!-- 1. HERO WITH PRESERVED INDICATIVE PRICING CARD -->
+  <header class="nh-hero">
+    <div class="nh-wrap">
+      <div class="nh-hero-grid">
+        <div class="nh-hero-copy">
+          <nav aria-label="Breadcrumb" class="nh-crumb">
+            <a href="/en/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/cost/">Costs</a>
+            <span aria-hidden="true">/</span>
+            <a href={`/en/cost/?specialty=${specialty.id}`}>{specialty.label}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{procedure.procedure}</span>
+          </nav>
+
+          <p class="nh-eyebrow">India treatment cost · {specialty.label}</p>
+          <h1 class="nh-h1">{procedure.procedure} cost in India.</h1>
+          <p class="nh-lede">
+            {procedure.whatIs}
+          </p>
+
+          <div class="nh-actions">
+            <a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a>
+            <a class="nh-btn nh-btn-ghost" href={`/en/cost/?specialty=${specialty.id}`}>All {specialty.label.toLowerCase()} costs</a>
+          </div>
+        </div>
+
+        <aside class="nh-hero-aside" aria-label="Indicative cost summary">
+          <div class="nh-card cost-summary-card">
+            <span class="nh-card-kicker">Nuhavi Indicative Figure (USD)</span>
+            <div class="cost-summary-metrics">
+              <div class="cost-metric-row">
+                <span class="cost-metric-label">Indicative range</span>
+                <strong class="cost-metric-value">USD {procedure.range}</strong>
+              </div>
+              <div class="cost-metric-row">
+                <span class="cost-metric-label">Indicative average</span>
+                <strong class="cost-metric-value cost-metric-avg">USD {procedure.average}</strong>
+              </div>
+            </div>
+            <p class="nh-small nh-muted" style="margin:0">
+              Indicative planning figure covering procedure and planned hospital stay. Final hospital quotes depend on your medical reports and clinical examination in India. Last reviewed 1 December 2026.
+            </p>
+            <a class="nh-btn nh-btn-primary" href="/en/contact/" style="width:100%">Get my estimate</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. PRESERVED NUHAVI PROCEDURE COST TABLE -->
+  <section class="nh-section nh-white" id="cost-breakdown">
+    <div class="nh-wrap">
+      <div class="nh-head" style="margin-bottom:24px">
+        <p class="nh-eyebrow">Indicative pricing</p>
+        <h2 class="nh-h2">Published planning figure for {procedure.procedure.toLowerCase()}.</h2>
+        <p class="nh-lede">{specialty.note}</p>
+      </div>
+
+      <div class="nh-table-wrap">
+        <table class="nh-table cost-detail-table">
+          <thead>
+            <tr>
+              <th scope="col">Procedure</th>
+              <th scope="col" class="cost-num-col">Range (USD)</th>
+              <th scope="col" class="cost-num-col">Average</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{procedure.procedure}</td>
+              <td class="cost-num-col">{procedure.range}</td>
+              <td class="cost-num-col">{procedure.average}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cost-not-listed-bar">
+        <p class="nh-muted" style="margin:0; max-width:62ch">
+          Not listed here? We accept enquiries for every speciality, including treatments with no published figure. Send your reports and we will come back with written estimates.
+        </p>
+        <a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTIONS 1 TO 8 IN EXACT ORDER BELOW TABLE -->
+  <CostGuidanceSections
+    subjectLabel={procedure.procedure}
+    costOverviewText={specialty.overview}
+    costRangeText={procedure.range}
+    costAverageText={procedure.average}
+    costNoteText={specialty.note}
+    whatIsText={procedure.whatIs}
+    assessmentItems={specialty.defaultAssessment}
+    treatmentTypes={specialty.treatmentTypes}
+    costDrivers={specialty.defaultDrivers}
+    recoveryGuidance={specialty.recoveryGuidance}
+    ctaHeading={`Get a written estimate for ${procedure.procedure.toLowerCase()}.`}
+  />
+
+  <!-- 4. FAQS & RELATED PROCEDURES IN THIS SPECIALTY -->
+  <section class="nh-section" id="faqs">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Questions &amp; answers</p>
+        <h2 class="nh-h2">Frequently asked questions on {procedure.procedure.toLowerCase()} cost.</h2>
+      </div>
+
+      <div class="cost-faq-stack">
+        {faqs.map((faq, idx) => (
+          <details class="cost-faq-item" open={idx === 0}>
+            <summary class="cost-faq-q">
+              <span>{faq.q}</span>
+              <span class="cost-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="cost-faq-a">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+
+      {relatedProcedures.length > 0 && (
+        <div class="cost-related-wrap">
+          <div class="cost-related-head">
+            <h3 class="nh-h3">More {specialty.label} procedure costs in India</h3>
+            <a class="nh-more" href={`/en/cost/?specialty=${specialty.id}`}>View all in {specialty.label}</a>
+          </div>
+          <div class="nh-grid nh-g2">
+            {relatedProcedures.map((rel) => (
+              <a class="nh-card" href={`/en/cost/${rel.canonicalSpecialtyId}/${rel.slug}/`}>
+                <span class="nh-card-kicker">{specialty.label}</span>
+                <h4 class="nh-h3">{rel.procedure}</h4>
+                <p class="nh-muted">Range: USD {rel.range} · Average: USD {rel.average}</p>
+                <span class="nh-more">See cost breakdown</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+</div>
+</BaseLayout>
+
+<style>
+  .cost-summary-card {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    box-shadow: 0 10px 28px rgba(15, 35, 64, 0.06);
+    gap: 16px;
+  }
+
+  .cost-summary-metrics {
+    display: grid;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .cost-metric-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .cost-metric-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .cost-metric-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--heading);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cost-metric-avg {
+    font-size: 17px;
+    color: var(--brass-ink);
+  }
+
+  .nh-pg .cost-detail-table th.cost-num-col,
+  .nh-pg .cost-detail-table td.cost-num-col {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    width: 170px;
+  }
+
+  .cost-not-listed-bar {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+  }
+
+  .cost-faq-stack {
+    display: grid;
+    gap: 12px;
+    max-width: 860px;
+  }
+
+  .cost-faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+
+  .cost-faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16.5px;
+    color: var(--heading);
+    list-style: none;
+  }
+
+  .cost-faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .cost-faq-plus {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--brass-ink);
+    flex-shrink: 0;
+  }
+
+  .cost-faq-item[open] .cost-faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .cost-faq-a {
+    margin-top: 12px !important;
+    font-size: 15.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .cost-related-wrap {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 20px;
+  }
+
+  .cost-related-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+</style>

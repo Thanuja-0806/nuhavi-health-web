@@ -38,37 +38,38 @@ const currentYear = new Date().getFullYear();
 
 // 1. PATIENTS
 const patientsLinks = [
-  { label: isRussian ? 'Для семей в Индии' : isArabic ? 'للعائلات في الهند' : 'For Families in India', href: '/en/for-families-in-india/' },
-  { label: isRussian ? 'Направления лечения' : isArabic ? 'العلاجات' : 'Treatments', href: `${prefix}/treatments/` },
-  { label: isRussian ? 'Как это работает' : isArabic ? 'كيف نعمل' : 'How it works', href: `${prefix}/how-it-works/` },
-  { label: isRussian ? 'Клиники-партнеры' : isArabic ? 'المستشفيات الشريكة' : 'Partner hospitals', href: '/en/hospitals/' },
-  { label: isRussian ? 'Стоимость' : isArabic ? 'التكاليف' : 'Costs', href: currentLang === 'en' ? '/en/cost/' : `${prefix}/how-it-works/costs-and-fees/` },
-  { label: isRussian ? 'Поездка, виза и пребывание' : isArabic ? 'السفر والتأشيرة والإقامة' : 'Travel, visa and stay', href: '/en/travel-visa/' },
+  { label: isRussian ? 'Для семей в Индии' : isArabic ? 'للعائلات في الهند' : 'For Families in India', href: '/en/for-families-in-india/', i18nKey: 'foot.forFamilies' },
+  { label: isRussian ? 'Направления лечения' : isArabic ? 'العلاجات' : 'Treatments', href: `${prefix}/treatments/`, i18nKey: 'foot.treatments' },
+  { label: isRussian ? 'Как это работает' : isArabic ? 'كيف نعمل' : 'How it works', href: `${prefix}/how-it-works/`, i18nKey: 'foot.howItWorks' },
+  { label: isRussian ? 'Клиники-партнеры' : isArabic ? 'المستشفيات الشريكة' : 'Partner hospitals', href: '/en/hospitals/', i18nKey: 'foot.hospitals' },
+  { label: isRussian ? 'Стоимость' : isArabic ? 'التكاليف' : 'Costs', href: currentLang === 'en' ? '/en/cost/' : `${prefix}/how-it-works/costs-and-fees/`, i18nKey: 'foot.costs' },
+  { label: isRussian ? 'Страховка и оплата' : isArabic ? 'التأمين والدفع' : 'Insurance and payment', href: '/en/insurance-and-payment/', i18nKey: 'foot.insurance' },
+  { label: isRussian ? 'Поездка, виза и пребывание' : isArabic ? 'السفر والتأشيرة والإقامة' : 'Travel, visa and stay', href: '/en/travel-visa/', i18nKey: 'foot.travelVisa' },
 ];
 
 // 2. DOCTORS AND INSTITUTIONS
 const doctorsLinks = [
-  { label: isRussian ? 'Для врачей' : isArabic ? 'للأطباء' : 'For doctors', href: '/en/doctors/' },
-  { label: isRussian ? 'Партнерство' : isArabic ? 'الشراكات' : 'Partnerships', href: '/en/partnerships/' },
-  { label: isRussian ? 'Медицинские миссии' : isArabic ? 'القوافل الطبية' : 'Medical camps', href: '/en/medical-camps/' },
-  { label: isRussian ? 'Стажировки' : isArabic ? 'برامج المراقبة السريرية' : 'Observerships', href: '/en/observerships/' },
+  { label: isRussian ? 'Для врачей' : isArabic ? 'للأطباء' : 'For doctors', href: '/en/doctors/', i18nKey: 'foot.forDoctors' },
+  { label: isRussian ? 'Партнерство' : isArabic ? 'الشراكات' : 'Partnerships', href: '/en/partnerships/', i18nKey: 'foot.partnerships' },
+  { label: isRussian ? 'Медицинские миссии' : isArabic ? 'القوافل الطبية' : 'Medical camps', href: '/en/medical-camps/', i18nKey: 'foot.camps' },
+  { label: isRussian ? 'Стажировки' : isArabic ? 'برامج المراقبة السريرية' : 'Observerships', href: '/en/observerships/', i18nKey: 'foot.observerships' },
 ];
 
 // 3. NUHAVI
 const nuhaviLinks = [
-  { label: isRussian ? 'О Нухави' : isArabic ? 'عن نوهـافي' : 'About', href: `${prefix}/about/` },
-  { label: isRussian ? 'Наши стандарты' : isArabic ? 'معاييرنا' : 'Our standards', href: '/en/standards/' },
-  { label: isRussian ? 'База знаний' : isArabic ? 'مركز المعرفة' : 'Knowledge Centre', href: '/en/knowledge-centre/' },
-  { label: isRussian ? 'Контакты' : isArabic ? 'اتصل بنا' : 'Contact', href: `${prefix}/contact/` },
+  { label: isRussian ? 'О Нухави' : isArabic ? 'عن نوهـافي' : 'About', href: `${prefix}/about/`, i18nKey: 'foot.about' },
+  { label: isRussian ? 'Наши стандарты' : isArabic ? 'معاييرنا' : 'Our standards', href: '/en/standards/', i18nKey: 'foot.standards' },
+  { label: isRussian ? 'База знаний' : isArabic ? 'مركز المعرفة' : 'Knowledge Centre', href: '/en/knowledge-centre/', i18nKey: 'foot.kc' },
+  { label: isRussian ? 'Контакты' : isArabic ? 'اتصل بنا' : 'Contact', href: `${prefix}/contact/`, i18nKey: 'foot.contact' },
 ];
 
 // 4. LEGAL
 const legalNavLinks = [
-  { label: isRussian ? 'Политика конфиденциальности' : isArabic ? 'إشعار الخصوصية' : 'Privacy notice', href: '/en/privacy/' },
-  { label: isRussian ? 'Политика файлов cookie' : isArabic ? 'سياسة ملفات تعريف الارتباط' : 'Cookie policy', href: '/en/cookies/' },
-  { label: isRussian ? 'Условия использования' : isArabic ? 'شروط الاستخدام' : 'Terms of use', href: '/en/terms/' },
-  { label: isRussian ? 'Медицинский отказ' : isArabic ? 'إخلاء المسؤولية الطبية' : 'Medical disclaimer', href: '/en/disclaimer/' },
-  { label: isRussian ? 'Рассмотрение жалоб' : isArabic ? 'تسوية الشكاوى' : 'Grievance redressal', href: '/en/grievance/' },
+  { label: isRussian ? 'Политика конфиденциальности' : isArabic ? 'إشعار الخصوصية' : 'Privacy notice', href: '/en/privacy/', i18nKey: 'foot.privacy' },
+  { label: isRussian ? 'Политика файлов cookie' : isArabic ? 'سياسة ملفات تعريف الارتباط' : 'Cookie policy', href: '/en/cookies/', i18nKey: 'foot.cookies' },
+  { label: isRussian ? 'Условия использования' : isArabic ? 'شروط الاستخدام' : 'Terms of use', href: '/en/terms/', i18nKey: 'foot.terms' },
+  { label: isRussian ? 'Медицинский отказ' : isArabic ? 'إخلاء المسؤولية الطبية' : 'Medical disclaimer', href: '/en/disclaimer/', i18nKey: 'foot.disclaimer' },
+  { label: isRussian ? 'Рассмотрение жалоб' : isArabic ? 'تسوية الشكاوى' : 'Grievance redressal', href: '/en/grievance/', i18nKey: 'foot.grievance' },
 ];
 
 const patientsHeading = isRussian ? 'Пациентам' : isArabic ? 'المرضى' : 'Patients';
@@ -77,10 +78,10 @@ const nuhaviHeading = isRussian ? 'О Нухави' : isArabic ? 'نوهـافي
 const legalHeading = isRussian ? 'Правовая информация' : isArabic ? 'الشؤون القانونية' : 'Legal';
 
 const tagline = isRussian
-  ? 'Врачебная координация и международное сотрудничество, Хайдарабад, Индия.'
+  ? 'Ясность до поездки. Забота до возвращения домой.'
   : isArabic
-  ? 'تنسيق طبي ورعاية متكاملة بإشراف أطباء، حيدر أباد، الهند.'
-  : 'Doctor-led healthcare coordination and collaboration, Hyderabad, India.';
+  ? 'وضوح قبل السفر. ورعاية حتى عودتك إلى الوطن.'
+  : "Clarity before you travel. Care until you're home.";
 
 const copyright = isRussian
   ? `© ${currentYear} Nuhavi Health Private Limited · Юридический адрес: Хайдарабад, Телангана · CIN [CIN]`
@@ -93,35 +94,49 @@ const copyright = isRussian
   <div class="nhx-in footer-container">
     <div class="nhx-cols footer-cols">
       <div class="footer-brand">
-        <a class="nhx-logo footer-logo" href={homeHref} style="color:#fff">NUHAVI<span>HEALTH</span></a>
-        <p class="brand-desc" style="margin-top:12px">{tagline}</p>
+        <a class="footer-brand-logo-link" href={homeHref} aria-label="Nuhavi Health - Home">
+          <img
+            src="/images/brand/nuhavi-icon.png"
+            alt="Nuhavi Health"
+            class="footer-brand-icon"
+            width="44"
+            height="44"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="footer-brand-wordmark">
+            <strong>Nuhavi</strong> <span>Health</span>
+          </span>
+        </a>
+        <div class="footer-gold-divider" aria-hidden="true"></div>
+        <p class="brand-desc" data-i18n="foot.tagline">{tagline}</p>
       </div>
 
       <div class="footer-col">
-        <h4>{patientsHeading}</h4>
+        <h4 data-i18n="foot.colPatients">{patientsHeading}</h4>
         {patientsLinks.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href} data-i18n={link.i18nKey}>{link.label}</a>
         ))}
       </div>
 
       <div class="footer-col">
-        <h4>{doctorsHeading}</h4>
+        <h4 data-i18n="foot.colDoctors">{doctorsHeading}</h4>
         {doctorsLinks.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href} data-i18n={link.i18nKey}>{link.label}</a>
         ))}
       </div>
 
       <div class="footer-col">
-        <h4>{nuhaviHeading}</h4>
+        <h4 data-i18n="foot.colNuhavi">{nuhaviHeading}</h4>
         {nuhaviLinks.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href} data-i18n={link.i18nKey}>{link.label}</a>
         ))}
       </div>
 
       <div class="footer-col">
-        <h4>{legalHeading}</h4>
+        <h4 data-i18n="foot.colLegal">{legalHeading}</h4>
         {legalNavLinks.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href} data-i18n={link.i18nKey}>{link.label}</a>
         ))}
       </div>
     </div>
@@ -149,7 +164,7 @@ const copyright = isRussian
 
   .nhx-cols {
     display: grid;
-    grid-template-columns: 1.3fr repeat(4, 1fr);
+    grid-template-columns: 1.4fr repeat(4, 1fr);
     gap: 32px;
   }
 
@@ -157,25 +172,64 @@ const copyright = isRussian
     min-width: 0;
   }
 
-  .nhx-logo {
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    font-size: 20px;
+  .footer-brand-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
-    display: inline-block;
-    color: #FFFFFF !important;
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  .nhx-logo span {
-    color: #B08D57;
+  .footer-brand-logo-link:hover {
+    opacity: 0.94;
+    transform: translateY(-1px);
+  }
+
+  .footer-brand-icon {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .footer-brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    color: #FFFFFF;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-size: 1.45rem;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .footer-brand-wordmark strong {
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .footer-brand-wordmark span {
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+
+  .footer-gold-divider {
+    width: 100%;
+    max-width: 290px;
+    height: 1.5px;
+    background: #B08D57;
+    margin: 18px 0 16px;
   }
 
   .brand-desc {
-    margin-top: 12px;
-    color: #AEB9CB;
-    font-size: 14.5px;
-    line-height: 1.6;
+    margin: 0;
+    color: #D0D9E6;
+    font-size: 15px;
+    line-height: 1.55;
     max-width: 280px;
   }
 
@@ -191,7 +245,7 @@ const copyright = isRussian
     margin: 0 0 14px;
   }
 
-  .nhx-cols a {
+  .nhx-cols .footer-col a {
     display: block;
     color: #AEB9CB;
     text-decoration: none;
@@ -200,7 +254,7 @@ const copyright = isRussian
     transition: color 0.15s ease;
   }
 
-  .nhx-cols a:hover {
+  .nhx-cols .footer-col a:hover {
     color: #FFFFFF;
   }
 

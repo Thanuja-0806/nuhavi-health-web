@@ -88,17 +88,17 @@
   --shadow-lg: 0 12px 32px -4px rgba(15, 35, 64, 0.12);
   --shadow-xl: 0 20px 48px -6px rgba(15, 35, 64, 0.16);
 
-  /* Typography — Cormorant Garamond for headings, Inter for UI & body (Page 1) */
-  --font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-family-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-family-arabic: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Typography — Manrope unified system across headings, UI & body */
+  --font-family-base: 'Manrope', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-heading: 'Manrope', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif;
   --font-weight-deck: 400;
   /* Introductory text / deck */
   --font-weight-body: 400;
   /* Standard body copy */
-  --font-weight-subheading: 600;
+  --font-weight-subheading: 700;
   /* Subheadings, section titles, card headers */
-  --font-weight-heading: 700;
+  --font-weight-heading: 800;
   /* Primary page and hero headings */
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
@@ -227,12 +227,12 @@ h1 {
 
 h2 {
   font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: var(--font-weight-heading);
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: var(--font-weight-subheading);
 }
 

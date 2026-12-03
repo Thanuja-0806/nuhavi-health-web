@@ -1,0 +1,558 @@
+---
+/**
+ * src/pages/en/insurance-and-payment/index.astro
+ * Insurance and Payment — Nuhavi Health
+ *
+ * Recreated from the Nuhavi Site Preview reference ("Using insurance and government schemes for treatment in India.")
+ * Uses the .nh-pg editorial design system (src/styles/nuhavi-preview.css).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/nuhavi-preview.css';
+
+const pageTitle = 'Insurance and Payment | Nuhavi Health';
+const pageDescription =
+  'A plain guide to private health insurance, CGHS, ECHS, Ayushman Bharat PM-JAY, state schemes and international insurance for treatment in India.';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
+  <div class="nh-pg nh-ins-page" dir="ltr" lang="en">
+    <!-- 1. HERO -->
+    <header class="nh-hero">
+      <div class="nh-wrap">
+        <div class="nh-hero-copy" style="max-width: 820px;">
+          <nav aria-label="Breadcrumb" class="nh-crumb">
+            <a href="/en/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/for-families-in-india/">Care in India</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Insurance and payment</span>
+          </nav>
+
+          <p class="nh-eyebrow">Insurance and payment</p>
+          <h1 class="nh-h1">Using insurance and government schemes for treatment in India.</h1>
+          <p class="nh-lede">
+            A plain guide to private health insurance, CGHS, ECHS, Ayushman Bharat PM-JAY, state schemes and international insurance. Rules change, so always confirm the details with your insurer or scheme before treatment.
+          </p>
+
+          <div class="nh-actions">
+            <a class="nh-btn nh-btn-primary" href="#cover-check">Get your cover checked</a>
+            <a class="nh-btn nh-btn-ghost" href="#checklist">What to keep ready</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. OUR ROLE: WHAT WE CAN AND CANNOT DO -->
+    <section class="nh-section">
+      <div class="nh-wrap">
+        <div class="nh-head">
+          <p class="nh-eyebrow">Our role</p>
+          <h2 class="nh-h2">What we can and cannot do.</h2>
+          <p class="nh-lede">
+            Whether your cover applies is decided by your insurer or scheme and depends on the hospital you choose. Nuhavi does not sell insurance or decide claims.
+          </p>
+        </div>
+
+        <div class="nh-compare">
+          <div>
+            <h3 class="nh-h3">We can</h3>
+            <ul class="nh-ticks">
+              <li>Check whether a hospital is in your insurer's network or empanelled under your scheme</li>
+              <li>Tell you which documents the hospital's insurance desk will ask for</li>
+              <li>Help you prepare them, and follow up with the hospital during approval</li>
+              <li>Explain what the estimate and the approval cover, and what may not be covered</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="nh-h3">We cannot</h3>
+            <ul class="nh-dashes">
+              <li>Guarantee that a claim or pre-authorisation will be approved</li>
+              <li>Change what your policy or scheme covers</li>
+              <li>Sell, recommend or compare insurance policies</li>
+              <li>Make a non-empanelled hospital accept your scheme</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRIVATE HEALTH INSURANCE -->
+    <section class="nh-section nh-white">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">Private health insurance</p>
+          <h2 class="nh-h2">Cashless or reimbursement.</h2>
+        </div>
+        <div class="nh-stack">
+          <p class="nh-muted">
+            <strong style="color: var(--heading);">Cashless:</strong> at a hospital in your insurer's network, the hospital's insurance desk (often working with a third-party administrator, or TPA) asks your insurer to approve the treatment in advance. For planned treatment, start this before admission.
+          </p>
+          <p class="nh-muted">
+            <strong style="color: var(--heading);">Reimbursement:</strong> at other hospitals, you usually pay the bill and claim it back from your insurer with the original bills and reports.
+          </p>
+          <p class="nh-muted">
+            Under the Insurance Regulatory and Development Authority of India's 2024 master circular on health insurance, insurers should decide emergency cashless requests within one hour, and give final discharge approval within three hours of the hospital's request. Your policy's Customer Information Sheet sets out what is covered.
+          </p>
+          <p class="nh-small">
+            Source: <a class="nh-link" href="https://irdai.gov.in/" target="_blank" rel="noopener noreferrer">IRDAI</a>. Complaints about an insurer: <a class="nh-link" href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener noreferrer">Bima Bharosa</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CGHS -->
+    <section class="nh-section">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">CGHS</p>
+          <h2 class="nh-h2">Central Government Health Scheme.</h2>
+        </div>
+        <div class="nh-stack">
+          <p class="nh-muted">
+            For central government employees, pensioners and their dependants. Treatment is covered at hospitals empanelled under CGHS, at CGHS rates. Whether it is cashless or reimbursed afterwards depends on your category and the hospital, and some treatments need a referral or permission first.
+          </p>
+          <p class="nh-muted">
+            CGHS package rates were revised from 13 October 2025, so check current rules with your CGHS wellness centre before planned treatment.
+          </p>
+          <p class="nh-small">
+            Source: <a class="nh-link" href="https://cghs.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">cghs.mohfw.gov.in</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ECHS -->
+    <section class="nh-section nh-white">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">ECHS</p>
+          <h2 class="nh-h2">Ex-Servicemen Contributory Health Scheme.</h2>
+        </div>
+        <div class="nh-stack">
+          <p class="nh-muted">
+            For ex-servicemen and their dependants. Treatment at ECHS-empanelled hospitals is cashless under ECHS rules, usually with a referral from your ECHS polyclinic. A routine referral is generally valid for one month.
+          </p>
+          <p class="nh-muted">
+            In an emergency at a non-empanelled hospital, you usually pay first, inform your polyclinic within 48 hours, and claim reimbursement at CGHS rates within 90 days of discharge.
+          </p>
+          <p class="nh-small">
+            Source: <a class="nh-link" href="https://echs.gov.in/" target="_blank" rel="noopener noreferrer">echs.gov.in</a> (ECHS FAQs).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AYUSHMAN BHARAT -->
+    <section class="nh-section">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">Ayushman Bharat</p>
+          <h2 class="nh-h2">PM-JAY and the Ayushman Vay Vandana card.</h2>
+        </div>
+        <div class="nh-stack">
+          <p class="nh-muted">
+            PM-JAY covers eligible families for up to ₹5 lakh a year for hospital treatment, cashless, at empanelled public and private hospitals. Cover is portable: you can be treated at an empanelled hospital in any state.
+          </p>
+          <p class="nh-muted">
+            All citizens aged 70 and above are eligible regardless of income, through the Ayushman Vay Vandana card, with up to ₹5 lakh a year of cover for themselves.
+          </p>
+          <p class="nh-muted">
+            Treatment under PM-JAY is meant to be free at the point of care at empanelled hospitals. Check that the hospital is empanelled for your treatment before you travel.
+          </p>
+          <p class="nh-small">
+            Sources: <a class="nh-link" href="https://pmjay.gov.in/" target="_blank" rel="noopener noreferrer">pmjay.gov.in</a>, <a class="nh-link" href="https://www.pib.gov.in/" target="_blank" rel="noopener noreferrer">Press Information Bureau</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STATE SCHEMES -->
+    <section class="nh-section nh-white">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">State schemes</p>
+          <h2 class="nh-h2">State government health schemes.</h2>
+        </div>
+        <div class="nh-stack">
+          <p class="nh-muted">
+            Many states run their own health schemes, some combined with PM-JAY. These are usually designed for hospitals within the state, so treatment in another state may not be covered. Check with your state scheme's helpline before you plan treatment elsewhere.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTERNATIONAL INSURANCE -->
+    <section class="nh-section">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">International insurance</p>
+          <h2 class="nh-h2">For NRIs and patients from abroad.</h2>
+        </div>
+        <div class="nh-stack">
+          <p class="nh-muted">
+            Some international health plans cover planned treatment in India. Before you book, ask your insurer whether India is covered, whether they need approval in advance, and whether they can send the hospital a guarantee of payment. Otherwise you pay the hospital and claim afterwards.
+          </p>
+          <p class="nh-muted">
+            A policy you hold abroad usually covers only you, not your parents in India. Parents generally need an Indian health insurance policy, or may be eligible for a government scheme such as the Ayushman Vay Vandana card.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CHECKLIST -->
+    <section class="nh-section nh-white" id="checklist">
+      <div class="nh-wrap nh-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">Checklist</p>
+          <h2 class="nh-h2">What to keep ready.</h2>
+        </div>
+        <div class="nh-stack">
+          <ul class="nh-ticks">
+            <li>Insurance card, policy document or scheme card (CGHS, ECHS, Ayushman)</li>
+            <li>Photo ID (Aadhaar, passport) of the patient</li>
+            <li>Referral or permission letter, if your scheme requires one</li>
+            <li>Doctor's prescription or advice for the treatment, with recent reports</li>
+            <li>Hospital's written estimate</li>
+          </ul>
+          <p class="nh-small" style="margin-top: 8px;">
+            Last reviewed: <span class="nh-fill">[date of review]</span>. This page is general information, not insurance advice.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. COVER CHECK FORM -->
+    <section class="nh-section" id="cover-check">
+      <div class="nh-wrap nh-ins-form-split">
+        <div class="nh-stack">
+          <p class="nh-eyebrow">Get your cover checked</p>
+          <h2 class="nh-h2">Send us your insurance or scheme documents.</h2>
+          <p class="nh-muted">
+            Upload the policy or scheme card and the doctor's advice. We will check which hospitals are in your insurer's network or empanelled under your scheme, and tell you which documents the hospital will ask for.
+          </p>
+
+          <div class="nh-ins-doc-box">
+            <h3 class="nh-ins-doc-title">What we do with your documents</h3>
+            <ul class="nh-ins-doc-list">
+              <li>Use them only to check hospitals for this treatment and to prepare paperwork with you.</li>
+              <li>Share them only with hospitals you agree to approach.</li>
+              <li>Keep them for 7 years, then delete them. You can ask us to delete them sooner.</li>
+              <li>We do not sell, recommend or compare insurance policies, and we do not decide claims.</li>
+            </ul>
+          </div>
+
+          <p class="nh-small">
+            Please do not send insurance or medical documents by chat or email. Use this form instead.
+          </p>
+        </div>
+
+        <div class="nh-ins-form-card">
+          <form id="insurance-cover-form" class="nh-ins-form" novalidate>
+            <div class="nh-ins-form-grid">
+              <div class="nh-field">
+                <label for="ins-patient-name">Patient's full name</label>
+                <input id="ins-patient-name" name="patientName" type="text" required />
+              </div>
+
+              <div class="nh-field">
+                <label for="ins-relation">You are</label>
+                <select id="ins-relation" name="relation" required>
+                  <option value="">Choose one</option>
+                  <option value="patient">The patient</option>
+                  <option value="family">Family member or attendant</option>
+                  <option value="nri-parent">Arranging for a parent in India</option>
+                </select>
+              </div>
+
+              <div class="nh-field">
+                <label for="ins-phone">Your phone or WhatsApp number</label>
+                <input id="ins-phone" name="phone" type="tel" required />
+              </div>
+
+              <div class="nh-field">
+                <label for="ins-email">Your email (optional)</label>
+                <input id="ins-email" name="email" type="email" />
+              </div>
+
+              <div class="nh-field">
+                <label for="ins-type">Type of cover</label>
+                <select id="ins-type" name="coverType" required>
+                  <option value="">Choose one</option>
+                  <option value="private">Private health insurance</option>
+                  <option value="cghs">CGHS</option>
+                  <option value="echs">ECHS</option>
+                  <option value="pmjay">Ayushman Bharat PM-JAY / Vay Vandana</option>
+                  <option value="state">State government health scheme</option>
+                  <option value="international">International health insurance</option>
+                </select>
+              </div>
+
+              <div class="nh-field">
+                <label for="ins-city">City where treatment is wanted</label>
+                <input id="ins-city" name="city" type="text" placeholder="For example, Hyderabad" />
+              </div>
+            </div>
+
+            <div class="nh-field">
+              <label for="ins-treatment">Treatment or speciality</label>
+              <input id="ins-treatment" name="treatment" type="text" placeholder="For example, knee replacement" />
+            </div>
+
+            <div class="nh-field">
+              <label for="ins-files">Documents</label>
+              <label class="nh-dropzone" for="ins-files" id="ins-dropzone">
+                <input id="ins-files" name="documents" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" hidden />
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span class="nh-dropzone-title">Drop files here, or tap to choose</span>
+                <span class="nh-dropzone-sub" id="ins-file-status">PDF, JPG or PNG. Up to 5 files, 10 MB each.</span>
+              </label>
+              <p class="nh-field-hint">
+                Useful: the policy or scheme card (front and back), the policy schedule, a referral letter if your scheme needs one, and the doctor's advice.
+              </p>
+            </div>
+
+            <div class="nh-field">
+              <label for="ins-notes">Anything else we should know (optional)</label>
+              <textarea id="ins-notes" name="notes" rows="3"></textarea>
+            </div>
+
+            <div class="nh-consent-checks">
+              <label class="nh-checkbox-row">
+                <input type="checkbox" id="ins-consent-use" required />
+                <span>
+                  I agree that Nuhavi may use these documents, which include health information, to check hospitals and prepare paperwork for this treatment, and may share them with hospitals I agree to approach. I can withdraw this consent at any time. See the <a class="nh-link" href="/en/privacy/">privacy notice</a>.
+                </span>
+              </label>
+
+              <label class="nh-checkbox-row">
+                <input type="checkbox" id="ins-consent-auth" required />
+                <span>
+                  I am the patient, or I have the patient's permission to share their documents, or I am the parent or legal guardian of a patient under 18.
+                </span>
+              </label>
+            </div>
+
+            <div class="nh-form-submit-row">
+              <button type="submit" class="nh-btn nh-btn-primary">Send documents securely</button>
+              <p class="nh-small">A coordinator will reply after checking.</p>
+            </div>
+
+            <div id="ins-form-feedback" class="nh-form-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('insurance-cover-form') as HTMLFormElement | null;
+  const fileInput = document.getElementById('ins-files') as HTMLInputElement | null;
+  const fileStatus = document.getElementById('ins-file-status');
+  const feedback = document.getElementById('ins-form-feedback');
+
+  if (fileInput && fileStatus) {
+    fileInput.addEventListener('change', () => {
+      const files = fileInput.files;
+      if (!files || files.length === 0) {
+        fileStatus.textContent = 'PDF, JPG or PNG. Up to 5 files, 10 MB each.';
+        return;
+      }
+      const names = Array.from(files).slice(0, 5).map((f) => f.name).join(', ');
+      fileStatus.textContent = `${Math.min(files.length, 5)} file(s) selected: ${names}`;
+    });
+  }
+
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      feedback.hidden = false;
+      feedback.textContent =
+        'Thank you. Your enquiry details are ready — please confirm with your Nuhavi coordinator via Request a Medical Opinion so we can verify your policy network and hospital empanelment.';
+    });
+  }
+</script>
+
+<style>
+  .nh-ins-page .nh-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nh-ins-form-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: start;
+  }
+
+  .nh-ins-doc-box {
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    border-inline-start: 3px solid var(--brass, #b08d57);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin-top: 8px;
+  }
+
+  .nh-ins-doc-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--heading, #0f2347);
+    margin: 0 0 10px;
+  }
+
+  .nh-ins-doc-list {
+    list-style: disc;
+    padding-inline-start: 18px;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted, #475569);
+  }
+
+  .nh-ins-form-card {
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 16px;
+    padding: clamp(22px, 3vw, 32px);
+    box-shadow: 0 6px 24px rgba(15, 35, 71, 0.05);
+  }
+
+  .nh-ins-form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .nh-ins-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .nh-field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .nh-field > label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--heading, #0f2347);
+  }
+
+  .nh-field input,
+  .nh-field select,
+  .nh-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--heading, #0f2347);
+    transition: border-color 0.15s ease;
+  }
+
+  .nh-field input:focus,
+  .nh-field select:focus,
+  .nh-field textarea:focus {
+    outline: none;
+    border-color: var(--brass, #b08d57);
+    box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.16);
+  }
+
+  .nh-dropzone {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 22px 16px;
+    border: 1.5px dashed #c8a667;
+    border-radius: 12px;
+    background: #f5ecdc;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .nh-dropzone:hover {
+    background: #efe2cb;
+    border-color: #9e7b42;
+  }
+
+  .nh-dropzone-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--heading, #0f2347);
+  }
+
+  .nh-dropzone-sub {
+    font-size: 0.8rem;
+    color: var(--muted, #475569);
+  }
+
+  .nh-field-hint {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted, #64748b);
+    margin: 2px 0 0;
+  }
+
+  .nh-consent-checks {
+    display: grid;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .nh-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted, #475569);
+    cursor: pointer;
+  }
+
+  .nh-checkbox-row input {
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .nh-form-submit-row {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    margin-top: 6px;
+  }
+
+  .nh-form-feedback {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #eef6f0;
+    border: 1px solid #b7d7c2;
+    color: #1a4332;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 880px) {
+    .nh-ins-form-split,
+    .nh-ins-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

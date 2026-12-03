@@ -38,8 +38,8 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
 
           <div class="hero-actions">
             <a class="btn-primary-pill" href="/en/request-opinion/">Request a medical opinion</a>
-            <a class="btn-ghost-pill" href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
-              <svg class="wa-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a class="btn-ghost-pill btn-whatsapp-pill" href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
+              <svg class="wa-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-2.146-.541-1.859-.77-3.053-2.659-3.146-2.783-.092-.124-.755-1.004-.755-1.916 0-.912.478-1.36.648-1.533.17-.173.371-.217.495-.217.124 0 .248 0 .356.006.114.006.265-.043.414.316.155.372.531 1.298.577 1.392.046.093.078.202.016.326-.062.124-.093.202-.186.31-.093.109-.196.243-.28.326-.093.093-.19.195-.082.381.109.186.483.796 1.037 1.289.713.636 1.314.833 1.5.925.186.093.295.078.404-.047.109-.124.465-.541.59-.727.124-.186.248-.155.418-.093.17.062 1.083.511 1.269.604.186.093.31.14.356.217.046.077.046.45-.098.855z"/>
               </svg>
               <span>Chat on WhatsApp</span>
@@ -347,8 +347,8 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
 
   .hero-title {
     font-size: clamp(34px, 4.4vw, 54px);
-    font-weight: 750;
-    line-height: 1.15;
+    font-weight: 800;
+    line-height: 1.12;
     letter-spacing: -0.025em;
     color: var(--nh-navy);
     margin: 0 0 20px;
@@ -364,7 +364,7 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
   .hero-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px 18px;
     flex-wrap: wrap;
   }
 
@@ -372,6 +372,8 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 48px;
+    box-sizing: border-box;
     background-color: var(--nh-navy);
     color: #FFFFFF;
     font-size: 15px;
@@ -405,6 +407,39 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
   .btn-ghost-pill:hover {
     border-color: var(--nh-navy);
     background-color: #F8FAFC;
+  }
+
+  .btn-whatsapp-pill {
+    min-height: 48px;
+    box-sizing: border-box;
+    gap: 9px;
+    background-color: #15803D;
+    background-image: linear-gradient(135deg, #16834A 0%, #15803D 100%);
+    color: #FFFFFF;
+    border: 1.5px solid #22C55E;
+    font-weight: 700;
+    padding: 13px 28px;
+    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: background-color 0.2s ease, background-image 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-whatsapp-pill:hover {
+    background-color: #166534;
+    background-image: linear-gradient(135deg, #15803D 0%, #166534 100%);
+    border-color: #25D366;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(21, 128, 61, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-whatsapp-pill:focus-visible {
+    outline: 3px solid rgba(37, 211, 102, 0.45);
+    outline-offset: 2px;
+  }
+
+  .btn-whatsapp-pill .wa-btn-icon {
+    fill: #FFFFFF;
+    flex-shrink: 0;
   }
 
   .wa-btn-icon {
@@ -505,7 +540,7 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
 
   .section-heading {
     font-size: clamp(26px, 3.2vw, 38px);
-    font-weight: 750;
+    font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--nh-navy);
@@ -561,7 +596,7 @@ const pageDescription = "The right care in India, wherever your family lives. Fo
 
   .insurance-heading {
     font-size: clamp(28px, 3.4vw, 42px);
-    font-weight: 750;
+    font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: #FFFFFF;

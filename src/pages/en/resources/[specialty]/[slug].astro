@@ -105,21 +105,6 @@ const relatedArticles = knowledgeArticles
             <span class="rev-label">Review date: <strong>{article.reviewDate}</strong></span>
           </div>
 
-          <!-- Clinical Review Draft Banner -->
-          <div class="draft-notice-banner" role="status" aria-label="Clinical Draft Status">
-            <div class="draft-badge-pill">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              <span>DRAFT — For Specialist Review</span>
-            </div>
-            <p class="draft-notice-text">
-              This patient education article is a plain-language draft awaiting clinical sign-off by a qualified medical specialist before final publication. It provides general educational context and should not be used as medical advice.
-            </p>
-          </div>
-
           <!-- Large Featured Image / Hero Box (Matching Doctor Specialty Pastel Theme) -->
           <div class="article-featured-hero-box" style={`background: ${meta.gradient}; border: 1px solid ${meta.borderColor};`}>
             <!-- Concentric Rings Watermark in Specialty Tone -->
@@ -433,7 +418,7 @@ const relatedArticles = knowledgeArticles
     background-color: #FAFCFF;
     color: var(--color-ink, #0F2340);
     padding-bottom: 80px;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-family-base);
   }
 
   .breadcrumb-bar {
@@ -523,10 +508,11 @@ const relatedArticles = knowledgeArticles
   }
 
   .article-main-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-family-heading);
     font-size: 2.25rem;
-    line-height: 1.25;
-    font-weight: 700;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: #0F2340;
     margin: 0 0 16px 0;
   }
@@ -543,40 +529,13 @@ const relatedArticles = knowledgeArticles
     gap: 10px;
     font-size: 0.875rem;
     color: #4B5563;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     padding-bottom: 16px;
     border-bottom: 1px solid #E5E7EB;
   }
 
   .rev-dot {
     color: #9CA3AF;
-  }
-
-  /* Draft Banner */
-  .draft-notice-banner {
-    background-color: #FEF3C7;
-    border: 1px solid #F59E0B;
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 32px;
-  }
-
-  .draft-badge-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #92400E;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    margin-bottom: 6px;
-  }
-
-  .draft-notice-text {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: #78350F;
-    margin: 0;
   }
 
   /* --------------------------------------------------------------------------
@@ -594,7 +553,7 @@ const relatedArticles = knowledgeArticles
     padding: 2.25rem 3rem;
     box-sizing: border-box;
     box-shadow: 0 10px 30px rgba(15, 35, 64, 0.12);
-    margin-top: 1.5rem;
+    margin-top: 0;
     margin-bottom: 0.75rem;
   }
 
@@ -770,8 +729,9 @@ const relatedArticles = knowledgeArticles
   }
 
   .diagram-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-family-heading);
     font-size: 1.75rem;
+    font-weight: 700;
     color: #0F2340;
     margin: 0;
   }
@@ -863,7 +823,7 @@ const relatedArticles = knowledgeArticles
   }
 
   .section-heading {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-family-heading);
     font-size: 1.75rem;
     font-weight: 700;
     color: #0F2340;
@@ -1125,8 +1085,9 @@ const relatedArticles = knowledgeArticles
   }
 
   .consult-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-family-heading);
     font-size: 1.5rem;
+    font-weight: 700;
     color: #14532D;
     margin: 0 0 8px 0;
   }
@@ -1216,7 +1177,7 @@ const relatedArticles = knowledgeArticles
   }
 
   .related-heading {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-family-heading);
     font-size: 1.75rem;
     font-weight: 700;
     color: #0F2340;
@@ -1401,8 +1362,9 @@ const relatedArticles = knowledgeArticles
   }
 
   .cta-text-side h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-family-heading);
     font-size: 1.75rem;
+    font-weight: 700;
     color: #F6F2EA;
     margin: 0 0 8px 0;
   }

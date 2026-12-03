@@ -1,0 +1,351 @@
+---
+/**
+ * src/components/cost/CostGuidanceSections.astro
+ * Renders the 8 structured post-table treatment sections in exact requested order,
+ * written in original Nuhavi Health language and aligned with the Nuhavi Costs PDF:
+ *   1. Treatment Cost in India
+ *   2. What is the Treatment?
+ *   3. Nuhavi Services
+ *   4. Types of Treatment
+ *   5. Factors Affecting Treatment Cost in India
+ *   6. Pre-treatment and Post-treatment Expenses
+ *   7. Post-treatment Care and Recovery
+ *   8. Does Insurance Cover This Treatment in India?
+ */
+import type { TreatmentTypeItem } from '../../data/treatmentCostCatalog';
+
+interface Props {
+  subjectLabel?: string;
+  costOverviewText: string;
+  costRangeText?: string;
+  costAverageText?: string;
+  costNoteText: string;
+  whatIsText: string;
+  assessmentItems: string[];
+  treatmentTypes: TreatmentTypeItem[];
+  costDrivers: Array<{ title: string; detail: string }>;
+  recoveryGuidance: string[];
+  ctaHeading?: string;
+}
+
+const {
+  subjectLabel = 'Treatment',
+  costOverviewText,
+  costRangeText,
+  costAverageText,
+  costNoteText,
+  whatIsText,
+  assessmentItems,
+  treatmentTypes,
+  costDrivers,
+  recoveryGuidance,
+  ctaHeading = 'Get an estimate for your case.',
+} = Astro.props;
+---
+
+<!-- SECTION 1: TREATMENT COST IN INDIA -->
+<section class="nh-section" id="treatment-cost-in-india">
+  <div class="nh-wrap">
+    <div class="nh-head">
+      <p class="nh-eyebrow">1 · Treatment Cost in India</p>
+      <h2 class="nh-h2" id="sec1-heading">
+        {costRangeText ? `${subjectLabel} cost in India and what it includes.` : 'Understanding treatment costs in India and what estimates include.'}
+      </h2>
+      <p class="nh-lede" id="sec1-lede">
+        {costRangeText
+          ? `Published indicative hospital cost ranges in India for ${subjectLabel.toLowerCase()} are USD ${costRangeText} (average USD ${costAverageText}). ${costOverviewText}`
+          : costOverviewText}
+      </p>
+      <p class="nh-muted" id="sec1-note" style="margin-top:8px">{costNoteText}</p>
+    </div>
+
+    <div class="nh-compare">
+      <div>
+        <h3 class="nh-h3">Usually included in the hospital estimate</h3>
+        <ul class="nh-ticks">
+          <li>Surgeon and anaesthesia fees</li>
+          <li>Room and nursing for the planned stay</li>
+          <li>Routine medicines and consumables</li>
+          <li>Standard tests during the stay</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="nh-h3">Usually not included</h3>
+        <ul class="nh-dashes">
+          <li>Tests needed before you travel</li>
+          <li>Special drugs or implants beyond the plan</li>
+          <li>Intensive care beyond the planned stay</li>
+          <li>Flights, visa fees and accommodation outside hospital</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: WHAT IS THE TREATMENT? -->
+<section class="nh-section nh-white" id="what-is-the-treatment">
+  <div class="nh-wrap nh-split">
+    <div class="nh-stack">
+      <p class="nh-eyebrow">2 · What is the Treatment?</p>
+      <h2 class="nh-h2" id="sec2-heading">
+        {costRangeText ? `Purpose of ${subjectLabel.toLowerCase()} and clinical evaluation.` : 'Purpose of planned specialist care and pre-quote assessment.'}
+      </h2>
+      <p class="nh-lede" id="sec2-body">{whatIsText}</p>
+    </div>
+    <div class="nh-stack">
+      <h3 class="nh-h3">Medical records reviewed before recommending a plan</h3>
+      <ul class="nh-ticks" id="sec2-assessment">
+        {assessmentItems.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p class="nh-muted">
+        Send the medical reports you already hold. A Nuhavi doctor reviews them first and confirms whether any further test is needed before travelling.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: NUHAVI SERVICES (Consultation, Estimates & Hospitalisation Support) -->
+<section class="nh-section nh-band" id="nuhavi-services">
+  <div class="nh-wrap">
+    <div class="nh-head">
+      <p class="nh-eyebrow">3 · Nuhavi Services</p>
+      <h2 class="nh-h2">Doctor-led guidance from first review through hospitalisation.</h2>
+      <p class="nh-lede">
+        Before you commit to travelling or paying a hospital deposit, you receive clear clinical coordination and every financial detail in writing.
+      </p>
+    </div>
+
+    <div class="nh-grid nh-g4">
+      <article class="nh-card">
+        <span class="nh-card-kicker">Doctor review</span>
+        <h3 class="nh-h3">Appointments &amp; consultations</h3>
+        <p>Online and in-person consultations arranged directly with treating specialists based on your diagnosis, eliminating guesswork.</p>
+      </article>
+      <article class="nh-card">
+        <span class="nh-card-kicker">Cost estimates</span>
+        <h3 class="nh-h3">Written hospital quotes</h3>
+        <p>Itemised estimates obtained from two or three specialist hospitals listing procedure, room, medicines, currency, validity and stay length.</p>
+      </article>
+      <article class="nh-card">
+        <span class="nh-card-kicker">Hospitalisation</span>
+        <h3 class="nh-h3">Admission &amp; stay support</h3>
+        <p>Coordinated scheduling for pre-admission checks, ward/ICU orientation, language support and line-by-line billing clarification.</p>
+      </article>
+      <article class="nh-card">
+        <span class="nh-card-kicker">Fee transparency</span>
+        <h3 class="nh-h3">Zero surprises on charges</h3>
+        <p>Hospital charges are paid directly to the treating hospital. Any separate Nuhavi charge, if applicable, is confirmed in writing first; nothing is payable for an initial enquiry.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TYPES OF TREATMENT -->
+<section class="nh-section nh-white" id="types-of-treatment">
+  <div class="nh-wrap">
+    <div class="nh-head">
+      <p class="nh-eyebrow">4 · Types of Treatment</p>
+      <h2 class="nh-h2" id="sec4-heading">
+        {costRangeText ? `Clinical approaches related to ${subjectLabel.toLowerCase()}.` : 'Common specialist treatment approaches covered in India.'}
+      </h2>
+      <p class="nh-lede">
+        The treating specialist recommends the safest surgical, catheter-based, targeted or supportive approach after examining your reports and health status.
+      </p>
+    </div>
+
+    <div class="nh-grid nh-g2" id="sec4-types">
+      {treatmentTypes.map((tt) => (
+        <article class="nh-card">
+          <h3 class="nh-h3">{tt.name}</h3>
+          <p class="nh-muted">{tt.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: FACTORS AFFECTING TREATMENT COST IN INDIA -->
+<section class="nh-section" id="cost-factors">
+  <div class="nh-wrap nh-split">
+    <div class="nh-stack">
+      <p class="nh-eyebrow">5 · Factors Affecting Cost</p>
+      <h2 class="nh-h2" id="sec5-heading">Factors affecting treatment cost in India.</h2>
+      <p class="nh-muted">
+        Published USD figures reflect typical variation across specialist hospitals. Your written estimate depends on the individual clinical factors confirmed upon review.
+      </p>
+    </div>
+    <dl class="nh-defs" id="sec5-drivers">
+      {costDrivers.map((drv) => (
+        <div>
+          <dt>{drv.title}</dt>
+          <dd>{drv.detail}</dd>
+        </div>
+      ))}
+      <div>
+        <dt>Hospital and city</dt>
+        <dd>Accredited hospitals in different Indian cities carry varying clinical facility and overhead structures.</dd>
+      </div>
+      <div>
+        <dt>Room category and unplanned care</dt>
+        <dd>Shared, single and suite rooms are priced differently, and unplanned complications or extended ICU days are billed separately.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- SECTION 6: PRE-TREATMENT AND POST-TREATMENT EXPENSES -->
+<section class="nh-section nh-white" id="pre-post-expenses">
+  <div class="nh-wrap">
+    <div class="nh-head">
+      <p class="nh-eyebrow">6 · Additional Expenses</p>
+      <h2 class="nh-h2">Pre-treatment and post-treatment expenses.</h2>
+      <p class="nh-lede">
+        In addition to the hospital procedure estimate, budget separately for diagnostics prior to admission, travel logistics and outpatient medicines after discharge.
+      </p>
+    </div>
+
+    <div class="nh-grid nh-g3">
+      <article class="nh-card">
+        <span class="nh-card-kicker">Pre-treatment</span>
+        <h3 class="nh-h3">Diagnostics &amp; baseline tests</h3>
+        <p class="nh-muted">
+          Scans, pathology reviews or cardiac/anaesthetic clearance tests conducted at home before travel or prior to formal hospital admission are billed separately from surgical packages.
+        </p>
+      </article>
+      <article class="nh-card">
+        <span class="nh-card-kicker">Travel &amp; stay</span>
+        <h3 class="nh-h3">Flights, medical visa &amp; lodging</h3>
+        <p class="nh-muted">
+          International airfares, medical visa fees, airport transfers and local accommodation near the hospital for you and your family companion remain separate from hospital billing.
+        </p>
+      </article>
+      <article class="nh-card">
+        <span class="nh-card-kicker">Post-treatment</span>
+        <h3 class="nh-h3">Medicines &amp; outpatient checks</h3>
+        <p class="nh-muted">
+          Take-home prescriptions, outpatient dressings, physiotherapy sessions or diagnostic monitoring after ward discharge are charged per hospital or pharmacy invoice.
+        </p>
+      </article>
+    </div>
+
+    <div class="cost-sub-links-row">
+      <a class="nh-more" href="/en/travel-visa/">Read our travel, visa and stay guide</a>
+      <a class="nh-more" href="/en/terms/">Cancellations, refunds &amp; terms of use</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: POST-TREATMENT CARE AND RECOVERY -->
+<section class="nh-section" id="recovery-care">
+  <div class="nh-wrap nh-split">
+    <div class="nh-stack">
+      <p class="nh-eyebrow">7 · Recovery &amp; Follow-up</p>
+      <h2 class="nh-h2">Post-treatment care and recovery.</h2>
+      <p class="nh-muted">
+        Nuhavi coordinates structured post-operative transitions so you stay safely monitored until cleared for air travel and return home with complete documentation.
+      </p>
+    </div>
+    <div class="nh-stack">
+      <ul class="nh-ticks" id="sec7-recovery">
+        {recoveryGuidance.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: DOES INSURANCE COVER THIS TREATMENT IN INDIA? -->
+<section class="nh-section nh-white" id="insurance">
+  <div class="nh-wrap">
+    <div class="nh-head">
+      <p class="nh-eyebrow">8 · Insurance</p>
+      <h2 class="nh-h2" id="sec8-heading">
+        {costRangeText ? `Does insurance cover ${subjectLabel.toLowerCase()} in India?` : 'Does insurance cover this treatment in India?'}
+      </h2>
+      <p class="nh-lede">
+        Whether health insurance or a government scheme applies depends strictly on your policy terms and the treating hospital's empanelment, not on Nuhavi. We help check hospital acceptance before you travel.
+      </p>
+    </div>
+
+    <div class="nh-grid nh-g2">
+      <article class="nh-card">
+        <span class="nh-card-kicker">International patients</span>
+        <h3 class="nh-h3">International health &amp; travel insurance</h3>
+        <p class="nh-muted">
+          Standard domestic policies usually cover only emergency illness abroad. If you carry an international policy that covers planned treatment in India, request written pre-authorisation or a Guarantee of Payment (GOP) before admission; otherwise bills are settled directly and submitted for reimbursement where permitted.
+        </p>
+      </article>
+
+      <article class="nh-card">
+        <span class="nh-card-kicker">Cashless &amp; reimbursement</span>
+        <h3 class="nh-h3">Private Indian health insurance &amp; TPAs</h3>
+        <p class="nh-muted">
+          Private Indian policies may allow cashless settlement at network hospitals upon TPA pre-authorisation, or reimbursement using itemised hospital invoices and English discharge summaries subject to policy sub-limits and waiting periods.
+        </p>
+      </article>
+
+      <article class="nh-card">
+        <span class="nh-card-kicker">Government schemes</span>
+        <h3 class="nh-h3">CGHS, ECHS and Ayushman Bharat (PM-JAY)</h3>
+        <p class="nh-muted">
+          Eligible Indian beneficiaries can access scheme-covered procedures only at hospitals empanelled under CGHS, ECHS or PM-JAY, strictly following official scheme referral and approval rules.
+        </p>
+      </article>
+
+      <article class="nh-card">
+        <span class="nh-card-kicker">Important exclusions</span>
+        <h3 class="nh-h3">What to confirm before relying on cover</h3>
+        <ul class="nh-dashes cost-ins-list">
+          <li>Room-rent caps, implant limits and exclusions for pre-existing or elective procedures</li>
+          <li>Coverage for pre-travel diagnostics and post-discharge take-home medications</li>
+          <li>Non-medical expenses such as airfare, visas and companion lodging, which insurance rarely covers</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="cost-ins-actions">
+      <a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a>
+      <a class="nh-more" href="/en/how-it-works/costs-and-fees/">Insurance, hospital deposits &amp; payment policy</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA BAND -->
+<section class="nh-section nh-band nh-close">
+  <div class="nh-wrap nh-close-grid">
+    <div class="nh-stack">
+      <p class="nh-eyebrow">Next step</p>
+      <h2 class="nh-h2">{ctaHeading}</h2>
+      <p class="nh-lede">Send your reports and receive itemised written estimates from two or three hospitals.</p>
+    </div>
+    <div class="nh-actions">
+      <a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cost-sub-links-row {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    align-items: center;
+  }
+
+  .cost-ins-list {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .cost-ins-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+</style>

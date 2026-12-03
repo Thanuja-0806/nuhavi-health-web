@@ -1,14 +1,11 @@
-
 ---
 /**
  * src/components/knowledge-centre/MedicalVideoExplainer.astro
- * Shared Medical Explainer Video Component.
- * Embedded across cardiology articles in Nuhavi Health Knowledge Centre.
- *
- * Title: "How Heart Bypass Surgery (CABG) Works"
- * Duration: "1 min 24 sec"
- * Source: "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4"
+ * Shared Medical Explainer Video Component with in-player CC subtitles menu.
+ * Embedded across Knowledge Centre articles and patient education flows.
  */
+import NuhaviVideoPlayer from '../common/NuhaviVideoPlayer.astro';
+
 interface Props {
   title?: string;
   duration?: string;
@@ -16,6 +13,7 @@ interface Props {
   posterSrc?: string;
   captionsSrc?: string;
   description?: string;
+  topicKey?: string;
 }
 
 const {
@@ -24,52 +22,30 @@ const {
   videoSrc = "/videos/nuhavi-cardiology-heart-bypass-surgery.mp4",
   posterSrc = "/videos/poster-nuhavi-cardiology-heart-bypass-surgery.jpg",
   captionsSrc,
-  description = "A step-by-step medical guide explaining coronary artery disease, bypass grafting, and long-term recovery."
+  description = "A step-by-step medical guide explaining coronary artery disease, bypass grafting, and long-term recovery.",
+  topicKey
 } = Astro.props;
+
+const instanceId = `explainer-${Math.random().toString(36).substring(2, 9)}`;
 ---
 
-<div class="medical-video-explainer-card">
+<div class="medical-video-explainer-card" id={instanceId}>
   <!-- Header Bar matching Nuhavi video player standard -->
   <div class="explainer-header-row">
     <div class="explainer-title-col">
-      <div class="explainer-badge-line">
-        <span class="explainer-pill-badge">Medical Video Guide</span>
-        <span class="explainer-duration-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-          {duration}
-        </span>
-      </div>
       <h3 class="explainer-video-title">{title}</h3>
       {description && <p class="explainer-video-deck">{description}</p>}
     </div>
   </div>
 
-  <!-- Video Stage Container (16:9 Aspect Ratio) -->
+  <!-- In-Player Video with Integrated YouTube-style CC Menu -->
   <div class="explainer-video-stage">
-    <video
-      id="heart-bypass-video-player"
-      class="explainer-video-element"
-      controls
-      playsinline
-      preload="metadata"
-      poster={posterSrc}
-      aria-label={title}
-    >
-      <source src={videoSrc} type="video/mp4" />
-      {captionsSrc && (
-        <track
-          kind="captions"
-          src={captionsSrc}
-          srclang="en"
-          label="English"
-          default
-        />
-      )}
-      Your browser does not support HTML5 video.
-    </video>
+    <NuhaviVideoPlayer
+      videoSrc={videoSrc}
+      posterSrc={posterSrc}
+      topicKey={topicKey}
+      title={title}
+    />
   </div>
 </div>
 
@@ -123,13 +99,23 @@ const {
     border-radius: 999px;
   }
 
-  .explainer-video-title {
+  .video-section-main-heading {
     font-family: var(--font-family-heading, 'Cormorant Garamond', serif);
-    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.5rem, 2.8vw, 1.95rem);
     font-weight: 700;
     color: #0F2340;
     margin: 0 0 6px 0;
     line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .explainer-video-title {
+    font-family: var(--font-family-sans, 'Inter', system-ui, -apple-system, sans-serif);
+    font-size: clamp(1.05rem, 2vw, 1.22rem);
+    font-weight: 600;
+    color: #A88B5A;
+    margin: 0 0 6px 0;
+    line-height: 1.35;
   }
 
   .explainer-video-deck {
@@ -139,22 +125,11 @@ const {
     line-height: 1.5;
   }
 
+  /* 16:9 Video Stage */
   .explainer-video-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
-    background: #0A1830;
-    border: 1px solid rgba(15, 35, 64, 0.12);
-    box-shadow: 0 4px 20px rgba(10, 24, 48, 0.08);
-  }
-
-  .explainer-video-element {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    background: #0A1830;
   }
 </style>
