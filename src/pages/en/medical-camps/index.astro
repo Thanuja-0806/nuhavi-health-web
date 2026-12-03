@@ -7,6 +7,7 @@
  * Source of truth: Nuhavi Site Preview.zip
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AfricaMapSvg from '../../../components/medical-camps/AfricaMapSvg.astro';
 import '../../../styles/nuhavi-preview.css';
 
 const pageTitle = "Medical Camps and Outreach | Nuhavi Health";
@@ -16,12 +17,34 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
 <BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
 <div class="nh-pg" dir="ltr" lang="en">
 <header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Medical camps</span></nav><p class="nh-eyebrow">Medical camps and outreach</p><h1 class="nh-h1">Specialist care, closer to home.</h1><p class="nh-lede">We plan medical camps with local partners, around the needs of each community. Many patients can be helped locally. Those who need more receive a clear plan.</p></div></div></header>
-<section class="nh-section"><div class="nh-wrap nh-split">
+<section class="nh-section nh-white nh-close nh-partner-light"><div class="nh-wrap nh-close-grid">
+<div class="nh-stack"><p class="nh-eyebrow">Partner with us</p><h2 class="nh-h2">Host a camp with us.</h2><p class="nh-lede">Hospitals, clinics, health authorities and NGOs can partner with us to bring specialist consultations to their community.</p></div>
+<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Talk to us about a camp</a><a class="nh-btn nh-btn-ghost" href="/en/partnerships/">Partnerships</a></div></div></section>
+<section class="nh-section nh-plan-clean"><div class="nh-wrap nh-split">
 <div class="nh-stack"><p class="nh-eyebrow">How we plan a camp</p><h2 class="nh-h2">Designed with local partners.</h2></div>
 <ol class="nh-steps"><li><div><h3>Understand local need</h3><p>We work with a local hospital, clinic or organisation to agree which specialities matter most.</p></div></li><li><div><h3>Visiting specialists</h3><p>Specialists from Indian hospitals hold consultations and review reports alongside local doctors.</p></div></li><li><div><h3>Care closer to home first</h3><p>Where treatment can continue locally, we support the local doctor. Travel is suggested only when it is clearly needed.</p></div></li><li><div><h3>Follow-up and report</h3><p>Every patient seen leaves with a written plan, and our local partner receives a summary of the camp.</p></div></li></ol>
 </div></section>
 <section class="nh-section nh-white"><div class="nh-wrap">
-<div class="nh-head"><p class="nh-eyebrow">Planned camps</p><h2 class="nh-h2">Where we are planning to go.</h2><p class="nh-lede">Dates, visiting specialists and local partners will be published here once confirmed. Register your interest and we will contact you first.</p></div>
+<div class="nh-camps-intro-grid">
+  <div class="nh-stack">
+    <p class="nh-eyebrow">Planned camps</p>
+    <h2 class="nh-h2">Where we are planning to go.</h2>
+    <p class="nh-lede">Dates, visiting specialists and local partners will be published here once confirmed. Register your interest and we will contact you first.</p>
+  </div>
+
+  <figure class="nh-africa-map-card" aria-label="Map of Africa highlighting planned medical camps in Kenya (Nairobi), Uganda (Kampala) and Tanzania (Dar es Salaam)">
+    <div class="nh-africa-map-head">
+      <span class="nh-africa-kicker">East Africa Outreach Map</span>
+      <span class="nh-africa-sub">Kenya · Uganda · Tanzania</span>
+    </div>
+    <AfricaMapSvg />
+    <figcaption class="nh-africa-legend">
+      <span class="nh-legend-item"><span class="nh-legend-swatch" aria-hidden="true"></span>Planned host countries</span>
+      <span class="nh-legend-item"><span class="nh-legend-pin" aria-hidden="true"></span>Camp city pin</span>
+    </figcaption>
+  </figure>
+</div>
+
 <div class="nh-grid nh-g3">
 <article class="nh-card"><span class="nh-pill nh-pill-wait">Planned · dates to be announced</span>
 <p class="nh-card-kicker">Kenya</p><h3 class="nh-h3">Nairobi</h3><p class="nh-muted">Consultations and report reviews for cancer and general surgical conditions.</p>
@@ -36,8 +59,154 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
 <p class="nh-small"><strong style="color:var(--heading)">Specialities (indicative):</strong> Cardiology, Fertility, Kidney care</p>
 <a class="nh-more" href="/en/contact/">Register your interest</a></article>
 </div></div></section>
-<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
-<div class="nh-stack"><p class="nh-eyebrow">Partner with us</p><h2 class="nh-h2">Host a camp with us.</h2><p class="nh-lede">Hospitals, clinics, health authorities and NGOs can partner with us to bring specialist consultations to their community.</p></div>
-<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Talk to us about a camp</a><a class="nh-btn nh-btn-ghost" href="/en/partnerships/">Partnerships</a></div></div></section>
 </div>
 </BaseLayout>
+
+<style>
+  .nh-pg .nh-hero {
+    border-bottom: 0;
+  }
+
+  .nh-partner-light {
+    background: var(--surface, #ffffff);
+    border-top: 0;
+    border-bottom: 0;
+    padding-block: clamp(32px, 4.2vw, 48px);
+  }
+
+  .nh-pg .nh-section + .nh-section.nh-plan-clean {
+    border-top: 0;
+  }
+
+  .nh-partner-light .nh-eyebrow {
+    color: var(--brass-ink, #8c6a35);
+  }
+
+  .nh-partner-light .nh-h2 {
+    color: var(--heading, #0f2347);
+  }
+
+  .nh-partner-light .nh-lede {
+    color: var(--muted, #475569);
+  }
+
+  .nh-partner-light .nh-btn-primary {
+    background: #c49a3c;
+    color: #0f2347;
+    border-color: #c49a3c;
+  }
+
+  .nh-partner-light .nh-btn-primary:hover {
+    background: #b08d57;
+    border-color: #b08d57;
+  }
+
+  .nh-partner-light .nh-btn-ghost {
+    background: transparent;
+    color: #0f2347;
+    border: 1.5px solid rgba(15, 35, 71, 0.28);
+  }
+
+  .nh-partner-light .nh-btn-ghost:hover {
+    background: rgba(15, 35, 71, 0.04);
+    border-color: #b08d57;
+  }
+
+  .nh-camps-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: center;
+    margin-bottom: clamp(40px, 5vw, 56px);
+  }
+
+  .nh-africa-map-card {
+    margin: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(16px, 2.2vw, 24px);
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+    box-shadow: 0 8px 24px rgba(15, 35, 64, 0.05);
+  }
+
+  .nh-africa-map-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nh-africa-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-ink);
+  }
+
+  .nh-africa-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .nh-africa-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .nh-africa-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 24px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .nh-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nh-legend-swatch {
+    width: 16px;
+    height: 12px;
+    border-radius: 3px;
+    background: #DFC28B;
+    border: 1.5px solid #B08D57;
+    display: inline-block;
+  }
+
+  .nh-legend-pin {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0F2347;
+    border: 2px solid #D2B27A;
+    display: inline-block;
+  }
+
+  @media (max-width: 880px) {
+    .nh-camps-intro-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .nh-africa-map-card {
+      max-width: 100%;
+    }
+  }
+</style>

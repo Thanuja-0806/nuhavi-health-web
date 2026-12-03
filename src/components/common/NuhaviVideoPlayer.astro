@@ -1,0 +1,1213 @@
+---
+/**
+ * src/components/common/NuhaviVideoPlayer.astro
+ * Professional in-player HTML5 video player with YouTube-style CC subtitles menu.
+ * Supports:
+ * - 16:9 responsive stage with Nuhavi branding (navy, gold, white)
+ * - Seamless in-player CC button & dropdown menu for up to 11 languages + Off
+ * - Instant in-stream subtitle switching without restarting playback
+ * - Automatic RTL caption alignment for Arabic
+ * - Optional dubbed video source switching if alternate MP4 exists
+ * - Play/Pause, Scrubber seeking, Volume/Mute, Fullscreen, and Auto-hide controls
+ */
+import { getAvailableSubtitleTracks, type VideoSubtitleTrack } from '../../data/videoLanguagesData';
+
+interface Props {
+  id?: string;
+  videoSrc: string;
+  posterSrc?: string;
+  topicKey?: string;
+  title?: string;
+  duration?: string;
+  preload?: 'none' | 'metadata' | 'auto';
+  class?: string;
+}
+
+const {
+  id = `nvp-${Math.random().toString(36).substring(2, 9)}`,
+  videoSrc,
+  posterSrc,
+  topicKey,
+  title = "Nuhavi Clinical Explainer Video",
+  duration,
+  preload = 'metadata',
+  class: className = '',
+} = Astro.props;
+
+const tracks: VideoSubtitleTrack[] = getAvailableSubtitleTracks(topicKey || videoSrc);
+---
+
+<div class={`nuhavi-player-wrap ${className}`} id={id} data-player-root>
+  <!-- Main HTML5 Video Element -->
+  <video
+    class="nvp-video is-rtl-captions-disabled"
+    preload={preload}
+    playsinline
+    poster={posterSrc}
+    crossorigin="anonymous"
+    aria-label={title}
+  >
+    <source src={videoSrc} type="video/mp4" />
+    {tracks.map((t) => (
+      <track
+        kind="subtitles"
+        src={t.src}
+        srclang={t.code}
+        label={`${t.nativeLabel} (${t.label})`}
+        default={t.isDefault}
+      />
+    ))}
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Synchronized Audio Element for Multilingual Audio Narration -->
+  <audio class="nvp-synced-audio" preload="auto" playsinline style="display:none;"></audio>
+
+  <!-- On-Screen Synchronized Subtitle Display Overlay (Positioned above controls) -->
+  <div class="nvp-caption-overlay" aria-live="polite" aria-atomic="true">
+    <span class="nvp-caption-text"></span>
+  </div>
+
+  <!-- In-Player Controls Overlay Bar -->
+  <div class="nvp-controls-overlay" role="toolbar" aria-label="Video controls">
+    <!-- Scrubber Timeline Progress Bar -->
+    <div class="nvp-timeline-wrap">
+      <div class="nvp-timeline-rail">
+        <div class="nvp-timeline-buffered"></div>
+        <div class="nvp-timeline-played"></div>
+      </div>
+      <input
+        type="range"
+        class="nvp-timeline-slider"
+        min="0"
+        max="100"
+        value="0"
+        step="0.1"
+        aria-label="Seek video progress"
+      />
+    </div>
+
+    <!-- Controls Bottom Row -->
+    <div class="nvp-controls-row">
+      <!-- Left Controls: Play/Pause & Time -->
+      <div class="nvp-controls-left">
+        <button type="button" class="nvp-ctrl-btn nvp-btn-playpause" aria-label="Play" title="Play / Pause (k / Space)">
+          <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+
+        <span class="nvp-time-display">0:00 / {duration || '0:00'}</span>
+      </div>
+
+      <!-- Right Controls: Volume, CC Subtitles Menu, Fullscreen -->
+      <div class="nvp-controls-right">
+        <!-- Volume Group -->
+        <div class="nvp-volume-group">
+          <button type="button" class="nvp-ctrl-btn nvp-btn-mute" aria-label="Mute" title="Mute / Unmute (m)">
+            <svg class="icon-vol-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="icon-vol-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <div class="nvp-volume-slider-wrap">
+            <input type="range" class="nvp-volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume level" />
+          </div>
+        </div>
+
+        <!-- CC Closed Captions / Subtitles Menu Button & Dropdown -->
+        <div class="nvp-cc-container">
+          <button
+            type="button"
+            class="nvp-ctrl-btn nvp-btn-cc has-active-captions"
+            aria-label="Subtitles and Closed Captions"
+            aria-haspopup="true"
+            aria-expanded="false"
+            title="Subtitles / Captions (CC)"
+          >
+            <!-- YouTube-style Closed Captions Icon -->
+            <svg class="icon-cc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3.5"></rect>
+              <path d="M10 9.5a2.5 2.5 0 0 0-2.5 2.5v0a2.5 2.5 0 0 0 2.5 2.5"></path>
+              <path d="M16.5 9.5a2.5 2.5 0 0 0-2.5 2.5v0a2.5 2.5 0 0 0 2.5 2.5"></path>
+            </svg>
+            <span class="nvp-cc-badge-active" aria-hidden="true"></span>
+          </button>
+
+          <!-- Dropdown Language Flyout Menu -->
+          <div class="nvp-cc-menu" role="menu" aria-label="Subtitle and Audio Languages">
+            <div class="nvp-cc-menu-header">
+              <span class="nvp-cc-header-title">Language & Subtitles</span>
+              <span class="nvp-cc-header-desc">{tracks.some(t => Boolean(t.dubbedVideoSrc)) ? 'Voice & Subtitles in 11 Languages' : 'Voice: English · Subtitles in 11 Languages'}</span>
+            </div>
+            <div class="nvp-cc-menu-scroll">
+              <!-- Off Option -->
+              <button
+                type="button"
+                class="nvp-cc-option"
+                data-lang="off"
+                role="menuitemradio"
+                aria-checked="false"
+              >
+                <span class="nvp-cc-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="nvp-cc-label-wrap">
+                  <span class="nvp-cc-native">Off</span>
+                  <span class="nvp-cc-sub">(Subtitles Off)</span>
+                </span>
+              </button>
+
+              <!-- Language Options for this specific video -->
+              {tracks.map((t) => (
+                <button
+                  type="button"
+                  class={`nvp-cc-option ${t.isDefault ? 'is-active' : ''}`}
+                  data-lang={t.code}
+                  data-dir={t.dir}
+                  data-dubbed={t.dubbedVideoSrc || ''}
+                  data-audio={t.audioSrc || ''}
+                  role="menuitemradio"
+                  aria-checked={t.isDefault ? 'true' : 'false'}
+                >
+                  <span class="nvp-cc-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="nvp-cc-label-wrap">
+                    <span class="nvp-cc-native" dir={t.dir}>{t.nativeLabel}</span>
+                    <span class="nvp-cc-sub">({t.label})</span>
+                    {t.dubbedVideoSrc || t.audioSrc ? (
+                      <span class="nvp-cc-mode-badge mode-voice">Voice + CC</span>
+                    ) : (
+                      <span class="nvp-cc-mode-badge mode-sub">Subtitles</span>
+                    )}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button type="button" class="nvp-ctrl-btn nvp-btn-fullscreen" aria-label="Fullscreen" title="Fullscreen (f)">
+          <svg class="icon-fs-enter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <svg class="icon-fs-exit" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initNuhaviVideoPlayers() {
+    const players = document.querySelectorAll<HTMLElement>('.nuhavi-player-wrap[data-player-root]');
+    
+    players.forEach((player) => {
+      if (player.getAttribute('data-nvp-init') === 'true') return;
+      player.setAttribute('data-nvp-init', 'true');
+
+      const video = player.querySelector<HTMLVideoElement>('.nvp-video');
+      const syncedAudio = player.querySelector<HTMLAudioElement>('.nvp-synced-audio');
+      const originalVideoSrc = video?.querySelector('source')?.getAttribute('src') || video?.getAttribute('src') || '';
+      const controlsBar = player.querySelector<HTMLElement>('.nvp-controls-overlay');
+      const btnPlayPause = player.querySelector<HTMLButtonElement>('.nvp-btn-playpause');
+      const iconPlay = btnPlayPause?.querySelector<SVGElement>('.icon-play');
+      const iconPause = btnPlayPause?.querySelector<SVGElement>('.icon-pause');
+      const timeDisplay = player.querySelector<HTMLElement>('.nvp-time-display');
+      const timelineSlider = player.querySelector<HTMLInputElement>('.nvp-timeline-slider');
+      const timelinePlayed = player.querySelector<HTMLElement>('.nvp-timeline-played');
+      const timelineBuffered = player.querySelector<HTMLElement>('.nvp-timeline-buffered');
+      const btnMute = player.querySelector<HTMLButtonElement>('.nvp-btn-mute');
+      const iconVolOn = btnMute?.querySelector<SVGElement>('.icon-vol-on');
+      const iconVolMuted = btnMute?.querySelector<SVGElement>('.icon-vol-muted');
+      const volSlider = player.querySelector<HTMLInputElement>('.nvp-volume-slider');
+      const btnCC = player.querySelector<HTMLButtonElement>('.nvp-btn-cc');
+      const ccMenu = player.querySelector<HTMLElement>('.nvp-cc-menu');
+      const ccOptions = player.querySelectorAll<HTMLButtonElement>('.nvp-cc-option');
+      const btnFs = player.querySelector<HTMLButtonElement>('.nvp-btn-fullscreen');
+      const iconFsEnter = btnFs?.querySelector<SVGElement>('.icon-fs-enter');
+      const iconFsExit = btnFs?.querySelector<SVGElement>('.icon-fs-exit');
+      const captionOverlay = player.querySelector<HTMLElement>('.nvp-caption-overlay');
+      const captionText = player.querySelector<HTMLElement>('.nvp-caption-text');
+
+      if (!video) return;
+
+      let idleTimer: any = null;
+      const vttCuesCache: Record<string, Array<{ start: number; end: number; text: string }>> = {};
+      let currentActiveLang = 'en';
+      let isSubtitlesOff = false;
+      let userDesiredMuted = video.muted;
+
+      // Handle synced audio errors safely (never silently play English when a non-English language is chosen)
+      if (syncedAudio) {
+        syncedAudio.addEventListener('error', (e) => {
+          console.error('[NuhaviVideoPlayer] Synced audio load error:', syncedAudio.src, e);
+          if (currentActiveLang !== 'en' && currentActiveLang !== 'off') {
+            video.muted = true; // Keep English video muted
+            if (captionText) {
+              captionText.textContent = `[Audio narration unavailable for this language — displaying subtitles]`;
+              captionText.style.display = 'inline-block';
+            }
+          }
+        });
+      }
+
+      function formatTime(seconds: number): string {
+        if (isNaN(seconds) || seconds < 0) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+
+      function parseTs(ts: string): number {
+        const parts = ts.trim().split(':');
+        if (parts.length === 3) {
+          return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
+        } else if (parts.length === 2) {
+          return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
+        }
+        return 0;
+      }
+
+      function parseVttText(vtt: string): Array<{ start: number; end: number; text: string }> {
+        const cues: Array<{ start: number; end: number; text: string }> = [];
+        const lines = vtt.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        let i = 0;
+        while (i < lines.length) {
+          const line = lines[i].trim();
+          if (line.includes('-->')) {
+            const parts = line.split('-->');
+            const start = parseTs(parts[0]);
+            const rawEnd = parts[1].trim().split(/\s+/)[0];
+            const end = parseTs(rawEnd);
+            const cueLines: string[] = [];
+            i++;
+            while (i < lines.length && lines[i].trim() !== '') {
+              cueLines.push(lines[i].trim().replace(/<[^>]+>/g, ''));
+              i++;
+            }
+            if (cueLines.length > 0 && end > start) {
+              cues.push({ start, end, text: cueLines.join(' ') });
+            }
+          }
+          i++;
+        }
+        return cues;
+      }
+
+      async function loadTrackCues(langCode: string): Promise<Array<{ start: number; end: number; text: string }>> {
+        if (!langCode || langCode === 'off') return [];
+        if (vttCuesCache[langCode] && vttCuesCache[langCode].length > 0) {
+          return vttCuesCache[langCode];
+        }
+        const trackEl = video.querySelector<HTMLTrackElement>(`track[srclang="${langCode}"]`);
+        const src = trackEl?.getAttribute('src') || trackEl?.src;
+        if (!src) return [];
+        try {
+          const resp = await fetch(src);
+          if (resp.ok) {
+            const text = await resp.text();
+            const cues = parseVttText(text);
+            vttCuesCache[langCode] = cues;
+            return cues;
+          }
+        } catch (err) {
+          console.warn('VTT fetch error:', src, err);
+        }
+        return [];
+      }
+
+      function renderCurrentSubtitle() {
+        if (!captionOverlay || !captionText) return;
+        if (isSubtitlesOff || currentActiveLang === 'off') {
+          captionText.style.display = 'none';
+          captionText.textContent = '';
+          return;
+        }
+
+        const curTime = video.currentTime;
+        const cues = vttCuesCache[currentActiveLang] || [];
+        const activeCue = cues.find(c => curTime >= c.start && curTime <= c.end);
+
+        if (activeCue && activeCue.text) {
+          captionText.textContent = activeCue.text;
+          captionText.style.display = 'inline-block';
+        } else {
+          // Fallback to active HTML5 textTrack cue if present for currentActiveLang
+          let nativeText = '';
+          if (video.textTracks) {
+            for (let i = 0; i < video.textTracks.length; i++) {
+              const trk = video.textTracks[i];
+              if (trk.mode === 'showing' && trk.language === currentActiveLang && trk.activeCues && trk.activeCues.length > 0) {
+                nativeText = Array.from(trk.activeCues).map((c: any) => c.text).join(' ');
+                break;
+              }
+            }
+          }
+          if (nativeText) {
+            captionText.textContent = nativeText;
+            captionText.style.display = 'inline-block';
+          } else {
+            captionText.style.display = 'none';
+            captionText.textContent = '';
+          }
+        }
+      }
+
+      // Pre-load all available track cues immediately so switching is instantaneous
+      video.querySelectorAll<HTMLTrackElement>('track').forEach((t) => {
+        const code = t.getAttribute('srclang');
+        if (code) {
+          loadTrackCues(code).then(() => {
+            if (code === currentActiveLang) {
+              renderCurrentSubtitle();
+            }
+          });
+        }
+      });
+
+      // Listen for HTML5 textTrack cue changes
+      if (video.textTracks) {
+        for (let i = 0; i < video.textTracks.length; i++) {
+          video.textTracks[i].addEventListener('cuechange', () => {
+            renderCurrentSubtitle();
+          });
+        }
+      }
+
+      function updatePlayState(isPlaying: boolean) {
+        if (isPlaying) {
+          player.classList.add('is-playing');
+          if (iconPlay) iconPlay.style.display = 'none';
+          if (iconPause) iconPause.style.display = 'block';
+          if (btnPlayPause) btnPlayPause.setAttribute('aria-label', 'Pause');
+        } else {
+          player.classList.remove('is-playing');
+          if (iconPlay) iconPlay.style.display = 'block';
+          if (iconPause) iconPause.style.display = 'none';
+          if (btnPlayPause) btnPlayPause.setAttribute('aria-label', 'Play');
+        }
+      }
+
+      function syncAudioPlayback() {
+        if (!syncedAudio || !syncedAudio.src || syncedAudio.style.display === 'none') return;
+        if (Math.abs(syncedAudio.currentTime - video.currentTime) > 0.15) {
+          syncedAudio.currentTime = video.currentTime;
+        }
+        if (!video.paused && syncedAudio.paused) {
+          syncedAudio.play().catch(() => {});
+        } else if (video.paused && !syncedAudio.paused) {
+          syncedAudio.pause();
+        }
+        // Always enforce video muting when a separate non-English audio is active
+        if (currentActiveLang !== 'en' && currentActiveLang !== 'off') {
+          if (!video.muted) video.muted = true;
+        }
+      }
+
+      function togglePlay() {
+        if (video.paused || video.ended) {
+          video.play().catch(() => {});
+          if (syncedAudio && syncedAudio.src && !syncedAudio.ended) {
+            syncedAudio.play().catch(() => {});
+          }
+        } else {
+          video.pause();
+          if (syncedAudio) syncedAudio.pause();
+        }
+      }
+
+      btnPlayPause?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
+      });
+
+      video.addEventListener('click', () => {
+        // Close CC menu if open
+        if (ccMenu?.classList.contains('is-open')) {
+          ccMenu.classList.remove('is-open');
+          btnCC?.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        togglePlay();
+      });
+
+      video.addEventListener('play', () => {
+        updatePlayState(true);
+        if (currentActiveLang !== 'en' && currentActiveLang !== 'off') {
+          video.muted = true;
+        }
+        if (syncedAudio && syncedAudio.src && syncedAudio.style.display !== 'none') {
+          syncedAudio.currentTime = video.currentTime;
+          syncedAudio.play().catch(() => {});
+        }
+      });
+      video.addEventListener('pause', () => {
+        updatePlayState(false);
+        if (syncedAudio) syncedAudio.pause();
+      });
+      video.addEventListener('ended', () => {
+        updatePlayState(false);
+        if (syncedAudio) syncedAudio.pause();
+      });
+
+      // Time and Progress Updates
+      video.addEventListener('timeupdate', () => {
+        renderCurrentSubtitle();
+        syncAudioPlayback();
+        if (!timelineSlider || isNaN(video.duration) || video.duration === 0) return;
+        const pct = (video.currentTime / video.duration) * 100;
+        timelineSlider.value = pct.toString();
+        if (timelinePlayed) timelinePlayed.style.width = `${pct}%`;
+        if (timeDisplay) {
+          timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+        }
+      });
+
+      video.addEventListener('seeking', () => {
+        if (syncedAudio && syncedAudio.src) {
+          syncedAudio.currentTime = video.currentTime;
+        }
+      });
+
+      video.addEventListener('seeked', () => {
+        if (syncedAudio && syncedAudio.src) {
+          syncedAudio.currentTime = video.currentTime;
+        }
+        renderCurrentSubtitle();
+      });
+
+      video.addEventListener('ratechange', () => {
+        if (syncedAudio) syncedAudio.playbackRate = video.playbackRate;
+      });
+
+      video.addEventListener('progress', () => {
+        if (!timelineBuffered || isNaN(video.duration) || video.duration === 0) return;
+        if (video.buffered.length > 0) {
+          const bufferedEnd = video.buffered.end(video.buffered.length - 1);
+          const bufPct = (bufferedEnd / video.duration) * 100;
+          timelineBuffered.style.width = `${bufPct}%`;
+        }
+      });
+
+      timelineSlider?.addEventListener('input', () => {
+        if (isNaN(video.duration)) return;
+        const targetTime = (parseFloat(timelineSlider.value) / 100) * video.duration;
+        video.currentTime = targetTime;
+        if (syncedAudio && syncedAudio.src) {
+          syncedAudio.currentTime = targetTime;
+        }
+        if (timelinePlayed) timelinePlayed.style.width = `${timelineSlider.value}%`;
+        renderCurrentSubtitle();
+      });
+
+      // Volume & Mute Controls
+      function updateVolumeIcons(isMuted: boolean, vol: number) {
+        if (isMuted || vol === 0) {
+          if (iconVolOn) iconVolOn.style.display = 'none';
+          if (iconVolMuted) iconVolMuted.style.display = 'block';
+        } else {
+          if (iconVolOn) iconVolOn.style.display = 'block';
+          if (iconVolMuted) iconVolMuted.style.display = 'none';
+        }
+      }
+
+      btnMute?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userDesiredMuted = !userDesiredMuted;
+        if (currentActiveLang === 'en' || currentActiveLang === 'off') {
+          video.muted = userDesiredMuted;
+        } else {
+          video.muted = true; // Always mute English video audio when non-English is chosen
+          if (syncedAudio && syncedAudio.src) {
+            syncedAudio.muted = userDesiredMuted;
+          }
+        }
+        updateVolumeIcons(userDesiredMuted, video.volume);
+      });
+
+      volSlider?.addEventListener('input', (e) => {
+        e.stopPropagation();
+        const val = parseFloat(volSlider.value);
+        video.volume = val;
+        if (currentActiveLang === 'en' || currentActiveLang === 'off') {
+          video.muted = val === 0;
+        } else {
+          video.muted = true;
+          if (syncedAudio && syncedAudio.src) {
+            syncedAudio.volume = val;
+            syncedAudio.muted = val === 0 || userDesiredMuted;
+          }
+        }
+        userDesiredMuted = val === 0;
+        updateVolumeIcons(userDesiredMuted, val);
+      });
+
+      // Subtitles (CC) Dropdown Menu Logic
+      btnCC?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = ccMenu?.classList.toggle('is-open');
+        btnCC.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (ccMenu && !player.contains(e.target as Node)) {
+          ccMenu.classList.remove('is-open');
+          btnCC?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Language Option Selection
+      ccOptions.forEach((opt) => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const selectedLang = opt.getAttribute('data-lang') || 'off';
+          const dir = opt.getAttribute('data-dir') || 'ltr';
+          const dubbedSrc = opt.getAttribute('data-dubbed');
+          const audioSrc = opt.getAttribute('data-audio');
+
+          // 1. Update visual checkmarks
+          ccOptions.forEach((o) => {
+            o.classList.remove('is-active');
+            o.setAttribute('aria-checked', 'false');
+          });
+          opt.classList.add('is-active');
+          opt.setAttribute('aria-checked', 'true');
+
+          // 2. Dual Audio & Video Source Switching
+          const curTime = video.currentTime;
+          const wasPlaying = !video.paused;
+
+          if (dubbedSrc) {
+            // Case A: A full dubbed video MP4 exists for this language
+            if (syncedAudio) {
+              syncedAudio.pause();
+              syncedAudio.removeAttribute('src');
+              syncedAudio.style.display = 'none';
+            }
+            if (video.src !== dubbedSrc && !video.src.endsWith(dubbedSrc)) {
+              video.src = dubbedSrc;
+              video.muted = false;
+              video.currentTime = curTime;
+              if (wasPlaying) video.play().catch(() => {});
+            }
+          } else if (audioSrc) {
+            // Case B: A separate translated audio narration file exists
+            if (originalVideoSrc && (video.src !== originalVideoSrc && !video.src.endsWith(originalVideoSrc))) {
+              video.src = originalVideoSrc;
+              video.currentTime = curTime;
+            }
+            video.muted = true; // Mute video original English audio
+            if (syncedAudio) {
+              syncedAudio.style.display = 'block';
+              syncedAudio.src = audioSrc;
+              syncedAudio.volume = video.volume;
+              syncedAudio.playbackRate = video.playbackRate;
+              syncedAudio.currentTime = curTime;
+              syncedAudio.muted = userDesiredMuted;
+              if (wasPlaying) {
+                video.play().catch(() => {});
+                syncedAudio.play().catch(() => {});
+              }
+            }
+          } else if (selectedLang === 'en') {
+            // Case C: English original narration
+            if (syncedAudio) {
+              syncedAudio.pause();
+              syncedAudio.removeAttribute('src');
+              syncedAudio.style.display = 'none';
+            }
+            if (originalVideoSrc && (video.src !== originalVideoSrc && !video.src.endsWith(originalVideoSrc))) {
+              video.src = originalVideoSrc;
+              video.currentTime = curTime;
+              if (wasPlaying) video.play().catch(() => {});
+            }
+            video.muted = userDesiredMuted;
+          } else {
+            // Case D: Non-English language with translated subtitles only
+            // Stop any synced audio; do not play English audio pretending it is translated
+            video.muted = true; // Never silently play English narration
+            if (syncedAudio) {
+              syncedAudio.pause();
+              syncedAudio.removeAttribute('src');
+              syncedAudio.style.display = 'none';
+            }
+            // If video was previously switched to dubbed MP4, return to video visuals
+            if (originalVideoSrc && (video.src !== originalVideoSrc && !video.src.endsWith(originalVideoSrc))) {
+              video.src = originalVideoSrc;
+              video.currentTime = curTime;
+              if (wasPlaying) video.play().catch(() => {});
+            }
+          }
+
+          // 3. Handle HTML5 TextTracks and Synchronized Subtitle Display switching
+          if (selectedLang === 'off') {
+            isSubtitlesOff = true;
+            currentActiveLang = 'off';
+
+            if (video.textTracks) {
+              for (let i = 0; i < video.textTracks.length; i++) {
+                video.textTracks[i].mode = 'disabled';
+              }
+            }
+            video.querySelectorAll<HTMLTrackElement>('track').forEach((el) => {
+              if (el.track) el.track.mode = 'disabled';
+            });
+
+            btnCC?.classList.remove('has-active-captions');
+            video.classList.remove('is-rtl-captions');
+            captionOverlay?.classList.remove('is-rtl');
+            if (captionText) {
+              captionText.removeAttribute('dir');
+              captionText.style.display = 'none';
+              captionText.textContent = '';
+            }
+          } else {
+            isSubtitlesOff = false;
+            currentActiveLang = selectedLang;
+
+            if (video.textTracks && video.textTracks.length > 0) {
+              for (let i = 0; i < video.textTracks.length; i++) {
+                const trk = video.textTracks[i];
+                if (trk.language === selectedLang || trk.language?.toLowerCase() === selectedLang.toLowerCase()) {
+                  trk.mode = 'showing';
+                } else {
+                  trk.mode = 'disabled';
+                }
+              }
+            }
+            video.querySelectorAll<HTMLTrackElement>('track').forEach((el) => {
+              if (el.track) {
+                if (el.getAttribute('srclang') === selectedLang || el.srclang === selectedLang) {
+                  el.track.mode = 'showing';
+                } else {
+                  el.track.mode = 'disabled';
+                }
+              }
+            });
+
+            btnCC?.classList.add('has-active-captions');
+
+            // 4. Handle RTL Arabic text alignment
+            if (dir === 'rtl' || selectedLang === 'ar') {
+              video.classList.add('is-rtl-captions');
+              captionOverlay?.classList.add('is-rtl');
+              captionText?.setAttribute('dir', 'rtl');
+            } else {
+              video.classList.remove('is-rtl-captions');
+              captionOverlay?.classList.remove('is-rtl');
+              captionText?.setAttribute('dir', 'ltr');
+            }
+
+            // Immediately load cues if not yet cached and render current subtitle
+            loadTrackCues(selectedLang).then(() => {
+              renderCurrentSubtitle();
+            });
+            renderCurrentSubtitle();
+          }
+
+          // Close dropdown
+          ccMenu?.classList.remove('is-open');
+          btnCC?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Fullscreen Toggle
+      function isFullscreen(): boolean {
+        return Boolean(document.fullscreenElement);
+      }
+
+      function updateFsIcons() {
+        if (isFullscreen()) {
+          if (iconFsEnter) iconFsEnter.style.display = 'none';
+          if (iconFsExit) iconFsExit.style.display = 'block';
+        } else {
+          if (iconFsEnter) iconFsEnter.style.display = 'block';
+          if (iconFsExit) iconFsExit.style.display = 'none';
+        }
+      }
+
+      btnFs?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isFullscreen()) {
+          if (player.requestFullscreen) {
+            player.requestFullscreen().catch(() => {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      });
+
+      document.addEventListener('fullscreenchange', updateFsIcons);
+
+      // Auto-hide Controls on Inactivity during Playback
+      function resetIdleTimer() {
+        player.classList.remove('is-idle');
+        clearTimeout(idleTimer);
+        if (!video.paused && !ccMenu?.classList.contains('is-open')) {
+          idleTimer = setTimeout(() => {
+            player.classList.add('is-idle');
+          }, 2500);
+        }
+      }
+
+      player.addEventListener('mousemove', resetIdleTimer);
+      player.addEventListener('touchstart', resetIdleTimer, { passive: true });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNuhaviVideoPlayers);
+  } else {
+    initNuhaviVideoPlayers();
+  }
+  document.addEventListener('astro:page-load', initNuhaviVideoPlayers);
+</script>
+
+<style>
+  /* --------------------------------------------------------------------------
+     16:9 VIDEO PLAYER CONTAINER
+     -------------------------------------------------------------------------- */
+  .nuhavi-player-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #0A1830;
+    box-shadow: 0 4px 20px rgba(10, 24, 48, 0.12);
+    border: 1px solid rgba(15, 35, 64, 0.14);
+    user-select: none;
+  }
+
+  .nvp-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background-color: #0A1830;
+    cursor: pointer;
+  }
+
+  /* Subtitle Cue Styling: hidden in native layer so branded on-screen caption overlay displays cleanly */
+  .nvp-video::cue {
+    visibility: hidden;
+    opacity: 0;
+    font-size: 0px;
+    background: transparent;
+    color: transparent;
+  }
+
+  /* --------------------------------------------------------------------------
+     ON-SCREEN SYNCHRONIZED CAPTION DISPLAY
+     -------------------------------------------------------------------------- */
+  .nvp-caption-overlay {
+    position: absolute;
+    bottom: 56px;
+    left: 4%;
+    right: 4%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 12;
+    text-align: center;
+    transition: bottom 0.25s ease;
+  }
+
+  .nuhavi-player-wrap.is-idle.is-playing .nvp-caption-overlay {
+    bottom: 18px;
+  }
+
+  .nvp-caption-text {
+    display: none;
+    background-color: rgba(10, 24, 48, 0.92);
+    color: #FFFFFF;
+    font-family: var(--font-family-sans, 'Inter', system-ui, -apple-system, sans-serif);
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 6px 14px;
+    border-radius: 6px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+    max-width: 92%;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .nvp-caption-overlay.is-rtl .nvp-caption-text {
+    direction: rtl;
+    text-align: right;
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  }
+
+  /* --------------------------------------------------------------------------
+     BOTTOM IN-PLAYER CONTROLS OVERLAY
+     -------------------------------------------------------------------------- */
+  .nvp-controls-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(10, 24, 48, 0.95) 0%, rgba(10, 24, 48, 0.65) 60%, transparent 100%);
+    padding: 18px 12px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .nuhavi-player-wrap.is-idle.is-playing .nvp-controls-overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Scrubber Progress Bar */
+  .nvp-timeline-wrap {
+    position: relative;
+    width: 100%;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .nvp-timeline-rail {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: height 0.15s ease;
+  }
+
+  .nvp-timeline-wrap:hover .nvp-timeline-rail {
+    height: 6px;
+  }
+
+  .nvp-timeline-buffered {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: rgba(255, 255, 255, 0.4);
+    transition: width 0.2s ease;
+  }
+
+  .nvp-timeline-played {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: #C5A880;
+  }
+
+  .nvp-timeline-slider {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  /* Controls Row */
+  .nvp-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nvp-controls-left,
+  .nvp-controls-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nvp-ctrl-btn {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
+    padding: 0;
+    position: relative;
+  }
+
+  .nvp-ctrl-btn:hover {
+    color: #C5A880;
+  }
+
+  .nvp-time-display {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #E2E8F0;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Volume slider group */
+  .nvp-volume-group {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .nvp-volume-slider-wrap {
+    width: 0;
+    overflow: hidden;
+    transition: width 0.2s ease;
+    display: flex;
+    align-items: center;
+  }
+
+  .nvp-volume-group:hover .nvp-volume-slider-wrap,
+  .nvp-volume-group:focus-within .nvp-volume-slider-wrap {
+    width: 52px;
+    margin-right: 4px;
+  }
+
+  .nvp-volume-slider {
+    width: 50px;
+    height: 4px;
+    accent-color: #C5A880;
+    cursor: pointer;
+  }
+
+  /* --------------------------------------------------------------------------
+     CC / SUBTITLES MENU & BUTTON
+     -------------------------------------------------------------------------- */
+  .nvp-cc-container {
+    position: relative;
+  }
+
+  .nvp-btn-cc.has-active-captions {
+    color: #C5A880;
+  }
+
+  .nvp-cc-badge-active {
+    display: none;
+    position: absolute;
+    bottom: 3px;
+    width: 14px;
+    height: 2px;
+    background-color: #C5A880;
+    border-radius: 1px;
+  }
+
+  .nvp-btn-cc.has-active-captions .nvp-cc-badge-active {
+    display: block;
+  }
+
+  .nvp-cc-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    right: -10px;
+    width: 220px;
+    max-height: 250px;
+    background-color: rgba(15, 35, 64, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(197, 168, 128, 0.35);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    animation: menuFadeIn 0.15s ease-out;
+  }
+
+  .nvp-cc-menu.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes menuFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nvp-cc-menu-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(10, 24, 48, 0.6);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .nvp-cc-header-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #C5A880;
+  }
+
+  .nvp-cc-header-desc {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #94A3B8;
+  }
+
+  .nvp-cc-mode-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: auto;
+    letter-spacing: 0.02em;
+  }
+
+  .nvp-cc-mode-badge.mode-voice {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+
+  .nvp-cc-mode-badge.mode-sub {
+    background: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+  }
+
+  .nvp-cc-menu-scroll {
+    overflow-y: auto;
+    max-height: 200px;
+    padding: 4px 0;
+  }
+
+  /* Custom slim scrollbar */
+  .nvp-cc-menu-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .nvp-cc-menu-scroll::-webkit-scrollbar-thumb {
+    background: rgba(197, 168, 128, 0.3);
+    border-radius: 3px;
+  }
+
+  .nvp-cc-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    color: #E2E8F0;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nvp-cc-option:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+  }
+
+  .nvp-cc-option.is-active {
+    color: #C5A880;
+    font-weight: 600;
+    background-color: rgba(197, 168, 128, 0.1);
+  }
+
+  .nvp-cc-check {
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C5A880;
+    opacity: 0;
+    flex-shrink: 0;
+  }
+
+  .nvp-cc-option.is-active .nvp-cc-check {
+    opacity: 1;
+  }
+
+  .nvp-cc-label-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nvp-cc-native {
+    font-weight: 600;
+  }
+
+  .nvp-cc-sub {
+    font-size: 0.7rem;
+    opacity: 0.75;
+  }
+
+  /* Fullscreen adjustments */
+  :fullscreen .nuhavi-player-wrap,
+  :-webkit-full-screen .nuhavi-player-wrap {
+    border-radius: 0;
+    border: none;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  @media (max-width: 640px) {
+    .nvp-time-display {
+      font-size: 0.7rem;
+    }
+    .nvp-volume-group {
+      display: none;
+    }
+    .nvp-cc-menu {
+      right: -40px;
+      width: 200px;
+    }
+  }
+</style>

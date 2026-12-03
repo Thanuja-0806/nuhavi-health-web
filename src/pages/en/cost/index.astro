@@ -1,50 +1,475 @@
 ---
 /**
  * src/pages/en/cost/index.astro
- * Nuhavi Health — Costs Overview
+ * Nuhavi Health — Costs Page
  *
- * Integrated from Nuhavi Site Preview (cost.html).
- * Source of truth: Nuhavi Site Preview.zip
+ * Preserves Nuhavi's exact specialty-wise cost tables, USD ranges, averages,
+ * enquiry message and "Get my estimate" CTA from the Nuhavi Costs PDF, linking
+ * each procedure directly to its dedicated detailed cost page (/en/cost/<specialty>/<slug>/).
+ * Below the tables, renders the 8 structured Vaidam-aligned treatment sections in exact order
+ * using original Nuhavi Health wording (and dynamically adapts those 8 sections when a user
+ * selects a specialty via the header Costs dropdown ?specialty=...).
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CostGuidanceSections from '../../../components/cost/CostGuidanceSections.astro';
+import { costSpecialties } from '../../../data/treatmentCostCatalog';
 import '../../../styles/nuhavi-preview.css';
 
-const pageTitle = "Costs | Nuhavi Health";
-const pageDescription = "Know the full cost before you travel. How hospital estimates are prepared, what usually changes the final bill, and how our own charges are shared with you.";
+const pageTitle = "Treatment Cost in India | Indicative Costs & Insurance | Nuhavi Health";
+const pageDescription = "Understand medical treatment costs in India in US dollars: specialty-wise indicative ranges, what treatments include, Nuhavi services, treatment types, cost factors, expenses, recovery, and insurance guidance.";
+
+const defaultOverviewProps = {
+  costOverviewText:
+    'Published figures in US dollars reflect planning ranges across accredited specialist hospitals in India for the primary procedure and planned inpatient stay.',
+  costNoteText:
+    'Written, itemised estimates from two or three hospitals clarify the exact figure for your case before you travel.',
+  whatIsText:
+    'Planned specialist treatment in India spans medical evaluation, diagnostic confirmation, surgical or catheter/device intervention, and supervised hospital recovery tailored to each clinical condition.',
+  assessmentItems: [
+    'Recent specialist clinical summary and confirmed diagnosis report',
+    'High-resolution scans (CT, MRI, PET-CT, X-ray or echocardiogram depending on condition)',
+    'Recent blood laboratory profiling and heart/fitness clearance notes',
+    'Summary of ongoing medicines and prior procedures',
+  ],
+  treatmentTypes: [
+    { name: 'Cancer care & radiosurgery', description: 'Tumour resections across major organs, CyberKnife precision radiosurgery, inpatient blood cancer protocols and case-by-case systemic plans.' },
+    { name: 'Cardiac, neurosurgery & spine', description: 'Catheter interventions (angioplasty, coiling), open-heart bypass/valves, neuro-stimulators (DBS, VNS) and minimally invasive or instrumented spine procedures.' },
+    { name: 'Orthopaedics, general & transplant care', description: 'Joint replacements with regulated knee implants, laparoscopic keyhole surgeries, BMT and living-donor kidney or liver transplantation.' },
+    { name: 'Fertility, bariatric, dental & restorative care', description: 'Cycle-based IVF/ICSI, sleeve/bypass bariatric surgery, FUE hair restoration, single-tooth dental implants, urology, AYUSH and reconstructive care.' },
+  ],
+  costDrivers: [
+    { title: 'Stage, diagnosis and complexity', detail: 'More advanced disease or multi-level surgical requirements need longer theatre and inpatient care.' },
+    { title: 'Technique and clinical approach', detail: 'Robotic, minimally invasive keyhole, catheter-lab or open surgical routes carry distinct costs.' },
+    { title: 'Implants, valves, devices and medicines', detail: 'Manufacturer choice for cardiac stents/valves, neuro-stimulators, orthopaedic implants or specialised drugs significantly shapes total cost.' },
+    { title: 'Length of inpatient stay', detail: 'Additional ward or intensive care days add room, nursing and medication charges.' },
+  ],
+  recoveryGuidance: [
+    'Supervised post-operative monitoring in ICU or ward until vital signs, mobility and lab markers stabilise.',
+    'Discharge summary, scan discs/reports and medication schedules supplied clearly in English.',
+    'Planned outpatient follow-up in India until your treating specialist issues medical clearance to fly home.',
+    'Smooth clinical handover to your doctor at home for ongoing monitoring.',
+  ],
+};
+
+const clientSpecPayload = Object.fromEntries(
+  costSpecialties.map((s) => [
+    s.id,
+    {
+      label: s.label,
+      overview: s.overview,
+      note: s.note,
+      whatIs: s.whatIsGeneral,
+      assessment: s.defaultAssessment,
+      types: s.treatmentTypes,
+      drivers: s.defaultDrivers,
+      recovery: s.recoveryGuidance,
+    },
+  ])
+);
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
 <div class="nh-pg" dir="ltr" lang="en">
-<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Costs</span></nav><p class="nh-eyebrow">Costs</p><h1 class="nh-h1">Know the full cost before you travel.</h1><p class="nh-lede">How hospital estimates are prepared, what usually changes the final bill, and how our own charges are shared with you.</p></div></div></header>
-<section class="nh-section"><div class="nh-wrap nh-split">
-<div class="nh-stack"><p class="nh-eyebrow">Hospital estimates</p><h2 class="nh-h2">Written, itemised and compared side by side.</h2></div>
-<div class="nh-stack"><ul class="nh-ticks"><li>Written estimates from two or three accredited hospitals for your case</li><li>Each one itemised: surgery or procedure, room and nursing, medicines, tests and implants</li><li>Currency, validity date and expected time in India stated on every estimate</li><li>Your coordinator explains the differences, line by line</li></ul><p class="nh-muted">An estimate is based on the records you send. The hospital confirms the final plan after examining you.</p></div>
-</div></section>
-<section class="nh-section nh-white"><div class="nh-wrap">
-<div class="nh-head"><p class="nh-eyebrow">What is in an estimate</p><h2 class="nh-h2">Usually included, and usually not.</h2></div>
-<div class="nh-compare">
-<div><h3 class="nh-h3">Usually included</h3><ul class="nh-ticks"><li>Surgeon and anaesthesia fees</li><li>Room and nursing for the planned stay</li><li>Routine medicines and consumables</li><li>Standard tests during the stay</li></ul></div>
-<div><h3 class="nh-h3">Usually not included</h3><ul class="nh-dashes"><li>Tests needed before you travel</li><li>Special drugs or implants beyond the plan</li><li>Intensive care beyond the planned stay</li><li>Flights, visa fees and accommodation outside hospital</li></ul></div>
-</div></div></section>
-<section class="nh-section"><div class="nh-wrap nh-split">
-<div class="nh-stack"><p class="nh-eyebrow">What changes the cost</p><h2 class="nh-h2">Why two estimates for the same treatment can differ.</h2></div>
-<dl class="nh-defs"><div><dt>Stage and severity</dt><dd>More advanced disease can need more extensive treatment or a longer stay.</dd></div><div><dt>Technique</dt><dd>Robotic, minimally invasive or open surgery carry different costs.</dd></div><div><dt>Implants and medicines</dt><dd>The brand and type of implant or drug can change the total significantly.</dd></div><div><dt>Room category</dt><dd>Shared, single and suite rooms are priced differently.</dd></div><div><dt>Length of stay</dt><dd>Each extra day in hospital adds room, nursing and medicine charges.</dd></div><div><dt>Complications</dt><dd>Unplanned care is billed separately. We explain how each hospital handles this before you travel.</dd></div></dl>
-</div></section>
-<section class="nh-section nh-band" id="our-charges"><div class="nh-wrap nh-split">
-<div class="nh-stack"><p class="nh-eyebrow">Our charges</p><h2 class="nh-h2">No surprises from us.</h2><p class="nh-lede">Before you commit to anything, you receive in writing every cost involved, including any charge from Nuhavi and what it covers.</p></div>
-<div class="nh-stack"><ul class="nh-ticks"><li>Hospital charges are set out in the hospital's own written estimate</li><li>Any Nuhavi charge, and what it covers, is stated separately in writing</li><li>Travel and accommodation costs are shown separately from treatment</li><li>Nothing is payable to send an enquiry or to receive our first response</li></ul></div></div></section>
-<section class="nh-section"><div class="nh-wrap nh-split">
-<div class="nh-stack"><p class="nh-eyebrow">Refunds</p><h2 class="nh-h2">Cancellations and refunds.</h2></div>
-<div class="nh-stack nh-prose"><p><span class="nh-fill">[Refund and cancellation terms for any Nuhavi charge, once confirmed]</span></p><p>Hospital deposits and refunds follow each hospital's own policy, which we share with you in writing before you pay anything. Full terms are in our <a href="/en/terms/">Terms of use</a>.</p></div>
-</div></section>
-<section class="nh-section nh-white nh-tight"><div class="nh-wrap">
-<div class="nh-head"><p class="nh-eyebrow">Cost guides</p><h2 class="nh-h2">Typical ranges by treatment.</h2><p class="nh-lede">Guides are being added for more treatments. For any other treatment, ask for a written estimate for your case.</p></div>
-<div class="nh-grid nh-g2">
-<a class="nh-card" href="/en/cost/oncology/"><h3 class="nh-h3">Cancer treatment cost</h3><p class="nh-muted">Ranges for surgery, chemotherapy, radiotherapy and PET-CT, from partner hospitals' written estimates.</p><span class="nh-more">See ranges</span></a>
-<a class="nh-card" href="/en/knowledge-centre/orthopedics/"><h3 class="nh-h3">Joint replacement cost</h3><p class="nh-muted">Ranges for knee and hip replacement, from partner hospitals' written estimates.</p><span class="nh-more">See ranges</span></a>
-</div></div></section>
-<section class="nh-section nh-band nh-close"><div class="nh-wrap nh-close-grid">
-<div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Get an estimate for your case.</h2><p class="nh-lede">Send your reports and receive itemised written estimates from two or three hospitals.</p></div>
-<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a></div></div></section>
+
+  <!-- 1. HERO OVERVIEW -->
+  <header class="nh-hero">
+    <div class="nh-wrap">
+      <div class="nh-hero-copy" style="max-width:860px">
+        <nav aria-label="Breadcrumb" class="nh-crumb">
+          <a href="/en/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/cost/" id="cost-crumb-root" style="display:none">Costs</a>
+          <span aria-hidden="true" id="cost-crumb-sep" style="display:none">/</span>
+          <span aria-current="page" id="cost-crumb-current">Costs</span>
+        </nav>
+        <p class="nh-eyebrow" id="cost-hero-eyebrow">Costs</p>
+        <h1 class="nh-h1" id="cost-hero-title">Know the full cost before you travel.</h1>
+        <p class="nh-lede" id="cost-hero-lede">
+          Indicative costs for treatment in India, how hospital estimates are prepared, what usually changes the final bill, and how Nuhavi services and health insurance work.
+        </p>
+        <div class="nh-actions">
+          <a class="nh-btn nh-btn-primary" href="#indicative-costs">See indicative costs</a>
+          <a class="nh-btn nh-btn-ghost" href="/en/contact/">Get my estimate</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. PRESERVED NUHAVI SPECIALTY-WISE COST TABLES (PDF Pages 1-5) -->
+  <section class="nh-section nh-white" id="indicative-costs">
+    <div class="nh-wrap">
+      <div class="nh-head" style="margin-bottom:28px">
+        <p class="nh-eyebrow" id="cost-section-eyebrow">Indicative costs in India</p>
+        <h2 class="nh-h2" id="cost-section-title">What treatment in India typically costs.</h2>
+        <p class="nh-lede">
+          Planning figures in US dollars for treatment at specialist hospitals in India. The figure that matters is the one in the hospitals' written estimates for your case, which we obtain for you.
+        </p>
+      </div>
+
+      <div class="nh-note cost-disclaimer-note">
+        <strong>Indicative estimates, not quotes.</strong> The final cost depends on the hospital and city you choose, your diagnosis and the plan your specialist confirms after reviewing your reports. Figures usually cover the procedure and the planned hospital stay. Flights, visa, accommodation and tests before you travel are extra. Last reviewed 1 December 2026.
+      </div>
+
+      <!-- Preserved Specialty Cost Tables -->
+      <div class="cost-sections-stack" id="cost-sections-stack">
+        {costSpecialties.map((spec) => (
+          <section
+            class={`cost-spec-block ${!spec.defaultVisibleInAll ? 'is-hidden' : ''}`}
+            id={`cost-${spec.id}`}
+            data-cost-section={spec.id}
+            data-cost-label={spec.label}
+            data-cost-note={spec.note}
+            data-default-visible={spec.defaultVisibleInAll ? 'true' : 'false'}
+            aria-labelledby={`heading-${spec.id}`}
+          >
+            <div class="cost-spec-header">
+              <div class="cost-spec-title-col">
+                <h3 class="nh-h3 cost-spec-title" id={`heading-${spec.id}`}>{spec.label}</h3>
+                <p class="nh-muted cost-spec-note">{spec.note}</p>
+              </div>
+              <div class="cost-spec-meta-col">
+                {spec.procedures.length > 0 ? (
+                  <span class="cost-count-badge">{spec.procedures.length} {spec.procedures.length === 1 ? 'procedure' : 'procedures'}</span>
+                ) : (
+                  <span class="cost-count-badge cost-count-quote">Quoted case by case</span>
+                )}
+              </div>
+            </div>
+
+            {spec.procedures.length > 0 ? (
+              <div class="nh-table-wrap cost-table-card">
+                <table class="nh-table cost-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Procedure</th>
+                      <th scope="col" class="cost-num-col">Range (USD)</th>
+                      <th scope="col" class="cost-num-col">Average</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {spec.procedures.map((row) => (
+                      <tr>
+                        <td>
+                          <a href={`/en/cost/${row.canonicalSpecialtyId}/${row.slug}/`} class="cost-proc-link">
+                            <span>{row.procedure}</span>
+                            <span class="cost-proc-arrow" aria-hidden="true">→</span>
+                          </a>
+                        </td>
+                        <td class="cost-num-col">{row.range}</td>
+                        <td class="cost-num-col">{row.average}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div class="cost-case-by-case-card">
+                <p class="nh-muted" style="margin:0">
+                  We accept enquiries for every speciality, including treatments with no published figure. Send your medical reports to receive itemised written estimates from specialist hospitals in India.
+                </p>
+                <a class="nh-btn nh-btn-primary cost-inline-btn" href="/en/contact/">Get my estimate</a>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <!-- Preserved Not Listed Here Enquiry Message & Get My Estimate CTA -->
+      <div class="cost-not-listed-bar">
+        <p class="nh-muted" style="margin:0; max-width:62ch">
+          Not listed here? We accept enquiries for every speciality, including treatments with no published figure. Send your reports and we will come back with written estimates.
+        </p>
+        <a class="nh-btn nh-btn-primary" href="/en/contact/">Get my estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTIONS 1 TO 8 IN EXACT ORDER BELOW THE COST TABLES -->
+  <CostGuidanceSections
+    costOverviewText={defaultOverviewProps.costOverviewText}
+    costNoteText={defaultOverviewProps.costNoteText}
+    whatIsText={defaultOverviewProps.whatIsText}
+    assessmentItems={defaultOverviewProps.assessmentItems}
+    treatmentTypes={defaultOverviewProps.treatmentTypes}
+    costDrivers={defaultOverviewProps.costDrivers}
+    recoveryGuidance={defaultOverviewProps.recoveryGuidance}
+    ctaHeading="Get an estimate for your case."
+  />
+
 </div>
+
+<script is:inline define:vars={{ clientSpecPayload }}>
+  (function applySpecialtyCostView() {
+    var spec = new URLSearchParams(window.location.search).get('specialty');
+    var sections = document.querySelectorAll('[data-cost-section]');
+    if (!spec || !sections.length) return;
+
+    var matched = null;
+    sections.forEach(function (sec) {
+      var id = sec.getAttribute('data-cost-section');
+      var isMatch = id === spec;
+      sec.classList.toggle('is-hidden', !isMatch);
+      if (isMatch) matched = sec;
+    });
+
+    var data = clientSpecPayload[spec];
+    if (!matched || !data) {
+      sections.forEach(function (sec) {
+        sec.classList.toggle('is-hidden', sec.getAttribute('data-default-visible') !== 'true');
+      });
+      return;
+    }
+
+    var crumbRoot = document.getElementById('cost-crumb-root');
+    var crumbSep = document.getElementById('cost-crumb-sep');
+    var crumbCurrent = document.getElementById('cost-crumb-current');
+    if (crumbRoot) crumbRoot.style.display = '';
+    if (crumbSep) crumbSep.style.display = '';
+    if (crumbCurrent) crumbCurrent.textContent = data.label;
+
+    var heroEyebrow = document.getElementById('cost-hero-eyebrow');
+    var heroTitle = document.getElementById('cost-hero-title');
+    var heroLede = document.getElementById('cost-hero-lede');
+    if (heroEyebrow) heroEyebrow.textContent = 'Costs · ' + data.label;
+    if (heroTitle) heroTitle.textContent = data.label + ' cost in India.';
+    if (heroLede && data.note) heroLede.textContent = data.note;
+
+    var sectionTitle = document.getElementById('cost-section-title');
+    if (sectionTitle) sectionTitle.textContent = data.label + ' — indicative costs in India.';
+
+    // Update ordered Sections 1-8 for selected specialty cleanly using textContent / DOM nodes
+    var s1Head = document.getElementById('sec1-heading');
+    var s1Lede = document.getElementById('sec1-lede');
+    var s1Note = document.getElementById('sec1-note');
+    if (s1Head) s1Head.textContent = data.label + ' treatment cost in India and what it includes.';
+    if (s1Lede) s1Lede.textContent = data.overview;
+    if (s1Note) s1Note.textContent = data.note;
+
+    var s2Head = document.getElementById('sec2-heading');
+    var s2Body = document.getElementById('sec2-body');
+    var s2List = document.getElementById('sec2-assessment');
+    if (s2Head) s2Head.textContent = 'What ' + data.label.toLowerCase() + ' treatment involves.';
+    if (s2Body) s2Body.textContent = data.whatIs;
+    if (s2List && Array.isArray(data.assessment)) {
+      s2List.replaceChildren();
+      data.assessment.forEach(function (txt) {
+        var li = document.createElement('li');
+        li.textContent = txt;
+        s2List.appendChild(li);
+      });
+    }
+
+    var s4Head = document.getElementById('sec4-heading');
+    var s4Types = document.getElementById('sec4-types');
+    if (s4Head) s4Head.textContent = 'Types of ' + data.label.toLowerCase() + ' treatment in India.';
+    if (s4Types && Array.isArray(data.types)) {
+      s4Types.replaceChildren();
+      data.types.forEach(function (t) {
+        var art = document.createElement('article');
+        art.className = 'nh-card';
+        var h3 = document.createElement('h3');
+        h3.className = 'nh-h3';
+        h3.textContent = t.name;
+        var p = document.createElement('p');
+        p.className = 'nh-muted';
+        p.textContent = t.description;
+        art.appendChild(h3);
+        art.appendChild(p);
+        s4Types.appendChild(art);
+      });
+    }
+
+    var s5Head = document.getElementById('sec5-heading');
+    var s5Drivers = document.getElementById('sec5-drivers');
+    if (s5Head) s5Head.textContent = 'Factors affecting ' + data.label.toLowerCase() + ' cost in India.';
+    if (s5Drivers && Array.isArray(data.drivers)) {
+      s5Drivers.replaceChildren();
+      data.drivers.concat([
+        { title: 'Hospital and city', detail: 'Accredited hospitals in different Indian cities carry varying clinical facility and overhead structures.' },
+        { title: 'Room category and unplanned care', detail: 'Shared, single and suite rooms are priced differently, and unplanned complications or extended ICU days are billed separately.' },
+      ]).forEach(function (d) {
+        var wrap = document.createElement('div');
+        var dt = document.createElement('dt');
+        dt.textContent = d.title;
+        var dd = document.createElement('dd');
+        dd.textContent = d.detail;
+        wrap.appendChild(dt);
+        wrap.appendChild(dd);
+        s5Drivers.appendChild(wrap);
+      });
+    }
+
+    var s7Rec = document.getElementById('sec7-recovery');
+    if (s7Rec && Array.isArray(data.recovery)) {
+      s7Rec.replaceChildren();
+      data.recovery.forEach(function (txt) {
+        var li = document.createElement('li');
+        li.textContent = txt;
+        s7Rec.appendChild(li);
+      });
+    }
+
+    var s8Head = document.getElementById('sec8-heading');
+    if (s8Head) s8Head.textContent = 'Does insurance cover ' + data.label.toLowerCase() + ' treatment in India?';
+
+    document.title = data.label + ' Cost in India | Nuhavi Health';
+  })();
+</script>
 </BaseLayout>
+
+<style>
+  .cost-disclaimer-note {
+    margin-bottom: 32px;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--brass);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+
+  /* Specialty Cost Blocks */
+  .cost-sections-stack {
+    display: grid;
+    gap: 44px;
+  }
+
+  .cost-spec-block {
+    display: grid;
+    gap: 16px;
+    scroll-margin-top: 96px;
+  }
+
+  .cost-spec-block.is-hidden {
+    display: none;
+  }
+
+  .cost-spec-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+
+  .cost-spec-title-col {
+    display: grid;
+    gap: 6px;
+    max-width: 72ch;
+  }
+
+  .cost-spec-title {
+    font-size: clamp(21px, 2.2vw, 25px);
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  .cost-spec-note {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .cost-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .cost-count-quote {
+    background: var(--brass-soft);
+    border-color: rgba(176, 141, 87, 0.35);
+    color: var(--brass-ink);
+  }
+
+  .cost-table-card {
+    box-shadow: 0 2px 10px rgba(15, 35, 64, 0.03);
+  }
+
+  .cost-proc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--heading);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.16s ease;
+  }
+
+  .cost-proc-arrow {
+    color: var(--brass-ink);
+    font-size: 14px;
+    opacity: 0.7;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+
+  .cost-proc-link:hover {
+    color: var(--brass-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-underline-offset: 3px;
+  }
+
+  .cost-proc-link:hover .cost-proc-arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  .nh-pg .cost-table th.cost-num-col,
+  .nh-pg .cost-table td.cost-num-col {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    width: 160px;
+  }
+
+  .nh-pg .cost-table tbody tr:hover {
+    background: #F8FAFC;
+  }
+
+  .cost-case-by-case-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .cost-inline-btn {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 14.5px;
+  }
+
+  .cost-not-listed-bar {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+  }
+
+  @media (max-width: 640px) {
+    .nh-pg .cost-table {
+      min-width: 440px;
+      font-size: 14.5px;
+    }
+
+    .nh-pg .cost-table th.cost-num-col,
+    .nh-pg .cost-table td.cost-num-col {
+      width: 115px;
+    }
+  }
+</style>

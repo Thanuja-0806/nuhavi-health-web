@@ -14,6 +14,7 @@
  * - Preserves working language routes, dropdown behavior, and WAI-ARIA accessibility.
  */
 import { translations, type SupportedLang } from '../../i18n/translations';
+import { SITE_LANGUAGES } from '../../i18n/siteLanguages';
 import { specialtiesList } from '../../data/specialtyData';
 import SpecialtyIcon from './SpecialtyIcon.astro';
 
@@ -75,6 +76,7 @@ const onRequestSpecialties = specialtiesList.filter(
 );
 const isTreatmentsActive = currentPath.includes('/treatments');
 const isSpecialtiesActive = currentPath.includes('/knowledge-centre/') && currentPath !== '/en/knowledge-centre/';
+const isCostsActive = currentPath.startsWith('/en/cost');
 
 const headerSpecialties = [
   // Left Column (1-8) matching approved mockup
@@ -96,19 +98,61 @@ const headerSpecialties = [
   { slug: 'cosmetic-surgery', name: 'Cosmetic & Plastic Surgery', image: '/images/specialties/cosmetic-surgery.jpg', hubHref: '/en/knowledge-centre/cosmetic-surgery/' },
 ];
 
+const costSpecialtySlugMap: Record<string, string> = {
+  cardiology: 'heart-care',
+  oncology: 'cancer-care',
+  neurology: 'brain-and-nerves',
+  orthopedics: 'orthopaedics',
+  'spine-surgery': 'spine-surgery',
+  'hair-transplantation': 'hair-transplantation',
+  'weight-loss-surgery': 'weight-loss-surgery',
+  ivf: 'fertility-ivf',
+  'bone-marrow-transplant': 'bone-marrow-transplant',
+  'kidney-transplant': 'kidney-transplant',
+  'liver-transplant': 'liver-transplant',
+  'dental-care': 'maxillofacial-dental',
+  'ayush-wellness': 'ayush-wellness',
+  'general-surgery': 'general-surgery',
+  'cosmetic-surgery': 'cosmetic-surgery',
+};
+
+const headerCostSpecialties = [
+  ...headerSpecialties.map((s) => ({
+    slug: costSpecialtySlugMap[s.slug],
+    name: s.name,
+    image: s.image,
+    href: `/en/cost/?specialty=${costSpecialtySlugMap[s.slug]}`,
+  })),
+  {
+    slug: 'urology',
+    name: 'Urology',
+    image: '/images/specialties/kidney-transplant.jpg',
+    href: '/en/cost/?specialty=urology',
+  },
+];
+
 const videosHref = currentLang === 'en' ? '/en/videos/' : `${prefix}/videos/`;
 
-const navLinks = [
-  { label: t.specialties, href: '/en/knowledge-centre/', isSpecialtiesDropdown: true },
-  { label: t.hospitals, href: '/en/hospitals/' },
-  { label: t.doctors, href: '/en/doctors/' },
-  { label: t.cost, href: currentLang === 'en' ? '/en/cost/' : `${prefix}/how-it-works/costs-and-fees/` },
-  { label: isArabic ? 'القوافل الطبية' : isRussian ? 'Медицинские миссии' : 'Medical camps', href: '/en/medical-camps/' },
-  { label: t.stories, href: storiesHref },
-  { label: t.resources, href: '/en/knowledge-centre/' },
-  { label: t.videos, href: videosHref },
-  { label: t.about, href: aboutHref },
-  { label: t.contact, href: contactHref },
+interface NavLinkItem {
+  label: string;
+  href: string;
+  isDropdown?: boolean;
+  isSpecialtiesDropdown?: boolean;
+  isCostsDropdown?: boolean;
+  i18nKey: string;
+}
+
+const navLinks: NavLinkItem[] = [
+  { label: t.specialties, href: '/en/knowledge-centre/', isSpecialtiesDropdown: true, i18nKey: 'nav.specialties' },
+  { label: t.hospitals, href: '/en/hospitals/', i18nKey: 'nav.hospitals' },
+  { label: t.doctors, href: '/en/doctors/', i18nKey: 'nav.doctors' },
+  { label: currentLang === 'en' ? 'Costs' : t.cost, href: '/en/cost/', isCostsDropdown: true, i18nKey: 'nav.cost' },
+  { label: isArabic ? 'القوافل الطبية' : isRussian ? 'Медицинские миссии' : 'Medical camps', href: '/en/medical-camps/', i18nKey: 'nav.camps' },
+  { label: isArabic ? 'برامج المراقبة السريرية' : isRussian ? 'Стажировки' : 'Observerships', href: '/en/observerships/', i18nKey: 'nav.observerships' },
+  { label: isArabic ? 'الشراكات' : isRussian ? 'Партнерство' : 'Partnerships', href: '/en/partnerships/', i18nKey: 'nav.partnerships' },
+  { label: t.stories, href: storiesHref, i18nKey: 'nav.stories' },
+  { label: t.about, href: aboutHref, i18nKey: 'nav.about' },
+  { label: t.contact, href: contactHref, i18nKey: 'nav.contact' },
 ];
 
 /**
@@ -213,70 +257,96 @@ const langLabels: Record<SupportedLang, string> = {
 ---
 
 <header class="site-header">
-  <!-- Top Utility Bar (12-Page Approved PDF Page 2) -->
+  <!-- Top Utility Bar (Reference Visual: Audience Links, WhatsApp, Telegram & 11-Language Dropdown) -->
   <div class="header-top-bar">
     <div class="container top-bar-container">
-      <div class="top-bar-left">
-        <nav class="top-languages" aria-label={t.language}>
-          {languages.map((l, index) => (
-            <span class="top-lang-entry">
-              <a
-                href={l.href}
-                class={`top-lang-link ${l.code === currentLang ? 'is-active' : ''}`}
-                lang={l.code}
-                dir={l.code === 'ar' ? 'rtl' : 'ltr'}
-              >
-                {l.nativeName}
-              </a>
-              {index < languages.length - 1 && <span class="lang-divider" aria-hidden="true">|</span>}
-            </span>
-          ))}
-        </nav>
-      </div>
       <div class="top-bar-right">
-        <a href="/en/for-families-in-india/" class="top-bar-link">
-          {isArabic ? 'للعائلات في الهند' : isRussian ? 'Для семей в Индии' : 'For Families in India'}
-        </a>
-        <span class="top-bar-divider" aria-hidden="true">·</span>
-        <a href="/en/doctors/" class="top-bar-link">
-          {isArabic ? 'للأطباء' : isRussian ? 'Для врачей' : isFrench ? 'Pour les médecins référents' : 'For doctors'}
-        </a>
-        <span class="top-bar-divider" aria-hidden="true">·</span>
-        <a href="/en/hospitals/" class="top-bar-link">
-          {isArabic ? 'للمستشفيات' : isRussian ? 'Для больниц' : isFrench ? 'Pour les hôpitaux' : 'For hospitals'}
-        </a>
-        <span class="top-bar-divider" aria-hidden="true">·</span>
-        <a href="https://wa.me/919999999999" class="top-bar-whatsapp" target="_blank" rel="noopener noreferrer">
+        <span class="top-bar-audience">
+          <a href="/en/for-families-in-india/" class="top-bar-link" data-i18n="top.families">
+            {isArabic ? 'للعائلات في الهند' : isRussian ? 'Для семей в Индии' : 'For families in India'}
+          </a>
+          <a href="/en/doctors/" class="top-bar-link" data-i18n="top.doctors">
+            {isArabic ? 'للأطباء' : isRussian ? 'Для врачей' : isFrench ? 'Pour les médecins' : 'For doctors'}
+          </a>
+          <a href="/en/partnerships/" class="top-bar-link" data-i18n="top.institutions">
+            {isArabic ? 'للمؤسسات' : isRussian ? 'Для учреждений' : isFrench ? 'Pour les institutions' : 'For institutions'}
+          </a>
+        </span>
+
+        <a href="https://wa.me/919999999999" class="top-bar-channel top-bar-whatsapp" target="_blank" rel="noopener noreferrer">
           <svg class="whatsapp-icon" width="13" height="13" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-2.146-.541-1.859-.77-3.053-2.659-3.146-2.783-.092-.124-.755-1.004-.755-1.916 0-.912.478-1.36.648-1.533.17-.173.371-.217.495-.217.124 0 .248 0 .356.006.114.006.265-.043.414.316.155.372.531 1.298.577 1.392.046.093.078.202.016.326-.062.124-.093.202-.186.31-.093.109-.196.243-.28.326-.093.093-.19.195-.082.381.109.186.483.796 1.037 1.289.713.636 1.314.833 1.5.925.186.093.295.078.404-.047.109-.124.465-.541.59-.727.124-.186.248-.155.418-.093.17.062 1.083.511 1.269.604.186.093.31.14.356.217.046.077.046.45-.098.855z"/>
           </svg>
-          <span>WhatsApp [WhatsApp number]</span>
+          <span data-i18n="top.whatsapp">WhatsApp</span>
         </a>
-        <span class="top-bar-divider" aria-hidden="true">·</span>
-        <span class="top-bar-note">
-          {isArabic ? 'الرد خلال يوم عمل واحد' : isRussian ? 'Ответ в течение 1 рабочего дня' : isFrench ? 'Réponse sous 1 jour ouvré' : 'Coordinators reply within 1 working day'}
-        </span>
+
+        <a href="https://t.me/[TELEGRAM-USERNAME]" class="top-bar-channel top-bar-telegram" target="_blank" rel="noopener noreferrer">
+          <svg class="telegram-icon" width="13" height="13" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          <span data-i18n="top.telegram">Telegram</span>
+        </a>
+
+        <!-- Working 11-Language Dropdown Selector -->
+        <div class="top-lang-dropdown" id="top-lang-dropdown">
+          <button
+            type="button"
+            id="top-lang-btn"
+            class="top-lang-btn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="top-lang-menu"
+            aria-label={t.language}
+          >
+            <span id="top-lang-current">{langLabels[currentLang] || 'English'}</span>
+            <svg class="top-lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="top-lang-menu" id="top-lang-menu" role="listbox" aria-label={t.language}>
+            {SITE_LANGUAGES.map((l) => (
+              <button
+                type="button"
+                role="option"
+                class={`top-lang-option ${l.code === currentLang ? 'is-active' : ''}`}
+                aria-selected={l.code === currentLang ? 'true' : 'false'}
+                data-site-lang={l.code}
+                lang={l.code}
+                dir={l.dir}
+              >
+                <span class="top-lang-opt-main">
+                  <span class="top-lang-opt-name">{l.name}</span>
+                  {l.nativeName !== l.name && (
+                    <span class="top-lang-opt-native">{l.nativeName}</span>
+                  )}
+                </span>
+                <svg class="top-lang-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="header-main-row">
     <div class="container header-container">
-      <!-- Brand Logo (12-Page Approved PDF Page 1) -->
-      <a href={homeHref} class="header-logo" aria-label={`Nuhavi Health - Home (${langLabels[currentLang]})`}>
-        <div class="brand-crest" aria-hidden="true">
-          <svg class="crest-svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-            <rect width="36" height="36" rx="6" fill="#0F2340" />
-            <path d="M10 26V10L26 26V10" stroke="#A88B5A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <div class="brand-wordmark">
-          <div class="brand-name-row">
-            <span class="logo-name">NUHAVI</span>
-            <span class="logo-suffix">HEALTH</span>
-          </div>
-          <span class="brand-tagline">Clarity before you travel. Care until you're home.</span>
-        </div>
+      <!-- Brand Logo (Official Nuhavi Health Asset + Wordmark Lockup) -->
+      <a href={homeHref} class="header-logo" aria-label={`Nuhavi Health - Home (${langLabels[currentLang] || 'English'})`}>
+        <img
+          src="/images/brand/nuhavi-icon.png"
+          alt="Nuhavi Health"
+          class="header-brand-icon"
+          width="40"
+          height="40"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="header-brand-wordmark">
+          <strong>Nuhavi</strong> <span>Health</span>
+        </span>
       </a>
 
       <!-- Desktop Navigation Links (Visible >= 1200px) -->
@@ -295,7 +365,7 @@ const langLabels: Record<SupportedLang, string> = {
                     aria-controls="treatments-dropdown-panel"
                     aria-label={t.treatmentsMenuAria}
                   >
-                    <span>{link.label}</span>
+                    <span data-i18n={link.i18nKey}>{link.label}</span>
                     <svg class="icon-chevron treatments-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
@@ -382,7 +452,7 @@ const langLabels: Record<SupportedLang, string> = {
                     aria-controls="specialties-dropdown-panel"
                     aria-label={t.specialtiesMenuAria}
                   >
-                    <span>{link.label}</span>
+                    <span data-i18n={link.i18nKey}>{link.label}</span>
                     <svg class="icon-chevron specialties-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
@@ -424,10 +494,67 @@ const langLabels: Record<SupportedLang, string> = {
               );
             }
 
+            if (link.isCostsDropdown) {
+              return (
+                <li class="nav-item has-dropdown" id="costs-nav-item">
+                  <button
+                    type="button"
+                    class={`nav-link specialties-trigger ${isCostsActive ? 'is-active' : ''}`}
+                    id="costs-menu-btn"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    aria-controls="costs-dropdown-panel"
+                    aria-label="Treatment costs by specialty"
+                  >
+                    <span data-i18n={link.i18nKey}>{link.label}</span>
+                    <svg class="icon-chevron specialties-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+
+                  <!-- Desktop Costs Specialty Dropdown Panel (Vaidam-style) -->
+                  <div
+                    class="specialties-dropdown"
+                    id="costs-dropdown-panel"
+                    role="region"
+                    aria-label="Treatment costs by specialty"
+                  >
+                    <div class="specialties-dropdown-inner">
+                      <ul class="specialties-grid-list">
+                        {headerCostSpecialties.map((spec) => (
+                          <li>
+                            <a href={spec.href} class="specialty-dropdown-link" data-cost-nav={spec.slug}>
+                              <span class="spec-thumb-box">
+                                <img
+                                  src={spec.image}
+                                  alt={spec.name}
+                                  class="spec-thumb-img"
+                                  width="36"
+                                  height="36"
+                                  loading="lazy"
+                                />
+                              </span>
+                              <span class="spec-label">{spec.name}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="dropdown-footer-bar">
+                        <a href="/en/cost/" class="view-all-treatments-link">
+                          <span>View all treatment costs</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            }
+
             const isActive = currentPath === link.href || (link.href !== '/en/' && currentPath.startsWith(link.href));
             return (
               <li class="nav-item">
-                <a href={link.href} class={`nav-link ${isActive ? 'is-active' : ''}`}>
+                <a href={link.href} class={`nav-link ${isActive ? 'is-active' : ''}`} data-i18n={link.i18nKey}>
                   {link.label}
                 </a>
               </li>
@@ -446,12 +573,10 @@ const langLabels: Record<SupportedLang, string> = {
           </svg>
         </a>
 
-        <!-- Prominent Navy CTA (Desktop >= 1200px, hidden on homepage per request) -->
-        {!isHomePage && (
-          <a href={requestOpinionHref} class="header-opinion-btn">
-            {t.requestOpinion}
-          </a>
-        )}
+        <!-- Prominent Navy CTA (Desktop >= 1200px) -->
+        <a href={requestOpinionHref} class="header-opinion-btn" data-i18n="nav.requestOpinion">
+          {t.requestOpinion}
+        </a>
 
         <!-- Mobile / Tablet Menu Button (Visible < 1200px) -->
         <button
@@ -467,7 +592,7 @@ const langLabels: Record<SupportedLang, string> = {
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <span class="menu-label">{t.menu}</span>
+          <span class="menu-label" data-i18n="nav.menu">{t.menu}</span>
         </button>
       </div>
     </div>
@@ -482,19 +607,19 @@ const langLabels: Record<SupportedLang, string> = {
     <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
     <div class="mobile-nav-panel">
       <div class="mobile-nav-header">
-        <a href={homeHref} class="header-logo" aria-label="Nuhavi Health - Home">
-          <div class="brand-crest" aria-hidden="true">
-            <svg class="crest-svg" width="30" height="30" viewBox="0 0 36 36" fill="none">
-              <rect width="36" height="36" rx="6" fill="#0F2340" />
-              <path d="M10 26V10L26 26V10" stroke="#A88B5A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="brand-wordmark">
-            <div class="brand-name-row">
-              <span class="logo-name">NUHAVI</span>
-              <span class="logo-suffix">HEALTH</span>
-            </div>
-          </div>
+        <a href={homeHref} class="header-logo mobile-header-logo" aria-label="Nuhavi Health - Home">
+          <img
+            src="/images/brand/nuhavi-icon.png"
+            alt="Nuhavi Health"
+            class="header-brand-icon"
+            width="36"
+            height="36"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="header-brand-wordmark">
+            <strong>Nuhavi</strong> <span>Health</span>
+          </span>
         </a>
         <button
           type="button"
@@ -506,7 +631,7 @@ const langLabels: Record<SupportedLang, string> = {
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
-          <span>{t.close}</span>
+          <span data-i18n="nav.close">{t.close}</span>
         </button>
       </div>
 
@@ -514,12 +639,12 @@ const langLabels: Record<SupportedLang, string> = {
         <ul class="mobile-links-list">
           <li>
             <a href={homeHref} class={`mobile-link ${currentPath === homeHref ? 'active' : ''}`}>
-              <span>{currentLang === 'ru' ? 'Главная' : currentLang === 'ar' ? 'الرئيسية' : 'Home'}</span>
+              <span data-i18n="nav.home">{currentLang === 'ru' ? 'Главная' : currentLang === 'ar' ? 'الرئيسية' : 'Home'}</span>
             </a>
           </li>
           <li>
             <a href="/en/for-families-in-india/" class={`mobile-link ${currentPath.includes('for-families-in-india') ? 'active' : ''}`}>
-              <span>{isArabic ? 'للعائلات في الهند' : isRussian ? 'Для семей в Индии' : 'For Families in India'}</span>
+              <span data-i18n="top.families">{isArabic ? 'للعائلات في الهند' : isRussian ? 'Для семей в Индии' : 'For families in India'}</span>
             </a>
           </li>
 
@@ -534,7 +659,7 @@ const langLabels: Record<SupportedLang, string> = {
                     aria-expanded="false"
                     aria-controls="mobile-treatments-submenu"
                   >
-                    <span>{link.label}</span>
+                    <span data-i18n={link.i18nKey}>{link.label}</span>
                     <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -612,7 +737,7 @@ const langLabels: Record<SupportedLang, string> = {
                     aria-expanded="false"
                     aria-controls="mobile-specialties-submenu"
                   >
-                    <span>{link.label}</span>
+                    <span data-i18n={link.i18nKey}>{link.label}</span>
                     <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -650,11 +775,62 @@ const langLabels: Record<SupportedLang, string> = {
               );
             }
 
+            if (link.isCostsDropdown) {
+              return (
+                <li class="mobile-accordion-item">
+                  <button
+                    type="button"
+                    class={`mobile-link mobile-accordion-toggle ${isCostsActive ? 'active' : ''}`}
+                    id="mobile-costs-toggle"
+                    aria-expanded="false"
+                    aria-controls="mobile-costs-submenu"
+                  >
+                    <span data-i18n={link.i18nKey}>{link.label}</span>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+
+                  <div
+                    id="mobile-costs-submenu"
+                    class="mobile-accordion-submenu"
+                    aria-hidden="true"
+                  >
+                    <ul class="mobile-specialties-list">
+                      {headerCostSpecialties.map((spec) => (
+                        <li>
+                          <a href={spec.href} class="mobile-specialty-link">
+                            <span class="mobile-spec-thumb-box">
+                              <img
+                                src={spec.image}
+                                alt={spec.name}
+                                class="mobile-spec-thumb-img"
+                                width="32"
+                                height="32"
+                                loading="lazy"
+                              />
+                            </span>
+                            <span class="mobile-sublink-title">{spec.name}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="mobile-view-all-wrap">
+                      <a href="/en/cost/" class="mobile-view-all-link">
+                        <span>View all treatment costs</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              );
+            }
+
             const isActive = currentPath === link.href || (link.href !== '/en/' && currentPath.startsWith(link.href));
             return (
               <li>
                 <a href={link.href} class={`mobile-link ${isActive ? 'active' : ''}`}>
-                  <span>{link.label}</span>
+                  <span data-i18n={link.i18nKey}>{link.label}</span>
                 </a>
               </li>
             );
@@ -662,18 +838,20 @@ const langLabels: Record<SupportedLang, string> = {
         </ul>
       </nav>
 
-      <!-- Mobile Language Options -->
+      <!-- Mobile Language Options (All 11 Supported Languages) -->
       <div class="mobile-lang-section">
-        <span class="mobile-section-label">{t.language}</span>
+        <span class="mobile-section-label" data-i18n="nav.language">{t.language}</span>
         <div class="mobile-lang-options">
-          {languages.map((lang) => {
+          {SITE_LANGUAGES.map((lang) => {
             const isCurrent = lang.code === currentLang;
             return (
-              <a
-                href={lang.href}
+              <button
+                type="button"
                 class={`mobile-lang-item ${isCurrent ? 'active' : ''}`}
-                aria-current={isCurrent ? "true" : undefined}
-                data-lang={lang.code}
+                aria-current={isCurrent ? "true" : "false"}
+                data-site-lang={lang.code}
+                lang={lang.code}
+                dir={lang.dir}
               >
                 <div class="mobile-lang-left">
                   <svg class="mobile-globe-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -681,16 +859,14 @@ const langLabels: Record<SupportedLang, string> = {
                     <line x1="2" y1="12" x2="22" y2="12"></line>
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                   </svg>
-                  <span class="mobile-lang-name">{lang.nativeName}</span>
+                  <span class="mobile-lang-name">{lang.name}{lang.nativeName !== lang.name ? ` · ${lang.nativeName}` : ''}</span>
                 </div>
-                {isCurrent && (
-                  <span class="mobile-lang-check" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                )}
-              </a>
+                <span class="mobile-lang-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+              </button>
             );
           })}
         </div>
@@ -698,7 +874,7 @@ const langLabels: Record<SupportedLang, string> = {
 
       <!-- Mobile CTA Pill Button -->
       <div class="mobile-cta-container">
-        <a href={requestOpinionHref} class="btn-navy-pill mobile-cta">
+        <a href={requestOpinionHref} class="btn-navy-pill mobile-cta" data-i18n="nav.requestOpinion">
           {t.requestOpinion}
         </a>
       </div>
@@ -708,7 +884,7 @@ const langLabels: Record<SupportedLang, string> = {
 
 <style>
   /* --------------------------------------------------------------------------
-     TOP UTILITY BAR (Approved 12-Page PDF Page 2)
+     TOP UTILITY BAR (Audience Links, WhatsApp, Telegram, 11-Language Selector)
      -------------------------------------------------------------------------- */
   .header-top-bar {
     width: 100%;
@@ -717,70 +893,42 @@ const langLabels: Record<SupportedLang, string> = {
     font-size: 0.8125rem;
     line-height: 1.4;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1060;
   }
 
   .top-bar-container {
     max-width: 1366px;
     width: 100%;
     margin: 0 auto;
-    padding: 7px clamp(16px, 2.5vw, 32px);
+    padding: 8px clamp(14px, 2.5vw, 32px);
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 16px;
   }
 
-  .top-bar-left,
   .top-bar-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 18px;
     flex-wrap: wrap;
   }
 
-  .top-languages {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .top-lang-entry {
+  .top-bar-audience {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-  }
-
-  .top-lang-link {
-    color: rgba(246, 242, 234, 0.82) !important;
-    text-decoration: none !important;
-    font-weight: 500;
-    font-size: 0.8125rem;
-    transition: color 0.15s ease;
-  }
-
-  .top-lang-link:hover {
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-  }
-
-  .top-lang-link.is-active {
-    color: #A88B5A !important;
-    font-weight: 600;
-    text-decoration: none !important;
-  }
-
-  .lang-divider,
-  .top-bar-divider {
-    color: rgba(255, 255, 255, 0.25);
-    font-size: 0.75rem;
-    user-select: none;
+    gap: 18px;
   }
 
   .top-bar-link {
-    color: rgba(246, 242, 234, 0.85) !important;
+    color: rgba(246, 242, 234, 0.88) !important;
     text-decoration: none !important;
     font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
     transition: color 0.15s ease;
   }
 
@@ -789,30 +937,154 @@ const langLabels: Record<SupportedLang, string> = {
     text-decoration: underline !important;
   }
 
-  .top-bar-whatsapp {
+  .top-bar-channel {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     color: #FFFFFF !important;
     text-decoration: none !important;
     font-size: 0.8125rem;
-    font-weight: 500;
-    transition: color 0.15s ease;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.15s ease, opacity 0.15s ease;
   }
 
   .top-bar-whatsapp:hover {
     color: #25D366 !important;
-    text-decoration: none !important;
   }
 
-  .top-bar-whatsapp svg {
+  .top-bar-telegram:hover {
+    color: #38BDF8 !important;
+  }
+
+  .top-bar-channel svg {
     flex-shrink: 0;
   }
 
-  .top-bar-note {
-    color: #DCE3EC;
+  .top-lang-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .top-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .top-lang-btn:hover,
+  .top-lang-dropdown.is-open .top-lang-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #B08D57;
+  }
+
+  .top-lang-chevron {
+    transition: transform 0.18s ease;
+  }
+
+  .top-lang-dropdown.is-open .top-lang-chevron {
+    transform: rotate(180deg);
+  }
+
+  .top-lang-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 220px;
+    max-height: 360px;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px solid #D9E0EA;
+    border-radius: 10px;
+    box-shadow: 0 16px 36px rgba(10, 24, 48, 0.22);
+    padding: 6px;
+    z-index: 1200;
+  }
+
+  .top-lang-menu.is-open {
+    display: grid;
+    gap: 2px;
+  }
+
+  :global([dir="rtl"]) .top-lang-menu {
+    right: auto;
+    left: 0;
+  }
+
+  .top-lang-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #1F2B3D;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .top-lang-option:hover {
+    background-color: #F5F7FA;
+    color: #0F2340;
+  }
+
+  .top-lang-option.is-active {
+    background-color: #F1E8D8;
+    color: #0F2340;
+    font-weight: 700;
+  }
+
+  .top-lang-opt-main {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .top-lang-opt-native {
     font-size: 0.78rem;
-    opacity: 0.9;
+    color: #556377;
+    font-weight: 500;
+  }
+
+  .top-lang-check {
+    display: none;
+    color: #B08D57;
+    flex-shrink: 0;
+  }
+
+  .top-lang-option.is-active .top-lang-check {
+    display: inline-flex;
+  }
+
+  @media (max-width: 880px) {
+    .top-bar-audience {
+      display: none;
+    }
+    .top-bar-right {
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
+    }
   }
 
   .header-search-btn {
@@ -863,12 +1135,6 @@ const langLabels: Record<SupportedLang, string> = {
     transform: translateY(-1px);
   }
 
-  @media (max-width: 960px) {
-    .header-top-bar {
-      display: none;
-    }
-  }
-
   /* --------------------------------------------------------------------------
      HEADER BASE & LAYOUT (Page 2 Visual Standard)
      -------------------------------------------------------------------------- */
@@ -887,77 +1153,102 @@ const langLabels: Record<SupportedLang, string> = {
   }
 
   .header-container {
-    max-width: 1366px;
+    max-width: 1440px;
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: clamp(16px, 2.5vw, 32px);
-    padding-right: clamp(16px, 2.5vw, 32px);
+    padding-left: clamp(12px, 1.6vw, 24px);
+    padding-right: clamp(12px, 1.6vw, 24px);
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
-    gap: 16px;
+    min-height: 76px;
+    height: auto;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 10px;
   }
 
   /* --------------------------------------------------------------------------
-     BRAND CREST & WORDMARK
+     BRAND LOGO & SIZING (DESKTOP, TABLET, MOBILE)
      -------------------------------------------------------------------------- */
   .header-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    text-decoration: none;
+    gap: 10px;
+    text-decoration: none !important;
     flex-shrink: 0;
   }
 
-  .brand-crest {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .crest-svg {
+  .header-brand-icon {
+    width: 40px;
+    height: 40px;
     border-radius: 9px;
-    box-shadow: 0 2px 6px rgba(13, 27, 51, 0.12);
-  }
-
-  .brand-wordmark {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
+    object-fit: cover;
+    display: block;
     flex-shrink: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
   }
 
-  .brand-name-row {
-    display: flex;
+  .header-brand-wordmark {
+    display: inline-flex;
     align-items: baseline;
-    gap: 6px;
-    line-height: 1;
+    gap: 4px;
+    color: #0F2340;
+    font-family: var(--font-family-base, 'Manrope', 'Inter', sans-serif);
+    font-size: 1.28rem;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 
-  .logo-name {
-    font-size: 1.25rem;
+  .header-brand-wordmark strong {
     font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #14294B;
+    color: #0F2340;
   }
 
-  .logo-suffix {
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #C49A3C;
-    text-transform: uppercase;
+  .header-brand-wordmark span {
+    font-weight: 500;
+    color: #0F2340;
   }
 
-  .brand-tagline {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: #64748B;
-    letter-spacing: 0.02em;
+  .header-logo:hover .header-brand-icon {
+    opacity: 0.94;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 1199px) {
+    .header-container {
+      min-height: 74px;
+      height: auto;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+    .header-brand-icon {
+      width: 36px;
+      height: 36px;
+    }
+    .header-brand-wordmark {
+      font-size: 1.15rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-container {
+      min-height: 72px;
+      height: auto;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+    .header-brand-logo-img {
+      width: 150px;
+      max-height: 68px;
+    }
+    .mobile-brand-logo-img {
+      width: 150px;
+      max-height: 68px;
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -965,8 +1256,9 @@ const langLabels: Record<SupportedLang, string> = {
      -------------------------------------------------------------------------- */
   .desktop-nav {
     display: none;
-    flex: 0 1 auto;
-    margin: 0 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 4px;
   }
 
   @media (min-width: 1200px) {
@@ -979,7 +1271,8 @@ const langLabels: Record<SupportedLang, string> = {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    flex-wrap: nowrap;
+    gap: 0 2px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -991,12 +1284,15 @@ const langLabels: Record<SupportedLang, string> = {
   }
 
   .nav-link {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-family-base);
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     font-weight: 600;
+    line-height: 1.25;
     color: #14294B;
     text-decoration: none;
-    padding: 8px 12px;
+    padding: 6px 6px;
     border-radius: var(--radius-sm);
     position: relative;
     transition: color 0.15s ease, background-color 0.15s ease;
@@ -1018,8 +1314,8 @@ const langLabels: Record<SupportedLang, string> = {
     content: '';
     position: absolute;
     bottom: -2px;
-    left: 12px;
-    right: 12px;
+    left: 6px;
+    right: 6px;
     height: 2px;
     background-color: #C49A3C;
     border-radius: 2px;
@@ -1330,12 +1626,36 @@ const langLabels: Record<SupportedLang, string> = {
   }
 
   @media (min-width: 1200px) and (max-width: 1360px) {
+    .header-container {
+      gap: 6px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .header-brand-icon {
+      width: 34px;
+      height: 34px;
+    }
+    .header-brand-wordmark {
+      font-size: 1.12rem;
+    }
+    .desktop-nav {
+      margin: 0 2px;
+    }
     .nav-list {
-      gap: 2px;
+      gap: 0 1px;
     }
     .nav-link {
-      padding: 8px 7px;
-      font-size: 0.84rem;
+      padding: 6px 4.5px;
+      font-size: 0.775rem;
+      letter-spacing: -0.015em;
+    }
+    .header-actions {
+      gap: 8px;
+    }
+    .header-opinion-btn {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      min-height: 40px;
     }
   }
 
@@ -1534,17 +1854,17 @@ const langLabels: Record<SupportedLang, string> = {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 18px;
-      min-height: 42px;
+      padding: 10px 20px;
+      min-height: 44px;
       background-color: #0F2340;
-      color: #FFFFFF;
+      color: #FFFFFF !important;
       border: 1px solid #0F2340;
-      border-radius: 6px;
+      border-radius: 999px;
       font-family: var(--font-family-base, 'Inter', sans-serif);
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.25;
-      text-decoration: none;
+      text-decoration: none !important;
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
@@ -1757,13 +2077,18 @@ const langLabels: Record<SupportedLang, string> = {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     padding: 8px 10px;
     border-radius: 8px;
     border: 1px solid #E2E8F0;
+    background: #FFFFFF;
     text-decoration: none;
+    font-family: inherit;
     font-size: 0.8125rem;
     font-weight: 600;
     color: #263449;
+    cursor: pointer;
+    text-align: start;
   }
 
   .mobile-lang-item.active {
@@ -1771,6 +2096,16 @@ const langLabels: Record<SupportedLang, string> = {
     background-color: #F8FAFC;
     color: #14294B;
     font-weight: 700;
+  }
+
+  .mobile-lang-check {
+    display: none;
+    color: #B08D57;
+    flex-shrink: 0;
+  }
+
+  .mobile-lang-item.active .mobile-lang-check {
+    display: inline-flex;
   }
 
   .mobile-lang-left {
@@ -1826,162 +2161,90 @@ const langLabels: Record<SupportedLang, string> = {
 
 <script>
   function setupHeader() {
-    // Treatments dropdown desktop
-    const treatmentsNavItem = document.getElementById('treatments-nav-item');
-    const treatmentsBtn = document.getElementById('treatments-menu-btn');
-    const treatmentsPanel = document.getElementById('treatments-dropdown-panel');
+    const desktopMenus = [
+      { navId: 'treatments-nav-item', btnId: 'treatments-menu-btn', panelId: 'treatments-dropdown-panel' },
+      { navId: 'specialties-nav-item', btnId: 'specialties-menu-btn', panelId: 'specialties-dropdown-panel' },
+      { navId: 'costs-nav-item', btnId: 'costs-menu-btn', panelId: 'costs-dropdown-panel' },
+    ];
 
-    if (treatmentsNavItem && treatmentsBtn && treatmentsPanel && !(treatmentsBtn as any).__treatmentsInitialized) {
-      (treatmentsBtn as any).__treatmentsInitialized = true;
+    function closeMenu(cfg: { navId: string; btnId: string; panelId: string }) {
+      document.getElementById(cfg.panelId)?.classList.remove('open');
+      document.getElementById(cfg.navId)?.classList.remove('is-open');
+      document.getElementById(cfg.btnId)?.setAttribute('aria-expanded', 'false');
+    }
+
+    desktopMenus.forEach((cfg) => {
+      const navItem = document.getElementById(cfg.navId);
+      const btn = document.getElementById(cfg.btnId);
+      const panel = document.getElementById(cfg.panelId);
+      if (!navItem || !btn || !panel || (btn as any).__ddInit) return;
+      (btn as any).__ddInit = true;
       let hoverTimeout: any = null;
 
-      function openTreatmentsDropdown() {
+      function openThis() {
         if (hoverTimeout) clearTimeout(hoverTimeout);
-        const specialtiesPanel = document.getElementById('specialties-dropdown-panel');
-        const specialtiesNavItem = document.getElementById('specialties-nav-item');
-        const specialtiesBtn = document.getElementById('specialties-menu-btn');
-        specialtiesPanel?.classList.remove('open');
-        specialtiesNavItem?.classList.remove('is-open');
-        specialtiesBtn?.setAttribute('aria-expanded', 'false');
-
-        treatmentsPanel?.classList.add('open');
-        treatmentsNavItem?.classList.add('is-open');
-        treatmentsBtn?.setAttribute('aria-expanded', 'true');
+        desktopMenus.forEach((other) => {
+          if (other.btnId !== cfg.btnId) closeMenu(other);
+        });
+        panel?.classList.add('open');
+        navItem?.classList.add('is-open');
+        btn?.setAttribute('aria-expanded', 'true');
       }
 
-      function closeTreatmentsDropdown() {
+      function closeThis() {
         if (hoverTimeout) clearTimeout(hoverTimeout);
-        treatmentsPanel?.classList.remove('open');
-        treatmentsNavItem?.classList.remove('is-open');
-        treatmentsBtn?.setAttribute('aria-expanded', 'false');
+        closeMenu(cfg);
       }
 
-      treatmentsBtn.addEventListener('click', (e) => {
+      btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (treatmentsPanel?.classList.contains('open')) {
-          closeTreatmentsDropdown();
-        } else {
-          openTreatmentsDropdown();
-        }
+        if (panel.classList.contains('open')) closeThis();
+        else openThis();
       });
 
-      treatmentsNavItem.addEventListener('mouseenter', () => {
-        if (window.innerWidth >= 1200) openTreatmentsDropdown();
+      navItem.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1200) openThis();
       });
 
-      treatmentsNavItem.addEventListener('mouseleave', () => {
-        if (window.innerWidth >= 1200) hoverTimeout = setTimeout(closeTreatmentsDropdown, 180);
+      navItem.addEventListener('mouseleave', () => {
+        if (window.innerWidth >= 1200) hoverTimeout = setTimeout(closeThis, 180);
       });
 
       document.addEventListener('click', (e) => {
-        if (treatmentsNavItem && !treatmentsNavItem.contains(e.target as Node)) {
-          closeTreatmentsDropdown();
-        }
+        if (navItem && !navItem.contains(e.target as Node)) closeThis();
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeTreatmentsDropdown();
+        if (e.key === 'Escape') closeThis();
+      });
+    });
+
+    // Highlight active cost specialty in dropdown if viewing /en/cost/?specialty=...
+    const activeCostSpec = new URLSearchParams(window.location.search).get('specialty');
+    if (activeCostSpec) {
+      document.querySelectorAll<HTMLElement>('[data-cost-nav]').forEach((el) => {
+        el.classList.toggle('is-active', el.dataset.costNav === activeCostSpec);
       });
     }
 
-    // Specialties dropdown desktop
-    const specialtiesNavItem = document.getElementById('specialties-nav-item');
-    const specialtiesBtn = document.getElementById('specialties-menu-btn');
-    const specialtiesPanel = document.getElementById('specialties-dropdown-panel');
-
-    if (specialtiesNavItem && specialtiesBtn && specialtiesPanel && !(specialtiesBtn as any).__specialtiesInitialized) {
-      (specialtiesBtn as any).__specialtiesInitialized = true;
-      let hoverTimeout: any = null;
-
-      function openSpecialtiesDropdown() {
-        if (hoverTimeout) clearTimeout(hoverTimeout);
-        // Close treatments dropdown if open
-        const treatmentsNavItem = document.getElementById('treatments-nav-item');
-        const treatmentsBtn = document.getElementById('treatments-menu-btn');
-        const treatmentsPanel = document.getElementById('treatments-dropdown-panel');
-        treatmentsPanel?.classList.remove('open');
-        treatmentsNavItem?.classList.remove('is-open');
-        treatmentsBtn?.setAttribute('aria-expanded', 'false');
-
-        specialtiesPanel?.classList.add('open');
-        specialtiesNavItem?.classList.add('is-open');
-        specialtiesBtn?.setAttribute('aria-expanded', 'true');
-      }
-
-      function closeSpecialtiesDropdown() {
-        if (hoverTimeout) clearTimeout(hoverTimeout);
-        specialtiesPanel?.classList.remove('open');
-        specialtiesNavItem?.classList.remove('is-open');
-        specialtiesBtn?.setAttribute('aria-expanded', 'false');
-      }
-
-      specialtiesBtn.addEventListener('click', (e) => {
+    // Mobile accordions (Treatments, Specialties, Costs)
+    [
+      ['mobile-treatments-toggle', 'mobile-treatments-submenu'],
+      ['mobile-specialties-toggle', 'mobile-specialties-submenu'],
+      ['mobile-costs-toggle', 'mobile-costs-submenu'],
+    ].forEach(([toggleId, submenuId]) => {
+      const toggle = document.getElementById(toggleId);
+      const submenu = document.getElementById(submenuId);
+      if (!toggle || !submenu || (toggle as any).__accInit) return;
+      (toggle as any).__accInit = true;
+      toggle.addEventListener('click', (e) => {
         e.preventDefault();
-        e.stopPropagation();
-        if (specialtiesPanel?.classList.contains('open')) {
-          closeSpecialtiesDropdown();
-        } else {
-          openSpecialtiesDropdown();
-        }
+        const isOpen = submenu.classList.contains('open');
+        submenu.classList.toggle('open', !isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
       });
-
-      specialtiesNavItem.addEventListener('mouseenter', () => {
-        if (window.innerWidth >= 1200) openSpecialtiesDropdown();
-      });
-
-      specialtiesNavItem.addEventListener('mouseleave', () => {
-        if (window.innerWidth >= 1200) hoverTimeout = setTimeout(closeSpecialtiesDropdown, 180);
-      });
-
-      document.addEventListener('click', (e) => {
-        if (specialtiesNavItem && !specialtiesNavItem.contains(e.target as Node)) {
-          closeSpecialtiesDropdown();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeSpecialtiesDropdown();
-      });
-    }
-
-    // Mobile treatments accordion
-    const mobileTreatmentsToggle = document.getElementById('mobile-treatments-toggle');
-    const mobileTreatmentsSubmenu = document.getElementById('mobile-treatments-submenu');
-
-    if (mobileTreatmentsToggle && mobileTreatmentsSubmenu && !(mobileTreatmentsToggle as any).__accInit) {
-      (mobileTreatmentsToggle as any).__accInit = true;
-      mobileTreatmentsToggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        const isOpen = mobileTreatmentsSubmenu.classList.contains('open');
-        if (isOpen) {
-          mobileTreatmentsSubmenu.classList.remove('open');
-          mobileTreatmentsToggle.setAttribute('aria-expanded', 'false');
-        } else {
-          mobileTreatmentsSubmenu.classList.add('open');
-          mobileTreatmentsToggle.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-
-    // Mobile specialties accordion
-    const mobileSpecialtiesToggle = document.getElementById('mobile-specialties-toggle');
-    const mobileSpecialtiesSubmenu = document.getElementById('mobile-specialties-submenu');
-
-    if (mobileSpecialtiesToggle && mobileSpecialtiesSubmenu && !(mobileSpecialtiesToggle as any).__accInit) {
-      (mobileSpecialtiesToggle as any).__accInit = true;
-      mobileSpecialtiesToggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        const isOpen = mobileSpecialtiesSubmenu.classList.contains('open');
-        if (isOpen) {
-          mobileSpecialtiesSubmenu.classList.remove('open');
-          mobileSpecialtiesToggle.setAttribute('aria-expanded', 'false');
-        } else {
-          mobileSpecialtiesSubmenu.classList.add('open');
-          mobileSpecialtiesToggle.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
+    });
 
     // Mobile nav toggle
     const mobileToggle = document.getElementById('mobile-nav-toggle');

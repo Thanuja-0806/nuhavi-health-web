@@ -44,10 +44,10 @@ const coordinatorLabel: Record<SupportedLang, string> = {
   >
     <div class="chat-panel-header">
       <div class="header-status-indicator">
-        <span class="status-text">{coordinatorLabel[currentLang]}</span>
+        <span class="status-text" data-i18n="chat.coordinator">{coordinatorLabel[currentLang]}</span>
       </div>
-      <h3 id="chat-panel-title" class="chat-title">{t.title}</h3>
-      <p class="chat-hours">{t.subtitle}</p>
+      <h3 id="chat-panel-title" class="chat-title" data-i18n="chat.title">{t.title}</h3>
+      <p class="chat-hours" data-i18n="chat.subtitle">{t.subtitle}</p>
     </div>
 
     <!-- Communication Channels -->
@@ -166,7 +166,7 @@ const coordinatorLabel: Record<SupportedLang, string> = {
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
         </svg>
       </span>
-      <p>
+      <p data-i18n="chat.note">
         {t.warningNote}
       </p>
     </div>
@@ -197,7 +197,7 @@ const coordinatorLabel: Record<SupportedLang, string> = {
     </span>
 
     <!-- Text label: visible on desktop, hidden on mobile icon view -->
-    <span class="chat-btn-label">{t.buttonLabel}</span>
+    <span class="chat-btn-label" data-i18n="chat.btn">{t.buttonLabel}</span>
   </button>
 </div>
 
@@ -464,10 +464,22 @@ const coordinatorLabel: Record<SupportedLang, string> = {
     font-weight: 500;
   }
 
-  /* Mobile */
+  /* Mobile (avoid colliding with .mobile-sticky-action-bar at <= 768px) */
+  @media (max-width: 768px) {
+    .chat-widget-root {
+      bottom: 82px;
+      right: 16px;
+    }
+
+    :global([dir="rtl"]) .chat-widget-root {
+      right: auto;
+      left: 16px;
+    }
+  }
+
   @media (max-width: 640px) {
     .chat-widget-root {
-      bottom: 16px;
+      bottom: 82px;
       right: 16px;
     }
 
