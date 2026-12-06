@@ -15,17 +15,39 @@ const pageDescription = "From your first message to recovery at home. This is th
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
-<div class="nh-pg" dir="ltr" lang="en">
-<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">How it works</span></nav><p class="nh-eyebrow">How it works</p><h1 class="nh-h1">From your first message to recovery at home.</h1><p class="nh-lede">This is the full journey, step by step: what you do, what we do, and what you receive. Most families start with nothing more than a short enquiry.</p><div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Request a medical opinion</a></div></div></div></header>
-<section class="nh-section nh-white nh-tight"><div class="nh-wrap" style="max-width:1000px">
-  <VideoPlayer
-    videoId="hiw"
-    heading="Your journey with Nuhavi"
-    submeta="How It Works · animated, with voiceover"
-    poster="/videos/poster-hiw.jpg"
-    defaultLang="en"
-  />
-</div></section>
+<div class="nh-pg nh-hiw-page" dir="ltr" lang="en">
+<header class="nh-hero"><div class="nh-wrap nh-hero-grid">
+  <div class="nh-hero-copy">
+    <nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span aria-current="page">How it works</span></nav>
+    <p class="nh-eyebrow">How it works</p>
+    <h1 class="nh-h1">From your first message to recovery at home.</h1>
+    <p class="nh-lede">This is the full journey, step by step: what you do, what we do, and what you receive. Most families start with nothing more than a short enquiry.</p>
+    <div class="nh-actions">
+      <a class="nh-btn nh-btn-primary" href="/en/contact/">Request a medical opinion</a>
+      <a class="nh-btn nh-btn-whatsapp" href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-2.146-.541-1.859-.77-3.053-2.659-3.146-2.783-.092-.124-.755-1.004-.755-1.916 0-.912.478-1.36.648-1.533.17-.173.371-.217.495-.217.124 0 .248 0 .356.006.114.006.265-.043.414.316.155.372.531 1.298.577 1.392.046.093.078.202.016.326-.062.124-.093.202-.186.31-.093.109-.196.243-.28.326-.093.093-.19.195-.082.381.109.186.483.796 1.037 1.289.713.636 1.314.833 1.5.925.186.093.295.078.404-.047.109-.124.465-.541.59-.727.124-.186.248-.155.418-.093.17.062 1.083.511 1.269.604.186.093.31.14.356.217.046.077.046.45-.098.855z"/>
+        </svg>
+        <span>Chat on WhatsApp</span>
+      </a>
+      <a class="nh-btn nh-btn-telegram" href="https://t.me/[TELEGRAM-USERNAME]" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+        </svg>
+        <span>Chat on Telegram</span>
+      </a>
+    </div>
+  </div>
+  <div class="nh-hero-aside">
+    <VideoPlayer
+      videoId="hiw"
+      heading="Your journey with Nuhavi"
+      submeta="How It Works · animated, with voiceover"
+      poster="/videos/poster-hiw.jpg"
+      defaultLang="en"
+    />
+  </div>
+</div></header>
 <section class="nh-section"><div class="nh-wrap nh-split">
 <div class="nh-stack" style="position:sticky;top:96px"><p class="nh-eyebrow">The journey</p><h2 class="nh-h2">Six steps, one named coordinator.</h2><p class="nh-muted">You can stop at any step. If our doctors think treatment closer to home is the better option, we will tell you.</p></div>
 <ol class="nh-steps"><li><div><h3>Send a short enquiry</h3><p>Tell us who the patient is, where you live and what treatment you are looking for. A coordinator replies to guide you through the next step. There is no payment and no commitment at this stage.</p></div></li><li><div><h3>Share your medical records securely</h3><p>Your coordinator sends you a secure upload link for reports, scans and prescriptions. Please do not send medical records by WhatsApp, Telegram or email.</p></div></li><li><div><h3>Doctor review</h3><p>A Nuhavi doctor reviews your records, prepares a clinical summary and asks suitable specialists at two or three accredited hospitals for their opinion. If information is missing, we tell you exactly which tests are needed.</p></div></li><li><div><h3>Compare your options and decide</h3><p>You receive each hospital's written treatment plan, itemised estimate and expected time in India, explained side by side by your coordinator. You decide, with your family and your own doctor.</p></div></li><li><div><h3>Travel and treatment</h3><p>We help with the hospital invitation letter for your visa, meet you at the airport, arrange your stay if you wish, and stay with you through consultations, admission and discharge.</p></div></li><li><div><h3>Home and follow-up</h3><p>You leave with your discharge summary and full records, and we send them to your doctor at home. We stay in touch after you return and help with any questions about recovery.</p></div></li></ol>
@@ -53,6 +75,39 @@ const pageDescription = "From your first message to recovery at home. This is th
 <div class="nh-stack"><p class="nh-eyebrow">Next step</p><h2 class="nh-h2">Ready to start?</h2><p class="nh-lede">Your first step is a short enquiry. Your coordinator will guide you from there.</p></div>
 <div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Request a medical opinion</a><a class="nh-btn nh-btn-ghost" href="/en/travel-visa/">Travel, visa and stay</a></div></div></section>
 </div>
+
+<style>
+  .nh-hiw-page .nh-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nh-pg .nh-btn-whatsapp {
+    background-color: #15803d;
+    border-color: #22c55e;
+    color: #ffffff;
+  }
+
+  .nh-pg .nh-btn-whatsapp:hover {
+    background-color: #166534;
+    border-color: #25d366;
+    color: #ffffff;
+  }
+
+  .nh-pg .nh-btn-telegram {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  .nh-pg .nh-btn-telegram:hover {
+    background-color: #0369a1;
+    border-color: #0369a1;
+    color: #ffffff;
+  }
+</style>
 
 <script>
 /* Nuhavi video slots: nothing loads from YouTube or Vimeo until the visitor presses play. */

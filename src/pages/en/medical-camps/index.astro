@@ -16,23 +16,39 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
 
 <BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
 <div class="nh-pg" dir="ltr" lang="en">
-<header class="nh-hero"><div class="nh-wrap"><div class="nh-hero-copy" style="max-width:860px"><nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Medical camps</span></nav><p class="nh-eyebrow">Medical camps and outreach</p><h1 class="nh-h1">Specialist care, closer to home.</h1><p class="nh-lede">We plan medical camps with local partners, around the needs of each community. Many patients can be helped locally. Those who need more receive a clear plan.</p></div></div></header>
-<section class="nh-section nh-white nh-close nh-partner-light"><div class="nh-wrap nh-close-grid">
-<div class="nh-stack"><p class="nh-eyebrow">Partner with us</p><h2 class="nh-h2">Host a camp with us.</h2><p class="nh-lede">Hospitals, clinics, health authorities and NGOs can partner with us to bring specialist consultations to their community.</p></div>
-<div class="nh-actions"><a class="nh-btn nh-btn-primary" href="/en/contact/">Talk to us about a camp</a><a class="nh-btn nh-btn-ghost" href="/en/partnerships/">Partnerships</a></div></div></section>
+<header class="nh-hero">
+  <div class="nh-wrap nh-camps-hero-grid">
+    <div class="nh-hero-copy">
+      <nav aria-label="Breadcrumb" class="nh-crumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Medical camps</span></nav>
+      <p class="nh-eyebrow">Medical camps and outreach</p>
+      <h1 class="nh-h1">Specialist care, closer to home.</h1>
+      <p class="nh-lede">We plan medical camps with local partners, around the needs of each community. Many patients can be helped locally. Those who need more receive a clear plan.</p>
+    </div>
+
+    <aside class="nh-partner-card nh-partner-light" aria-labelledby="partner-camp-heading">
+      <p class="nh-eyebrow">Partner with us</p>
+      <h2 id="partner-camp-heading" class="nh-h2">Host a camp with us.</h2>
+      <p class="nh-lede">Hospitals, clinics, health authorities and NGOs can partner with us to bring specialist consultations to their community.</p>
+      <div class="nh-actions">
+        <a class="nh-btn nh-btn-primary" href="/en/contact/">Talk to us about a camp</a>
+        <a class="nh-btn nh-btn-ghost" href="/en/partnerships/">Partnerships</a>
+      </div>
+    </aside>
+  </div>
+</header>
 <section class="nh-section nh-plan-clean"><div class="nh-wrap nh-split">
 <div class="nh-stack"><p class="nh-eyebrow">How we plan a camp</p><h2 class="nh-h2">Designed with local partners.</h2></div>
 <ol class="nh-steps"><li><div><h3>Understand local need</h3><p>We work with a local hospital, clinic or organisation to agree which specialities matter most.</p></div></li><li><div><h3>Visiting specialists</h3><p>Specialists from Indian hospitals hold consultations and review reports alongside local doctors.</p></div></li><li><div><h3>Care closer to home first</h3><p>Where treatment can continue locally, we support the local doctor. Travel is suggested only when it is clearly needed.</p></div></li><li><div><h3>Follow-up and report</h3><p>Every patient seen leaves with a written plan, and our local partner receives a summary of the camp.</p></div></li></ol>
 </div></section>
 <section class="nh-section nh-white"><div class="nh-wrap">
-<div class="nh-camps-intro-grid">
+<div class="nh-camps-intro-row">
   <div class="nh-stack">
     <p class="nh-eyebrow">Planned camps</p>
     <h2 class="nh-h2">Where we are planning to go.</h2>
     <p class="nh-lede">Dates, visiting specialists and local partners will be published here once confirmed. Register your interest and we will contact you first.</p>
   </div>
 
-  <figure class="nh-africa-map-card" aria-label="Map of Africa highlighting planned medical camps in Kenya (Nairobi), Uganda (Kampala) and Tanzania (Dar es Salaam)">
+  <figure class="nh-africa-map-card nh-africa-map-right" aria-label="Map of Africa highlighting planned medical camps in Kenya (Nairobi), Uganda (Kampala) and Tanzania (Dar es Salaam)">
     <div class="nh-africa-map-head">
       <span class="nh-africa-kicker">East Africa Outreach Map</span>
       <span class="nh-africa-sub">Kenya · Uganda · Tanzania</span>
@@ -58,7 +74,8 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
 <p class="nh-card-kicker">Tanzania</p><h3 class="nh-h3">Dar es Salaam</h3><p class="nh-muted">Consultations for heart conditions, infertility and advanced kidney disease.</p>
 <p class="nh-small"><strong style="color:var(--heading)">Specialities (indicative):</strong> Cardiology, Fertility, Kidney care</p>
 <a class="nh-more" href="/en/contact/">Register your interest</a></article>
-</div></div></section>
+</div>
+</div></section>
 </div>
 </BaseLayout>
 
@@ -67,27 +84,29 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
     border-bottom: 0;
   }
 
-  .nh-partner-light {
-    background: var(--surface, #ffffff);
-    border-top: 0;
-    border-bottom: 0;
-    padding-block: clamp(32px, 4.2vw, 48px);
-  }
-
-  .nh-pg .nh-section + .nh-section.nh-plan-clean {
-    border-top: 0;
-  }
-
-  .nh-partner-light .nh-eyebrow {
-    color: var(--brass-ink, #8c6a35);
+  .nh-partner-card {
+    background: transparent;
+    border: 0;
+    border-inline-start: 0;
+    border-radius: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+    align-content: start;
   }
 
   .nh-partner-light .nh-h2 {
+    font-size: clamp(24px, 2.8vw, 34px);
     color: var(--heading, #0f2347);
   }
 
   .nh-partner-light .nh-lede {
+    font-size: 16px;
     color: var(--muted, #475569);
+  }
+
+  .nh-partner-light .nh-eyebrow {
+    color: var(--brass-ink, #8c6a35);
   }
 
   .nh-partner-light .nh-btn-primary {
@@ -112,12 +131,32 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
     border-color: #b08d57;
   }
 
-  .nh-camps-intro-grid {
+  .nh-camps-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: clamp(28px, 4.5vw, 64px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 4.5vw, 56px);
     align-items: center;
-    margin-bottom: clamp(40px, 5vw, 56px);
+  }
+
+  @media (max-width: 960px) {
+    .nh-camps-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+  }
+
+  .nh-camps-intro-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: center;
+    margin-bottom: clamp(32px, 4.5vw, 48px);
+  }
+
+  .nh-africa-map-right {
+    margin: 0;
+    justify-self: end;
   }
 
   .nh-africa-map-card {
@@ -200,9 +239,13 @@ const pageDescription = "Specialist care, closer to home. We plan medical camps 
   }
 
   @media (max-width: 880px) {
-    .nh-camps-intro-grid {
+    .nh-camps-intro-row {
       grid-template-columns: 1fr;
       gap: 28px;
+    }
+
+    .nh-africa-map-right {
+      justify-self: stretch;
     }
 
     .nh-africa-map-card {

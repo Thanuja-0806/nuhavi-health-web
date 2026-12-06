@@ -176,79 +176,15 @@ export const explainerScriptsList: ExplainerScript[] = [
     "specialtyTitle": "Oncology",
     "duration": "40 seconds",
     "targetDurationSeconds": 40,
-    "wordCount": "91 narration words",
-    "style": "3D medical animation, dark cinematic navy palette, on-screen safety guidance, no human characters",
-    "coreMessage": "Plain-language 40s animated clinical explainer: How CAR-T Cell Therapy Works.",
+    "wordCount": "",
+    "style": "",
+    "coreMessage": "How CAR-T Cell Therapy Works",
     "targetAudience": "Patients and families exploring Oncology treatment options in India.",
     "isProduced": true,
     "videoSrc": "/videos/nuhavi-oncology-car-t-cell-therapy.mp4",
     "posterSrc": "/videos/poster-nuhavi-oncology-car-t-cell-therapy.jpg",
     "captionsSrc": "/videos/nuhavi-oncology-car-t-cell-therapy.vtt",
-    "scenes": [
-      {
-        "time": "0:00-0:06",
-        "visual": "Cinematic microscopic view inside a bloodstream; T-cells move through blood vessels and pass disguised cancer cells",
-        "narration": "Your immune system uses T-cells to fight disease, but some cancer cells can hide from them.",
-        "timestamp": "0:00-0:06",
-        "visualDirection": "Cinematic microscopic view inside a bloodstream; T-cells move through blood vessels and pass disguised cancer cells",
-        "audioVoiceover": "Your immune system uses T-cells to fight disease, but some cancer cells can hide from them.",
-        "onScreenGraphics": "THE IMMUNE SYSTEM & CANCER"
-      },
-      {
-        "time": "0:06-0:12",
-        "visual": "Realistic 3D medical animation of blood flowing through an apheresis machine, separating T-cells and returning the remaining blood",
-        "narration": "CAR-T therapy starts by collecting the patient's own T-cells from the blood.",
-        "timestamp": "0:06-0:12",
-        "visualDirection": "Realistic 3D medical animation of blood flowing through an apheresis machine, separating T-cells and returning the remaining blood",
-        "audioVoiceover": "CAR-T therapy starts by collecting the patient's own T-cells from the blood.",
-        "onScreenGraphics": "APHERESIS & T-CELL EXTRACTION"
-      },
-      {
-        "time": "0:12-0:19",
-        "visual": "Close-up laboratory animation: A T-cell receives a new CAR receptor, shown fitting a specific cancer-cell marker like a key",
-        "narration": "In a specialised laboratory, these cells receive new receptors that recognise specific cancer markers, such as CD19.",
-        "timestamp": "0:12-0:19",
-        "visualDirection": "Close-up laboratory animation: A T-cell receives a new CAR receptor, shown fitting a specific cancer-cell marker like a key",
-        "audioVoiceover": "In a specialised laboratory, these cells receive new receptors that recognise specific cancer markers, such as CD19.",
-        "onScreenGraphics": "CHIMERIC ANTIGEN RECEPTOR (CAR)"
-      },
-      {
-        "time": "0:19-0:24",
-        "visual": "Modified T-cells multiplying into a large group, with a smooth microscopic zoom",
-        "narration": "The modified cells are multiplied into millions.",
-        "timestamp": "0:19-0:24",
-        "visualDirection": "Modified T-cells multiplying into a large group, with a smooth microscopic zoom",
-        "audioVoiceover": "The modified cells are multiplied into millions.",
-        "onScreenGraphics": "CELLULAR EXPANSION"
-      },
-      {
-        "time": "0:24-0:30",
-        "visual": "Medical infusion bag and tubing, followed by CAR-T cells entering a bloodstream; strictly no human body or patient shown",
-        "narration": "After preparatory chemotherapy, the CAR-T cells are infused back into the body.",
-        "timestamp": "0:24-0:30",
-        "visualDirection": "Medical infusion bag and tubing, followed by CAR-T cells entering a bloodstream; strictly no human body or patient shown",
-        "audioVoiceover": "After preparatory chemotherapy, the CAR-T cells are infused back into the body.",
-        "onScreenGraphics": "PATIENT INFUSION"
-      },
-      {
-        "time": "0:30-0:36",
-        "visual": "CAR-T cells recognise, attach to and destroy cancer cells, followed by T-cell multiplication",
-        "narration": "They recognise and attack cancer cells, then multiply to continue the fight.",
-        "timestamp": "0:30-0:36",
-        "visualDirection": "CAR-T cells recognise, attach to and destroy cancer cells, followed by T-cell multiplication",
-        "audioVoiceover": "They recognise and attack cancer cells, then multiply to continue the fight.",
-        "onScreenGraphics": "TARGETED CANCER DESTRUCTION"
-      },
-      {
-        "time": "0:36-0:40",
-        "visual": "Elegant navy medical background with animated cells and concise on-screen safety text",
-        "narration": "Close monitoring is essential. Ask a haematologist if this treatment may be suitable.",
-        "timestamp": "0:36-0:40",
-        "visualDirection": "Elegant navy medical background with animated cells and concise on-screen safety text",
-        "audioVoiceover": "Close monitoring is essential. Ask a haematologist if this treatment may be suitable.",
-        "onScreenGraphics": "Close monitoring is essential | Possible side effects: fever and confusion | Suitable only for certain blood cancers"
-      }
-    ]
+    "scenes": []
   },
   {
     "id": "script-04",
@@ -691,7 +627,7 @@ export const explainerScriptsList: ExplainerScript[] = [
       }
     ]
   }
-,
+  ,
   {
     "id": "script-11",
     "title": "How Living Donor Liver Transplantation Works",
@@ -708,17 +644,17 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-liver-transplant.jpg",
     "captionsSrc": "/videos/nuhavi-liver-transplant.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:54",
-            "visual": "3D medical animation detailing How Living Donor Liver Transplantation Works",
-            "narration": "Your liver cleans the blood, makes important proteins and helps digest food. When it fails, a liver transplant may be the best option. The new liver can come from a deceased donor, or from a living donor, usually a close family member, who gives part of their liver. In a living-donor transplant, surgeons remove a portion of the donor's liver, usually the right or left lobe. The diseased liver is removed, and the new part is connected to the recipient's blood vessels and bile duct. Remarkably, the liver regrows. Within a few months, both the donor's and the recipient's livers grow back close to their normal size. Recipients take anti-rejection medicines for life, and a transplant team carefully assesses both donor and recipient.",
-            "timestamp": "0:00-0:54",
-            "visualDirection": "3D realistic medical animation illustrating How Living Donor Liver Transplantation Works and procedure steps",
-            "audioVoiceover": "Your liver cleans the blood, makes important proteins and helps digest food. When it fails, a liver transplant may be the best option. The new liver can come from a deceased donor, or from a living donor, usually a close family member, who gives part of their liver. In a living-donor transplant, surgeons remove a portion of the donor's liver, usually the right or left lobe. The diseased liver is removed, and the new part is connected to the recipient's blood vessels and bile duct. Remarkably, the liver regrows. Within a few months, both the donor's and the recipient's livers grow back close to their normal size. Recipients take anti-rejection medicines for life, and a transplant team carefully assesses both donor and recipient.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 How Living Donor Liver Transplantation Works"
-        }
+      {
+        "time": "0:00-0:54",
+        "visual": "3D medical animation detailing How Living Donor Liver Transplantation Works",
+        "narration": "Your liver cleans the blood, makes important proteins and helps digest food. When it fails, a liver transplant may be the best option. The new liver can come from a deceased donor, or from a living donor, usually a close family member, who gives part of their liver. In a living-donor transplant, surgeons remove a portion of the donor's liver, usually the right or left lobe. The diseased liver is removed, and the new part is connected to the recipient's blood vessels and bile duct. Remarkably, the liver regrows. Within a few months, both the donor's and the recipient's livers grow back close to their normal size. Recipients take anti-rejection medicines for life, and a transplant team carefully assesses both donor and recipient.",
+        "timestamp": "0:00-0:54",
+        "visualDirection": "3D realistic medical animation illustrating How Living Donor Liver Transplantation Works and procedure steps",
+        "audioVoiceover": "Your liver cleans the blood, makes important proteins and helps digest food. When it fails, a liver transplant may be the best option. The new liver can come from a deceased donor, or from a living donor, usually a close family member, who gives part of their liver. In a living-donor transplant, surgeons remove a portion of the donor's liver, usually the right or left lobe. The diseased liver is removed, and the new part is connected to the recipient's blood vessels and bile duct. Remarkably, the liver regrows. Within a few months, both the donor's and the recipient's livers grow back close to their normal size. Recipients take anti-rejection medicines for life, and a transplant team carefully assesses both donor and recipient.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 How Living Donor Liver Transplantation Works"
+      }
     ]
-},
+  },
   {
     "id": "script-12",
     "title": "How Weight-Loss (Bariatric) Surgery Works",
@@ -735,17 +671,17 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-weight-loss-bariatric-surgery.jpg",
     "captionsSrc": "/videos/nuhavi-weight-loss-bariatric-surgery.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:52",
-            "visual": "3D medical animation detailing How Weight-Loss (Bariatric) Surgery Works",
-            "narration": "Weight-loss surgery can help people living with severe obesity, especially when diet, exercise and medicines have not been enough. In a sleeve gastrectomy, about three quarters of the stomach is removed, leaving a narrow tube, or sleeve. You feel full sooner, and hunger hormones fall. In a gastric bypass, a small stomach pouch is made and joined directly to the small intestine, so food bypasses most of the stomach. Both are usually done by keyhole surgery, through a few small cuts. Most patients go home within a few days. Lifelong healthy eating, vitamins and regular follow-up are essential. A bariatric team will help decide which option, if any, is right for you.",
-            "timestamp": "0:00-0:52",
-            "visualDirection": "3D realistic medical animation illustrating How Weight-Loss (Bariatric) Surgery Works and procedure steps",
-            "audioVoiceover": "Weight-loss surgery can help people living with severe obesity, especially when diet, exercise and medicines have not been enough. In a sleeve gastrectomy, about three quarters of the stomach is removed, leaving a narrow tube, or sleeve. You feel full sooner, and hunger hormones fall. In a gastric bypass, a small stomach pouch is made and joined directly to the small intestine, so food bypasses most of the stomach. Both are usually done by keyhole surgery, through a few small cuts. Most patients go home within a few days. Lifelong healthy eating, vitamins and regular follow-up are essential. A bariatric team will help decide which option, if any, is right for you.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 How Weight-Loss (Bariatric) Surgery Works"
-        }
+      {
+        "time": "0:00-0:52",
+        "visual": "3D medical animation detailing How Weight-Loss (Bariatric) Surgery Works",
+        "narration": "Weight-loss surgery can help people living with severe obesity, especially when diet, exercise and medicines have not been enough. In a sleeve gastrectomy, about three quarters of the stomach is removed, leaving a narrow tube, or sleeve. You feel full sooner, and hunger hormones fall. In a gastric bypass, a small stomach pouch is made and joined directly to the small intestine, so food bypasses most of the stomach. Both are usually done by keyhole surgery, through a few small cuts. Most patients go home within a few days. Lifelong healthy eating, vitamins and regular follow-up are essential. A bariatric team will help decide which option, if any, is right for you.",
+        "timestamp": "0:00-0:52",
+        "visualDirection": "3D realistic medical animation illustrating How Weight-Loss (Bariatric) Surgery Works and procedure steps",
+        "audioVoiceover": "Weight-loss surgery can help people living with severe obesity, especially when diet, exercise and medicines have not been enough. In a sleeve gastrectomy, about three quarters of the stomach is removed, leaving a narrow tube, or sleeve. You feel full sooner, and hunger hormones fall. In a gastric bypass, a small stomach pouch is made and joined directly to the small intestine, so food bypasses most of the stomach. Both are usually done by keyhole surgery, through a few small cuts. Most patients go home within a few days. Lifelong healthy eating, vitamins and regular follow-up are essential. A bariatric team will help decide which option, if any, is right for you.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 How Weight-Loss (Bariatric) Surgery Works"
+      }
     ]
-},
+  },
   {
     "id": "script-13",
     "title": "How FUE Hair Transplantation Works",
@@ -762,17 +698,17 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-hair-fue-hair-transplant.jpg",
     "captionsSrc": "/videos/nuhavi-hair-fue-hair-transplant.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:48",
-            "visual": "3D medical animation detailing How FUE Hair Transplantation Works",
-            "narration": "In common hair loss, some hair follicles shrink over time, while those at the back and sides of the head usually keep growing. In FUE hair transplantation, follicles are taken one by one from this donor area, using a tiny punch, under local anaesthetic. Each follicle is then placed into a tiny opening in the thinning area, following the natural direction of hair growth. Transplanted hairs usually shed within a few weeks. New growth starts after about three months, with fuller results by around a year. Results vary from person to person. Talk to a qualified hair restoration surgeon about whether you are a good candidate.",
-            "timestamp": "0:00-0:48",
-            "visualDirection": "3D realistic medical animation illustrating How FUE Hair Transplantation Works and procedure steps",
-            "audioVoiceover": "In common hair loss, some hair follicles shrink over time, while those at the back and sides of the head usually keep growing. In FUE hair transplantation, follicles are taken one by one from this donor area, using a tiny punch, under local anaesthetic. Each follicle is then placed into a tiny opening in the thinning area, following the natural direction of hair growth. Transplanted hairs usually shed within a few weeks. New growth starts after about three months, with fuller results by around a year. Results vary from person to person. Talk to a qualified hair restoration surgeon about whether you are a good candidate.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 How FUE Hair Transplantation Works"
-        }
+      {
+        "time": "0:00-0:48",
+        "visual": "3D medical animation detailing How FUE Hair Transplantation Works",
+        "narration": "In common hair loss, some hair follicles shrink over time, while those at the back and sides of the head usually keep growing. In FUE hair transplantation, follicles are taken one by one from this donor area, using a tiny punch, under local anaesthetic. Each follicle is then placed into a tiny opening in the thinning area, following the natural direction of hair growth. Transplanted hairs usually shed within a few weeks. New growth starts after about three months, with fuller results by around a year. Results vary from person to person. Talk to a qualified hair restoration surgeon about whether you are a good candidate.",
+        "timestamp": "0:00-0:48",
+        "visualDirection": "3D realistic medical animation illustrating How FUE Hair Transplantation Works and procedure steps",
+        "audioVoiceover": "In common hair loss, some hair follicles shrink over time, while those at the back and sides of the head usually keep growing. In FUE hair transplantation, follicles are taken one by one from this donor area, using a tiny punch, under local anaesthetic. Each follicle is then placed into a tiny opening in the thinning area, following the natural direction of hair growth. Transplanted hairs usually shed within a few weeks. New growth starts after about three months, with fuller results by around a year. Results vary from person to person. Talk to a qualified hair restoration surgeon about whether you are a good candidate.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 How FUE Hair Transplantation Works"
+      }
     ]
-},
+  },
   {
     "id": "script-14",
     "title": "How Dental Implants Work",
@@ -789,17 +725,17 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-dental-implants.jpg",
     "captionsSrc": "/videos/nuhavi-dental-implants.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:46",
-            "visual": "3D medical animation detailing How Dental Implants Work",
-            "narration": "When a tooth is lost, the jawbone beneath it can slowly shrink, and nearby teeth may shift. A dental implant replaces the root of the missing tooth. A small titanium post is placed into the jawbone, usually under local anaesthetic. Over the next few months, the bone grows tightly around the post, a process called osseointegration. A connector called an abutment is then attached, and a custom-made crown is fitted on top, matched to your natural teeth. With good brushing, flossing and regular check-ups, implants can last for many years. Ask a dentist whether implants are right for you.",
-            "timestamp": "0:00-0:46",
-            "visualDirection": "3D realistic medical animation illustrating How Dental Implants Work and procedure steps",
-            "audioVoiceover": "When a tooth is lost, the jawbone beneath it can slowly shrink, and nearby teeth may shift. A dental implant replaces the root of the missing tooth. A small titanium post is placed into the jawbone, usually under local anaesthetic. Over the next few months, the bone grows tightly around the post, a process called osseointegration. A connector called an abutment is then attached, and a custom-made crown is fitted on top, matched to your natural teeth. With good brushing, flossing and regular check-ups, implants can last for many years. Ask a dentist whether implants are right for you.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 How Dental Implants Work"
-        }
+      {
+        "time": "0:00-0:46",
+        "visual": "3D medical animation detailing How Dental Implants Work",
+        "narration": "When a tooth is lost, the jawbone beneath it can slowly shrink, and nearby teeth may shift. A dental implant replaces the root of the missing tooth. A small titanium post is placed into the jawbone, usually under local anaesthetic. Over the next few months, the bone grows tightly around the post, a process called osseointegration. A connector called an abutment is then attached, and a custom-made crown is fitted on top, matched to your natural teeth. With good brushing, flossing and regular check-ups, implants can last for many years. Ask a dentist whether implants are right for you.",
+        "timestamp": "0:00-0:46",
+        "visualDirection": "3D realistic medical animation illustrating How Dental Implants Work and procedure steps",
+        "audioVoiceover": "When a tooth is lost, the jawbone beneath it can slowly shrink, and nearby teeth may shift. A dental implant replaces the root of the missing tooth. A small titanium post is placed into the jawbone, usually under local anaesthetic. Over the next few months, the bone grows tightly around the post, a process called osseointegration. A connector called an abutment is then attached, and a custom-made crown is fitted on top, matched to your natural teeth. With good brushing, flossing and regular check-ups, implants can last for many years. Ask a dentist whether implants are right for you.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 How Dental Implants Work"
+      }
     ]
-},
+  },
   {
     "id": "script-15",
     "title": "Cosmetic and Plastic Surgery Overview",
@@ -816,17 +752,17 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-cosmetic-plastic-surgery.jpg",
     "captionsSrc": "/videos/nuhavi-cosmetic-plastic-surgery.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:55",
-            "visual": "3D medical animation detailing Cosmetic and Plastic Surgery Overview",
-            "narration": "Cosmetic surgery changes how you look, while reconstructive plastic surgery restores form and function after injury, illness, or a condition present from birth. Common procedures include nose reshaping, eyelid surgery, facelifts, liposuction and tummy tucks. A good consultation covers your goals, your health and realistic expectations. Your surgeon should be qualified, and the hospital accredited. Most procedures use small, carefully placed incisions. Swelling and bruising are normal, and settle over weeks to months. If you are travelling for surgery, allow enough time to recover before you fly home, and arrange follow-up care. Results vary from person to person. Talk to a qualified plastic surgeon about what is safe and realistic for you.",
-            "timestamp": "0:00-0:55",
-            "visualDirection": "3D realistic medical animation illustrating Cosmetic and Plastic Surgery Overview and procedure steps",
-            "audioVoiceover": "Cosmetic surgery changes how you look, while reconstructive plastic surgery restores form and function after injury, illness, or a condition present from birth. Common procedures include nose reshaping, eyelid surgery, facelifts, liposuction and tummy tucks. A good consultation covers your goals, your health and realistic expectations. Your surgeon should be qualified, and the hospital accredited. Most procedures use small, carefully placed incisions. Swelling and bruising are normal, and settle over weeks to months. If you are travelling for surgery, allow enough time to recover before you fly home, and arrange follow-up care. Results vary from person to person. Talk to a qualified plastic surgeon about what is safe and realistic for you.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 Cosmetic and Plastic Surgery Overview"
-        }
+      {
+        "time": "0:00-0:55",
+        "visual": "3D medical animation detailing Cosmetic and Plastic Surgery Overview",
+        "narration": "Cosmetic surgery changes how you look, while reconstructive plastic surgery restores form and function after injury, illness, or a condition present from birth. Common procedures include nose reshaping, eyelid surgery, facelifts, liposuction and tummy tucks. A good consultation covers your goals, your health and realistic expectations. Your surgeon should be qualified, and the hospital accredited. Most procedures use small, carefully placed incisions. Swelling and bruising are normal, and settle over weeks to months. If you are travelling for surgery, allow enough time to recover before you fly home, and arrange follow-up care. Results vary from person to person. Talk to a qualified plastic surgeon about what is safe and realistic for you.",
+        "timestamp": "0:00-0:55",
+        "visualDirection": "3D realistic medical animation illustrating Cosmetic and Plastic Surgery Overview and procedure steps",
+        "audioVoiceover": "Cosmetic surgery changes how you look, while reconstructive plastic surgery restores form and function after injury, illness, or a condition present from birth. Common procedures include nose reshaping, eyelid surgery, facelifts, liposuction and tummy tucks. A good consultation covers your goals, your health and realistic expectations. Your surgeon should be qualified, and the hospital accredited. Most procedures use small, carefully placed incisions. Swelling and bruising are normal, and settle over weeks to months. If you are travelling for surgery, allow enough time to recover before you fly home, and arrange follow-up care. Results vary from person to person. Talk to a qualified plastic surgeon about what is safe and realistic for you.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 Cosmetic and Plastic Surgery Overview"
+      }
     ]
-},
+  },
   {
     "id": "script-16",
     "title": "How Laparoscopic Keyhole Surgery Works",
@@ -843,17 +779,17 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-general-surgery-laparoscopic.jpg",
     "captionsSrc": "/videos/nuhavi-general-surgery-laparoscopic.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:51",
-            "visual": "3D medical animation detailing How Laparoscopic Keyhole Surgery Works",
-            "narration": "Laparoscopic, or keyhole, surgery is used for many common operations, such as gallbladder removal, hernia repair and appendix removal. Instead of one large cut, the surgeon makes a few small incisions, usually around a centimetre or less. The abdomen is gently filled with carbon dioxide gas to create space. A thin camera, called a laparoscope, sends a magnified view to a screen. Long, slim instruments are passed through the other small openings to carry out the operation. Smaller cuts usually mean less pain, smaller scars and a quicker return to normal activities. Your surgeon will advise whether keyhole surgery is suitable for you.",
-            "timestamp": "0:00-0:51",
-            "visualDirection": "3D realistic medical animation illustrating How Laparoscopic Keyhole Surgery Works and procedure steps",
-            "audioVoiceover": "Laparoscopic, or keyhole, surgery is used for many common operations, such as gallbladder removal, hernia repair and appendix removal. Instead of one large cut, the surgeon makes a few small incisions, usually around a centimetre or less. The abdomen is gently filled with carbon dioxide gas to create space. A thin camera, called a laparoscope, sends a magnified view to a screen. Long, slim instruments are passed through the other small openings to carry out the operation. Smaller cuts usually mean less pain, smaller scars and a quicker return to normal activities. Your surgeon will advise whether keyhole surgery is suitable for you.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 How Laparoscopic Keyhole Surgery Works"
-        }
+      {
+        "time": "0:00-0:51",
+        "visual": "3D medical animation detailing How Laparoscopic Keyhole Surgery Works",
+        "narration": "Laparoscopic, or keyhole, surgery is used for many common operations, such as gallbladder removal, hernia repair and appendix removal. Instead of one large cut, the surgeon makes a few small incisions, usually around a centimetre or less. The abdomen is gently filled with carbon dioxide gas to create space. A thin camera, called a laparoscope, sends a magnified view to a screen. Long, slim instruments are passed through the other small openings to carry out the operation. Smaller cuts usually mean less pain, smaller scars and a quicker return to normal activities. Your surgeon will advise whether keyhole surgery is suitable for you.",
+        "timestamp": "0:00-0:51",
+        "visualDirection": "3D realistic medical animation illustrating How Laparoscopic Keyhole Surgery Works and procedure steps",
+        "audioVoiceover": "Laparoscopic, or keyhole, surgery is used for many common operations, such as gallbladder removal, hernia repair and appendix removal. Instead of one large cut, the surgeon makes a few small incisions, usually around a centimetre or less. The abdomen is gently filled with carbon dioxide gas to create space. A thin camera, called a laparoscope, sends a magnified view to a screen. Long, slim instruments are passed through the other small openings to carry out the operation. Smaller cuts usually mean less pain, smaller scars and a quicker return to normal activities. Your surgeon will advise whether keyhole surgery is suitable for you.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 How Laparoscopic Keyhole Surgery Works"
+      }
     ]
-},
+  },
   {
     "id": "script-17",
     "title": "AYUSH Wellness and Holistic Therapies",
@@ -870,15 +806,15 @@ export const explainerScriptsList: ExplainerScript[] = [
     "posterSrc": "/videos/poster-nuhavi-ayush-wellness-therapies.jpg",
     "captionsSrc": "/videos/nuhavi-ayush-wellness-therapies.vtt",
     "scenes": [
-        {
-            "time": "0:00-0:51",
-            "visual": "3D medical animation detailing AYUSH Wellness and Holistic Therapies",
-            "narration": "AYUSH covers India's traditional systems of health: Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homoeopathy. Wellness programmes often combine yoga and breathing practice, therapeutic massage, steam therapies and a personalised diet. A qualified practitioner first assesses your health and lifestyle, then plans a programme that may last from a few days to a few weeks. Many people use these therapies for relaxation, flexibility, better sleep and stress relief, alongside modern medical care. AYUSH therapies should not replace treatment for serious illness. Always tell your doctor about any therapies or herbal products you use, and choose recognised, accredited centres.",
-            "timestamp": "0:00-0:51",
-            "visualDirection": "3D realistic medical animation illustrating AYUSH Wellness and Holistic Therapies and procedure steps",
-            "audioVoiceover": "AYUSH covers India's traditional systems of health: Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homoeopathy. Wellness programmes often combine yoga and breathing practice, therapeutic massage, steam therapies and a personalised diet. A qualified practitioner first assesses your health and lifestyle, then plans a programme that may last from a few days to a few weeks. Many people use these therapies for relaxation, flexibility, better sleep and stress relief, alongside modern medical care. AYUSH therapies should not replace treatment for serious illness. Always tell your doctor about any therapies or herbal products you use, and choose recognised, accredited centres.",
-            "onScreenGraphics": "Nuhavi Health \u00b7 AYUSH Wellness and Holistic Therapies"
-        }
+      {
+        "time": "0:00-0:51",
+        "visual": "3D medical animation detailing AYUSH Wellness and Holistic Therapies",
+        "narration": "AYUSH covers India's traditional systems of health: Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homoeopathy. Wellness programmes often combine yoga and breathing practice, therapeutic massage, steam therapies and a personalised diet. A qualified practitioner first assesses your health and lifestyle, then plans a programme that may last from a few days to a few weeks. Many people use these therapies for relaxation, flexibility, better sleep and stress relief, alongside modern medical care. AYUSH therapies should not replace treatment for serious illness. Always tell your doctor about any therapies or herbal products you use, and choose recognised, accredited centres.",
+        "timestamp": "0:00-0:51",
+        "visualDirection": "3D realistic medical animation illustrating AYUSH Wellness and Holistic Therapies and procedure steps",
+        "audioVoiceover": "AYUSH covers India's traditional systems of health: Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homoeopathy. Wellness programmes often combine yoga and breathing practice, therapeutic massage, steam therapies and a personalised diet. A qualified practitioner first assesses your health and lifestyle, then plans a programme that may last from a few days to a few weeks. Many people use these therapies for relaxation, flexibility, better sleep and stress relief, alongside modern medical care. AYUSH therapies should not replace treatment for serious illness. Always tell your doctor about any therapies or herbal products you use, and choose recognised, accredited centres.",
+        "onScreenGraphics": "Nuhavi Health \u00b7 AYUSH Wellness and Holistic Therapies"
+      }
     ]
-}
+  }
 ];
