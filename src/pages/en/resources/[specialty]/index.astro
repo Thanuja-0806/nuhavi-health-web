@@ -11,6 +11,7 @@ import { getSpecialtyMeta } from '../../../../data/unifiedSpecialties';
 import { explainerScriptsList } from '../../../../data/explainerScripts';
 import { getSpecialtyPopularAndLatest } from '../../../../data/specialtyArticlesData';
 import SpecialtyHeroBanner from '../../../../components/knowledge-centre/SpecialtyHeroBanner.astro';
+import SpecialtyArticleRow from '../../../../components/knowledge-centre/SpecialtyArticleRow.astro';
 
 export function getStaticPaths() {
   const paths: { params: { specialty: string }; props: { category: SpecialtyCategory; articles: KnowledgeArticle[] } }[] = [];
@@ -114,42 +115,16 @@ const relatedTreatments = specialtyTreatmentsMap[meta.slug] || [
     <div class="specialty-container main-content-wrap">
       <!-- SECTION 1: START HERE (FEATURED ARTICLES) -->
       {featuredArticles.length > 0 && (
-        <section class="hub-section start-here-section" aria-label="Start here articles">
-          <div class="section-header-row">
-            <h2 class="section-title">Start here</h2>
-            <span class="section-articles-count">{articles.length} {articles.length === 1 ? 'article' : 'articles'}</span>
-          </div>
-
-          <div class="cards-grid cards-grid-featured">
-            {featuredArticles.map((article) => (
-              <article class="spec-article-card">
-                <a href={`/en/knowledge-centre/${category.slug}/${article.slug}/`} class="card-clickable-wrap">
-                  <!-- Gradient Header with Specialty Image in Top-Right -->
-                  <div class="card-visual-top" style={`background: ${meta.gradient};`}>
-                    <div class="card-visual-icon-box" aria-hidden="true">
-                      <img src={meta.image} alt={category.title} class="card-spec-photo-thumb" width="36" height="36" loading="lazy" />
-                    </div>
-                  </div>
-
-                  <!-- Card Body -->
-                  <div class="card-body">
-                    <div class="card-spec-meta-row">
-                      <span class="card-meta-spec" style={`color: ${meta.color};`}>
-                        <img src={meta.image} alt="" class="meta-inline-photo" width="16" height="16" loading="lazy" />
-                        <span>{category.title}</span>
-                      </span>
-                      <span class="card-meta-dot">•</span>
-                      <span class="card-meta-time">{article.readingTime}</span>
-                    </div>
-
-                    <h3 class="card-title">{article.title}</h3>
-                    <p class="card-overview">{article.overview.substring(0, 140)}...</p>
-                  </div>
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
+        <SpecialtyArticleRow
+          title="Start here"
+          articles={featuredArticles}
+          category={category}
+          meta={meta}
+          totalCountLabel={`${articles.length} ${articles.length === 1 ? 'article' : 'articles'}`}
+          rowId="featured-articles-row"
+          ariaLabel="Start here articles"
+          variant="resources"
+        />
       )}
 
       <!-- SECTION 2: POPULAR & LATEST ARTICLES (ONLY FOR 10 CORE SPECIALTIES) -->
@@ -200,42 +175,22 @@ const relatedTreatments = specialtyTreatmentsMap[meta.slug] || [
       )}
 
       <!-- SECTION 3: ALL ARTICLES IN THIS SPECIALTY -->
-      <section class="hub-section all-articles-section" aria-label={`All ${specialtyHeadingTitle} articles`}>
-        <div class="section-header-row">
-          <h2 class="section-title">All {specialtyHeadingTitle} articles</h2>
-        </div>
-
-        {articles.length > 0 ? (
-          <div class="cards-grid cards-grid-all" id="articles-grid">
-            {remainingArticles.map((article) => (
-              <article class="spec-article-card">
-                <a href={`/en/knowledge-centre/${category.slug}/${article.slug}/`} class="card-clickable-wrap">
-                  <!-- Gradient Header with Specialty Image in Top-Right -->
-                  <div class="card-visual-top" style={`background: ${meta.gradient};`}>
-                    <div class="card-visual-icon-box" aria-hidden="true">
-                      <img src={meta.image} alt={category.title} class="card-spec-photo-thumb" width="36" height="36" loading="lazy" />
-                    </div>
-                  </div>
-
-                  <!-- Card Body -->
-                  <div class="card-body">
-                    <div class="card-spec-meta-row">
-                      <span class="card-meta-spec" style={`color: ${meta.color};`}>
-                        <img src={meta.image} alt="" class="meta-inline-photo" width="16" height="16" loading="lazy" />
-                        <span>{category.title}</span>
-                      </span>
-                      <span class="card-meta-dot">•</span>
-                      <span class="card-meta-time">{article.readingTime}</span>
-                    </div>
-
-                    <h3 class="card-title">{article.title}</h3>
-                    <p class="card-overview">{article.overview.substring(0, 140)}...</p>
-                  </div>
-                </a>
-              </article>
-            ))}
+      {articles.length > 0 ? (
+        <SpecialtyArticleRow
+          title={`All ${specialtyHeadingTitle} articles`}
+          articles={remainingArticles}
+          category={category}
+          meta={meta}
+          rowId="articles-grid"
+          ariaLabel={`All ${specialtyHeadingTitle} articles`}
+          variant="resources"
+        />
+      ) : (
+        <section class="hub-section all-articles-section" aria-label={`All ${specialtyHeadingTitle} articles`}>
+          <div class="section-header-row">
+            <h2 class="section-title">All {specialtyHeadingTitle} articles</h2>
           </div>
-        ) : (
+
           <div class="empty-specialty-card">
             <div class="empty-icon-wrap">
               <img src={meta.image} alt={category.title} class="empty-spec-photo" width="64" height="64" loading="lazy" />
@@ -244,8 +199,8 @@ const relatedTreatments = specialtyTreatmentsMap[meta.slug] || [
             <p>Educational articles for <strong>{category.title}</strong> are currently under specialist review.</p>
             <a href="/en/request-opinion/" class="btn-request-opinion">Request a Medical Opinion for {category.title}</a>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <!-- SECTION 4: RELATED EXPLAINER VIDEOS (MATCHING SCREENSHOT) -->
       {relatedVideos.length > 0 && (
@@ -262,8 +217,6 @@ const relatedTreatments = specialtyTreatmentsMap[meta.slug] || [
                   </svg>
                 </div>
                 <h3 class="rel-video-title">{vid.title}</h3>
-                <span class="rel-video-meta">{vid.duration} · animated explainer</span>
-                <span class="rel-video-status-tag">Script ready, to be produced</span>
               </a>
             ))}
           </div>

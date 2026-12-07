@@ -1,0 +1,448 @@
+---
+/**
+ * src/components/knowledge-centre/SpecialtyArticleRow.astro
+ * Shared horizontal-scrolling article card row for Nuhavi Health specialty pages.
+ * Renders all cards in a single non-wrapping horizontal row with natural
+ * trackpad/mouse/touch scrolling and accessible Previous/Next controls.
+ */
+import type { KnowledgeArticle, SpecialtyCategory } from '../../data/knowledgeData';
+
+interface SpecialtyVisualMeta {
+  color: string;
+  bgColor: string;
+  borderColor: string;
+  gradient: string;
+  image: string;
+}
+
+interface Props {
+  title: string;
+  articles: KnowledgeArticle[];
+  category: SpecialtyCategory;
+  meta: SpecialtyVisualMeta;
+  totalCountLabel?: string;
+  rowId: string;
+  ariaLabel: string;
+  variant?: 'knowledge-centre' | 'resources';
+}
+
+const {
+  title,
+  articles,
+  category,
+  meta,
+  totalCountLabel,
+  rowId,
+  ariaLabel,
+  variant = 'knowledge-centre',
+} = Astro.props;
+---
+
+<section class="hub-section specialty-articles-section" aria-label={ariaLabel} data-article-row-section>
+  <div class="section-header-row">
+    <h2 class="section-title">{title}</h2>
+    <div class="section-header-actions">
+      {totalCountLabel && (
+        <span class="section-articles-count">{totalCountLabel}</span>
+      )}
+      {articles.length > 1 && (
+        <div class="row-nav-controls" data-row-controls hidden>
+          <button
+            type="button"
+            class="row-nav-btn"
+            data-scroll-prev
+            aria-label="Previous articles"
+            disabled
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="row-nav-btn"
+            data-scroll-next
+            aria-label="Next articles"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div
+    class="articles-scroll-track"
+    id={rowId}
+    tabindex="0"
+    role="region"
+    aria-label={ariaLabel}
+    data-article-scroll-track
+  >
+    {articles.map((article) => (
+      <article class="spec-article-card">
+        <a href={`/en/knowledge-centre/${category.slug}/${article.slug}/`} class="card-clickable-wrap">
+          {variant === 'resources' ? (
+            <div class="card-visual-top card-visual-top-photo" style={`background: ${meta.gradient};`}>
+              <div class="card-visual-icon-box" aria-hidden="true">
+                <img src={meta.image} alt={category.title} class="card-spec-photo-thumb" width="36" height="36" loading="lazy" />
+              </div>
+            </div>
+          ) : (
+            <div class="card-visual-top" style={`background: ${meta.gradient}; border-bottom: 1px solid ${meta.borderColor};`}>
+              <span class="card-kicker-tag" style={`color: ${meta.color};`}>
+                {category.title}
+              </span>
+            </div>
+          )}
+
+          <div class="card-body">
+            {variant === 'resources' ? (
+              <div class="card-spec-meta-row">
+                <span class="card-meta-spec" style={`color: ${meta.color};`}>
+                  <img src={meta.image} alt="" class="meta-inline-photo" width="16" height="16" loading="lazy" />
+                  <span>{category.title}</span>
+                </span>
+                <span class="card-meta-dot">•</span>
+                <span class="card-meta-time">{article.readingTime}</span>
+              </div>
+            ) : (
+              <div class="card-spec-meta-row">
+                <span class="card-meta-time">{article.readingTime}</span>
+                <span class="card-meta-dot">•</span>
+                <span class="card-meta-spec" style={`color: ${meta.color};`}>
+                  Clinical Guide
+                </span>
+              </div>
+            )}
+
+            <h3 class="card-title">{article.title}</h3>
+            <p class="card-overview">{article.overview.substring(0, 140)}...</p>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  function initArticleScrollRows() {
+    document.querySelectorAll<HTMLElement>('[data-article-row-section]').forEach((section) => {
+      if (section.dataset.scrollInit === '1') return;
+      section.dataset.scrollInit = '1';
+
+      const track = section.querySelector<HTMLElement>('[data-article-scroll-track]');
+      const controls = section.querySelector<HTMLElement>('[data-row-controls]');
+      const prevBtn = section.querySelector<HTMLButtonElement>('[data-scroll-prev]');
+      const nextBtn = section.querySelector<HTMLButtonElement>('[data-scroll-next]');
+      if (!track) return;
+
+      function updateControls() {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        const hasOverflow = maxScroll > 4;
+
+        if (controls) {
+          controls.hidden = !hasOverflow;
+        }
+        if (prevBtn) {
+          prevBtn.disabled = track.scrollLeft <= 2;
+        }
+        if (nextBtn) {
+          nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+        }
+      }
+
+      function scrollByCardStep(direction: -1 | 1) {
+        const firstCard = track.querySelector<HTMLElement>('.spec-article-card');
+        const step = firstCard ? firstCard.offsetWidth + 24 : Math.max(280, track.clientWidth * 0.75);
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({
+          left: direction * step,
+          behavior: prefersReduced ? 'auto' : 'smooth',
+        });
+      }
+
+      prevBtn?.addEventListener('click', () => scrollByCardStep(-1));
+      nextBtn?.addEventListener('click', () => scrollByCardStep(1));
+      track.addEventListener('scroll', updateControls, { passive: true });
+      window.addEventListener('resize', updateControls, { passive: true });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(updateControls);
+        ro.observe(track);
+      }
+
+      updateControls();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initArticleScrollRows);
+  } else {
+    initArticleScrollRows();
+  }
+  document.addEventListener('astro:page-load', initArticleScrollRows);
+</script>
+
+<style>
+  .specialty-articles-section {
+    min-width: 0;
+  }
+
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--spec-border, #E2E8F0);
+    padding-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-family-heading, 'Manrope', sans-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0F2340;
+    margin: 0;
+  }
+
+  .section-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  .section-articles-count {
+    font-size: 0.875rem;
+    color: #64748B;
+  }
+
+  .row-nav-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .row-nav-controls[hidden] {
+    display: none;
+  }
+
+  .row-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F2340;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  }
+
+  .row-nav-btn:hover:not(:disabled) {
+    background: #F1F5F9;
+    border-color: #94A3B8;
+  }
+
+  .row-nav-btn:focus-visible {
+    outline: 2px solid var(--spec-color, #0F2340);
+    outline-offset: 2px;
+  }
+
+  .row-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Single horizontal scrolling row */
+  .articles-scroll-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    padding: 4px 2px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 35, 64, 0.22) transparent;
+  }
+
+  .articles-scroll-track:focus-visible {
+    outline: 2px solid var(--spec-color, #0F2340);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+
+  .articles-scroll-track::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .articles-scroll-track::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .articles-scroll-track::-webkit-scrollbar-thumb {
+    background: rgba(15, 35, 64, 0.22);
+    border-radius: 999px;
+  }
+
+  /* Responsive card sizing:
+     Desktop shows 3 full cards + partial peek of 4th when >3 articles */
+  .spec-article-card {
+    flex: 0 0 calc((100% - 3rem) / 3.2);
+    min-width: 280px;
+    scroll-snap-align: start;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  /* Tablet: 2 cards + partial peek of 3rd */
+  @media (max-width: 992px) {
+    .spec-article-card {
+      flex: 0 0 calc((100% - 1.5rem) / 2.2);
+      min-width: 260px;
+    }
+  }
+
+  /* Mobile: 1 card + partial peek of next card */
+  @media (max-width: 640px) {
+    .spec-article-card {
+      flex: 0 0 82%;
+      min-width: 240px;
+    }
+  }
+
+  .spec-article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 35, 64, 0.08);
+    border-color: var(--spec-border, #CBD5E1);
+  }
+
+  .spec-article-card:hover .card-title {
+    color: var(--spec-color, #0F2340);
+  }
+
+  .card-clickable-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card-visual-top {
+    height: 44px;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-visual-top-photo {
+    height: 54px;
+    padding: 0 1.25rem;
+    justify-content: flex-end;
+  }
+
+  .card-visual-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: #FFFFFF;
+  }
+
+  .card-spec-photo-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-kicker-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .card-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-spec-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-meta-spec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+
+  .meta-inline-photo {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .card-meta-dot {
+    color: #CBD5E1;
+  }
+
+  .card-meta-time {
+    color: #64748B;
+  }
+
+  .card-title {
+    font-family: var(--font-family-base, 'Manrope', sans-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0F2340;
+    margin: 0 0 0.65rem;
+  }
+
+  .card-overview {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .articles-scroll-track {
+      scroll-behavior: auto;
+    }
+    .spec-article-card,
+    .row-nav-btn {
+      transition: none;
+    }
+  }
+</style>

@@ -231,8 +231,8 @@ const {
     </div>
 
     <div class="cost-sub-links-row">
-      <a class="nh-more" href="/en/travel-visa/">Read our travel, visa and stay guide</a>
-      <a class="nh-more" href="/en/terms/">Cancellations, refunds &amp; terms of use</a>
+      <a class="nh-more cost-guide-link" href="/en/travel-visa/">Read our travel, visa and stay guide</a>
+      <a class="nh-more cost-guide-link" href="/en/terms/">Cancellations, refunds &amp; terms of use</a>
     </div>
   </div>
 </section>
@@ -332,8 +332,25 @@ const {
     margin-top: 24px;
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 28px;
+    gap: 14px 20px;
     align-items: center;
+  }
+
+  .cost-sub-links-row .cost-guide-link {
+    display: inline-flex;
+    align-items: center;
+    color: #0f2340;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #b08d57;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 0.18s ease;
+  }
+
+  .cost-sub-links-row .cost-guide-link:hover,
+  .cost-sub-links-row .cost-guide-link:focus-visible {
+    color: #8c6a35;
   }
 
   .cost-ins-list {

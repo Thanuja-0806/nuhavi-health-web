@@ -3,72 +3,70 @@
  * src/pages/en/videos/index.astro
  * Nuhavi Health — Clinical Explainer Videos Library
  *
- * Matching Nuhavi Health Knowledge Centre Design:
- * - Clean light page background (#FAF8F5)
- * - Breadcrumbs: Knowledge Centre / Videos
- * - Hero: "Explainer videos"
- * - Subtitle: "Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage."
- * - 4-column desktop card grid:
- *   - Produced videos (e.g. How Heart Bypass Surgery Works):
- *     - Responsive 16:9 playable video element directly on card
- *     - Title: "How Heart Bypass Surgery (CABG) Works"
- *     - Subtitle: "1 min 24 sec · animated explainer"
- *     - Green badge: "Available to watch"
- *     - Play button starts playback; "View script" opens modal with video & storyboard
- *   - Unproduced videos:
- *     - Circular beige play button at top-left
- *     - Subtitle: e.g. "90 seconds · animated explainer"
- *     - Amber badge: "Script ready, to be produced"
- *     - Click to open full production script modal
+ * Clean horizontal card layout with tabbed horizontal carousel & responsive grid
+ * styled in Nuhavi's navy (#0F2340), soft blue (#F4F7FC), and gold (#B08D57) palette.
+ * Displays actual video thumbnails with play button overlay, video title, and
+ * simple duration metadata — with all storyboards, scripts, scenes, word counts,
+ * and narration text removed.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { explainerScriptsList } from '../../../data/explainerScripts';
-import { knowledgeArticles } from '../../../data/knowledgeData';
 import { getAvailableSubtitleTracks } from '../../../data/videoLanguagesData';
-import NuhaviVideoPlayer from '../../../components/common/NuhaviVideoPlayer.astro';
 
-// Map thumbnails and related articles for each script
-const videoCardsData = explainerScriptsList.map((script) => {
-  const isProduced = Boolean(script.isProduced);
-  
-  // Related knowledge centre articles
-  const related = knowledgeArticles
-    .filter((a) => a.specialtySlug === script.specialtySlug)
-    .slice(0, 3)
-    .map((a) => ({
-      title: a.title,
-      href: `/en/knowledge-centre/${script.specialtySlug}/${a.slug}/`,
-    }));
+function toCompactDuration(duration: string, targetSecs?: number): string {
+  const secs = typeof targetSecs === 'number' && targetSecs > 0 ? targetSecs : null;
+  if (secs !== null) {
+    const mins = Math.floor(secs / 60);
+    const rem = secs % 60;
+    if (mins > 0 && rem > 0) return `${mins}m ${rem}s`;
+    if (mins > 0) return `${mins}m`;
+    return `${rem}s`;
+  }
+  return duration
+    .replace(/\s*seconds?/i, 's')
+    .replace(/\s*mins?/i, 'm')
+    .replace(/\s*sec/i, 's')
+    .trim();
+}
 
-  const duration = script.duration;
-  const videoSrc = script.videoSrc;
-  const posterSrc = script.posterSrc;
-  const captionsSrc = script.captionsSrc;
-  const availableTracks = getAvailableSubtitleTracks(script.videoSrc);
-  const subtitlesFeature = isProduced
-    ? (availableTracks.length > 1
-        ? `Produced 3D medical animation with subtitles in ${availableTracks.length} languages`
-        : 'Produced 3D medical animation with English voiceover & captions')
-    : 'Subtitles planned (11 languages)';
+const categoryTabs = [
+  { id: 'all', label: 'All videos', slugs: [] as string[] },
+  { id: 'heart-cancer', label: 'Heart & Cancer care', slugs: ['cardiology', 'oncology'] },
+  { id: 'brain-spine', label: 'Brain, Spine & Joints', slugs: ['neurology', 'spine-surgery', 'orthopedics'] },
+  {
+    id: 'transplants-surgery',
+    label: 'Transplants & Surgery',
+    slugs: ['bone-marrow-transplant', 'kidney-transplant', 'liver-transplant', 'ivf', 'general-surgery', 'weight-loss-surgery'],
+  },
+  {
+    id: 'restorative-wellness',
+    label: 'Dental, Hair & Wellness',
+    slugs: ['dental-care', 'hair-transplantation', 'cosmetic-surgery', 'ayush-wellness'],
+  },
+];
 
-  return {
-    ...script,
-    duration,
-    isProduced,
-    videoSrc,
-    posterSrc,
-    captionsSrc,
-    availableTracks,
-    badgeText: isProduced ? 'Available to watch' : 'Script ready, to be produced',
-    subtitlesFeature,
-    relatedArticles: related,
-  };
-});
+const videoCardsData = explainerScriptsList
+  .filter((script) => Boolean(script.isProduced && script.videoSrc))
+  .map((script) => {
+    const availableTracks = getAvailableSubtitleTracks(script.videoSrc);
+    const tabMatch = categoryTabs.find((t) => t.id !== 'all' && t.slugs.includes(script.specialtySlug));
+    return {
+      id: script.id,
+      title: script.title,
+      specialtySlug: script.specialtySlug,
+      specialtyTitle: script.specialtyTitle,
+      categoryTab: tabMatch ? tabMatch.id : 'transplants-surgery',
+      shortDuration: toCompactDuration(script.duration, script.targetDurationSeconds),
+      videoSrc: script.videoSrc as string,
+      posterSrc: script.posterSrc || '',
+      availableTracks,
+    };
+  });
 ---
 
 <BaseLayout
   title="Explainer videos | Nuhavi Health Knowledge Centre"
-  description="Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage. Doctor-reviewed clinical explainers and production scripts."
+  description="Clinical medical explainer videos with multilingual subtitles and no graphic surgical footage."
   lang="en"
 >
   <main class="videos-page" id="main-content">
@@ -82,90 +80,134 @@ const videoCardsData = explainerScriptsList.map((script) => {
 
       <!-- HERO HEADER -->
       <header class="videos-page-header">
+        <p class="videos-eyebrow">Patient Education</p>
         <h1 class="videos-main-title">Explainer videos</h1>
         <p class="videos-main-desc">
-          Short animated explainers of 60 to 120 seconds, with subtitles and no graphic surgical footage.
-          Watch produced medical explainers below or review doctor-reviewed animation storyboards.
+          Clinical medical explainers with multilingual subtitles and no graphic surgical footage.
         </p>
       </header>
 
-      <!-- 4-COLUMN CARDS GRID -->
-      <section class="videos-library-section" aria-label="Clinical explainer video cards">
-        <div class="videos-grid-4col">
+      <!-- TABBED HORIZONTAL CAROUSEL (Matches Reference Layout in Nuhavi Navy / Soft Blue / Gold) -->
+      <section class="videos-carousel-section" aria-label="Featured explainer videos carousel">
+        <div class="videos-tabs-bar" role="tablist" aria-label="Filter videos by topic">
+          {categoryTabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`videos-tab-btn ${idx === 0 ? 'is-active' : ''}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-tab-id={tab.id}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="carousel-shell">
+          <button
+            type="button"
+            class="carousel-arrow-btn carousel-prev"
+            id="videos-carousel-prev"
+            aria-label="Previous videos"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="videos-carousel-viewport" id="videos-carousel-viewport">
+            <div class="videos-carousel-track" id="videos-carousel-track">
+              {videoCardsData.map((item) => (
+                <button
+                  type="button"
+                  class="video-horiz-card carousel-card-item"
+                  data-video-id={item.id}
+                  data-category-tab={item.categoryTab}
+                  aria-label={`Play video: ${item.title}`}
+                >
+                  <span class="vhc-thumb">
+                    <img
+                      src={item.posterSrc}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="vhc-thumb-scrim" aria-hidden="true"></span>
+                    <span class="vhc-play-circle" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="vhc-body">
+                    <span class="vhc-kicker">{item.specialtyTitle}</span>
+                    <span class="vhc-title">{item.title}</span>
+                    <span class="vhc-meta">Video · {item.shortDuration}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="carousel-arrow-btn carousel-next"
+            id="videos-carousel-next"
+            aria-label="Next videos"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- RESPONSIVE ALL-VIDEOS HORIZONTAL CARD GRID -->
+      <section class="videos-all-section" aria-labelledby="all-videos-heading">
+        <div class="videos-section-top">
+          <h2 id="all-videos-heading" class="videos-section-heading">All medical explainers</h2>
+          <span class="videos-count-label" id="videos-count-label">{videoCardsData.length} videos</span>
+        </div>
+
+        <div class="videos-horiz-grid" id="videos-horiz-grid">
           {videoCardsData.map((item) => (
-            item.isProduced ? (
-              /* PRODUCED VIDEO CARD WITH ACTIVE 16:9 PLAYER */
-              <article
-                class="video-library-card video-card-produced"
-                data-script-id={item.id}
-                data-is-produced="true"
-                aria-label={`Watch video: ${item.title}`}
-              >
-                <!-- Responsive 16:9 Video Player with YouTube-Style In-Player CC Subtitles Menu -->
-                <div class="card-video-stage">
-                  <NuhaviVideoPlayer
-                    id={`card-player-${item.id}`}
-                    videoSrc={item.videoSrc}
-                    posterSrc={item.posterSrc}
-                    topicKey={item.id}
-                    title={item.title}
-                    duration={item.duration}
-                  />
-                </div>
-
-                <div class="card-info-wrap">
-                  <div class="card-header-line">
-                    <div class="card-text-col">
-                      <h2 class="video-card-title card-title-interactive" data-open-modal={item.id}>{item.title}</h2>
-                      <p class="video-card-meta">{item.duration} · animated explainer</p>
-                    </div>
-                  </div>
-
-                  <!-- Green Status Tag & Script View Link -->
-                  <div class="video-card-badge-wrap">
-                    <span class="video-status-green-pill">Available to watch</span>
-                    <button type="button" class="view-script-link" data-open-modal={item.id}>
-                      View storyboard & script →
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ) : (
-              /* UNPRODUCED SCRIPT CARDS (UNCHANGED) */
-              <article
-                class="video-library-card video-card-unproduced"
-                data-script-id={item.id}
-                role="button"
-                tabindex="0"
-                aria-label={`Open script for ${item.title}`}
-              >
-                <!-- Circular Play Icon (Beige Circle with Brown Triangle) -->
-                <div class="video-card-play-icon" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#92400E">
-                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            <button
+              type="button"
+              class="video-horiz-card grid-card-item"
+              data-video-id={item.id}
+              data-category-tab={item.categoryTab}
+              aria-label={`Play video: ${item.title}`}
+            >
+              <span class="vhc-thumb">
+                <img
+                  src={item.posterSrc}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="vhc-thumb-scrim" aria-hidden="true"></span>
+                <span class="vhc-play-circle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
                   </svg>
-                </div>
-
-                <!-- Video Card Info -->
-                <h2 class="video-card-title">{item.title}</h2>
-                <p class="video-card-meta">{item.duration} · animated explainer</p>
-
-                <!-- Amber Status Tag -->
-                <div class="video-card-badge-wrap">
-                  <span class="video-status-amber-pill">Script ready, to be produced</span>
-                </div>
-              </article>
-            )
+                </span>
+              </span>
+              <span class="vhc-body">
+                <span class="vhc-kicker">{item.specialtyTitle}</span>
+                <span class="vhc-title">{item.title}</span>
+                <span class="vhc-meta">Video · {item.shortDuration}</span>
+              </span>
+            </button>
           ))}
         </div>
       </section>
 
-      <!-- MODAL DIALOG (SUPPORTS BOTH PRODUCED VIDEO & SCRIPT TABLE) -->
+      <!-- CLEAN VIDEO PLAYER MODAL (NO STORYBOARDS / SCRIPTS / NARRATION TEXT) -->
       <div id="script-modal-backdrop" class="modal-backdrop" aria-hidden="true">
         <div class="modal-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="modal-script-title">
           <div class="modal-top-bar">
-            <span class="modal-status-badge" id="modal-status-badge">Script ready, to be produced</span>
-            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+            <span class="modal-specialty-kicker" id="modal-specialty-kicker"></span>
+            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close video player">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -174,10 +216,8 @@ const videoCardsData = explainerScriptsList.map((script) => {
           </div>
 
           <h2 class="modal-script-title" id="modal-script-title"></h2>
-          <p class="modal-script-meta" id="modal-script-meta"></p>
 
-          <!-- PRODUCED 16:9 VIDEO PLAYER IN MODAL WITH IN-PLAYER CC MENU -->
-          <div id="modal-video-stage-wrap" class="modal-video-stage" style="display: none;">
+          <div id="modal-video-stage-wrap" class="modal-video-stage">
             <div class="modal-player-root" id="modal-player-root">
               <video
                 id="modal-video-player"
@@ -187,21 +227,17 @@ const videoCardsData = explainerScriptsList.map((script) => {
                 crossorigin="anonymous"
                 aria-label="Clinical Explainer Video Player"
               >
-                <source id="modal-video-source" src="/videos/nuhavi-cardiology-heart-bypass-surgery.mp4" type="video/mp4" />
+                <source id="modal-video-source" src="" type="video/mp4" />
                 Your browser does not support HTML5 video.
               </video>
 
-              <!-- Synchronized Audio Element for Multilingual Narration -->
               <audio id="modal-synced-audio" preload="auto" playsinline style="display:none;"></audio>
 
-              <!-- Modal On-Screen Synchronized Subtitle Display Overlay -->
               <div class="modal-caption-overlay" id="modal-caption-overlay" aria-live="polite" aria-atomic="true">
                 <span class="modal-caption-text" id="modal-caption-text"></span>
               </div>
 
-              <!-- In-Player Controls Overlay Bar -->
               <div class="modal-controls-overlay" id="modal-controls-overlay" role="toolbar" aria-label="Video controls">
-                <!-- Timeline Progress Bar -->
                 <div class="modal-timeline-wrap">
                   <div class="modal-timeline-rail">
                     <div class="modal-timeline-buffered" id="modal-timeline-buffered"></div>
@@ -234,7 +270,6 @@ const videoCardsData = explainerScriptsList.map((script) => {
                   </div>
 
                   <div class="modal-ctrls-right">
-                    <!-- Volume Group -->
                     <div class="modal-vol-group">
                       <button type="button" class="modal-ctrl-btn" id="modal-btn-mute" aria-label="Mute" title="Mute / Unmute">
                         <svg class="modal-icon-vol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -249,7 +284,6 @@ const videoCardsData = explainerScriptsList.map((script) => {
                       </button>
                     </div>
 
-                    <!-- In-Player Subtitles (CC) Menu -->
                     <div class="modal-cc-container">
                       <button
                         type="button"
@@ -276,7 +310,6 @@ const videoCardsData = explainerScriptsList.map((script) => {
                       </div>
                     </div>
 
-                    <!-- Fullscreen Button -->
                     <button type="button" class="modal-ctrl-btn" id="modal-btn-fs" aria-label="Fullscreen" title="Fullscreen">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
@@ -288,97 +321,125 @@ const videoCardsData = explainerScriptsList.map((script) => {
             </div>
           </div>
 
-          <div class="modal-embedded-row" id="modal-embedded-row">
-            <span class="embedded-label">Embedded in:</span>
-            <span class="embedded-links" id="modal-embedded-links"></span>
-          </div>
-
-          <!-- Clean 3-Column Scene Table -->
-          <div class="modal-table-wrap">
-            <table class="modal-scene-table">
-              <thead>
-                <tr>
-                  <th scope="col" class="th-time">Time</th>
-                  <th scope="col" class="th-screen">On screen</th>
-                  <th scope="col" class="th-narration">Narration</th>
-                </tr>
-              </thead>
-              <tbody id="modal-scene-tbody"></tbody>
-            </table>
-          </div>
-
           <div class="modal-footer-row">
-            <div class="modal-footer-note" id="modal-footer-note">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C5A880" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-              <span id="modal-note-text">2D medical animation with zero graphic surgical footage.</span>
-            </div>
+            <span class="modal-duration-label" id="modal-duration-label"></span>
             <a href="/en/request-opinion/" class="modal-opinion-btn">Talk to a doctor</a>
           </div>
         </div>
       </div>
 
-      <!-- EMBEDDED DATA FOR CLIENT-SIDE MODAL RENDERING -->
-      <script is:inline id="video-scripts-payload" type="application/json" set:html={JSON.stringify(videoCardsData)}></script>
+      <script is:inline id="videos-catalog-payload" type="application/json" set:html={JSON.stringify(videoCardsData)}></script>
     </div>
   </main>
 </BaseLayout>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    const rawData = document.getElementById('video-scripts-payload');
-    if (!rawData) return;
-    const scripts = JSON.parse(rawData.textContent || '[]');
-    const scriptMap = new Map();
-    scripts.forEach((s) => scriptMap.set(s.id, s));
+    const payloadEl = document.getElementById('videos-catalog-payload');
+    if (!payloadEl) return;
+    const videos = JSON.parse(payloadEl.textContent || '[]');
+    const videoMap = new Map();
+    videos.forEach((v) => videoMap.set(v.id, v));
 
+    // Carousel & Category Tabs Logic
+    const viewport = document.getElementById('videos-carousel-viewport');
+    const prevBtn = document.getElementById('videos-carousel-prev');
+    const nextBtn = document.getElementById('videos-carousel-next');
+    const tabBtns = document.querySelectorAll('.videos-tab-btn');
+    const carouselItems = document.querySelectorAll('.carousel-card-item');
+    const gridItems = document.querySelectorAll('.grid-card-item');
+    const countLabel = document.getElementById('videos-count-label');
+
+    function updateArrowState() {
+      if (!viewport || !prevBtn || !nextBtn) return;
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      prevBtn.disabled = viewport.scrollLeft <= 4;
+      nextBtn.disabled = maxScroll <= 4 || viewport.scrollLeft >= maxScroll - 4;
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      if (!viewport) return;
+      const step = Math.max(300, viewport.clientWidth * 0.85);
+      viewport.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (!viewport) return;
+      const step = Math.max(300, viewport.clientWidth * 0.85);
+      viewport.scrollBy({ left: step, behavior: 'smooth' });
+    });
+
+    viewport?.addEventListener('scroll', updateArrowState, { passive: true });
+    window.addEventListener('resize', updateArrowState);
+
+    tabBtns.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedTab = tab.getAttribute('data-tab-id') || 'all';
+        tabBtns.forEach((b) => {
+          const isMatch = b === tab;
+          b.classList.toggle('is-active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        let visibleCount = 0;
+        const applyFilter = (nodes, countMatches) => {
+          nodes.forEach((card) => {
+            const cat = card.getAttribute('data-category-tab');
+            const show = selectedTab === 'all' || cat === selectedTab;
+            card.style.display = show ? '' : 'none';
+            if (show && countMatches) visibleCount++;
+          });
+        };
+        applyFilter(carouselItems, true);
+        applyFilter(gridItems, false);
+
+        if (countLabel) {
+          countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'video' : 'videos'}`;
+        }
+        if (viewport) {
+          viewport.scrollTo({ left: 0, behavior: 'auto' });
+        }
+        setTimeout(updateArrowState, 40);
+      });
+    });
+
+    setTimeout(updateArrowState, 80);
+
+    // Modal Video Player Elements
     const backdrop = document.getElementById('script-modal-backdrop');
     const closeBtn = document.getElementById('modal-close-btn');
     const titleEl = document.getElementById('modal-script-title');
-    const metaEl = document.getElementById('modal-script-meta');
-    const badgeEl = document.getElementById('modal-status-badge');
-    const embeddedRow = document.getElementById('modal-embedded-row');
-    const embeddedLinksEl = document.getElementById('modal-embedded-links');
-    const tbodyEl = document.getElementById('modal-scene-tbody');
-    const modalVideoStage = document.getElementById('modal-video-stage-wrap');
+    const kickerEl = document.getElementById('modal-specialty-kicker');
+    const durationEl = document.getElementById('modal-duration-label');
     const modalPlayerRoot = document.getElementById('modal-player-root');
     const modalVideoPlayer = document.getElementById('modal-video-player');
     const modalSyncedAudio = document.getElementById('modal-synced-audio');
-    const modalControlsBar = document.getElementById('modal-controls-overlay');
     const modalBtnPlayPause = document.getElementById('modal-btn-playpause');
-    const modalIconPlay = modalBtnPlayPause ? modalBtnPlayPause.querySelector('.modal-icon-play') : null;
-    const modalIconPause = modalBtnPlayPause ? modalBtnPlayPause.querySelector('.modal-icon-pause') : null;
+    const modalIconPlay = modalBtnPlayPause?.querySelector('.modal-icon-play');
+    const modalIconPause = modalBtnPlayPause?.querySelector('.modal-icon-pause');
     const modalTimeDisplay = document.getElementById('modal-time-display');
     const modalTimelineSlider = document.getElementById('modal-timeline-slider');
     const modalTimelinePlayed = document.getElementById('modal-timeline-played');
     const modalTimelineBuffered = document.getElementById('modal-timeline-buffered');
     const modalBtnMute = document.getElementById('modal-btn-mute');
-    const modalIconVol = modalBtnMute ? modalBtnMute.querySelector('.modal-icon-vol') : null;
-    const modalIconMuted = modalBtnMute ? modalBtnMute.querySelector('.modal-icon-muted') : null;
+    const modalIconVol = modalBtnMute?.querySelector('.modal-icon-vol');
+    const modalIconMuted = modalBtnMute?.querySelector('.modal-icon-muted');
     const modalBtnCC = document.getElementById('modal-btn-cc');
     const modalCcMenu = document.getElementById('modal-cc-menu');
     const modalCcScroll = document.getElementById('modal-cc-menu-scroll');
     const modalBtnFs = document.getElementById('modal-btn-fs');
-    const modalNoteText = document.getElementById('modal-note-text');
     const modalCaptionOverlay = document.getElementById('modal-caption-overlay');
     const modalCaptionText = document.getElementById('modal-caption-text');
+
     const modalVttCuesCache = {};
     let modalActiveLang = 'en';
     let isModalSubtitlesOff = false;
     let modalUserDesiredMuted = false;
 
     if (modalSyncedAudio) {
-      modalSyncedAudio.addEventListener('error', (e) => {
-        console.error('[ModalVideoPlayer] Synced audio load error:', modalSyncedAudio.src, e);
+      modalSyncedAudio.addEventListener('error', () => {
         if (modalActiveLang !== 'en' && modalActiveLang !== 'off') {
           if (modalVideoPlayer) modalVideoPlayer.muted = true;
-          if (modalCaptionText) {
-            modalCaptionText.textContent = `[Audio narration unavailable for this language — displaying subtitles]`;
-            modalCaptionText.style.display = 'inline-block';
-          }
         }
       });
     }
@@ -394,31 +455,25 @@ const videoCardsData = explainerScriptsList.map((script) => {
       const cues = [];
       const lines = vtt.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
       let i = 0;
-      function parseTs(ts) {
+      const parseTs = (ts) => {
         const parts = ts.trim().split(':');
-        if (parts.length === 3) {
-          return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
-        } else if (parts.length === 2) {
-          return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
-        }
+        if (parts.length === 3) return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
+        if (parts.length === 2) return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
         return 0;
-      }
+      };
       while (i < lines.length) {
         const line = lines[i].trim();
         if (line.includes('-->')) {
           const parts = line.split('-->');
           const start = parseTs(parts[0]);
-          const rawEnd = parts[1].trim().split(/\s+/)[0];
-          const end = parseTs(rawEnd);
+          const end = parseTs(parts[1].trim().split(/\s+/)[0]);
           const cueLines = [];
           i++;
           while (i < lines.length && lines[i].trim() !== '') {
             cueLines.push(lines[i].trim().replace(/<[^>]+>/g, ''));
             i++;
           }
-          if (cueLines.length > 0 && end > start) {
-            cues.push({ start, end, text: cueLines.join(' ') });
-          }
+          if (cueLines.length > 0 && end > start) cues.push({ start, end, text: cueLines.join(' ') });
         }
         i++;
       }
@@ -427,11 +482,10 @@ const videoCardsData = explainerScriptsList.map((script) => {
 
     async function loadModalTrackCues(langCode, trackSrc) {
       if (!langCode || langCode === 'off') return [];
-      const activeScript = modalVideoPlayer?.getAttribute('data-active-script') || 'modal';
-      const cacheKey = `${activeScript}_${langCode}`;
-      if (modalVttCuesCache[cacheKey] && modalVttCuesCache[cacheKey].length > 0) {
-        return modalVttCuesCache[cacheKey];
-      }
+      const activeId = modalVideoPlayer?.getAttribute('data-active-video') || 'modal';
+      const cacheKey = `${activeId}_${langCode}`;
+      if (modalVttCuesCache[cacheKey]?.length) return modalVttCuesCache[cacheKey];
+
       let src = trackSrc;
       if (!src && modalVideoPlayer) {
         const trackEl = modalVideoPlayer.querySelector(`track[srclang="${langCode}"]`);
@@ -441,14 +495,11 @@ const videoCardsData = explainerScriptsList.map((script) => {
       try {
         const resp = await fetch(src);
         if (resp.ok) {
-          const text = await resp.text();
-          const cues = parseVttText(text);
+          const cues = parseVttText(await resp.text());
           modalVttCuesCache[cacheKey] = cues;
           return cues;
         }
-      } catch (err) {
-        console.warn('Modal VTT error:', src, err);
-      }
+      } catch {}
       return [];
     }
 
@@ -460,74 +511,41 @@ const videoCardsData = explainerScriptsList.map((script) => {
         return;
       }
       const curTime = modalVideoPlayer.currentTime;
-      const activeScript = modalVideoPlayer.getAttribute('data-active-script') || 'modal';
-      const cacheKey = `${activeScript}_${modalActiveLang}`;
-      const cues = modalVttCuesCache[cacheKey] || [];
+      const activeId = modalVideoPlayer.getAttribute('data-active-video') || 'modal';
+      const cues = modalVttCuesCache[`${activeId}_${modalActiveLang}`] || [];
       const activeCue = cues.find((c) => curTime >= c.start && curTime <= c.end);
 
-      if (activeCue && activeCue.text) {
+      if (activeCue?.text) {
         modalCaptionText.textContent = activeCue.text;
         modalCaptionText.style.display = 'inline-block';
       } else {
-        // Fallback to active HTML5 textTrack cue
-        let nativeText = '';
-        if (modalVideoPlayer.textTracks) {
-          for (let i = 0; i < modalVideoPlayer.textTracks.length; i++) {
-            const trk = modalVideoPlayer.textTracks[i];
-            if (trk.mode === 'showing' && trk.language === modalActiveLang && trk.activeCues && trk.activeCues.length > 0) {
-              nativeText = Array.from(trk.activeCues).map((c) => c.text).join(' ');
-              break;
-            }
-          }
-        }
-        if (nativeText) {
-          modalCaptionText.textContent = nativeText;
-          modalCaptionText.style.display = 'inline-block';
-        } else {
-          modalCaptionText.style.display = 'none';
-          modalCaptionText.textContent = '';
-        }
+        modalCaptionText.style.display = 'none';
+        modalCaptionText.textContent = '';
       }
     }
 
     function updateModalPlayState(isPlaying) {
       if (!modalPlayerRoot) return;
-      if (isPlaying) {
-        modalPlayerRoot.classList.add('is-playing');
-        if (modalIconPlay) modalIconPlay.style.display = 'none';
-        if (modalIconPause) modalIconPause.style.display = 'block';
-        if (modalBtnPlayPause) modalBtnPlayPause.setAttribute('aria-label', 'Pause');
-      } else {
-        modalPlayerRoot.classList.remove('is-playing');
-        if (modalIconPlay) modalIconPlay.style.display = 'block';
-        if (modalIconPause) modalIconPause.style.display = 'none';
-        if (modalBtnPlayPause) modalBtnPlayPause.setAttribute('aria-label', 'Play');
-      }
+      modalPlayerRoot.classList.toggle('is-playing', isPlaying);
+      if (modalIconPlay) modalIconPlay.style.display = isPlaying ? 'none' : 'block';
+      if (modalIconPause) modalIconPause.style.display = isPlaying ? 'block' : 'none';
+      if (modalBtnPlayPause) modalBtnPlayPause.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
     }
 
     function syncModalAudioPlayback() {
-      if (!modalSyncedAudio || !modalSyncedAudio.src || modalSyncedAudio.style.display === 'none') return;
-      if (!modalVideoPlayer) return;
+      if (!modalSyncedAudio || !modalSyncedAudio.src || modalSyncedAudio.style.display === 'none' || !modalVideoPlayer) return;
       if (Math.abs(modalSyncedAudio.currentTime - modalVideoPlayer.currentTime) > 0.15) {
         modalSyncedAudio.currentTime = modalVideoPlayer.currentTime;
       }
-      if (!modalVideoPlayer.paused && modalSyncedAudio.paused) {
-        modalSyncedAudio.play().catch(() => {});
-      } else if (modalVideoPlayer.paused && !modalSyncedAudio.paused) {
-        modalSyncedAudio.pause();
-      }
-      if (modalActiveLang !== 'en' && modalActiveLang !== 'off') {
-        if (!modalVideoPlayer.muted) modalVideoPlayer.muted = true;
-      }
+      if (!modalVideoPlayer.paused && modalSyncedAudio.paused) modalSyncedAudio.play().catch(() => {});
+      else if (modalVideoPlayer.paused && !modalSyncedAudio.paused) modalSyncedAudio.pause();
     }
 
     function toggleModalPlay() {
       if (!modalVideoPlayer) return;
       if (modalVideoPlayer.paused || modalVideoPlayer.ended) {
         modalVideoPlayer.play().catch(() => {});
-        if (modalSyncedAudio && modalSyncedAudio.src && !modalSyncedAudio.ended) {
-          modalSyncedAudio.play().catch(() => {});
-        }
+        if (modalSyncedAudio?.src && !modalSyncedAudio.ended) modalSyncedAudio.play().catch(() => {});
       } else {
         modalVideoPlayer.pause();
         if (modalSyncedAudio) modalSyncedAudio.pause();
@@ -550,18 +568,18 @@ const videoCardsData = explainerScriptsList.map((script) => {
 
     modalVideoPlayer?.addEventListener('play', () => {
       updateModalPlayState(true);
-      if (modalActiveLang !== 'en' && modalActiveLang !== 'off') {
-        modalVideoPlayer.muted = true;
-      }
-      if (modalSyncedAudio && modalSyncedAudio.src && modalSyncedAudio.style.display !== 'none') {
+      if (modalActiveLang !== 'en' && modalActiveLang !== 'off') modalVideoPlayer.muted = true;
+      if (modalSyncedAudio?.src && modalSyncedAudio.style.display !== 'none') {
         modalSyncedAudio.currentTime = modalVideoPlayer.currentTime;
         modalSyncedAudio.play().catch(() => {});
       }
     });
+
     modalVideoPlayer?.addEventListener('pause', () => {
       updateModalPlayState(false);
       if (modalSyncedAudio) modalSyncedAudio.pause();
     });
+
     modalVideoPlayer?.addEventListener('ended', () => {
       updateModalPlayState(false);
       if (modalSyncedAudio) modalSyncedAudio.pause();
@@ -580,29 +598,22 @@ const videoCardsData = explainerScriptsList.map((script) => {
     });
 
     modalVideoPlayer?.addEventListener('seeking', () => {
-      if (modalSyncedAudio && modalSyncedAudio.src && modalVideoPlayer) {
-        modalSyncedAudio.currentTime = modalVideoPlayer.currentTime;
-      }
+      if (modalSyncedAudio?.src && modalVideoPlayer) modalSyncedAudio.currentTime = modalVideoPlayer.currentTime;
     });
 
     modalVideoPlayer?.addEventListener('seeked', () => {
-      if (modalSyncedAudio && modalSyncedAudio.src && modalVideoPlayer) {
-        modalSyncedAudio.currentTime = modalVideoPlayer.currentTime;
-      }
+      if (modalSyncedAudio?.src && modalVideoPlayer) modalSyncedAudio.currentTime = modalVideoPlayer.currentTime;
       renderModalSubtitle();
     });
 
     modalVideoPlayer?.addEventListener('ratechange', () => {
-      if (modalSyncedAudio && modalVideoPlayer) {
-        modalSyncedAudio.playbackRate = modalVideoPlayer.playbackRate;
-      }
+      if (modalSyncedAudio && modalVideoPlayer) modalSyncedAudio.playbackRate = modalVideoPlayer.playbackRate;
     });
 
     modalVideoPlayer?.addEventListener('progress', () => {
       if (!modalTimelineBuffered || !modalVideoPlayer || isNaN(modalVideoPlayer.duration) || modalVideoPlayer.duration === 0) return;
       if (modalVideoPlayer.buffered.length > 0) {
-        const bufferedEnd = modalVideoPlayer.buffered.end(modalVideoPlayer.buffered.length - 1);
-        const bufPct = (bufferedEnd / modalVideoPlayer.duration) * 100;
+        const bufPct = (modalVideoPlayer.buffered.end(modalVideoPlayer.buffered.length - 1) / modalVideoPlayer.duration) * 100;
         modalTimelineBuffered.style.width = `${bufPct}%`;
       }
     });
@@ -611,9 +622,7 @@ const videoCardsData = explainerScriptsList.map((script) => {
       if (!modalVideoPlayer || isNaN(modalVideoPlayer.duration)) return;
       const targetTime = (parseFloat(modalTimelineSlider.value) / 100) * modalVideoPlayer.duration;
       modalVideoPlayer.currentTime = targetTime;
-      if (modalSyncedAudio && modalSyncedAudio.src) {
-        modalSyncedAudio.currentTime = targetTime;
-      }
+      if (modalSyncedAudio?.src) modalSyncedAudio.currentTime = targetTime;
       if (modalTimelinePlayed) modalTimelinePlayed.style.width = `${modalTimelineSlider.value}%`;
       renderModalSubtitle();
     });
@@ -626,18 +635,11 @@ const videoCardsData = explainerScriptsList.map((script) => {
         modalVideoPlayer.muted = modalUserDesiredMuted;
       } else {
         modalVideoPlayer.muted = true;
-        if (modalSyncedAudio && modalSyncedAudio.src) {
-          modalSyncedAudio.muted = modalUserDesiredMuted;
-        }
+        if (modalSyncedAudio?.src) modalSyncedAudio.muted = modalUserDesiredMuted;
       }
       if (modalIconVol && modalIconMuted) {
-        if (modalUserDesiredMuted) {
-          modalIconVol.style.display = 'none';
-          modalIconMuted.style.display = 'block';
-        } else {
-          modalIconVol.style.display = 'block';
-          modalIconMuted.style.display = 'none';
-        }
+        modalIconVol.style.display = modalUserDesiredMuted ? 'none' : 'block';
+        modalIconMuted.style.display = modalUserDesiredMuted ? 'block' : 'none';
       }
     });
 
@@ -657,379 +659,234 @@ const videoCardsData = explainerScriptsList.map((script) => {
     modalBtnFs?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!modalPlayerRoot) return;
-      if (!document.fullscreenElement) {
-        modalPlayerRoot.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) modalPlayerRoot.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     });
 
-    function openModal(scriptId, autoPlay = false) {
-      const script = scriptMap.get(scriptId);
-      if (!script) return;
+    function openVideoModal(videoId, autoPlay = true) {
+      const item = videoMap.get(videoId);
+      if (!item) return;
 
-      titleEl.textContent = script.title;
-      metaEl.textContent = `${script.duration} · ${script.wordCount} · ${script.style}`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (kickerEl) kickerEl.textContent = item.specialtyTitle;
+      if (durationEl) durationEl.textContent = `Duration: ${item.shortDuration}`;
 
-      if (script.isProduced && script.videoSrc) {
-        // Produced Video: Show 16:9 Video Player in Modal with in-player CC menu
-        if (badgeEl) {
-          badgeEl.textContent = `Available to watch · ${script.duration}`;
-          badgeEl.className = 'modal-status-badge modal-status-badge-live';
+      if (modalVideoPlayer) {
+        modalVideoPlayer.setAttribute('data-active-video', item.id);
+        modalVideoPlayer.poster = item.posterSrc || '';
+        modalVideoPlayer.src = item.videoSrc;
+        modalVideoPlayer.querySelectorAll('track').forEach((t) => t.remove());
+
+        if (item.availableTracks?.length) {
+          item.availableTracks.forEach((t) => {
+            const trackEl = document.createElement('track');
+            trackEl.kind = 'subtitles';
+            trackEl.src = t.src;
+            trackEl.srclang = t.code;
+            trackEl.label = `${t.nativeLabel} (${t.label})`;
+            if (t.isDefault) trackEl.default = true;
+            modalVideoPlayer.appendChild(trackEl);
+          });
         }
-        if (modalVideoStage) modalVideoStage.style.display = 'block';
-        if (modalVideoPlayer) {
-          modalVideoPlayer.setAttribute('data-active-script', script.id);
-          modalVideoPlayer.poster = script.posterSrc || '';
-          const modalSrc = document.getElementById('modal-video-source');
-          if (modalSrc) {
-            modalSrc.setAttribute('src', script.videoSrc);
-          }
-          
-          // Re-populate modal subtitle tracks
-          modalVideoPlayer.querySelectorAll('track').forEach((t) => t.remove());
-          if (script.availableTracks && script.availableTracks.length > 0) {
-            script.availableTracks.forEach((t) => {
-              const trackEl = document.createElement('track');
-              trackEl.kind = 'subtitles';
-              trackEl.src = t.src;
-              trackEl.srclang = t.code;
-              trackEl.label = `${t.nativeLabel} (${t.label})`;
-              if (t.isDefault) trackEl.default = true;
-              modalVideoPlayer.appendChild(trackEl);
+        modalVideoPlayer.load();
+
+        modalActiveLang = 'en';
+        isModalSubtitlesOff = false;
+        modalCaptionOverlay?.classList.remove('is-rtl');
+        if (modalCaptionText) {
+          modalCaptionText.removeAttribute('dir');
+          modalCaptionText.style.display = 'none';
+          modalCaptionText.textContent = '';
+        }
+
+        if (item.availableTracks?.length) {
+          item.availableTracks.forEach((t) => {
+            loadModalTrackCues(t.code, t.src).then(() => {
+              if (t.code === modalActiveLang) renderModalSubtitle();
             });
-          }
-          modalVideoPlayer.load();
+          });
+        }
 
-          modalActiveLang = 'en';
-          isModalSubtitlesOff = false;
-          modalCaptionOverlay?.classList.remove('is-rtl');
-          if (modalCaptionText) {
-            modalCaptionText.removeAttribute('dir');
-            modalCaptionText.style.display = 'none';
-            modalCaptionText.textContent = '';
-          }
+        if (modalCcScroll && item.availableTracks?.length) {
+          let ccOptionsHtml = `
+            <button type="button" class="modal-cc-option" data-lang="off" role="menuitemradio" aria-checked="false">
+              <span class="modal-cc-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span class="modal-cc-label-wrap"><span class="modal-cc-native">Off</span><span class="modal-cc-sub">(Subtitles Off)</span></span>
+            </button>
+          `;
 
-          // Preload all available tracks for instantaneous switching
-          if (script.availableTracks) {
-            script.availableTracks.forEach((t) => {
-              loadModalTrackCues(t.code, t.src).then(() => {
-                if (t.code === modalActiveLang) renderModalSubtitle();
-              });
-            });
-          }
-
-          // Build In-Player CC Subtitle Options
-          if (modalCcScroll && script.availableTracks && script.availableTracks.length > 0) {
-            let ccOptionsHtml = `
+          item.availableTracks.forEach((t) => {
+            const modeBadge = t.dubbedVideoSrc || t.audioSrc
+              ? '<span class="modal-cc-mode-badge mode-voice">Voice + CC</span>'
+              : '<span class="modal-cc-mode-badge mode-sub">Subtitles</span>';
+            ccOptionsHtml += `
               <button
                 type="button"
-                class="modal-cc-option"
-                data-lang="off"
+                class="modal-cc-option ${t.isDefault ? 'is-active' : ''}"
+                data-lang="${t.code}"
+                data-dir="${t.dir || 'ltr'}"
+                data-dubbed="${t.dubbedVideoSrc || ''}"
+                data-audio="${t.audioSrc || ''}"
                 role="menuitemradio"
-                aria-checked="false"
+                aria-checked="${t.isDefault ? 'true' : 'false'}"
               >
                 <span class="modal-cc-check" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </span>
                 <span class="modal-cc-label-wrap">
-                  <span class="modal-cc-native">Off</span>
-                  <span class="modal-cc-sub">(Subtitles Off)</span>
+                  <span class="modal-cc-native" dir="${t.dir || 'ltr'}">${t.nativeLabel}</span>
+                  <span class="modal-cc-sub">(${t.label})</span>
+                  ${modeBadge}
                 </span>
               </button>
             `;
+          });
 
-            script.availableTracks.forEach((t) => {
-              const modeBadge = t.dubbedVideoSrc || t.audioSrc
-                ? '<span class="modal-cc-mode-badge mode-voice">Voice + CC</span>'
-                : '<span class="modal-cc-mode-badge mode-sub">Subtitles</span>';
-              ccOptionsHtml += `
-                <button
-                  type="button"
-                  class="modal-cc-option ${t.isDefault ? 'is-active' : ''}"
-                  data-lang="${t.code}"
-                  data-dir="${t.dir || 'ltr'}"
-                  data-dubbed="${t.dubbedVideoSrc || ''}"
-                  data-audio="${t.audioSrc || ''}"
-                  role="menuitemradio"
-                  aria-checked="${t.isDefault ? 'true' : 'false'}">
-                  <span class="modal-cc-check" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span class="modal-cc-label-wrap">
-                    <span class="modal-cc-native" dir="${t.dir || 'ltr'}">${t.nativeLabel}</span>
-                    <span class="modal-cc-sub">(${t.label})</span>
-                    ${modeBadge}
-                  </span>
-                </button>
-              `;
-            });
+          modalCcScroll.innerHTML = ccOptionsHtml;
 
-            modalCcScroll.innerHTML = ccOptionsHtml;
+          modalCcScroll.querySelectorAll('.modal-cc-option').forEach((opt) => {
+            opt.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const selectedLang = opt.getAttribute('data-lang') || 'off';
+              const dir = opt.getAttribute('data-dir') || 'ltr';
+              const dubbedSrc = opt.getAttribute('data-dubbed');
+              const audioSrc = opt.getAttribute('data-audio');
 
-            // Wire CC language selection
-            modalCcScroll.querySelectorAll('.modal-cc-option').forEach((opt) => {
-              opt.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const selectedLang = opt.getAttribute('data-lang') || 'off';
-                const dir = opt.getAttribute('data-dir') || 'ltr';
-                const dubbedSrc = opt.getAttribute('data-dubbed');
-                const audioSrc = opt.getAttribute('data-audio');
-
-                modalCcScroll.querySelectorAll('.modal-cc-option').forEach((o) => {
-                  o.classList.remove('is-active');
-                  o.setAttribute('aria-checked', 'false');
-                });
-                opt.classList.add('is-active');
-                opt.setAttribute('aria-checked', 'true');
-
-                // Dual Audio & Subtitles Switching
-                const curTime = modalVideoPlayer.currentTime;
-                const wasPlaying = !modalVideoPlayer.paused;
-                const origSrc = script.videoSrc;
-
-                if (dubbedSrc) {
-                  if (modalSyncedAudio) {
-                    modalSyncedAudio.pause();
-                    modalSyncedAudio.removeAttribute('src');
-                    modalSyncedAudio.style.display = 'none';
-                  }
-                  if (modalVideoPlayer.src !== dubbedSrc && !modalVideoPlayer.src.endsWith(dubbedSrc)) {
-                    modalVideoPlayer.src = dubbedSrc;
-                    modalVideoPlayer.muted = false;
-                    modalVideoPlayer.currentTime = curTime;
-                    if (wasPlaying) modalVideoPlayer.play().catch(() => {});
-                  }
-                } else if (audioSrc) {
-                  if (origSrc && modalVideoPlayer.src !== origSrc && !modalVideoPlayer.src.endsWith(origSrc)) {
-                    modalVideoPlayer.src = origSrc;
-                    modalVideoPlayer.currentTime = curTime;
-                  }
-                  modalVideoPlayer.muted = true; // Mute video original English audio
-                  if (modalSyncedAudio) {
-                    modalSyncedAudio.style.display = 'block';
-                    modalSyncedAudio.src = audioSrc;
-                    modalSyncedAudio.currentTime = curTime;
-                    modalSyncedAudio.muted = modalUserDesiredMuted;
-                    if (wasPlaying) {
-                      modalVideoPlayer.play().catch(() => {});
-                      modalSyncedAudio.play().catch(() => {});
-                    }
-                  }
-                } else if (selectedLang === 'en') {
-                  if (modalSyncedAudio) {
-                    modalSyncedAudio.pause();
-                    modalSyncedAudio.removeAttribute('src');
-                    modalSyncedAudio.style.display = 'none';
-                  }
-                  if (origSrc && modalVideoPlayer.src !== origSrc && !modalVideoPlayer.src.endsWith(origSrc)) {
-                    modalVideoPlayer.src = origSrc;
-                    modalVideoPlayer.currentTime = curTime;
-                    if (wasPlaying) modalVideoPlayer.play().catch(() => {});
-                  }
-                  modalVideoPlayer.muted = modalUserDesiredMuted;
-                } else {
-                  modalVideoPlayer.muted = true; // Never silently play English narration
-                  if (modalSyncedAudio) {
-                    modalSyncedAudio.pause();
-                    modalSyncedAudio.removeAttribute('src');
-                    modalSyncedAudio.style.display = 'none';
-                  }
-                  if (origSrc && modalVideoPlayer.src !== origSrc && !modalVideoPlayer.src.endsWith(origSrc)) {
-                    modalVideoPlayer.src = origSrc;
-                    modalVideoPlayer.currentTime = curTime;
-                    if (wasPlaying) modalVideoPlayer.play().catch(() => {});
-                  }
-                }
-
-                if (selectedLang === 'off') {
-                  isModalSubtitlesOff = true;
-                  modalActiveLang = 'off';
-
-                  if (modalVideoPlayer.textTracks) {
-                    for (let i = 0; i < modalVideoPlayer.textTracks.length; i++) {
-                      modalVideoPlayer.textTracks[i].mode = 'disabled';
-                    }
-                  }
-                  modalVideoPlayer.querySelectorAll('track').forEach((el) => {
-                    if (el.track) el.track.mode = 'disabled';
-                  });
-
-                  modalBtnCC?.classList.remove('has-active-captions');
-                  modalVideoPlayer.classList.remove('is-rtl-captions');
-                  modalCaptionOverlay?.classList.remove('is-rtl');
-                  if (modalCaptionText) {
-                    modalCaptionText.removeAttribute('dir');
-                    modalCaptionText.style.display = 'none';
-                    modalCaptionText.textContent = '';
-                  }
-                } else {
-                  isModalSubtitlesOff = false;
-                  modalActiveLang = selectedLang;
-
-                  if (modalVideoPlayer.textTracks && modalVideoPlayer.textTracks.length > 0) {
-                    for (let i = 0; i < modalVideoPlayer.textTracks.length; i++) {
-                      const trk = modalVideoPlayer.textTracks[i];
-                      if (trk.language === selectedLang || trk.language?.toLowerCase() === selectedLang.toLowerCase()) {
-                        trk.mode = 'showing';
-                      } else {
-                        trk.mode = 'disabled';
-                      }
-                    }
-                  }
-                  modalVideoPlayer.querySelectorAll('track').forEach((el) => {
-                    if (el.track) {
-                      if (el.getAttribute('srclang') === selectedLang || el.srclang === selectedLang) {
-                        el.track.mode = 'showing';
-                      } else {
-                        el.track.mode = 'disabled';
-                      }
-                    }
-                  });
-
-                  modalBtnCC?.classList.add('has-active-captions');
-                  if (dir === 'rtl' || selectedLang === 'ar') {
-                    modalVideoPlayer.classList.add('is-rtl-captions');
-                    modalCaptionOverlay?.classList.add('is-rtl');
-                    modalCaptionText?.setAttribute('dir', 'rtl');
-                  } else {
-                    modalVideoPlayer.classList.remove('is-rtl-captions');
-                    modalCaptionOverlay?.classList.remove('is-rtl');
-                    modalCaptionText?.setAttribute('dir', 'ltr');
-                  }
-
-                  // Load cues if not yet cached and immediately render current subtitle
-                  loadModalTrackCues(selectedLang).then(() => {
-                    renderModalSubtitle();
-                  });
-                  renderModalSubtitle();
-                }
-
-                modalCcMenu?.classList.remove('is-open');
-                modalBtnCC?.setAttribute('aria-expanded', 'false');
+              modalCcScroll.querySelectorAll('.modal-cc-option').forEach((o) => {
+                o.classList.remove('is-active');
+                o.setAttribute('aria-checked', 'false');
               });
+              opt.classList.add('is-active');
+              opt.setAttribute('aria-checked', 'true');
+
+              const curTime = modalVideoPlayer.currentTime;
+              const wasPlaying = !modalVideoPlayer.paused;
+              const origSrc = item.videoSrc;
+
+              if (dubbedSrc) {
+                if (modalSyncedAudio) {
+                  modalSyncedAudio.pause();
+                  modalSyncedAudio.removeAttribute('src');
+                  modalSyncedAudio.style.display = 'none';
+                }
+                modalVideoPlayer.src = dubbedSrc;
+                modalVideoPlayer.muted = false;
+                modalVideoPlayer.currentTime = curTime;
+                if (wasPlaying) modalVideoPlayer.play().catch(() => {});
+              } else if (audioSrc) {
+                if (modalVideoPlayer.src !== origSrc && !modalVideoPlayer.src.endsWith(origSrc)) {
+                  modalVideoPlayer.src = origSrc;
+                  modalVideoPlayer.currentTime = curTime;
+                }
+                modalVideoPlayer.muted = true;
+                if (modalSyncedAudio) {
+                  modalSyncedAudio.style.display = 'block';
+                  modalSyncedAudio.src = audioSrc;
+                  modalSyncedAudio.currentTime = curTime;
+                  modalSyncedAudio.muted = modalUserDesiredMuted;
+                  if (wasPlaying) {
+                    modalVideoPlayer.play().catch(() => {});
+                    modalSyncedAudio.play().catch(() => {});
+                  }
+                }
+              } else if (selectedLang === 'en') {
+                if (modalSyncedAudio) {
+                  modalSyncedAudio.pause();
+                  modalSyncedAudio.removeAttribute('src');
+                  modalSyncedAudio.style.display = 'none';
+                }
+                if (modalVideoPlayer.src !== origSrc && !modalVideoPlayer.src.endsWith(origSrc)) {
+                  modalVideoPlayer.src = origSrc;
+                  modalVideoPlayer.currentTime = curTime;
+                  if (wasPlaying) modalVideoPlayer.play().catch(() => {});
+                }
+                modalVideoPlayer.muted = modalUserDesiredMuted;
+              } else {
+                modalVideoPlayer.muted = true;
+                if (modalSyncedAudio) {
+                  modalSyncedAudio.pause();
+                  modalSyncedAudio.removeAttribute('src');
+                  modalSyncedAudio.style.display = 'none';
+                }
+              }
+
+              if (selectedLang === 'off') {
+                isModalSubtitlesOff = true;
+                modalActiveLang = 'off';
+                modalBtnCC?.classList.remove('has-active-captions');
+                modalCaptionOverlay?.classList.remove('is-rtl');
+                if (modalCaptionText) {
+                  modalCaptionText.style.display = 'none';
+                  modalCaptionText.textContent = '';
+                }
+              } else {
+                isModalSubtitlesOff = false;
+                modalActiveLang = selectedLang;
+                modalBtnCC?.classList.add('has-active-captions');
+                modalCaptionOverlay?.classList.toggle('is-rtl', dir === 'rtl' || selectedLang === 'ar');
+                modalCaptionText?.setAttribute('dir', dir === 'rtl' || selectedLang === 'ar' ? 'rtl' : 'ltr');
+                loadModalTrackCues(selectedLang).then(renderModalSubtitle);
+                renderModalSubtitle();
+              }
+
+              modalCcMenu?.classList.remove('is-open');
+              modalBtnCC?.setAttribute('aria-expanded', 'false');
             });
-          }
-        }
-
-        if (modalNoteText) {
-          modalNoteText.textContent = 'Full animated medical explainer with synchronized narration and no graphic footage.';
-        }
-        if (autoPlay && modalVideoPlayer) {
-          modalVideoPlayer.play().catch(() => {});
-        }
-      } else {
-        // Unproduced Script: Hide Video Player, Show Standard Badge
-        if (badgeEl) {
-          badgeEl.textContent = 'Script ready, to be produced';
-          badgeEl.className = 'modal-status-badge';
-        }
-        if (modalVideoStage) modalVideoStage.style.display = 'none';
-        if (modalLangBox) modalLangBox.style.display = 'none';
-        if (modalNoteText) {
-          modalNoteText.textContent = 'Planned release feature: Subtitles in English, Arabic, and Russian. 2D medical animation with zero graphic footage.';
+          });
         }
       }
 
-      if (script.relatedArticles && script.relatedArticles.length > 0) {
-        embeddedRow.style.display = 'flex';
-        embeddedLinksEl.innerHTML = script.relatedArticles
-          .map((a) => `<a href="${a.href}" class="embedded-link">${a.title}</a>`)
-          .join(' <span class="embedded-sep">·</span> ');
-      } else {
-        embeddedRow.style.display = 'none';
-      }
-
-      tbodyEl.innerHTML = script.scenes
-        .map(
-          (scene) => `
-          <tr>
-            <td class="td-time"><code>${scene.time || scene.timestamp}</code></td>
-            <td class="td-screen">${scene.visual || scene.visualDirection}</td>
-            <td class="td-narration">${scene.narration || scene.audioVoiceover}</td>
-          </tr>
-        `
-        )
-        .join('');
-
-      backdrop.classList.add('is-open');
-      backdrop.setAttribute('aria-hidden', 'false');
+      backdrop?.classList.add('is-open');
+      backdrop?.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
 
+      if (autoPlay && modalVideoPlayer) {
+        modalVideoPlayer.play().catch(() => {});
+      }
       if (history.pushState) {
-        history.pushState(null, null, '#' + script.id);
+        history.pushState(null, '', `#${item.id}`);
       }
     }
 
     function closeModal() {
-      backdrop.classList.remove('is-open');
-      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop?.classList.remove('is-open');
+      backdrop?.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      if (modalVideoPlayer && !modalVideoPlayer.paused) {
-        modalVideoPlayer.pause();
-      }
-      if (modalVideoPlayer) {
-        modalVideoPlayer.classList.remove('is-rtl-captions');
-      }
-      if (history.pushState) {
-        history.pushState(null, null, window.location.pathname);
-      }
+      if (modalVideoPlayer && !modalVideoPlayer.paused) modalVideoPlayer.pause();
+      if (modalSyncedAudio) modalSyncedAudio.pause();
+      if (history.pushState) history.pushState(null, '', window.location.pathname);
     }
 
-    // Modal Triggers on produced card
-    document.querySelectorAll('[data-open-modal]').forEach((el) => {
-      const scriptId = el.getAttribute('data-open-modal');
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openModal(scriptId);
+    document.querySelectorAll('.video-horiz-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const videoId = card.getAttribute('data-video-id');
+        if (videoId) openVideoModal(videoId, true);
       });
     });
 
-    // Unproduced cards click events
-    document.querySelectorAll('.video-card-unproduced').forEach((card) => {
-      const scriptId = card.getAttribute('data-script-id');
-      card.addEventListener('click', () => openModal(scriptId));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openModal(scriptId);
-        }
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-    backdrop.addEventListener('click', (e) => {
+    closeBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', (e) => {
       if (e.target === backdrop) closeModal();
     });
-
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
-        closeModal();
-      }
+      if (e.key === 'Escape' && backdrop?.classList.contains('is-open')) closeModal();
     });
 
-    // Check URL hash on initial load (e.g. #script-01)
     if (window.location.hash) {
       const hashId = window.location.hash.substring(1);
-      if (scriptMap.has(hashId)) {
-        setTimeout(() => openModal(hashId), 150);
+      if (videoMap.has(hashId)) {
+        setTimeout(() => openVideoModal(hashId, false), 150);
       }
     }
   });
 </script>
 
 <style>
-  /* --------------------------------------------------------------------------
-     PAGE LAYOUT & TYPOGRAPHY
-     -------------------------------------------------------------------------- */
   .videos-page {
-    background-color: #FAF8F5;
-    color: #1E293B;
+    background-color: #f5f7fa;
+    color: #1e293b;
     font-family: var(--font-family-base, 'Manrope', sans-serif);
     min-height: 100vh;
     padding: 2.25rem 0 5rem;
@@ -1047,43 +904,63 @@ const videoCardsData = explainerScriptsList.map((script) => {
     align-items: center;
     gap: 0.5rem;
     font-size: 0.85rem;
-    color: #64748B;
-    margin-bottom: 2rem;
+    color: #5b6b82;
+    margin-bottom: 1.5rem;
   }
 
   .bc-link {
-    color: #64748B;
+    color: #5b6b82;
     text-decoration: none;
-    transition: color 0.15s ease;
   }
 
   .bc-link:hover {
-    color: #0F2340;
+    color: #0f2340;
+    text-decoration: underline;
   }
 
   .bc-sep {
-    color: #CBD5E1;
+    color: #cbd5e1;
   }
 
   .bc-current {
-    color: #0F2340;
-    font-weight: 500;
+    color: #0f2340;
+    font-weight: 600;
   }
 
-  /* Header */
+  /* Page Header */
   .videos-page-header {
-    margin-bottom: 2.75rem;
-    max-width: 820px;
+    margin-bottom: 2.25rem;
+    max-width: 780px;
+  }
+
+  .videos-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8c6a35;
+    margin: 0 0 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .videos-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1.5px;
+    background: #b08d57;
+    display: inline-block;
   }
 
   .videos-main-title {
     font-family: var(--font-family-heading, 'Manrope', sans-serif);
-    font-size: clamp(2.25rem, 3.8vw, 3rem);
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
     font-weight: 800;
     letter-spacing: -0.025em;
-    color: #0F2340;
+    color: #0f2340;
     line-height: 1.15;
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
   }
 
   .videos-main-desc {
@@ -1093,206 +970,312 @@ const videoCardsData = explainerScriptsList.map((script) => {
     margin: 0;
   }
 
-  /* --------------------------------------------------------------------------
-     4-COLUMN GRID OF VIDEO CARDS
-     -------------------------------------------------------------------------- */
-  .videos-grid-4col {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
+  /* Category Tabs Bar matching reference screenshot underline style */
+  .videos-carousel-section {
+    margin-bottom: 3rem;
   }
 
-  @media (max-width: 1080px) {
-    .videos-grid-4col {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .videos-grid-4col {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 520px) {
-    .videos-grid-4col {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .video-library-card {
-    background-color: #FFFFFF;
-    border: 1px solid #EFEAE3;
-    border-radius: 12px;
-    padding: 1.25rem;
+  .videos-tabs-bar {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    outline: none;
-    position: relative;
+    align-items: center;
+    gap: 1.75rem;
+    border-bottom: 1px solid #d9e2ef;
+    margin-bottom: 1.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .video-card-unproduced {
+  .videos-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .videos-tab-btn {
+    background: transparent;
+    border: 0;
+    border-bottom: 2.5px solid transparent;
+    padding: 0.75rem 0.1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #5b6b82;
     cursor: pointer;
+    white-space: nowrap;
+    margin-bottom: -1px;
+    transition: color 0.16s ease, border-color 0.16s ease;
   }
 
-  .video-library-card:hover,
-  .video-library-card:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 35, 64, 0.06);
-    border-color: #CBD5E1;
+  .videos-tab-btn:hover {
+    color: #0f2340;
   }
 
-  /* Produced Card Video Stage (16:9 Aspect Ratio) */
-  .card-video-stage {
+  .videos-tab-btn.is-active {
+    color: #0f2340;
+    font-weight: 700;
+    border-bottom-color: #b08d57;
+  }
+
+  /* Carousel Wrapper & Controls */
+  .carousel-shell {
     position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: #0A1830;
-    margin-bottom: 0.85rem;
-    box-shadow: 0 2px 8px rgba(10, 24, 48, 0.12);
   }
 
-  .card-video-element {
+  .videos-carousel-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 2px 0;
+  }
+
+  .videos-carousel-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .videos-carousel-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+  }
+
+  .carousel-card-item {
+    width: 376px;
+    flex: 0 0 376px;
+    scroll-snap-align: start;
+  }
+
+  .carousel-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #d4dfee;
+    background: #ffffff;
+    color: #0f2340;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 35, 64, 0.12);
+    transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  }
+
+  .carousel-arrow-btn:hover:not(:disabled) {
+    background: #eef4fb;
+    border-color: #b08d57;
+  }
+
+  .carousel-arrow-btn:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .carousel-prev {
+    left: -16px;
+  }
+
+  .carousel-next {
+    right: -16px;
+  }
+
+  /* Clean Minimal Horizontal Video Card (Thumbnail Left + Content Right) */
+  .video-horiz-card {
+    appearance: none;
+    background: #ffffff;
+    border: 1px solid #d9e2ef;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 146px minmax(0, 1fr);
+    min-height: 118px;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    transition: border-color 0.16s ease;
+  }
+
+  .video-horiz-card:hover {
+    border-color: #93accb;
+  }
+
+  .video-horiz-card:focus-visible {
+    outline: 2px solid #0f2340;
+    outline-offset: 2px;
+  }
+
+  .vhc-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 118px;
+    background: #0f2340;
+    overflow: hidden;
+  }
+
+  .vhc-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    background: #0A1830;
   }
 
-  .card-info-wrap {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+  .vhc-thumb-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 24, 48, 0.24);
   }
 
-  .card-header-line {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .card-text-col {
-    flex-grow: 1;
-  }
-
-  .card-title-interactive {
-    cursor: pointer;
-    transition: color 0.15s ease;
-  }
-
-  .card-title-interactive:hover {
-    color: #B08D57;
-  }
-
-  /* Round Play Button */
-  .video-card-play-icon {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
+  .vhc-play-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background-color: #F6EFE5;
-    display: flex;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f2340;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-    padding: 0;
+    box-shadow: 0 3px 10px rgba(10, 24, 48, 0.26);
+    padding-left: 2px;
   }
 
-  .video-library-card:hover .video-card-play-icon {
-    transform: scale(1.08);
-    background-color: #EFE4D3;
+  .vhc-body {
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
   }
 
-  .play-icon-active {
-    background-color: #F4EFE6;
-    border: 1px solid rgba(176, 141, 87, 0.4);
+  .vhc-kicker {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #5b6b82;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .play-icon-active:hover {
-    background-color: #EBDDC6;
-  }
-
-  .video-card-title {
-    font-family: var(--font-family-base, 'Manrope', sans-serif);
-    font-size: 1rem;
+  .vhc-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.96rem;
     font-weight: 700;
-    color: #0F2340;
-    line-height: 1.35;
-    margin: 0 0 0.35rem;
+    line-height: 1.32;
+    color: #0f2340;
   }
 
-  .video-card-meta {
-    font-size: 0.8rem;
-    color: #64748B;
+  .vhc-meta {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  /* Responsive Directory Section Below */
+  .videos-all-section {
+    padding-top: 2rem;
+    border-top: 1px solid #d9e2ef;
+  }
+
+  .videos-section-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+
+  .videos-section-heading {
+    font-family: var(--font-family-heading, 'Manrope', sans-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f2340;
     margin: 0;
   }
 
-  .video-card-badge-wrap {
-    margin-top: auto;
-    padding-top: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .video-status-amber-pill {
-    display: inline-block;
-    background-color: #FEF3C7;
-    color: #92400E;
-    font-size: 0.72rem;
+  .videos-count-label {
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 0.35rem 0.7rem;
-    border-radius: 9999px;
-    letter-spacing: 0.01em;
+    color: #5b6b82;
   }
 
-  .video-status-green-pill {
-    display: inline-block;
-    background-color: #ECFDF5;
-    color: #065F46;
-    border: 1px solid #A7F3D0;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.3rem 0.65rem;
-    border-radius: 9999px;
-    letter-spacing: 0.02em;
+  .videos-horiz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  .view-script-link {
-    background: none;
-    border: none;
-    color: #64748B;
-    font-size: 0.75rem;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.15s ease;
+  @media (max-width: 1120px) {
+    .videos-horiz-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .carousel-card-item {
+      width: 340px;
+      flex: 0 0 340px;
+    }
   }
 
-  .view-script-link:hover {
-    color: #0F2340;
-    text-decoration: underline;
+  @media (max-width: 720px) {
+    .videos-page {
+      padding: 1.5rem 0 3.5rem;
+    }
+    .videos-container {
+      padding: 0 1rem;
+    }
+    .videos-tabs-bar {
+      gap: 1.1rem;
+    }
+    .carousel-arrow-btn {
+      display: none;
+    }
+    .carousel-card-item {
+      width: min(320px, calc(100vw - 44px));
+      flex: 0 0 min(320px, calc(100vw - 44px));
+    }
+    .videos-horiz-grid {
+      grid-template-columns: 1fr;
+    }
+    .video-horiz-card {
+      grid-template-columns: 122px minmax(0, 1fr);
+      min-height: 106px;
+    }
+    .vhc-thumb {
+      min-height: 106px;
+    }
+    .vhc-play-circle {
+      width: 38px;
+      height: 38px;
+    }
+    .vhc-body {
+      padding: 11px 13px;
+      gap: 6px;
+    }
+    .vhc-title {
+      font-size: 0.9rem;
+    }
   }
 
-  /* --------------------------------------------------------------------------
-     MODAL DIALOG (SUPPORTS VIDEO & SCRIPT TABLE)
-     -------------------------------------------------------------------------- */
+  /* Modal Video Player */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 35, 64, 0.55);
+    background: rgba(10, 24, 48, 0.72);
     backdrop-filter: blur(4px);
-    z-index: 1000;
+    z-index: 2000;
     display: none;
     align-items: center;
     justify-content: center;
@@ -1304,274 +1287,111 @@ const videoCardsData = explainerScriptsList.map((script) => {
   }
 
   .modal-dialog-panel {
-    background-color: #FFFFFF;
-    border-radius: 14px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+    background: #ffffff;
+    border-radius: 16px;
     width: 100%;
-    max-width: 900px;
-    max-height: 90vh;
+    max-width: 820px;
+    max-height: 92vh;
     overflow-y: auto;
-    padding: 2.25rem;
-    position: relative;
-    animation: modalFadeIn 0.2s ease-out;
-  }
-
-  @keyframes modalFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    padding: 1.75rem 2rem;
+    box-shadow: 0 24px 56px rgba(10, 24, 48, 0.28);
   }
 
   .modal-top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.15rem;
+    margin-bottom: 0.5rem;
   }
 
-  .modal-status-badge {
-    background-color: #FEF3C7;
-    color: #92400E;
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 0.35rem 0.75rem;
-    border-radius: 9999px;
-  }
-
-  .modal-status-badge-live {
-    background-color: #ECFDF5;
-    color: #065F46;
-    border: 1px solid #A7F3D0;
+  .modal-specialty-kicker {
+    font-size: 0.78rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8c6a35;
   }
 
   .modal-close-btn {
-    background: none;
-    border: none;
-    color: #64748B;
-    cursor: pointer;
-    padding: 0.25rem;
-    border-radius: 6px;
-    display: flex;
+    background: #eef4fb;
+    border: 1px solid #d4dfee;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .modal-close-btn:hover {
-    color: #0F2340;
-    background-color: #F1F5F9;
+    color: #0f2340;
+    cursor: pointer;
   }
 
   .modal-script-title {
     font-family: var(--font-family-heading, 'Manrope', sans-serif);
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #0F2340;
-    margin: 0 0 0.6rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 800;
+    color: #0f2340;
+    margin: 0 0 1.15rem;
     line-height: 1.25;
   }
 
-  .modal-script-meta {
-    font-size: 0.88rem;
-    color: #64748B;
-    margin: 0 0 1rem;
-    line-height: 1.5;
+  .modal-video-stage {
+    margin-bottom: 1.25rem;
   }
 
-  /* Modal Video Stage */
-  .modal-video-stage {
+  .modal-player-root {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: 12px;
+    background: #0a1830;
+    border-radius: 10px;
     overflow: hidden;
-    background: #0A1830;
-    border: 1px solid rgba(15, 35, 64, 0.12);
-    box-shadow: 0 4px 20px rgba(10, 24, 48, 0.1);
-    margin-bottom: 1.5rem;
   }
 
   .modal-video-element {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
-    background: #0A1830;
+    cursor: pointer;
   }
 
-  .modal-embedded-row {
-    font-size: 0.85rem;
-    color: #64748B;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.4rem;
-    margin-bottom: 1.75rem;
-    padding-bottom: 1.15rem;
-    border-bottom: 1px solid #E2E8F0;
+  .modal-caption-overlay {
+    position: absolute;
+    bottom: 62px;
+    left: 16px;
+    right: 16px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 4;
   }
 
-  .embedded-label {
-    font-weight: 600;
-    color: #475569;
-  }
-
-  :global(.embedded-link) {
-    color: #0F2340;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: #CBD5E1;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
-  }
-
-  :global(.embedded-link:hover) {
-    color: #0284C7;
-    text-decoration-color: #0284C7;
-  }
-
-  :global(.embedded-sep) {
-    color: #94A3B8;
-  }
-
-  /* Scene Table */
-  .modal-table-wrap {
-    overflow-x: auto;
-    margin-bottom: 2rem;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-  }
-
-  .modal-scene-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    text-align: left;
-  }
-
-  .modal-scene-table thead {
-    background-color: #F8FAFC;
-    border-bottom: 1px solid #E2E8F0;
-  }
-
-  .modal-scene-table th {
-    padding: 0.85rem 1rem;
-    font-weight: 600;
-    color: #475569;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-
-  .th-time {
-    width: 120px;
-  }
-
-  .th-screen {
-    width: 40%;
-  }
-
-  .th-narration {
-    width: 48%;
-  }
-
-  :global(.modal-scene-table td) {
-    padding: 1rem;
-    border-bottom: 1px solid #F1F5F9;
-    vertical-align: top;
-    color: #334155;
-  }
-
-  :global(.modal-scene-table tr:last-child td) {
-    border-bottom: none;
-  }
-
-  :global(.modal-scene-table tr:hover td) {
-    background-color: #F8FAFC;
-  }
-
-  :global(.td-time code) {
-    font-family: 'SF Mono', Monaco, Menlo, Consolas, monospace;
-    font-size: 0.82rem;
-    background-color: #F1F5F9;
-    color: #0F2340;
-    padding: 0.2rem 0.45rem;
-    border-radius: 4px;
-    display: inline-block;
-  }
-
-  .modal-footer-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid #E2E8F0;
-    flex-wrap: wrap;
-  }
-
-  .modal-footer-note {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.82rem;
-    color: #64748B;
-    max-width: 600px;
-  }
-
-  .modal-opinion-btn {
-    background-color: #C5A880;
-    color: #0F2340;
-    font-weight: 600;
-    font-size: 0.88rem;
-    padding: 0.65rem 1.35rem;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-  }
-
-  .modal-opinion-btn:hover {
-    background-color: #B5956A;
-  }
-
-  /* --------------------------------------------------------------------------
-     MODAL IN-PLAYER CONTROLS & CC DROPDOWN
-     -------------------------------------------------------------------------- */
-  .modal-player-root {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background-color: #0A1830;
-    overflow: hidden;
+  .modal-caption-text {
+    display: none;
+    background: rgba(10, 24, 48, 0.86);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    line-height: 1.4;
   }
 
   .modal-controls-overlay {
     position: absolute;
-    bottom: 0;
     left: 0;
     right: 0;
-    padding: 24px 14px 10px;
-    background: linear-gradient(180deg, transparent 0%, rgba(10, 24, 48, 0.75) 40%, rgba(10, 24, 48, 0.95) 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 25;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    bottom: 0;
+    background: linear-gradient(transparent, rgba(10, 24, 48, 0.9));
+    padding: 18px 14px 10px;
+    color: #ffffff;
+    z-index: 5;
   }
 
   .modal-timeline-wrap {
     position: relative;
-    width: 100%;
     height: 14px;
     display: flex;
     align-items: center;
-    cursor: pointer;
+    margin-bottom: 6px;
   }
 
   .modal-timeline-rail {
@@ -1579,99 +1399,80 @@ const videoCardsData = explainerScriptsList.map((script) => {
     width: 100%;
     height: 4px;
     background: rgba(255, 255, 255, 0.25);
-    border-radius: 2px;
+    border-radius: 4px;
     overflow: hidden;
   }
 
   .modal-timeline-buffered {
     position: absolute;
-    left: 0;
     top: 0;
+    left: 0;
     bottom: 0;
     width: 0%;
-    background: rgba(255, 255, 255, 0.45);
-    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.4);
   }
 
   .modal-timeline-played {
     position: absolute;
-    left: 0;
     top: 0;
+    left: 0;
     bottom: 0;
     width: 0%;
-    background: #C49A3C;
-    border-radius: 2px;
+    background: #d2b27a;
   }
 
   .modal-timeline-slider {
     position: absolute;
-    left: 0;
-    top: 0;
+    inset: 0;
     width: 100%;
-    height: 100%;
     opacity: 0;
-    margin: 0;
     cursor: pointer;
-    z-index: 5;
   }
 
   .modal-controls-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+    gap: 10px;
   }
 
   .modal-ctrls-left,
   .modal-ctrls-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .modal-ctrl-btn {
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 4px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    border: none;
-    color: #FFFFFF;
-    padding: 6px;
-    border-radius: 6px;
-    cursor: pointer;
-    line-height: 1;
-    transition: color 0.15s ease, background 0.15s ease;
-  }
-
-  .modal-ctrl-btn:hover {
-    color: #C49A3C;
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .modal-time-display {
-    font-family: var(--font-family-mono, ui-monospace, monospace);
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.9);
-    user-select: none;
-  }
-
-  /* Modal CC Button & Dropdown Menu */
-  .modal-cc-container {
     position: relative;
   }
 
-  .modal-btn-cc {
+  .modal-time-display {
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: #e2e8f0;
+  }
+
+  .modal-cc-container {
     position: relative;
   }
 
   .modal-cc-badge-active {
     position: absolute;
-    bottom: 4px;
-    right: 4px;
-    width: 5px;
-    height: 5px;
+    bottom: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #C49A3C;
+    background: #d2b27a;
     display: none;
   }
 
@@ -1681,17 +1482,16 @@ const videoCardsData = explainerScriptsList.map((script) => {
 
   .modal-cc-menu {
     position: absolute;
-    bottom: calc(100% + 8px);
+    bottom: 36px;
     right: 0;
-    min-width: 200px;
-    max-width: 260px;
-    background: #0E1E38;
-    border: 1px solid rgba(197, 168, 128, 0.35);
+    width: 240px;
+    background: #0f2340;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    padding: 6px 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     display: none;
-    z-index: 100;
+    overflow: hidden;
+    z-index: 20;
   }
 
   .modal-cc-menu.is-open {
@@ -1699,159 +1499,103 @@ const videoCardsData = explainerScriptsList.map((script) => {
   }
 
   .modal-cc-menu-header {
-    padding: 6px 14px 8px;
+    padding: 9px 12px;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #C49A3C;
+    color: #d2b27a;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 4px;
   }
 
   .modal-cc-menu-scroll {
     max-height: 220px;
     overflow-y: auto;
-    padding: 2px 4px;
   }
 
   .modal-cc-option {
+    width: 100%;
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%;
-    padding: 6px 10px;
-    border: none;
+    padding: 8px 12px;
+    border: 0;
     background: transparent;
-    color: #E2E8F0;
-    font-size: 0.8rem;
+    color: #ffffff;
+    font-size: 0.82rem;
     text-align: left;
-    border-radius: 6px;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
   }
 
-  .modal-cc-option:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #FFFFFF;
-  }
-
+  .modal-cc-option:hover,
   .modal-cc-option.is-active {
-    background: rgba(196, 154, 60, 0.18);
-    color: #FFFFFF;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
   }
 
   .modal-cc-check {
     width: 14px;
-    height: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: transparent;
-    flex-shrink: 0;
+    opacity: 0;
+    color: #d2b27a;
   }
 
   .modal-cc-option.is-active .modal-cc-check {
-    color: #C49A3C;
+    opacity: 1;
   }
 
   .modal-cc-label-wrap {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 5px;
+    display: flex;
     flex-wrap: wrap;
-  }
-
-  .modal-cc-native {
-    font-weight: 600;
+    align-items: baseline;
+    gap: 4px;
   }
 
   .modal-cc-sub {
-    font-size: 0.7rem;
-    color: #94A3B8;
+    color: #94a3b8;
+    font-size: 0.74rem;
   }
 
   .modal-cc-mode-badge {
-    display: inline-block;
-    font-size: 0.62rem;
-    font-weight: 600;
-    padding: 1px 5px;
+    font-size: 0.65rem;
+    padding: 1px 6px;
     border-radius: 4px;
-    margin-left: auto;
-    letter-spacing: 0.02em;
+    background: rgba(210, 178, 122, 0.2);
+    color: #d2b27a;
   }
 
-  .modal-cc-mode-badge.mode-voice {
-    background: rgba(16, 185, 129, 0.2);
-    color: #34D399;
-    border: 1px solid rgba(16, 185, 129, 0.35);
-  }
-
-  .modal-cc-mode-badge.mode-sub {
-    background: rgba(255, 255, 255, 0.08);
-    color: #CBD5E1;
-  }
-
-  /* Modal Synchronized Caption Overlay */
-  .modal-caption-overlay {
-    position: absolute;
-    bottom: 56px;
-    left: 4%;
-    right: 4%;
+  .modal-footer-row {
     display: flex;
-    justify-content: center;
     align-items: center;
-    pointer-events: none;
-    z-index: 12;
-    text-align: center;
-    transition: bottom 0.25s ease;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
-  .modal-player-root.is-idle.is-playing .modal-caption-overlay {
-    bottom: 18px;
+  .modal-duration-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #5b6b82;
   }
 
-  .modal-caption-text {
-    display: none;
-    background-color: rgba(10, 24, 48, 0.92);
-    color: #FFFFFF;
-    font-family: var(--font-family-sans, 'Inter', system-ui, -apple-system, sans-serif);
-    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
-    font-weight: 500;
-    line-height: 1.4;
-    padding: 6px 14px;
-    border-radius: 6px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
-    max-width: 92%;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+  .modal-opinion-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f2340;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    text-decoration: none;
   }
 
-  .modal-caption-overlay.is-rtl .modal-caption-text {
-    direction: rtl;
-    text-align: right;
-    font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  .modal-opinion-btn:hover {
+    background: #1a3660;
   }
 
-  /* RTL captions & cues for video players */
-  .card-video-element.is-rtl-captions::cue,
-  .modal-video-element.is-rtl-captions::cue,
-  .nvp-video.is-rtl-captions::cue {
-    direction: rtl;
-    text-align: right;
-    font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
-  }
-
-  .card-video-element::cue,
-  .modal-video-element::cue,
-  .nvp-video::cue {
-    visibility: hidden;
-    opacity: 0;
-    font-size: 0px;
-    background: transparent;
-    color: transparent;
+  @media (max-width: 640px) {
+    .modal-dialog-panel {
+      padding: 1.25rem;
+    }
   }
 </style>

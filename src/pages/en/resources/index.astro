@@ -180,7 +180,7 @@ import { getSpecialtyMeta, getSpecialtyImage } from '../../../data/unifiedSpecia
         </div>
 
         <div class="scripts-grid">
-          {explainerScriptsList.map((script) => (
+          {explainerScriptsList.filter((s) => s.id !== 'script-03' && s.scenes && s.scenes.length > 0).map((script) => (
             <details class="script-card">
               <summary class="script-summary">
                 <div class="script-meta-top">
@@ -189,7 +189,7 @@ import { getSpecialtyMeta, getSpecialtyImage } from '../../../data/unifiedSpecia
                 </div>
                 <h3 class="script-title">{script.title || script.coreMessage}</h3>
                 <div class="script-toggle-row">
-                  <span class="toggle-text">View storyboard & scenes ({script.scenes.length} scenes)</span>
+                  <span class="toggle-text">View video script ({script.scenes.length} scenes)</span>
                   <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
