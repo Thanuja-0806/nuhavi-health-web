@@ -349,11 +349,14 @@ const langLabels: Record<SupportedLang, string> = {
             <strong>Nuhavi</strong> <span>Health</span>
           </span>
         </span>
+        <span class="header-gold-divider" aria-hidden="true"></span>
         <span class="header-brand-tagline" data-i18n="foot.tagline">
           {isArabic
             ? 'وضوح قبل السفر. ورعاية حتى عودتك إلى الوطن.'
             : isRussian
             ? 'Ясность до поездки. Забота до возвращения домой.'
+            : isFrench
+            ? 'De la clarté avant de voyager. Des soins jusqu’à votre retour.'
             : "Clarity before you travel. Care until you're home."}
         </span>
       </a>
@@ -630,6 +633,16 @@ const langLabels: Record<SupportedLang, string> = {
             <span class="header-brand-wordmark">
               <strong>Nuhavi</strong> <span>Health</span>
             </span>
+          </span>
+          <span class="header-gold-divider" aria-hidden="true"></span>
+          <span class="header-brand-tagline" data-i18n="foot.tagline">
+            {isArabic
+              ? 'وضوح قبل السفر. ورعاية حتى عودتك إلى الوطن.'
+              : isRussian
+              ? 'Ясность до поездки. Забота до возвращения домой.'
+              : isFrench
+              ? 'De la clarté avant de voyager. Des soins jusqu’à votre retour.'
+              : "Clarity before you travel. Care until you're home."}
           </span>
         </a>
         <button
@@ -1187,8 +1200,8 @@ const langLabels: Record<SupportedLang, string> = {
   .header-logo {
     display: inline-flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
+    align-items: stretch;
+    gap: 6px;
     text-decoration: none !important;
     flex-shrink: 0;
   }
@@ -1197,6 +1210,20 @@ const langLabels: Record<SupportedLang, string> = {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+  }
+
+  .header-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .header-gold-divider {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: #B08D57;
   }
 
   .header-brand-tagline {
