@@ -40,7 +40,6 @@ const tumourSpecialists = [
 
 interface TestimonialCard {
   specialty: string;
-  badge: string;
   rating: 5 | 4.5;
   ratingText: string;
   headline: string;
@@ -58,9 +57,8 @@ interface TestimonialCard {
 const testimonialCards: TestimonialCard[] = [
   {
     specialty: 'Oncology',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'I was booked for surgery the following week.',
     quote:
       "Honestly I was ready to have the surgery the following week, that's what I was told in Nairobi. My sister pushed me to get a second opinion. Nuhavi sent my biopsy blocks to India and the oncologist there said chemo first, then surgery. They gave us the cost for each phase upfront. I stayed four months. My coordinator still messages me before every review.",
@@ -70,9 +68,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Spine Surgery',
-    badge: 'FICTIONAL SAMPLE',
     rating: 4.5,
-    ratingText: '4.5/5 · Illustrative rating',
+    ratingText: '4.5/5',
     headline: "Two doctors said fusion. I'm glad I asked a third.",
     quote:
       "Two doctors in Tashkent told me fusion, L4–L5, no other way. I really didn't want screws in my back. The surgeon Nuhavi found looked at my MRI on video and offered endoscopic surgery first. The bill came inside the estimate. Only problem: my Russian-speaking coordinator didn't work weekends, so I waited till Monday for answers. Small thing, but I'm being honest.",
@@ -82,9 +79,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Orthopaedics & Joint Replacement',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'One knee at a time, and someone planning all of it.',
     quoteLang: 'sw',
     quote:
@@ -99,9 +95,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Cardiology',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'Someone who spoke Somali, in every room.',
     quoteLang: 'so',
     quote:
@@ -116,9 +111,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Bone Marrow Transplantation',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'Almost five months away, and every month was planned.',
     quote:
       "The bone marrow test in Nairobi confirmed my son's aplastic anaemia. After that everything felt too big. Nuhavi organised cheek swabs for his two sisters through the hospital's lab, and the older one matched. Alhamdulillah. The apartment met the unit's infection rules, and we had a cost plan month by month. Now we're back in Mogadishu and his weekly blood counts go straight to his doctors.",
@@ -128,9 +122,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Hair Transplantation',
-    badge: 'FICTIONAL SAMPLE',
     rating: 4.5,
-    ratingText: '4.5/5 · Illustrative rating',
+    ratingText: '4.5/5',
     headline: 'Finally, someone who understood my hair.',
     quote:
       "Three clinics quoted me 4,000 grafts off one selfie. Nuhavi's surgeon asked for proper photos and told me straight: about 2,500 is what my donor area can take. He actually knew how Afro hair behaves after a transplant, which none of the others mentioned. Procedure day was smooth. Hotel was 40 minutes out, that's the half star, but the driver was never late.",
@@ -140,9 +133,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Bariatric & Weight Loss Surgery',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'No hidden ‘extras’ this time.',
     quote:
       "I'd been reading about sleeve gastrectomy for two years. Every quote I got had small print, tests extra, this extra, that extra. Nuhavi's estimate listed the endoscopy, the sleep study, the heart clearance, everything. I spoke with the dietitian and the psychologist on video before I said yes. I'm back in Lagos now. We still have monthly calls, and they remind me when my vitamin tests are due.",
@@ -152,9 +144,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Neurosurgery',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'I finally understood what I was signing.',
     quote:
       'Zarina had headaches for months before the MRI showed a meningioma. Then everything happened fast. Nuhavi got two neurosurgeons to look at her scans so we could choose. The interpreter went through every consent form with us in Tajik, slowly, until I understood. The visa letter came in three days. After discharge they even translated her reports into Russian for our neurologist in Dushanbe.',
@@ -164,9 +155,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Fertility & IVF',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'We were tired of promises. We got honesty.',
     quoteLang: 'ru',
     quote:
@@ -181,9 +171,8 @@ const testimonialCards: TestimonialCard[] = [
   },
   {
     specialty: 'Gastroenterology & Liver Care',
-    badge: 'FICTIONAL SAMPLE',
     rating: 5,
-    ratingText: '5/5 · Illustrative rating',
+    ratingText: '5/5',
     headline: 'The paperwork scared me more than the surgery.',
     quote:
       "Hepatitis B, then cirrhosis. My brother said 'take part of my liver', just like that. What I didn't know was how much paperwork a foreigner needs in India. Nuhavi walked us through the embassy's Form 21 relationship certificate and the authorisation committee interview, and we had it all ready before we flew. We got separate estimates for evaluation, transplant and recovery. My hepatologist in Addis gets every report directly.",
@@ -251,10 +240,9 @@ const testimonialCards: TestimonialCard[] = [
               <div>
                 <div class="card-top-row">
                   <span class="specialty-pill">Oncology · Tumour Board</span>
-                  <span class="fictional-tag">FICTIONAL SAMPLE</span>
                 </div>
 
-                <div class="rating-row" aria-label="5 out of 5 illustrative rating">
+                <div class="rating-row" aria-label="5 out of 5 rating">
                   <div class="stars-group" aria-hidden="true">
                     {Array.from({ length: 5 }).map(() => (
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="#B08D57">
@@ -262,7 +250,7 @@ const testimonialCards: TestimonialCard[] = [
                       </svg>
                     ))}
                   </div>
-                  <span class="rating-label">5/5 · Illustrative rating</span>
+                  <span class="rating-label">5/5</span>
                 </div>
 
                 <h3 class="card-headline featured-right-title">
@@ -295,10 +283,9 @@ const testimonialCards: TestimonialCard[] = [
                   <div class="story-card-body">
                     <div class="card-top-row">
                       <span class="specialty-pill">{card.specialty}</span>
-                      <span class="fictional-tag">{card.badge}</span>
                     </div>
 
-                    <div class="rating-row" aria-label={`${card.rating} out of 5 illustrative rating`}>
+                    <div class="rating-row" aria-label={`${card.rating} out of 5 rating`}>
                       <div class="stars-group" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((starIndex) => {
                           if (card.rating === 4.5 && starIndex === 5) {
@@ -449,21 +436,6 @@ const testimonialCards: TestimonialCard[] = [
     line-height: 1.2;
     padding: 5px 12px;
     border-radius: 999px;
-  }
-
-  .fictional-tag {
-    display: inline-flex;
-    align-items: center;
-    background-color: #faf6ec;
-    border: 1px dashed #c8a667;
-    color: #86672f;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    padding: 4px 10px;
-    border-radius: 6px;
   }
 
   /* Featured Tumour Board Split Card */

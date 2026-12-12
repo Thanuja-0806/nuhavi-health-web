@@ -1,256 +1,982 @@
 ---
 /**
  * src/pages/en/how-it-works/costs-and-fees.astro
- * Costs, estimates and our fee — Nuhavi Health
+ * Insurance and Payment Guide — Nuhavi Health
  *
- * Premium expandable accordion/dropdown experience organized into 6 clear sections:
- * 1. Understanding Treatment Costs (with approved 22/16/14/20/10/10/8% baseline model)
- * 2. Hospital Charges vs Nuhavi Fees
- * 3. What Is Included
- * 4. Additional Expenses
- * 5. Payment Process
- * 6. Cost Estimates & Disclaimer
- *
- * All sections collapsed initially.
- * Strict medical coordination disclaimers and zero unverified prices or savings claims.
+ * Destination page linked from "Families in India" ("Insurance and payment guide")
+ * and cost guidance sections. Recreated from the Insurance Guide visual reference
+ * using Nuhavi Health branding (deep navy, soft blue, white, muted gold, Manrope).
  */
-
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import CostsAndFeesAccordion from '../../../components/how-it-works/CostsAndFeesAccordion.astro';
-import { costsData } from '../../../data/costsData';
+import '../../../styles/nuhavi-preview.css';
 
-const content = costsData.en;
-const pageTitle = `${content.title} | Nuhavi Health`;
-const pageDescription = content.pageDescription;
+const pageTitle = 'Insurance and Payment Guide | Nuhavi Health';
+const pageDescription =
+  'Know how your treatment in India will be paid for before you travel: international insurance, local employer schemes, government referrals, direct billing, and paying hospitals directly.';
+
+const paymentRoutes = [
+  {
+    title: 'International health insurance',
+    badge: 'Direct billing possible',
+    usually:
+      'Your insurer reviews the plan and estimate before you travel, then may pay the hospital directly. If not, you pay and claim back.',
+    need: 'Policy document, member card, pre-approval form, medical reports.',
+  },
+  {
+    title: 'Local insurance or employer scheme',
+    badge: 'Ask before you travel',
+    usually:
+      'Many local plans cover only your own country. Some approve treatment abroad case by case, in writing.',
+    need: "Policy or scheme letter, your doctor's referral, the hospital's estimate in English.",
+  },
+  {
+    title: 'Government or national scheme',
+    badge: 'Referral needed',
+    usually:
+      'Your treating doctor applies for referral; the scheme confirms in writing what it will fund.',
+    need: "Referral or approval letter, medical reports, the hospital's plan and estimate.",
+  },
+  {
+    title: 'Family in India with Indian insurance',
+    badge: 'Cashless at network hospitals',
+    usually:
+      "The hospital's insurance desk requests pre-authorisation; the insurer pays the approved amount.",
+    need: "Health insurance card, photo ID, doctor's advice for admission.",
+  },
+  {
+    title: 'No insurance, paying yourself',
+    badge: 'Itemised estimates',
+    usually:
+      'You compare written estimates, pay a deposit at admission and settle the final bill before discharge.',
+    need: 'Medical reports, passport, a way to pay the hospital directly.',
+  },
+];
+
+const directBillingSteps = [
+  {
+    num: '1',
+    title: 'Share your policy',
+    desc: 'Member card and policy document, through the secure link we send.',
+    highlight: false,
+  },
+  {
+    num: '2',
+    title: 'Treatment plan and estimate',
+    desc: "The hospital prepares the specialist's plan and an itemised estimate.",
+    highlight: false,
+  },
+  {
+    num: '3',
+    title: 'Pre-approval request',
+    desc: 'The plan and estimate go to your insurer, with your consent.',
+    highlight: false,
+  },
+  {
+    num: '4',
+    title: 'Guarantee of payment',
+    desc: 'If approved, the insurer confirms to the hospital, in writing, what it will pay.',
+    highlight: false,
+  },
+  {
+    num: '5',
+    title: 'Treatment and final bill',
+    desc: 'The hospital bills the insurer. You pay only what is not covered.',
+    highlight: true,
+  },
+];
+
+const estimateRows = [
+  {
+    section: 'Included',
+    lookFor: 'Treatment, stay and room type, investigations and medicines during the stay',
+  },
+  {
+    section: 'Not included',
+    lookFor: 'Listed separately: medicines after discharge, extra days, tests not in the plan',
+  },
+  {
+    section: 'Valid until',
+    lookFor: 'Every estimate carries a validity date',
+  },
+  {
+    section: 'Final bill',
+    lookFor: 'Can differ after a longer stay, a change of plan or a complication; changes are explained first',
+  },
+];
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} lang="en" dir="ltr">
-  <div class="page-container">
-    <div class="container main-content">
-      <!-- Breadcrumb navigation -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/en/">Home</a></li>
-          <li aria-hidden="true"><span class="sep">/</span></li>
-          <li><a href="/en/how-it-works/">How it works</a></li>
-          <li aria-hidden="true"><span class="sep">/</span></li>
-          <li aria-current="page">{content.title}</li>
-        </ol>
-      </nav>
+  <div class="nh-pg nh-ig-page" dir="ltr" lang="en">
+    <!-- HERO SECTION -->
+    <header class="nh-ig-hero">
+      <div class="nh-wrap">
+        <nav aria-label="Breadcrumb" class="nh-crumb">
+          <a href="/en/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/cost/">Cost</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Insurance and payment guide</span>
+        </nav>
 
-      <!-- Signature Nuhavi 72x3 px Gold Rule -->
-      <div class="gold-rule" aria-hidden="true"></div>
+        <div class="nh-ig-hero-grid">
+          <div class="nh-hero-copy">
+            <p class="nh-eyebrow">Insurance and payment guide</p>
+            <h1 class="nh-h1">
+              Know how your treatment will be paid for, <span class="nh-brass">before you travel.</span>
+            </h1>
+            <p class="nh-lede">
+              Whether you have international insurance, a scheme at home, or are paying yourself, we check what applies to your case and explain it in writing. You see every cost before you commit.
+            </p>
 
-      <!-- Page Header -->
-      <header class="page-header">
-        <span class="eyebrow-pill">{content.eyebrow}</span>
-        <h1 class="page-title">{content.title}</h1>
-        <p class="page-deck">{content.deck}</p>
-      </header>
+            <div class="nh-actions">
+              <a class="nh-btn nh-ig-btn-brass" href="/en/insurance-and-payment/#cover-check">
+                Get your cover checked
+              </a>
+              <a
+                class="nh-btn nh-btn-ghost"
+                href="https://wa.me/919999999999"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
 
-      <!-- Main Accordion Experience (All 6 sections collapsed initially) -->
-      <main class="accordion-section-wrap" aria-label="Costs and fees breakdown">
-        <CostsAndFeesAccordion lang="en" />
-      </main>
+          <aside class="nh-ig-what-card" aria-label="What we do for you">
+            <h2 class="nh-ig-what-title">What we do for you</h2>
 
-      <!-- Page Footer Navigation & Action -->
-      <div class="page-footer-nav">
-        <a href="/en/how-it-works/" class="back-link">
-          <svg class="back-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>{content.backToHowItWorks}</span>
-        </a>
+            <ul class="nh-ig-what-list">
+              <li>
+                <span class="nh-ig-what-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="8" y1="13" x2="16" y2="13" />
+                    <line x1="8" y1="17" x2="13" y2="17" />
+                  </svg>
+                </span>
+                <p>
+                  <strong>Read your policy</strong> for cover abroad, pre-approval rules, excess and exclusions.
+                </p>
+              </li>
 
-        <a href="/en/request-opinion/" class="btn-pill btn-navy">
-          <span>{content.ctaLabel}</span>
-          <svg class="cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
+              <li>
+                <span class="nh-ig-what-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+                <p>
+                  <strong>Speak to your insurer and the hospital,</strong> with your written consent, about direct billing or claiming back.
+                </p>
+              </li>
+
+              <li>
+                <span class="nh-ig-what-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </span>
+                <p>
+                  <strong>Show you what you would pay:</strong> the hospital's itemised estimate, what insurance may cover and what it won't.
+                </p>
+              </li>
+            </ul>
+
+            <p class="nh-ig-what-note">
+              Nuhavi is not an insurer or an insurance broker and does not sell insurance. Your insurer decides what it covers.
+            </p>
+          </aside>
+        </div>
       </div>
-    </div>
+    </header>
+
+    <!-- 01. PAYMENT ROUTES -->
+    <section class="nh-section nh-white nh-ig-routes-section">
+      <div class="nh-wrap">
+        <div class="nh-ig-sec-head">
+          <p class="nh-eyebrow">01 &middot; Your situation</p>
+          <h2 class="nh-h2">How will your treatment be paid for?</h2>
+          <p class="nh-muted nh-ig-sec-sub">
+            Find the row closest to yours. Whatever your situation, nothing is booked until costs and cover are clear in writing.
+          </p>
+        </div>
+
+        <div class="nh-ig-routes-list">
+          {paymentRoutes.map((row) => (
+            <div class="nh-ig-route-row">
+              <div class="nh-ig-route-left">
+                <h3>{row.title}</h3>
+                <span class="nh-ig-badge">{row.badge}</span>
+              </div>
+              <div class="nh-ig-route-right">
+                <p>
+                  <strong>Usually:</strong> {row.usually}
+                </p>
+                <p>
+                  <strong>You'll need:</strong> {row.need}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. DIRECT BILLING TIMELINE -->
+    <section class="nh-section nh-ig-billing-section">
+      <div class="nh-wrap">
+        <div class="nh-ig-sec-head is-clean">
+          <p class="nh-eyebrow">02 &middot; Direct billing</p>
+          <h2 class="nh-h2">How direct billing with your insurer works</h2>
+        </div>
+
+        <ol class="nh-ig-steps">
+          {directBillingSteps.map((step) => (
+            <li class={`nh-ig-step ${step.highlight ? 'is-final' : ''}`}>
+              <span class="nh-ig-step-num" aria-hidden="true">{step.num}</span>
+              <div class="nh-ig-step-body">
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="nh-ig-callout" role="note">
+          <span class="nh-ig-callout-icon" aria-hidden="true">!</span>
+          <p>
+            <strong>Travel only after the guarantee of payment is in writing.</strong> Without it, plan to pay the hospital and claim back later.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. PAYING THE HOSPITAL -->
+    <section class="nh-section nh-white nh-ig-paying-section">
+      <div class="nh-wrap">
+        <div class="nh-ig-sec-head is-clean">
+          <p class="nh-eyebrow">03 &middot; Paying the hospital</p>
+          <h2 class="nh-h2">Pay the hospital directly, and keep every receipt</h2>
+        </div>
+
+        <div class="nh-ig-pay-cols">
+          <article class="nh-ig-pay-col">
+            <h3>Bank transfer</h3>
+            <p>
+              You or your family send it straight to the hospital's own account, using details on its letterhead.
+            </p>
+          </article>
+
+          <article class="nh-ig-pay-col">
+            <h3>Card or cash</h3>
+            <p>
+              At the billing desk. Change cash only at banks or authorised money changers.
+            </p>
+          </article>
+
+          <article class="nh-ig-pay-col">
+            <h3>Deposit, then final bill</h3>
+            <p>
+              A deposit at admission; the final bill before discharge. Bills are in Indian rupees.
+            </p>
+          </article>
+        </div>
+
+        <div class="nh-ig-guard-grid">
+          <div class="nh-ig-guard-card">
+            <span class="nh-ig-guard-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </span>
+            <p>
+              <strong>We never ask</strong> for hospital payments into a personal account. All costs, including ours, are shown in writing before you commit.
+            </p>
+          </div>
+
+          <div class="nh-ig-guard-card">
+            <span class="nh-ig-guard-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </span>
+            <p>
+              <strong>Declare cash at customs</strong> above US$5,000 in notes, or US$10,000 in total. Check Indian Customs rules before you travel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. CHECKLIST + READING YOUR ESTIMATE -->
+    <section class="nh-section nh-ig-docs-section">
+      <div class="nh-wrap">
+        <div class="nh-ig-sec-head is-clean">
+          <p class="nh-eyebrow">04 &middot; Checklist</p>
+          <h2 class="nh-h2">Documents to keep ready</h2>
+        </div>
+
+        <div class="nh-ig-docs-grid">
+          <div class="nh-ig-docs-col">
+            <h3>Before you travel</h3>
+            <ul class="nh-ig-check-boxes">
+              <li>Passport and visa</li>
+              <li>Policy document and member card, or scheme letter</li>
+              <li>Pre-approval or guarantee of payment letter</li>
+              <li>Medical reports, scans and referral letter</li>
+              <li>The hospital's itemised estimate</li>
+            </ul>
+          </div>
+
+          <div class="nh-ig-docs-col">
+            <h3>Before you leave hospital</h3>
+            <ul class="nh-ig-check-boxes">
+              <li>Final itemised bill and payment receipts</li>
+              <li>Discharge summary</li>
+              <li>Prescriptions and list of medicines</li>
+              <li>Reports of tests done in hospital</li>
+              <li>Claim form, signed by the doctor if required</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="nh-ig-est-wrap">
+          <h3 class="nh-ig-est-heading">Reading your estimate</h3>
+          <div class="nh-ig-table-wrap">
+            <table class="nh-ig-table">
+              <thead>
+                <tr>
+                  <th scope="col">Section</th>
+                  <th scope="col">What to look for</th>
+                </tr>
+              </thead>
+              <tbody>
+                {estimateRows.map((row) => (
+                  <tr>
+                    <td class="nh-ig-col-key">{row.section}</td>
+                    <td>{row.lookFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT STEP DARK NAVY BAND -->
+    <section class="nh-section nh-band nh-ig-next-band">
+      <div class="nh-wrap">
+        <div class="nh-ig-next-grid">
+          <div class="nh-stack">
+            <p class="nh-ig-next-kicker">Next step</p>
+            <h2 class="nh-h2">Get your cover checked</h2>
+            <p class="nh-ig-next-copy">
+              Send a short enquiry. A coordinator replies and sends a secure link for your policy and reports. No payment, no commitment.
+            </p>
+          </div>
+
+          <div class="nh-ig-next-links">
+            <a
+              class="nh-ig-contact-line"
+              href="https://wa.me/919999999999"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp care coordinator &rarr;
+            </a>
+            <a class="nh-ig-contact-line" href="mailto:contact@nuhavihealth.com">
+              contact@nuhavihealth.com
+            </a>
+            <a class="nh-ig-contact-accent" href="/en/insurance-and-payment/#cover-check">
+              nuhavihealth.com/insurance &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="nh-ig-next-legal">
+          <p>
+            Nuhavi Health Private Limited is not an insurer or insurance broker and does not sell insurance. This guide is general information; your insurer or scheme decides what it covers.
+          </p>
+          <a href="/en/how-it-works/" class="nh-ig-back-link">&larr; Back to How it works</a>
+        </div>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .page-container {
-    background-color: var(--color-mist, #F4F7FB);
-    min-height: 80vh;
-    padding-top: var(--space-8, 2rem);
-    padding-bottom: var(--space-16, 4rem);
+  .nh-ig-page {
+    font-family: var(--font, 'Manrope', sans-serif);
+    color: var(--heading, #0f2347);
   }
 
-  .main-content {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 var(--space-4, 1rem);
+  .nh-ig-page .nh-section {
+    padding-block: clamp(36px, 4.5vw, 56px);
   }
 
-  /* Breadcrumb */
-  .breadcrumb {
-    margin-bottom: var(--space-6, 1.5rem);
+  /* HERO */
+  .nh-ig-hero {
+    background: #ffffff;
+    padding-block: clamp(24px, 3vw, 36px) clamp(28px, 3.5vw, 44px);
+    border-bottom: 1px solid var(--line, #e2e8f0);
   }
 
-  .breadcrumb ol {
+  .nh-ig-hero .nh-crumb {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    gap: var(--space-2, 0.5rem);
-    font-size: 0.875rem;
-    color: var(--color-slate, #5B6A80);
-  }
-
-  .breadcrumb a {
-    color: var(--color-navy, #14294B);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.15s ease;
-  }
-
-  .breadcrumb a:hover {
-    color: var(--color-gold-text, #967119);
-    text-decoration: underline;
-  }
-
-  .breadcrumb .sep {
-    color: #CBD5E1;
-  }
-
-  .breadcrumb [aria-current="page"] {
-    color: var(--color-slate, #5B6A80);
-    font-weight: 600;
-  }
-
-  /* 72x3 px Gold Rule */
-  .gold-rule {
-    width: 72px;
-    height: 3px;
-    background-color: var(--color-gold, #C49A3C);
-    margin-bottom: var(--space-4, 1rem);
-    border-radius: 2px;
-  }
-
-  /* Page Header */
-  .page-header {
-    margin-bottom: var(--space-8, 2rem);
-  }
-
-  .eyebrow-pill {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-gold-text, #967119);
-    background-color: rgba(196, 154, 60, 0.1);
-    padding: 4px 10px;
-    border-radius: 4px;
-    margin-bottom: var(--space-3, 0.75rem);
-  }
-
-  .page-title {
-    font-family: var(--font-family-heading);
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    color: var(--color-navy, #14294B);
-    margin: 0 0 var(--space-3, 0.75rem) 0;
-  }
-
-  .page-deck {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--color-slate, #5B6A80);
-    max-width: 760px;
-    margin: 0;
-  }
-
-  /* Main Accordion Wrapper */
-  .accordion-section-wrap {
-    margin-bottom: var(--space-10, 2.5rem);
-  }
-
-  /* Page Footer Nav */
-  .page-footer-nav {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4, 1rem);
-    align-items: center;
-    justify-content: space-between;
-    padding-top: var(--space-8, 2rem);
-    border-top: 1px solid rgba(20, 41, 75, 0.1);
-  }
-
-  @media (min-width: 640px) {
-    .page-footer-nav {
-      flex-direction: row;
-    }
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
     gap: 8px;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-navy, #14294B);
-    text-decoration: none;
-    transition: color 0.15s ease, transform 0.15s ease;
+    margin-bottom: 18px;
   }
 
-  .back-link:hover {
-    color: var(--color-gold-text, #967119);
-    transform: translateX(-2px);
+  .nh-ig-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 3.5vw, 44px);
+    align-items: center;
   }
 
-  .back-icon {
-    transition: transform 0.15s ease;
+  .nh-ig-hero .nh-h1 {
+    font-size: clamp(32px, 4.1vw, 50px);
+    line-height: 1.07;
   }
 
-  .back-link:hover .back-icon {
-    transform: translateX(-2px);
+  .nh-ig-btn-brass {
+    background: #b89b62;
+    color: #0f2347;
+    border-color: #b89b62;
   }
 
-  /* CTA Button Pill */
-  .btn-pill {
+  .nh-ig-btn-brass:hover {
+    background: #a5874d;
+    border-color: #a5874d;
+    color: #ffffff;
+  }
+
+  .nh-ig-what-card {
+    background: #f6f8fb;
+    border: 1px solid #dfe6ef;
+    border-radius: 16px;
+    padding: clamp(22px, 3vw, 28px);
+    display: grid;
+    gap: 16px;
+  }
+
+  .nh-ig-what-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--heading, #0f2347);
+  }
+
+  .nh-ig-what-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+
+  .nh-ig-what-list li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .nh-ig-what-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    margin-top: 2px;
+  }
+
+  .nh-ig-what-list p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .nh-ig-what-list strong {
+    color: #0f2347;
+  }
+
+  .nh-ig-what-note {
+    margin: 4px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #dfe6ef;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #64748b;
+  }
+
+  /* SHARED SECTION HEADING */
+  .nh-ig-sec-head {
+    display: grid;
     gap: 8px;
-    min-height: 48px;
-    padding: 0 24px;
-    border-radius: 9999px;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #0f2347;
+    margin-bottom: 14px;
+  }
+
+  .nh-ig-sec-head.is-clean {
+    border-bottom: none;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+  }
+
+  .nh-ig-sec-sub {
+    margin: 0;
+    font-size: 0.96rem;
+    max-width: 64ch;
+  }
+
+  /* 01 ROUTES TABLE LIST */
+  .nh-ig-routes-section {
+    background: #ffffff;
+  }
+
+  .nh-ig-routes-list {
+    display: grid;
+  }
+
+  .nh-ig-route-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+    gap: 12px 28px;
+    padding-block: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: start;
+  }
+
+  .nh-ig-route-left {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+
+  .nh-ig-route-left h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0f2347;
+  }
+
+  .nh-ig-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f5ecdc;
+    color: #8c6a24;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .nh-ig-route-right {
+    display: grid;
+    gap: 8px;
+  }
+
+  .nh-ig-route-right p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .nh-ig-route-right p + p {
+    margin-top: 0;
+  }
+
+  .nh-ig-route-right strong {
+    color: #0f2347;
+  }
+
+  /* 02 DIRECT BILLING */
+  .nh-ig-billing-section {
+    background: var(--paper, #f5f7fa);
+  }
+
+  .nh-ig-steps {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    position: relative;
+    display: grid;
+    gap: 14px;
+  }
+
+  .nh-ig-steps::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 22px;
+    bottom: 22px;
+    width: 1px;
+    background: #d2dbe7;
+  }
+
+  .nh-ig-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .nh-ig-step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0f2347;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nh-ig-step.is-final .nh-ig-step-num {
+    background: #0f2347;
+    border-color: #0f2347;
+    color: #ffffff;
+  }
+
+  .nh-ig-step-body h3 {
+    margin: 0 0 3px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0f2347;
+  }
+
+  .nh-ig-step-body p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .nh-ig-callout {
+    margin-top: 20px;
+    background: #f5ecdc;
+    border: 1px solid #e3d2b0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nh-ig-callout-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1.5px solid #8c6a24;
+    color: #8c6a24;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .nh-ig-callout p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .nh-ig-callout strong {
+    color: #0f2347;
+  }
+
+  /* 03 PAYING THE HOSPITAL */
+  .nh-ig-paying-section {
+    background: #ffffff;
+  }
+
+  .nh-ig-pay-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 6px;
+  }
+
+  .nh-ig-pay-col {
+    border-top: 1.5px solid #0f2347;
+    padding-top: 14px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .nh-ig-pay-col h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0f2347;
+  }
+
+  .nh-ig-pay-col p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .nh-ig-guard-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nh-ig-guard-card {
+    background: #f6f8fb;
+    border: 1px solid #dfe6ef;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nh-ig-guard-icon {
+    color: #0f2347;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .nh-ig-guard-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .nh-ig-guard-card strong {
+    color: #0f2347;
+  }
+
+  /* 04 CHECKLIST + READING YOUR ESTIMATE */
+  .nh-ig-docs-section {
+    background: var(--paper, #f5f7fa);
+  }
+
+  .nh-ig-docs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+    margin-top: 4px;
+  }
+
+  .nh-ig-docs-col h3 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #0f2347;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f2347;
+  }
+
+  .nh-ig-check-boxes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .nh-ig-check-boxes li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #334155;
+  }
+
+  .nh-ig-check-boxes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid #94a3b8;
+    background: #ffffff;
+  }
+
+  .nh-ig-est-wrap {
+    margin-top: 28px;
+  }
+
+  .nh-ig-est-heading {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f2347;
+  }
+
+  .nh-ig-table-wrap {
+    overflow-x: auto;
+  }
+
+  .nh-ig-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .nh-ig-table th {
+    text-align: left;
+    padding: 8px 14px 8px 0;
+    border-bottom: 1.5px solid #0f2347;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f2347;
+  }
+
+  .nh-ig-table td {
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid #dbe3ee;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  .nh-ig-col-key {
+    width: 180px;
+    font-weight: 700;
+    color: #0f2347 !important;
+    white-space: nowrap;
+  }
+
+  /* DARK NAVY NEXT STEP BAND */
+  .nh-ig-next-band {
+    background: var(--band-deep, #0a1830);
+    color: #e2e8f0;
+  }
+
+  .nh-ig-next-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 40px;
+  }
+
+  .nh-ig-next-grid > .nh-stack {
+    max-width: 560px;
+  }
+
+  .nh-ig-next-kicker {
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--band-brass, #d4b679);
+  }
+
+  .nh-ig-next-band h2 {
+    color: #ffffff;
+  }
+
+  .nh-ig-next-copy {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .nh-ig-next-links {
+    display: grid;
+    gap: 8px;
+    justify-items: end;
+    text-align: right;
+  }
+
+  .nh-ig-contact-line {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
     text-decoration: none;
-    transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
   }
 
-  .btn-navy {
-    background-color: var(--color-navy, #14294B);
-    color: #FFFFFF;
-    box-shadow: 0 2px 8px rgba(20, 41, 75, 0.15);
+  .nh-ig-contact-line:hover {
+    text-decoration: underline;
   }
 
-  .btn-navy:hover {
-    background-color: var(--color-deep-navy, #0D1B33);
-    color: #FFFFFF;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(20, 41, 75, 0.22);
+  .nh-ig-contact-accent {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--band-brass, #d4b679);
+    text-decoration: none;
   }
 
-  .cta-arrow {
-    transition: transform 0.15s ease;
+  .nh-ig-contact-accent:hover {
+    text-decoration: underline;
   }
 
-  .btn-navy:hover .cta-arrow {
-    transform: translateX(3px);
+  .nh-ig-next-legal {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 24px;
+  }
+
+  .nh-ig-next-legal p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    max-width: 68ch;
+  }
+
+  .nh-ig-back-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+
+  .nh-ig-back-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 880px) {
+    .nh-ig-hero-grid,
+    .nh-ig-route-row,
+    .nh-ig-pay-cols,
+    .nh-ig-guard-grid,
+    .nh-ig-docs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nh-ig-next-links {
+      justify-items: start;
+      text-align: left;
+    }
   }
 </style>
