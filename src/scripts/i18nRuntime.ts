@@ -111,6 +111,7 @@ export function applySiteLanguage(lang: SiteLang) {
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (!key) return;
+    if (meta.code === 'en' && el.hasAttribute('data-i18n-preserve-en')) return;
     const translated = dict[key] ?? SITE_TRANSLATIONS.en[key];
     if (translated !== undefined) {
       el.textContent = translated;

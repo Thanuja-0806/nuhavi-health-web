@@ -1117,15 +1117,18 @@ import { getSpecialtyMeta, getSpecialtyImage } from '../../../data/unifiedSpecia
   }
 
   .spec-filter-btn {
-    background-color: #F6F2EA;
+    background-color: var(--bg-paper, #F5F7FA);
     border: 1px solid #DCE3EC;
-    color: var(--color-navy);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    color: var(--color-navy, #0F2347);
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1192,12 +1195,24 @@ import { getSpecialtyMeta, getSpecialtyImage } from '../../../data/unifiedSpecia
   .spec-filter-btn:hover {
     border-color: var(--color-brass);
     background-color: #FAF8F5;
+    color: #0F2347;
+  }
+
+  .spec-filter-btn:focus-visible {
+    outline: 2px solid #0F2347;
+    outline-offset: 2px;
   }
 
   .spec-filter-btn.active {
-    background-color: var(--color-navy);
+    background-color: #0F2347;
     color: #FFFFFF;
-    border-color: var(--color-navy);
+    border-color: #0F2347;
+  }
+
+  .spec-filter-btn.active:hover {
+    background-color: #0B1933;
+    border-color: #0B1933;
+    color: #FFFFFF;
   }
 
   .card-pills {
